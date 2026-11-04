@@ -1,0 +1,13 @@
+# Sobe o Gotenberg (Chromium) para converter HTML->PDF.
+#   docker compose up -d
+#   ../slides/build-pdf.sh          # detecta o serviço em localhost:3000
+#   docker compose down
+services:
+  gotenberg:
+    image: gotenberg/gotenberg:8
+    ports:
+      - "3000:3000"
+    # Opcional: aumentar o tempo máximo por conversão.
+    command:
+      - "gotenberg"
+      - "--api-timeout=60s"

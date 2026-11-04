@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposta — Análise de Desempenho de Solvers de MILP</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Linux+Libertine&family=Source+Sans+Pro:wght@400;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+        background: #f5f5f5;
+        color: #333;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      .slide {
+        width: 1280px;
+        height: 720px;
+        margin: 20px auto;
+        background: white;
+        padding: 50px 60px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        position: relative;
+        page-break-after: always;
+        overflow: hidden;
+      }
+
+      /* Slide de título */
+      .slide-title {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .slide-title h1 {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 2.4em;
+        font-weight: normal;
+        color: #000;
+        margin-bottom: 30px;
+        line-height: 1.3;
+      }
+
+      .slide-title .authors {
+        font-size: 1.3em;
+        margin: 20px 0;
+      }
+
+      .slide-title .affiliation {
+        font-size: 1em;
+        color: #555;
+        font-style: italic;
+      }
+
+      .slide-title .course {
+        margin-top: 40px;
+        font-size: 1.1em;
+        color: #666;
+      }
+
+      /* Slides de conteúdo */
+      .slide-content h2 {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 1.8em;
+        font-weight: normal;
+        color: #000;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .slide-content h3 {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #333;
+        margin: 20px 0 10px 0;
+      }
+
+      ul,
+      ol {
+        margin-left: 30px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin-bottom: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 0.95em;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: center;
+        border: 1px solid #333;
+      }
+
+      th {
+        background: #f0f0f0;
+        font-weight: 600;
+      }
+
+      caption {
+        font-size: 0.9em;
+        margin-bottom: 8px;
+        font-style: italic;
+      }
+
+      .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .two-by-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .three-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+      }
+
+      figure {
+        text-align: center;
+        margin: 15px 0;
+      }
+
+      figure img {
+        max-width: 100%;
+        max-height: 400px;
+        border: 1px solid #ddd;
+      }
+
+      figure.large img {
+        max-height: 480px;
+      }
+
+      figcaption {
+        font-size: 0.85em;
+        color: #555;
+        margin-top: 8px;
+        font-style: italic;
+      }
+
+      .highlight {
+        font-weight: 600;
+      }
+
+      .small {
+        font-size: 0.85em;
+      }
+
+      .lead {
+        font-size: 1.15em;
+        margin-bottom: 20px;
+      }
+
+      code {
+        font-family: "Courier New", monospace;
+        background: #f5f5f5;
+        padding: 2px 6px;
+        font-size: 0.9em;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 20px;
+        left: 60px;
+        right: 60px;
+        font-size: 0.75em;
+        color: #888;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .algo-box {
+        padding: 20px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+      }
+
+      .algo-box p {
+        margin: 5px 0;
+      }
+
+      .note {
+        margin-top: 18px;
+        padding: 15px;
+        background: #f5f5f5;
+        border-left: 3px solid #333;
+      }
+
+      .eq {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 1.15em;
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .slide {
+          margin: 0;
+          box-shadow: none;
+          page-break-after: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Slide 1: Título -->
+    <div class="slide slide-title">
+      <h1>
+        Evolução de <em>Solvers</em> Open-Source de<br />
+        Programação Linear Inteira Mista:<br />
+        progresso de desempenho entre versões
+      </h1>
+      <div class="authors"><strong>Gabriel Stoffel</strong></div>
+      <div class="affiliation">
+        Universidade Federal do Rio Grande do Sul<br />
+        Porto Alegre, RS, Brasil
+      </div>
+      <div class="course">
+        Análise de Desempenho — PPGC/INF — Etapa 1: Proposta
+      </div>
+    </div>
+
+    <!-- Slide 2: Contexto e motivação -->
+    <div class="slide slide-content">
+      <h2>Contexto e motivação</h2>
+
+      <p class="lead">
+        <em>Solvers</em> de MILP resolvem, na prática, problemas
+        <strong>NP-difíceis</strong> — logística, escalonamento, alocação de
+        recursos —, para os quais, no pior caso, não se conhece algoritmo
+        eficiente.
+      </p>
+
+      <ul>
+        <li>
+          São ferramentas de software que, a cada nova versão, mudam técnicas
+          internas — <em>presolve</em>, planos de corte e heurísticas — e, com
+          elas, o desempenho.
+        </li>
+        <li>
+          Desde os primeiros <em>solvers</em>, nos anos <strong>1960</strong> (o
+          <em>branch-and-bound</em> de Land &amp; Doig), esse desempenho melhorou
+          muito, tanto pelo <strong>hardware</strong> quanto pelo
+          <strong>software</strong>.
+        </li>
+        <li>
+          A comparação entre <em>solvers</em> é bastante discutida na literatura
+          — <strong>Hans Mittelmann</strong> (ASU) mantém um <em>ranking</em>
+          público de referência (Plato/ASU).
+        </li>
+        <li>
+          Desta forma, vamos analisar <strong>quanto cada projeto open-source
+          evoluiu ao longo dos anos</strong>, fazendo uma análise de seu
+          <strong>desempenho histórico</strong>.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 3: Objeto computacional -->
+    <div class="slide slide-content">
+      <h2>1. Descrição do objeto computacional</h2>
+
+      <p class="lead">
+        O objeto de estudo são os <em>solvers</em> open-source de Programação
+        Linear Inteira Mista (MILP) <strong>HiGHS</strong>, <strong>CBC</strong>
+        e <strong>GLPK</strong>. Todos resolvem o mesmo tipo de problema —
+        modelos de otimização com variáveis inteiras — mas com bases
+        algorítmicas e ritmos de evolução diferentes. Como nos interessa a
+        evolução, o objeto é a <strong>família (projeto × versão)</strong> de
+        cada <em>solver</em>.
+      </p>
+
+      <ul>
+        <li>
+          <strong>HiGHS</strong> (licença MIT): o mais recente e de
+          desenvolvimento mais ativo, com lançamentos frequentes. Combina
+          <em>simplex</em>/pontos interiores na relaxação linear e
+          <em>branch-and-cut</em> na parte inteira.
+        </li>
+        <li>
+          <strong>CBC</strong> (licença EPL): <em>solver</em> de
+          <em>branch-and-cut</em> maduro e amplamente usado. Evolui devagar, com
+          poucos lançamentos.
+        </li>
+        <li>
+          <strong>GLPK</strong> (licença GPL): <em>solver</em> clássico que
+          implementa <em>simplex</em> e <em>branch-and-cut</em>.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 4: Método de análise -->
+    <div class="slide slide-content">
+      <h2>2. Escolha do método de análise</h2>
+
+      <p class="lead">
+        O método de análise escolhido é a <strong>medição em ambiente
+        real</strong>: dados concretos e reprodutíveis do desempenho de cada
+        versão do <em>solver</em>, medidos diretamente em um ambiente controlado.
+      </p>
+
+      <ul>
+        <li>
+          A análise não será uma simulação nem uma modelagem analítica, mas a
+          <strong>execução direta</strong> de cada <em>solver</em>: resolvemos as
+          mesmas instâncias com cada versão.
+        </li>
+        <li>
+          Registramos o <strong>tempo</strong> e os <strong>recursos</strong>
+          efetivamente consumidos em cada execução.
+        </li>
+        <li>
+          O custo é
+          <strong>baixo</strong>: os <em>solvers</em> são gratuitos e uma única
+          máquina basta.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 5: Ambiente e ferramentas -->
+    <div class="slide slide-content">
+      <h2>2. Ambiente e ferramentas de medição</h2>
+
+      <p class="lead">
+        A medição roda em um <strong>ambiente controlado e reprodutível</strong>,
+        com um conjunto enxuto de ferramentas.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Container Docker construído pelo Nix</strong>: o Nix gera a
+          imagem (via <code>dockerTools</code>) e ela é identificada pelo seu
+          <strong>hash de conteúdo (<em>digest</em>)</strong>, garantindo que
+          todos executem exatamente a mesma imagem. Software reprodutível e
+          portável — usamos <strong>Docker + Nix</strong>.
+        </li>
+        <li>
+          <strong>Versões fixadas pelo Nix</strong>: cada versão histórica do
+          <em>solver</em> é reconstruída da revisão exata do <code>nixpkgs</code>
+          que a empacota — algo que um <code>apt install</code> não garante.
+        </li>
+        <li>
+          <strong>Máquina dedicada</strong>: fixamos a <strong>frequência da
+          CPU</strong> para que a velocidade do processador não mude durante os
+          testes e os tempos sejam comparáveis. Desligamos também o
+          <em>hyper-threading</em> e prendemos o <em>solver</em> a um único
+          núcleo. Isso reduz o ruído das medições (melhor esforço; o container
+          compartilha o kernel do host).
+        </li>
+        <li>
+          <strong><em>Harness</em> de medição</strong>: invoca cada
+          <em>solver</em> por linha de comando, aplica um <em>timeout</em> (1 h) e
+          grava a saída bruta; <code>/usr/bin/time -v</code> mede tempo e pico de
+          memória (RSS).
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 6: Justificativa da escolha -->
+    <div class="slide slide-content">
+      <h2>3. Justificativa da escolha</h2>
+
+      <p class="lead">
+        Para medir a evolução com clareza, fixamos <strong>uma única classe de
+        problema</strong>: o <em>Set Covering</em> (cobertura de conjuntos), um
+        problema clássico de otimização inteira.
+      </p>
+
+      <ul>
+        <li>
+          Variar o tipo de problema, o tamanho e a versão ao mesmo tempo
+          impediria saber a que atribuir cada diferença de tempo. Fixando a
+          classe, restam como fatores apenas a <strong>versão</strong> e o
+          <strong>tamanho/densidade</strong> da instância, permitindo atribuir as
+          diferenças com segurança.
+        </li>
+        <li>
+          O trabalho se concentra em analisar os resultados de uma medição dos
+          <em>solvers</em> em si, não fazendo simulação ou modelagem analítica.
+        </li>
+        <li>
+          Comparar <em>solvers</em> já é comum; medir <strong>quanto cada projeto
+          open-source evoluiu</strong> ao longo das versões é uma pergunta menos
+          explorada.
+        </li>
+        <li>
+          <strong>Por que Set Covering, e não outro problema</strong>: é um
+          modelo binário, estático e compacto — cabe inteiro num arquivo
+          <code>.mps</code> padrão e roda direto por linha de comando, sem exigir
+          código específico de cada <em>solver</em>.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 7: Métricas -->
+    <div class="slide slide-content">
+      <h2>4. Definição das métricas</h2>
+
+      <p class="lead">
+        As métricas coletadas em cada execução (<em>solver</em> × versão ×
+        instância × repetição) são:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Tempo até a solução ótima</strong>: tempo de parede até o
+          <em>solver</em> provar otimalidade, limitado a 1 hora. É a métrica
+          principal.
+        </li>
+        <li>
+          <strong>Tempo até a 1ª solução factível</strong>: quando o
+          <em>solver</em> encontra a primeira solução válida.
+        </li>
+        <li>
+          <strong><em>Gap</em> de otimalidade</strong>: a distância relativa
+          entre a melhor solução e o limite, quando o tempo se esgota.
+        </li>
+        <li>
+          <strong>Número de nós</strong>: quantos nós da árvore de
+          <em>branch-and-bound</em> foram explorados.
+        </li>
+        <li>
+          <strong>Pico de memória</strong>: o máximo de RAM (RSS) usado durante a
+          execução.
+        </li>
+        <li>
+          <strong>Taxa de instâncias resolvidas</strong>: fração resolvida dentro
+          do limite de tempo.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 8: Registro e cálculo -->
+    <div class="slide slide-content">
+      <h2>4. Registro e cálculo das métricas</h2>
+
+      <ul>
+        <li>
+          <strong>Métricas derivadas do eixo temporal</strong>: fator de
+          aceleração entre versões, curva de progresso (desempenho por ano) e
+          estabilidade do <em>ranking</em>.
+        </li>
+        <li>
+          <strong>Registro em camadas</strong>:
+          <ol>
+            <li>
+              <strong>Logs brutos</strong> — a saída de cada execução, imutável,
+              com versão, instância e <em>seed</em>.
+            </li>
+            <li>
+              <strong>Dados tabulados</strong> — as métricas extraídas dos logs
+              por um <em>parser</em> versionado.
+            </li>
+            <li>
+              <strong>Pipeline de dados</strong> — extrai os dados dos logs dos
+              <em>solvers</em> e regenera os resultados de forma reproduzível.
+            </li>
+          </ol>
+        </li>
+        <li>
+          <strong>Agregação</strong>: média geométrica deslocada; os
+          <em>timeouts</em> são registrados.
+        </li>
+        <li>
+          <strong>Configuração <em>default</em></strong> em todos os
+          <em>solvers</em>, com pelo menos 3 repetições por caso.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 9: Preparação dos dados de teste -->
+    <div class="slide slide-content">
+      <h2>5. Preparação dos dados de teste</h2>
+
+      <p class="lead">
+        A carga de trabalho são instâncias do <em>Set Covering</em>: escolher o
+        conjunto mais barato de subconjuntos que cobre todos os elementos. Elas
+        vêm de duas fontes complementares.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Instâncias públicas — OR-Library (Beasley)</strong>: coleção
+          consagrada de <em>Set Covering</em>.
+        </li>
+        <li>
+          <strong>Gerador sintético paramétrico</strong>: cria instâncias
+          variando <strong>um fator por vez</strong> — tamanho (nº de elementos ×
+          subconjuntos), densidade da matriz de cobertura e estrutura de custo.
+        </li>
+        <li>
+          <strong>Reprodutibilidade</strong>: cada instância sintética tem
+          <em>semente</em> registrada.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 10</span>
+      </div>
+    </div>
+
+    <!-- Slide 10: Encerramento -->
+    <div class="slide slide-title">
+      <h1>Obrigado!</h1>
+      <div class="course">Perguntas?</div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 10</span>
+      </div>
+    </div>
+  </body>
+</html>
