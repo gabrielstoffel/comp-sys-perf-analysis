@@ -7,13 +7,13 @@ import argparse
 import datetime as dt
 import hashlib
 import json
-import re
+import os
 import shlex
 import subprocess
 import sys
 from pathlib import Path
 
-from solver_targets import FEATURES, TARGETS
+from solver_targets import FEATURES, TARGETS, probe_version
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,14 +25,6 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
-
-
-def version_matches(solver: str, expected: str, output: str) -> bool:
-    if solver == "GLPK":
-        return f"GLPK LP/MIP Solver {expected}" in output
-    if solver == "CBC":
-        return re.search(rf"Version:\s*{re.escape(expected)}(?:\D|$)", output) is not None
-    return re.search(rf"HiGHS version\s+{re.escape(expected)}(?:\D|$)", output) is not None
 
 
 def log(message: str) -> None:
@@ -89,7 +81,8 @@ def main() -> int:
     roots_dir = ROOT / ".nix-roots"
     roots_dir.mkdir(exist_ok=True)
 
-    nix = ["nix"]
+    # NIX lets a non-default Nix wrapper be used (e.g. scripts/nix-userns.sh setups).
+    nix = shlex.split(os.environ.get("NIX", "nix"))
     if args.offline:
         nix.append("--offline")
     nix.extend(["--extra-experimental-features", " ".join(FEATURES), "build"])
@@ -104,7 +97,8 @@ def main() -> int:
 
     records: list[dict[str, str | int | bool]] = []
     failed = False
-    for solver, version, attr, executable, version_arg in TARGETS:
+    for target in TARGETS:
+        solver, version, attr, executable = target.solver, target.version, target.attr, target.executable
         link = roots_dir / attr
         command = nix + ["--print-build-logs", "--print-out-paths", "--out-link", str(link), f".#{attr}"]
         log(f"Preparing {solver} {version}; Nix root: {link.relative_to(ROOT)}")
@@ -115,15 +109,8 @@ def main() -> int:
         if code == 0 and store_path is not None:
             binary = store_path / "bin" / executable
             if binary.is_file():
-                version_result = subprocess.run(
-                    [str(binary), version_arg], cwd=ROOT, text=True,
-                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    timeout=20, check=False,
-                )
-                version_text = version_result.stdout
-                version_ok = version_result.returncode == 0 and version_matches(
-                    solver, version, version_text
-                )
+                # Solve a tiny probe model and read the banner: HiGHS 1.2.2 has no --version.
+                version_ok, version_text = probe_version(target, binary, run_dir / f"{attr}.probe")
                 (run_dir / f"{attr}.version.txt").write_text(version_text, encoding="utf-8")
         record = {
             "solver": solver,
@@ -132,6 +119,7 @@ def main() -> int:
             "build_exit_code": code,
             "store_path": str(store_path) if store_path else "",
             "gc_root": str(link.relative_to(ROOT)) if link.exists() else "",
+            "reported_version_expected": target.reported_version,
             "version_check_passed": version_ok,
             "version_output": version_text.strip(),
             "build_log": f"{attr}.build.log",
@@ -147,7 +135,7 @@ def main() -> int:
         "purpose": "prepare and verify pinned solver binaries; no benchmark measurements",
         "timestamp_local": stamp,
         "nix_version": subprocess.run(
-            ["nix", "--version"], cwd=ROOT, text=True,
+            nix[:1] + ["--version"], cwd=ROOT, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False,
         ).stdout.strip(),
         "flake_nix_sha256": sha256(ROOT / "flake.nix"),

@@ -1,11 +1,28 @@
 #!/usr/bin/env python3
-"""Build pinned solver targets and run a reproducible preliminary smoke matrix."""
+"""Build pinned solver targets and run a reproducible single-run smoke matrix.
+
+Purpose: validate the measurement pipeline (build -> version -> read MPS ->
+solve -> classify -> verify -> record) on every solver x version x instance
+cell before any comparative campaign. Times from this script are single
+exploratory observations, not results. See specs/process.md.
+
+Environment variables:
+  SMOKE_TIME_LIMIT_SECONDS  solver time limit (default 60); the external
+                            watchdog kills the process at limit + 10 s
+  SMOKE_SEED                seed of the randomized run order (default 20261105)
+  SMOKE_SOLVER_SEED         solver random seed passed to CBC (-randomCbcSeed)
+                            and HiGHS (random_seed); unset = solver default.
+                            GLPK's branch-and-cut has no seed.
+  SMOKE_OUT_DIR             output directory (default data/runs/smoke-<stamp>)
+  SMOKE_OFFLINE             1 = pass --offline to nix
+  NIX                       nix command (default "nix"), split with shlex
+"""
 
 from __future__ import annotations
 
+import codecs
 import csv
 import datetime as dt
-import codecs
 import hashlib
 import json
 import os
@@ -13,112 +30,37 @@ import random
 import re
 import selectors
 import shlex
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-from solver_targets import FEATURES, TARGETS
+from orlib_scp_to_mps import parse_instance
+from solver_results import parse, verify_cover
+from solver_targets import FEATURES, TARGETS, Target, banner_version, probe_version
 
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTANCES = ["scp41", "scpa1", "scpnre1"]
+# Published optima (OR-Library / Beasley). scpnre1 has only heuristic references.
 KNOWN_OPTIMA = {"scp41": 429.0, "scpa1": 253.0}
+WATCHDOG_GRACE_SECONDS = 10
 
-
-def run(command: list[str], *, timeout: float | None = None, input_text: str = "") -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        command,
-        cwd=ROOT,
-        text=True,
-        input=input_text,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        timeout=timeout,
-        check=False,
-    )
+FIELDS = [
+    "order", "solver", "version", "instance", "build_attr", "build_status",
+    "status", "termination", "exit_code",
+    "wall_seconds", "time_elapsed_seconds", "user_cpu_seconds", "sys_cpu_seconds", "max_rss_kib",
+    "solver_time_seconds", "objective", "dual_bound", "gap_percent", "solver_gap_raw", "nodes",
+    "solution_check", "recomputed_cost", "reference_check",
+    "banner_version", "solver_seed", "time_limit_seconds",
+    "store_path", "model_sha256", "command", "notes",
+]
 
 
 def log(message: str) -> None:
     now = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     print(f"[{now}] {message}", flush=True)
-
-
-def run_streamed(
-    command: list[str],
-    log_path: Path,
-    *,
-    timeout: float | None = None,
-    heartbeat_seconds: int = 30,
-) -> tuple[str, int, bool]:
-    """Run a command while streaming combined output to the console and a log."""
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    command_line = shlex.join(command)
-    log(f"START {command_line}")
-    output_parts: list[str] = []
-    timed_out = False
-    with log_path.open("w", encoding="utf-8") as logfile:
-        logfile.write(f"COMMAND: {command_line}\n")
-        logfile.flush()
-        process = subprocess.Popen(
-            command,
-            cwd=ROOT,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            bufsize=0,
-        )
-        assert process.stdout is not None
-        selector = selectors.DefaultSelector()
-        selector.register(process.stdout, selectors.EVENT_READ)
-        decoder = codecs.getincrementaldecoder("utf-8")("replace")
-        started = time.monotonic()
-        next_heartbeat = started + heartbeat_seconds
-        deadline = None if timeout is None else started + timeout
-        while selector.get_map():
-            now = time.monotonic()
-            if deadline is not None and now >= deadline and process.poll() is None:
-                timed_out = True
-                log(f"TIMEOUT after {timeout:g}s; terminating process")
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-            wait_for = max(0.0, min(next_heartbeat - now, deadline - now if deadline else heartbeat_seconds))
-            events = selector.select(wait_for)
-            if not events:
-                if process.poll() is None and time.monotonic() >= next_heartbeat:
-                    elapsed = time.monotonic() - started
-                    message = f"[still running: {elapsed:.0f}s elapsed]"
-                    log(message)
-                    logfile.write(message + "\n")
-                    logfile.flush()
-                    next_heartbeat = time.monotonic() + heartbeat_seconds
-                continue
-            for key, _ in events:
-                chunk = os.read(key.fileobj.fileno(), 65536)
-                if not chunk:
-                    selector.unregister(key.fileobj)
-                    continue
-                text_chunk = decoder.decode(chunk)
-                if text_chunk:
-                    output_parts.append(text_chunk)
-                    logfile.write(text_chunk)
-                    logfile.flush()
-                    sys.stdout.write(text_chunk)
-                    sys.stdout.flush()
-        final_text = decoder.decode(b"", final=True)
-        if final_text:
-            output_parts.append(final_text)
-            logfile.write(final_text)
-            sys.stdout.write(final_text)
-            sys.stdout.flush()
-        return_code = process.wait()
-        logfile.write(f"\nEXIT_CODE: {return_code}\n")
-        logfile.flush()
-    elapsed = time.monotonic() - started
-    log(f"END exit={return_code} elapsed={elapsed:.1f}s log={log_path}")
-    return "".join(output_parts), return_code, timed_out
 
 
 def sha256(path: Path) -> str:
@@ -131,107 +73,206 @@ def sha256(path: Path) -> str:
 
 def optional_command(command: list[str]) -> str | None:
     try:
-        result = run(command, timeout=10)
+        result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=20, check=False)
     except (OSError, subprocess.TimeoutExpired):
         return None
-    return (result.stdout + result.stderr).strip() if result.returncode == 0 else None
+    return result.stdout.strip() if result.returncode == 0 else None
 
 
-def version_matches(solver: str, expected: str, output: str) -> bool:
-    if solver == "GLPK":
-        return f"GLPK LP/MIP Solver {expected}" in output
-    if solver == "CBC":
-        return re.search(rf"Version:\s*{re.escape(expected)}(?:\D|$)", output) is not None
-    return re.search(rf"HiGHS version\s+{re.escape(expected)}(?:\D|$)", output) is not None
+def _exited(pid: int) -> bool:
+    """True if the child has exited, without reaping it."""
+    info = os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    return info is not None
 
 
-def objective_from(text: str, solver: str) -> float | None:
-    patterns = {
-        "GLPK": [r"Objective:\s+\S+\s*=\s*(-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)"],
-        "CBC": [r"objective value\s+(-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)"],
-        "HiGHS": [r"Objective(?: function)? value\s*[:=]\s*(-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)"],
+# GNU time output: max RSS (KiB), elapsed, user, sys, exit status of the solver.
+TIME_FORMAT = "%M %e %U %S %x"
+
+
+def read_gnu_time(path: Path) -> dict[str, object]:
+    """Parse the last line of a GNU time -o file written with TIME_FORMAT."""
+    if not path.is_file():
+        return {}
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    fields = lines[-1].split() if lines else []
+    if len(fields) != 5:
+        return {}
+    return {"max_rss_kib": int(fields[0]), "time_elapsed_seconds": float(fields[1]),
+            "user_cpu_seconds": float(fields[2]), "sys_cpu_seconds": float(fields[3])}
+
+
+def run_streamed(command: list[str], log_path: Path, *, cwd: Path, timeout: float | None = None,
+                 heartbeat_seconds: int = 30) -> dict[str, object]:
+    """Run a command in its own process group, streaming combined output to console and log.
+
+    Resource usage is not taken from wait4 here: the child's max RSS would include
+    pages inherited from the Python harness at fork. Solver runs are wrapped in
+    GNU time instead (see solve loop)."""
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    command_line = shlex.join(command)
+    log(f"START {command_line}")
+    parts: list[str] = []
+    timed_out = False
+    with log_path.open("w", encoding="utf-8") as logfile:
+        logfile.write(f"COMMAND: {command_line}\n")
+        logfile.flush()
+        started = time.monotonic()
+        process = subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, bufsize=0, start_new_session=True)
+        assert process.stdout is not None
+        selector = selectors.DefaultSelector()
+        selector.register(process.stdout, selectors.EVENT_READ)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        next_heartbeat = started + heartbeat_seconds
+        deadline = None if timeout is None else started + timeout
+        kill_at = None
+        while selector.get_map():
+            now = time.monotonic()
+            if deadline is not None and now >= deadline and not timed_out and not _exited(process.pid):
+                timed_out = True
+                log(f"WATCHDOG: {timeout:g}s exceeded; sending SIGTERM")
+                os.killpg(process.pid, signal.SIGTERM)
+                kill_at = now + 5
+            if kill_at is not None and now >= kill_at and not _exited(process.pid):
+                log("WATCHDOG: process still alive; sending SIGKILL")
+                os.killpg(process.pid, signal.SIGKILL)
+                kill_at = None
+            limits = [next_heartbeat - now]
+            if deadline is not None and not timed_out:
+                limits.append(deadline - now)
+            if kill_at is not None:
+                limits.append(kill_at - now)
+            events = selector.select(max(0.0, min(limits)))
+            if not events:
+                if time.monotonic() >= next_heartbeat:
+                    message = f"[still running: {time.monotonic() - started:.0f}s elapsed]"
+                    log(message)
+                    logfile.write(message + "\n")
+                    logfile.flush()
+                    next_heartbeat = time.monotonic() + heartbeat_seconds
+                continue
+            for key, _ in events:
+                chunk = os.read(key.fileobj.fileno(), 65536)
+                if not chunk:
+                    selector.unregister(key.fileobj)
+                    continue
+                text = decoder.decode(chunk)
+                if text:
+                    parts.append(text)
+                    logfile.write(text)
+                    logfile.flush()
+                    sys.stdout.write(text)
+                    sys.stdout.flush()
+        tail = decoder.decode(b"", final=True)
+        if tail:
+            parts.append(tail)
+            logfile.write(tail)
+        _, wait_status = os.waitpid(process.pid, 0)
+        elapsed = time.monotonic() - started
+        process.returncode = os.waitstatus_to_exitcode(wait_status)
+        logfile.write(f"\nEXIT_CODE: {process.returncode}\n")
+    log(f"END exit={process.returncode} elapsed={elapsed:.1f}s log={log_path}")
+    return {"output": "".join(parts), "exit_code": process.returncode,
+            "timed_out": timed_out, "wall_seconds": elapsed}
+
+
+def solve_command(target: Target, binary: Path, model: Path, case_dir: Path,
+                  time_limit: int, solver_seed: int | None) -> tuple[list[str], Path]:
+    """Return (command, solution file). Every solver runs single-threaded."""
+    if target.solver == "GLPK":
+        # GLPK is sequential; -w writes the machine-readable MIP solution.
+        solution = case_dir / "solution.glpk"
+        return [str(binary), "--freemps", str(model), "--tmlim", str(time_limit), "-w", str(solution)], solution
+    if target.solver == "CBC":
+        # Both CBC builds are sequential (no --enable-cbc-parallel); "-threads"
+        # is not a recognised command there and was silently ignored before.
+        solution = case_dir / "solution.cbc"
+        command = [str(binary), str(model)]
+        if solver_seed is not None:
+            command += ["-randomCbcSeed", str(solver_seed)]
+        command += ["-seconds", str(time_limit), "-solve", "-solution", str(solution)]
+        return command, solution
+    # HiGHS: options file works on 1.2.2 and 1.15.1; log_file keeps Highs.log in the case directory.
+    solution = case_dir / "solution.highs"
+    options = case_dir / "highs.options"
+    lines = ["threads = 1", f"time_limit = {time_limit}", f"log_file = {case_dir / 'highs.log'}"]
+    if solver_seed is not None:
+        lines.append(f"random_seed = {solver_seed}")
+    options.write_text("\n".join(lines) + "\n", encoding="ascii")
+    return [str(binary), "--options_file", str(options), "--solution_file", str(solution), str(model)], solution
+
+
+def capture_environment(path: Path) -> dict[str, str | None]:
+    probes = {
+        "date": ["date", "--iso-8601=seconds"],
+        "uname": ["uname", "-a"],
+        "os_release": ["cat", "/etc/os-release"],
+        "proc_version": ["cat", "/proc/version"],
+        "lscpu": ["lscpu"],
+        "nproc": ["nproc"],
+        "meminfo": ["head", "-3", "/proc/meminfo"],
+        "cpufreq_governor": ["bash", "-c", "cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor 2>/dev/null | sort | uniq -c"],
+        "intel_no_turbo": ["cat", "/sys/devices/system/cpu/intel_pstate/no_turbo"],
+        "smt_active": ["cat", "/sys/devices/system/cpu/smt/active"],
+        "loadavg": ["cat", "/proc/loadavg"],
+        "python": [sys.executable, "--version"],
     }
-    for pattern in patterns[solver]:
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            return float(match.group(1))
-    return None
+    captured = {name: optional_command(command) for name, command in probes.items()}
+    with path.open("w", encoding="utf-8") as stream:
+        for name, value in captured.items():
+            stream.write(f"## {name}\n{value if value is not None else '(unavailable)'}\n\n")
+    return captured
 
 
-def classify(solver: str, text: str, objective: float | None, timed_out: bool) -> str:
-    if timed_out:
-        return "external_timeout"
-    low = text.lower()
-    if solver == "GLPK":
-        if "integer optimal solution found" in low or "status: integer optimal" in low:
-            return "optimal"
-        if "integer non-optimal" in low or "status: integer feasible" in low:
-            return "feasible_limit" if objective is not None else "timeout_no_solution"
-        if "infeasible" in low:
-            return "infeasible"
-    elif solver == "CBC":
-        if "optimal solution found" in low or re.search(r"optimal\s*-\s*objective value", low):
-            return "optimal"
-        if "stopped on time limit" in low or "exiting on maximum time" in low:
-            return "feasible_limit" if objective is not None else "timeout_no_solution"
-        if "problem is infeasible" in low or "integer infeasible" in low:
-            return "infeasible"
-    else:
-        if re.search(r"model status\s*:\s*optimal\b", low):
-            return "optimal"
-        if "time limit reached" in low or "time limit exceeded" in low:
-            return "feasible_limit" if objective is not None else "timeout_no_solution"
-        if re.search(r"model status\s*:\s*infeasible\b", low):
-            return "infeasible"
-    return "unclassified"
+def fmt(value: object, digits: int = 12) -> object:
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        return f"{value:.{digits}g}"
+    return value
 
 
-def solve_command(solver: str, binary: Path, model: Path, solution: Path, time_limit: int) -> list[str]:
-    if solver == "GLPK":
-        return [str(binary), "--freemps", str(model), "--tmlim", str(time_limit), "-o", str(solution)]
-    if solver == "CBC":
-        return [str(binary), str(model), "-threads", "1", "-seconds", str(time_limit), "-solve", "-solution", str(solution)]
-    return [
-        str(binary), "--threads", "1", "--time_limit", str(time_limit),
-        "--solution_file", str(solution), str(model),
-    ]
-
-
-def write_summary(path: Path, rows: list[dict[str, object]]) -> None:
-    counts: dict[tuple[str, str], dict[str, int]] = {}
-    for row in rows:
-        key = (str(row["solver"]), str(row["version"]))
-        status_counts = counts.setdefault(key, {})
-        status = str(row["status"])
-        status_counts[status] = status_counts.get(status, 0) + 1
+def write_summary(path: Path, rows: list[dict[str, object]], time_limit: int) -> None:
     lines = [
         "# Solver smoke matrix (preliminary)",
         "",
-        "> These single-run checks validate build, input parsing, solver status and objective extraction. They are not comparative performance results; the time limit is a guard, not the final protocol.",
+        "> Single-run checks of build, version, input parsing, status classification, objective "
+        "extraction and solution verification. Not comparative performance results: one "
+        f"observation per cell, {time_limit} s guard limit.",
         "",
-        f"Rows: {len(rows)} solver-version-instance combinations. Wall times are single exploratory observations.",
-        "",
-        "| Solver | Version | Instance | Build | Status | Objective | Wall (s) | Reference |",
-        "|---|---:|---|---|---|---:|---:|---|",
+        "| Solver | Version | Instance | Build | Status | Objective | Dual bound | Gap (%) | Nodes | Wall (s) | Max RSS (MiB) | Solution check | Reference |",
+        "|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|---|",
     ]
-    for row in sorted(rows, key=lambda item: (str(item["solver"]), str(item["version"]), str(item["instance"]))):
-        objective = row.get("objective") or "—"
-        elapsed = row.get("elapsed_seconds") or "—"
+
+    def cell(row: dict[str, object], key: str, digits: int = 6) -> str:
+        value = row.get(key, "")
+        if value in ("", None):
+            return "—"
+        try:
+            number = float(value)
+            if key == "gap_percent" and abs(number) < 1e-9:
+                number = 0.0  # floating-point noise when the bound equals the incumbent
+            return f"{number:.{digits}g}"
+        except (TypeError, ValueError):
+            return str(value)
+
+    for row in sorted(rows, key=lambda r: (str(r["solver"]), str(r["version"]), str(r["instance"]))):
+        rss = row.get("max_rss_kib")
+        rss_text = f"{int(rss) / 1024:.1f}" if rss not in ("", None) else "—"
         lines.append(
-            f"| {row['solver']} | {row['version']} | {row['instance']} | {row.get('build_status', 'unknown')} | "
-            f"{row.get('status', 'unknown')} | {objective} | {elapsed} | {row.get('reference_check', 'unknown')} |"
+            f"| {row['solver']} | {row['version']} | {row['instance']} | {row.get('build_status', '')} | "
+            f"{row.get('status', '')} | {cell(row, 'objective')} | {cell(row, 'dual_bound')} | "
+            f"{cell(row, 'gap_percent', 4)} | {cell(row, 'nodes')} | {cell(row, 'wall_seconds', 4)} | "
+            f"{rss_text} | {row.get('solution_check', '') or '—'} | {row.get('reference_check', '') or '—'} |"
         )
-    lines.extend([
+    lines += [
         "",
-        "Status counts by solver-version:",
+        "Gap is recomputed by the harness as 100·(primal − dual)/|primal|. Nodes are solver-specific "
+        "and comparable only across versions of the same solver (see specs/features/001-harness-metrics.md).",
         "",
-        "| Solver | Version | Status counts |",
-        "|---|---:|---|",
-    ])
-    for (solver, version), status_counts in sorted(counts.items()):
-        rendered = ", ".join(f"{key}: {value}" for key, value in sorted(status_counts.items()))
-        lines.append(f"| {solver} | {version} | {rendered} |")
-    lines.extend(["", "See `results.csv`, `manifest.json`, and `raw/` for the complete record."])
+        "See `results.csv`, `manifest.json`, `environment.txt` and `raw/` for the complete record.",
+    ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -239,8 +280,10 @@ def main() -> int:
     try:
         time_limit = int(os.environ.get("SMOKE_TIME_LIMIT_SECONDS", "60"))
         seed = int(os.environ.get("SMOKE_SEED", "20261105"))
+        raw_solver_seed = os.environ.get("SMOKE_SOLVER_SEED", "").strip()
+        solver_seed = int(raw_solver_seed) if raw_solver_seed else None
     except ValueError:
-        print("SMOKE_TIME_LIMIT_SECONDS and SMOKE_SEED must be integers", file=sys.stderr)
+        print("SMOKE_TIME_LIMIT_SECONDS, SMOKE_SEED and SMOKE_SOLVER_SEED must be integers", file=sys.stderr)
         return 2
     if time_limit <= 0:
         print("SMOKE_TIME_LIMIT_SECONDS must be positive", file=sys.stderr)
@@ -256,137 +299,169 @@ def main() -> int:
     (output / "raw").mkdir()
     (output / "build").mkdir()
     log(f"Smoke run directory: {output}")
-    log(f"Settings: time_limit={time_limit}s, seed={seed}; targets={len(TARGETS)}, instances={len(INSTANCES)}")
+    log(f"Settings: time_limit={time_limit}s, order_seed={seed}, solver_seed={solver_seed or 'default'}; "
+        f"targets={len(TARGETS)}, instances={len(INSTANCES)}")
+    environment = capture_environment(output / "environment.txt")
 
-    nix_prefix = ["nix"]
+    nix_prefix = shlex.split(os.environ.get("NIX", "nix"))
     if os.environ.get("SMOKE_OFFLINE", "0").lower() in {"1", "true", "yes"}:
         nix_prefix.append("--offline")
-        log("Offline mode enabled: Nix will use only cached inputs, substitutes, and store paths")
-    nix_prefix.extend(["--extra-experimental-features", " ".join(FEATURES)])
+    nix_prefix += ["--extra-experimental-features", " ".join(FEATURES)]
+
     rows: list[dict[str, object]] = []
-    built: list[tuple[str, str, str, Path]] = []
-    for solver, version, attr, executable, version_arg in TARGETS:
-        log(f"Building {solver} {version} from .#{attr}")
-        build_output, build_code, _ = run_streamed(
-            nix_prefix + ["build", "--no-update-lock-file", "--print-build-logs", "--no-link", "--print-out-paths", f".#{attr}"],
-            output / "build" / f"{attr}.log",
+    built: list[tuple[Target, Path]] = []
+
+    log("Building measurement tool .#gnu-time")
+    tool = run_streamed(nix_prefix + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths", ".#gnu-time"],
+                        output / "build" / "gnu-time.log", cwd=ROOT)
+    tool_paths = [line.strip() for line in str(tool["output"]).splitlines()
+                  if line.strip().startswith("/nix/store/") and line.strip().endswith("-time-1.10")]
+    if tool["exit_code"] != 0 or len(tool_paths) != 1:
+        log("ERROR: could not build .#gnu-time; resource measurement unavailable")
+        return 1
+    gnu_time = Path(tool_paths[0]) / "bin" / "time"
+
+    def not_run(target: Target, build_status: str, store_path: str = "") -> None:
+        for instance in INSTANCES:
+            rows.append({"solver": target.solver, "version": target.version, "instance": instance,
+                         "build_attr": target.attr, "build_status": build_status, "status": "not_run",
+                         "store_path": store_path, "time_limit_seconds": time_limit})
+
+    for target in TARGETS:
+        log(f"Building {target.solver} {target.version} from .#{target.attr}")
+        result = run_streamed(
+            nix_prefix + ["build", "--no-update-lock-file", "--print-build-logs", "--no-link",
+                          "--print-out-paths", f".#{target.attr}"],
+            output / "build" / f"{target.attr}.log", cwd=ROOT,
         )
-        plain_build_output = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", build_output)
-        _, version, _, _, _ = next(target for target in TARGETS if target[2] == attr)
-        expected_store_name = f"-{ {'GLPK': 'glpk', 'CBC': 'cbc', 'HiGHS': 'highs'}[solver] }-{version}"
-        store_paths = [
-            line.strip() for line in plain_build_output.replace("\r", "\n").splitlines()
-            if line.strip().startswith("/nix/store/") and line.strip().endswith(expected_store_name)
-        ]
-        if build_code != 0 or len(store_paths) != 1:
-            for instance in INSTANCES:
-                rows.append({
-                    "solver": solver, "version": version, "instance": instance,
-                    "build_attr": attr, "build_status": "failed", "status": "not_run",
-                    "exit_code": build_code, "elapsed_seconds": "", "objective": "",
-                    "reference_check": "not_run", "store_path": "",
-                })
+        plain = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", str(result["output"]))
+        suffix = f"-{target.solver.lower()}-{target.version}"
+        store_paths = [line.strip() for line in plain.replace("\r", "\n").splitlines()
+                       if line.strip().startswith("/nix/store/") and line.strip().endswith(suffix)]
+        if result["exit_code"] != 0 or len(store_paths) != 1:
+            log(f"ERROR: build failed for {target.attr}; see build/{target.attr}.log")
+            not_run(target, "failed")
             continue
         store_path = Path(store_paths[0])
-        binary = store_path / "bin" / executable
+        binary = store_path / "bin" / target.executable
         if not binary.is_file():
-            for instance in INSTANCES:
-                rows.append({
-                    "solver": solver, "version": version, "instance": instance,
-                    "build_attr": attr, "build_status": "missing_executable", "status": "not_run",
-                    "exit_code": "", "elapsed_seconds": "", "objective": "",
-                    "reference_check": "not_run", "store_path": str(store_path),
-                })
+            not_run(target, "missing_executable", str(store_path))
             continue
-        log(f"Checking binary version for {solver} {version} at {binary}")
-        version_result = run([str(binary), version_arg], timeout=20, input_text="")
-        version_text = version_result.stdout + version_result.stderr
-        (output / "raw" / f"{attr}.version.txt").write_text(version_text, encoding="utf-8")
-        if version_result.returncode != 0 or not version_matches(solver, version, version_text):
-            log(f"ERROR: {solver} expected {version}; version check failed. See raw/{attr}.version.txt")
-            for instance in INSTANCES:
-                rows.append({
-                    "solver": solver, "version": version, "instance": instance,
-                    "build_attr": attr, "build_status": "version_mismatch", "status": "not_run",
-                    "exit_code": version_result.returncode, "elapsed_seconds": "", "objective": "",
-                    "reference_check": "not_run", "store_path": str(store_path),
-                })
+        ok, probe_text = probe_version(target, binary, output / "raw" / f"{target.attr}.probe")
+        (output / "raw" / f"{target.attr}.version.txt").write_text(probe_text, encoding="utf-8")
+        if not ok:
+            log(f"ERROR: {target.solver} banner does not report {target.reported_version}; "
+                f"see raw/{target.attr}.version.txt")
+            not_run(target, "version_mismatch", str(store_path))
             continue
-        log(f"Build and version check passed: {solver} {version} -> {store_path}")
-        built.append((solver, version, attr, store_path))
+        log(f"Build and version check passed: {target.solver} {target.version} "
+            f"(banner {target.reported_version}) -> {store_path}")
+        built.append((target, store_path))
 
-    cases = [(solver, version, attr, store_path, instance) for solver, version, attr, store_path in built for instance in INSTANCES]
+    instances = {name: parse_instance(ROOT / "data" / "raw" / "orlib" / f"{name}.txt") for name in INSTANCES}
+    cases = [(target, store_path, instance) for target, store_path in built for instance in INSTANCES]
     random.Random(seed).shuffle(cases)
     log(f"Starting {len(cases)} solver-instance runs in seeded randomized order")
-    case_index = 0
-    for solver, version, attr, store_path, instance in cases:
-        case_index += 1
+    for index, (target, store_path, instance) in enumerate(cases, start=1):
         model = ROOT / "data" / "processed" / "orlib-mps" / f"{instance}.mps"
-        if not model.is_file():
-            raise FileNotFoundError(f"missing MPS input: {model}")
-        case_dir = output / "raw" / attr / instance
+        case_dir = output / "raw" / target.attr / instance
         case_dir.mkdir(parents=True, exist_ok=True)
-        solution = case_dir / "solution.txt"
-        binary = store_path / "bin" / {"GLPK": "glpsol", "CBC": "cbc", "HiGHS": "highs"}[solver]
-        command = solve_command(solver, binary, model, solution, time_limit)
-        log(f"Run {case_index}/{len(cases)}: {solver} {version} on {instance}; limit={time_limit}s")
-        started = time.monotonic()
-        combined, exit_code, timed_out = run_streamed(
-            command, case_dir / "combined.log", timeout=time_limit + 10, heartbeat_seconds=10,
-        )
-        elapsed = time.monotonic() - started
-        if solution.exists():
-            combined += "\n" + solution.read_text(encoding="utf-8", errors="replace")
-        objective = objective_from(combined, solver)
-        status = classify(solver, combined, objective, timed_out)
-        if instance in KNOWN_OPTIMA and objective is not None:
-            reference_check = "match" if abs(objective - KNOWN_OPTIMA[instance]) < 1e-6 else "mismatch"
+        binary = store_path / "bin" / target.executable
+        command, solution = solve_command(target, binary, model, case_dir, time_limit, solver_seed)
+        measured = [str(gnu_time), "-f", TIME_FORMAT, "-o", str(case_dir / "time.txt"), "--"] + command
+        log(f"Run {index}/{len(cases)}: {target.solver} {target.version} on {instance}; limit={time_limit}s")
+        run = run_streamed(measured, case_dir / "combined.log", cwd=case_dir,
+                           timeout=time_limit + WATCHDOG_GRACE_SECONDS, heartbeat_seconds=10)
+        usage = read_gnu_time(case_dir / "time.txt")
+        text = str(run["output"])
+        highs_log = case_dir / "highs.log"
+        outcome = parse(target.solver, text, solution)
+        if run["timed_out"]:
+            outcome.status = "external_timeout"
+        banner = banner_version(target.solver, text)
+        if banner != target.reported_version:
+            outcome.notes.append(f"banner reports {banner}, expected {target.reported_version}")
+        costs, row_columns = instances[instance]
+        check, recomputed = verify_cover(costs, row_columns, outcome.columns, outcome.objective)
+        if instance in KNOWN_OPTIMA and outcome.objective is not None:
+            reference = "match" if abs(outcome.objective - KNOWN_OPTIMA[instance]) < 1e-6 else "mismatch"
+            if outcome.status == "optimal" and reference == "mismatch":
+                outcome.notes.append("claimed optimal but differs from published optimum")
         else:
-            reference_check = "not_applicable"
-        rows.append({
-            "order": case_index, "solver": solver, "version": version, "instance": instance,
-            "build_attr": attr, "build_status": "ok", "status": status,
-            "exit_code": exit_code, "elapsed_seconds": f"{elapsed:.6f}",
-            "objective": "" if objective is None else f"{objective:.12g}",
-            "reference_check": reference_check, "store_path": str(store_path),
+            reference = "not_applicable"
+        row = {
+            "order": index, "solver": target.solver, "version": target.version, "instance": instance,
+            "build_attr": target.attr, "build_status": "ok",
+            "termination": "watchdog_kill" if run["timed_out"] else "process_exit",
+            "exit_code": run["exit_code"],
+            "wall_seconds": f"{run['wall_seconds']:.6f}",
+            "time_elapsed_seconds": fmt(usage.get("time_elapsed_seconds")),
+            "user_cpu_seconds": fmt(usage.get("user_cpu_seconds")),
+            "sys_cpu_seconds": fmt(usage.get("sys_cpu_seconds")),
+            "max_rss_kib": fmt(usage.get("max_rss_kib")),
+            "solution_check": check, "recomputed_cost": fmt(recomputed), "reference_check": reference,
+            "banner_version": banner or "",
+            "solver_seed": "not_applicable" if target.solver == "GLPK" else (solver_seed if solver_seed is not None else "default"),
+            "time_limit_seconds": time_limit, "store_path": str(store_path),
             "model_sha256": sha256(model), "command": shlex.join(command),
-        })
-        log(f"Completed {case_index}/{len(cases)}: {solver} {version} {instance}: {status}; objective={objective}; wall={elapsed:.3f}s; exit={exit_code}")
+        }
+        for key, value in outcome.as_row().items():
+            row[key] = fmt(value)
+        if not usage:
+            row["notes"] = "; ".join(filter(None, [str(row["notes"]), "GNU time output missing"]))
+        if target.solver == "HiGHS" and not highs_log.is_file():
+            row["notes"] = "; ".join(filter(None, [str(row["notes"]), "highs.log not written"]))
+        rows.append(row)
+        log(f"Completed {index}/{len(cases)}: {target.solver} {target.version} {instance}: {row['status']}; "
+            f"objective={row['objective'] or '-'}; bound={row['dual_bound'] or '-'}; check={check}; "
+            f"wall={run['wall_seconds']:.3f}s; rss={row['max_rss_kib'] or '-'} KiB; exit={run['exit_code']}")
 
-    fields = ["order", "solver", "version", "instance", "build_attr", "build_status", "status", "exit_code", "elapsed_seconds", "objective", "reference_check", "store_path", "model_sha256", "command"]
     with (output / "results.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 
-    metadata = {
-        "purpose": "preliminary single-run solver smoke matrix; not final comparative results",
+    manifest = {
+        "purpose": "single-run solver smoke matrix; validates the pipeline, not comparative results",
         "timestamp_local": stamp,
         "project_commit": project_commit,
         "git_status_before_run": git_status_before,
-        "nix_version": optional_command(["nix", "--version"]),
-        "uname": optional_command(["uname", "-a"]),
-        "kernel_build": optional_command(["bash", "-c", "cat /proc/version"]),
-        "os_release": optional_command(["bash", "-c", "cat /etc/os-release"]),
-        "cpu_model": optional_command(["bash", "-lc", "grep -m1 'model name' /proc/cpuinfo"]),
-        "timeout_seconds": time_limit,
-        "randomization_seed": seed,
+        "nix_command": nix_prefix,
+        "nix_version": optional_command(nix_prefix[:1] + ["--version"]),
+        "cpu_model": optional_command(["bash", "-c", "grep -m1 'model name' /proc/cpuinfo"]),
+        "uname": environment.get("uname"),
+        "time_limit_seconds": time_limit,
+        "watchdog_seconds": time_limit + WATCHDOG_GRACE_SECONDS,
+        "order_seed": seed,
+        "solver_seed": solver_seed,
+        "threads": 1,
+        "resource_measurement": f"{gnu_time} -f '{TIME_FORMAT}' (max RSS KiB, elapsed, user, sys, exit)",
         "flake_nix_sha256": sha256(ROOT / "flake.nix"),
         "flake_lock_sha256": sha256(ROOT / "flake.lock"),
         "instances": INSTANCES,
+        "known_optima": KNOWN_OPTIMA,
         "mps_sha256": {name: sha256(ROOT / "data" / "processed" / "orlib-mps" / f"{name}.mps") for name in INSTANCES},
-        "target_matrix": [{"solver": s, "version": v, "flake_attr": a} for s, v, a, _, _ in TARGETS],
+        "targets": [{"solver": t.solver, "version": t.version, "flake_attr": t.attr,
+                     "reported_version": t.reported_version} for t in TARGETS],
+        "run_order": [{"order": i, "attr": t.attr, "instance": inst} for i, (t, _, inst) in enumerate(cases, start=1)],
     }
-    (output / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    write_summary(output / "summary.md", rows)
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    write_summary(output / "summary.md", rows, time_limit)
     log(f"Smoke matrix artifacts: {output.relative_to(ROOT) if output.is_relative_to(ROOT) else output}")
-    failed = any(
-        row.get("build_status") != "ok"
-        or row.get("status") in {"unclassified", "infeasible"}
+
+    problems = [
+        row for row in rows
+        if row.get("build_status") != "ok"
+        or row.get("status") in {"unclassified", "infeasible", "external_timeout"}
         or row.get("reference_check") == "mismatch"
-        for row in rows
-    )
-    return 1 if failed else 0
+        or (row.get("status") in {"optimal", "feasible_limit"} and row.get("solution_check") != "ok")
+        or row.get("notes")
+    ]
+    for row in problems:
+        log(f"CHECK: {row['solver']} {row['version']} {row['instance']}: status={row.get('status')}, "
+            f"solution_check={row.get('solution_check')}, notes={row.get('notes', '')}")
+    log(f"{len(rows) - len(problems)}/{len(rows)} cells passed all checks")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

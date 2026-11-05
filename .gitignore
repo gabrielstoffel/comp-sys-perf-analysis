@@ -1,3 +1,6 @@
 /result
 /result-*
 /.nix-roots/
+# HiGHS default log written in the working directory; see specs/features/003-highs-log-location.md
+Highs.log
+__pycache__/

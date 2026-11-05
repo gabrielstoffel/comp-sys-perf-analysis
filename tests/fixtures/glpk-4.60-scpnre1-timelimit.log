@@ -1,0 +1,41 @@
+GLPSOL: GLPK LP/MIP Solver, v4.60
+Parameter(s) specified in the command line:
+ --freemps <project>/data/processed/orlib-mps/scpnre1.mps
+ --tmlim 5 -w <project>/tests/fixtures/glpk-4.60-scpnre1-timelimit.sol
+Reading problem data from '<project>/data/processed/orlib-mps/scpnre1.mps'...
+Problem: SCPNRE1
+Objective: OBJ
+501 rows, 5000 columns, 254448 non-zeros
+5000 integer variables, all of which are binary
+134464 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.60
+500 rows, 5000 columns, 249448 non-zeros
+5000 integer variables, all of which are binary
+Preprocessing...
+500 rows, 5000 columns, 249448 non-zeros
+5000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 500
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.60
+500 rows, 5000 columns, 249448 non-zeros
+      0: obj =   0.000000000e+00 inf =   5.000e+02 (500)
+     18: obj =   7.120000000e+02 inf =   0.000e+00 (0)
+*   500: obj =   5.131557142e+01 inf =   0.000e+00 (1255) 4
+*  1000: obj =   2.246536367e+01 inf =   0.000e+00 (185) 5
+*  1112: obj =   2.137941621e+01 inf =   0.000e+00 (0) 1
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++  1112: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 42
++  2148: mip =   4.200000000e+01 >=   2.200000000e+01  47.6% (45; 0)
++  2148: mip =   4.200000000e+01 >=   2.200000000e+01  47.6% (45; 0)
+TIME LIMIT EXCEEDED; SEARCH TERMINATED
+Time used:   5.4 secs
+Memory used: 42.5 Mb (44603392 bytes)
+Writing MIP solution to '<project>/tests/fixtures/glpk-4.60-scpnre1-timelimit.sol'...
+5509 lines were written

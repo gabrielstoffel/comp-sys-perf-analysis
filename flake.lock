@@ -26,6 +26,45 @@
         "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.9.10.tar.gz"
       }
     },
+    "cgl-0_59_11-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1550879620,
+        "narHash": "sha256-hjggUzrlIKRkmYlx0g/ov10XJ/uqro3D+VnU6ovValU=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.59.11.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.59.11.tar.gz"
+      }
+    },
+    "clp-1_16_12-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1550879151,
+        "narHash": "sha256-LI2ofI0sfiWUN4ydZdMhUuCT2jt+Sd/UdaTKGq7pn2k=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.16.12.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.16.12.tar.gz"
+      }
+    },
+    "coinutils-2_10_15-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1550865186,
+        "narHash": "sha256-1B0AcwWdL2HhzOICzsllcYN+NUhDbCixajGN0bVKW2k=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.10.15.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.10.15.tar.gz"
+      }
+    },
     "glpk-4_60-src": {
       "flake": false,
       "locked": {
@@ -79,14 +118,31 @@
         "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1108269.13e53762c5af/nixexprs.tar.zst"
       }
     },
+    "osi-0_107_10-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1550866641,
+        "narHash": "sha256-jz/UP3+f9UcOXA+qYPu4y0mHRsZDe33A9p2CibSmBEg=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.107.10.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.107.10.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "cbc-2_10_13-src": "cbc-2_10_13-src",
         "cbc-2_9_10-src": "cbc-2_9_10-src",
+        "cgl-0_59_11-src": "cgl-0_59_11-src",
+        "clp-1_16_12-src": "clp-1_16_12-src",
+        "coinutils-2_10_15-src": "coinutils-2_10_15-src",
         "glpk-4_60-src": "glpk-4_60-src",
         "highs-1_15_1-src": "highs-1_15_1-src",
         "highs-1_2_2-src": "highs-1_2_2-src",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "osi-0_107_10-src": "osi-0_107_10-src"
       }
     }
   },
