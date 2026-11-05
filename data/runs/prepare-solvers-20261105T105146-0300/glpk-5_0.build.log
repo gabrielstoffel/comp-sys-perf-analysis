@@ -1,0 +1,4 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/glpk-5_0 '.#glpk-5_0'
+/nix/store/58bsn553xgvqhmgvy7zhmdjk4w53sl7p-glpk-5.0
+
+EXIT_CODE: 0

@@ -1,0 +1,4 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --no-link --print-out-paths '.#cbc-2_9_10'
+/nix/store/wg64qd90zycf4wws7qj80xi6sz4vbka2-cbc-2.9.10
+
+EXIT_CODE: 0
