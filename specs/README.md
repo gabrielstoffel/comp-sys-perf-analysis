@@ -1,0 +1,34 @@
+# Especificações, correções e funcionalidades
+
+Este diretório registra **como** o estudo é executado e **por que** cada mudança técnica foi feita. Os documentos de etapa em [`../etapa2/`](../etapa2/) continuam sendo os entregáveis da disciplina (escopo, instâncias, regras de comparação, decisões); aqui ficam o processo de referência e o histórico de problemas e soluções. Esse histórico também alimenta o critério DIFF da Etapa 2.
+
+## Índice
+
+| Documento | Conteúdo | Estado |
+|---|---|---|
+| [`process.md`](process.md) | Pipeline completo do estudo: pergunta → instâncias → builds → smoke test → piloto de variabilidade → DOE → campanha → extração → análise → comunicação | referência |
+| **Correções** | | |
+| [`fixes/001-glpk-4.60-c23.md`](fixes/001-glpk-4.60-c23.md) | GLPK 4.60 não compilava com GCC em C23 (`typedef int bool`) | resolvido |
+| [`fixes/002-cbc-2.9.10-coin-stack.md`](fixes/002-cbc-2.9.10-coin-stack.md) | CBC 2.9.10 compilado contra bibliotecas COIN-OR da série 2.10 | resolvido |
+| [`fixes/003-highs-1.2.2-version-check.md`](fixes/003-highs-1.2.2-version-check.md) | HiGHS 1.2.2: `versionCheckPhase` do nixpkgs e banner que informa 1.2.1 | resolvido |
+| [`fixes/004-harness-highs-parsing.md`](fixes/004-harness-highs-parsing.md) | Harness classificava HiGHS 1.15.1 como `unclassified` apesar de resolver | resolvido |
+| [`fixes/005-cbc-threads-ignored.md`](fixes/005-cbc-threads-ignored.md) | `-threads 1` não é reconhecido pelos builds de CBC e era ignorado | resolvido |
+| [`fixes/006-nix-sem-root.md`](fixes/006-nix-sem-root.md) | Máquina sem Nix instalado e sem acesso a `cache.nixos.org` | contornado |
+| **Funcionalidades** | | |
+| [`features/001-harness-metrics.md`](features/001-harness-metrics.md) | Métricas do harness: status, objetivo, limite dual, gap, nós, tempos, RSS, seeds; esquema do CSV | implementado |
+| [`features/002-solution-verification.md`](features/002-solution-verification.md) | Verificação independente das soluções contra a instância OR-Library original | implementado |
+| [`features/003-highs-log-location.md`](features/003-highs-log-location.md) | `Highs.log` gravado no diretório de cada execução | implementado |
+
+## Convenções
+
+- Um arquivo por problema ou funcionalidade, numerado na ordem em que foi registrado. Nunca renumerar; se um documento ficar obsoleto, marcar o estado como `substituído por …`.
+- Estrutura de uma correção: **Sintoma** (com link para o log bruto), **Causa**, **Alternativas consideradas**, **Decisão**, **Mudança** (arquivos), **Verificação** (comando e evidência), **Impacto no estudo**.
+- Estrutura de uma funcionalidade: **Motivação**, **Comportamento**, **Definições** (unidades e semântica), **Limitações**, **Verificação**.
+- Evidência sempre aponta para dados brutos versionados em [`../data/runs/`](../data/runs/) ou para testes em [`../tests/`](../tests/). Não copiar números sem a origem.
+- Datas no formato ISO (AAAA-MM-DD), fuso de Brasília.
+
+## Estado em 2026-11-05
+
+- Os seis builds (GLPK 4.60/5.0, CBC 2.9.10/2.10.13, HiGHS 1.2.2/1.15.1) compilam e passam na verificação de versão: [`../data/runs/prepare-solvers-20261105T094409-0300/manifest.json`](../data/runs/prepare-solvers-20261105T094409-0300/manifest.json).
+- O smoke test refeito com o harness corrigido está registrado em [`process.md`](process.md#3-smoke-test).
+- Próximo passo: piloto de variabilidade ([`process.md`](process.md#4-piloto-de-variabilidade)).

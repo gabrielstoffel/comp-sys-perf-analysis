@@ -57,7 +57,11 @@ O comando GLPK `--tmlim 60` terminou com 61,57 segundos medidos pelo processo ex
 - A consulta alternativa via `nixpkgs-multiverse` foi abandonada depois que a construção da base local terminou com código 137 (processo morto por pressão de recursos). Não produziu resultado sobre as versões dos solvers; o ocorrido e a rota de substituição estão registrados em [`05-decisao-ambiente.md`](05-decisao-ambiente.md).
 - Os binários atuais do perfil não completam os seis alvos do escopo: GLPK 5.0 corresponde ao endpoint recente, CBC 2.10.12 difere do alvo 2.10.13 e HiGHS 1.14.0 difere do alvo 1.15.1. Os endpoints antigos ainda precisam de builds dedicados.
 
-## Próximas ações
+## Atualização de 2026-11-05
+
+As ações abaixo foram concluídas até o item 4. Os seis builds existem e o smoke test aprovou as 18 células após as correções registradas em [`../specs/README.md`](../specs/README.md). O registro está em [`../specs/process.md`](../specs/process.md#3-smoke-test). A correção e o smoke refeito rodaram em outra máquina (i7-1355U), não no i5-1135G7 descrito na tabela de ambiente acima ([`../specs/fixes/006-nix-sem-root.md`](../specs/fixes/006-nix-sem-root.md)).
+
+## Próximas ações (registro original)
 
 1. Registrar as referências travadas dos três itens do perfil: `nix --extra-experimental-features 'nix-command flakes' profile list`.
 2. Obter os releases ausentes em derivações Nix específicas, com fontes e hashes fixos, e criar o `flake.lock` do projeto.

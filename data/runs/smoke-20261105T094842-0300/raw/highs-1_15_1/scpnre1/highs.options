@@ -1,0 +1,3 @@
+threads = 1
+time_limit = 60
+log_file = /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/smoke-20261105T094842-0300/raw/highs-1_15_1/scpnre1/highs.log
