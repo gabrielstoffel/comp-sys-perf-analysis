@@ -15,17 +15,18 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 
 ### Plano de execução da Etapa 2
 
-O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md).
+O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md). A escolha de usar Nix sem Docker no caminho de medição está registrada em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
 ## Requisitos e critérios da Etapa 2
 
 Objetivo: mostrar progresso efetivo e validar os métodos, discutindo se as
-escolhas da proposta (HiGHS/CBC/GLPK × versões, Set Covering, Docker + Nix,
-métricas) foram adequadas.
+escolhas da proposta (HiGHS/CBC/GLPK × versões, Set Covering, Nix para fixar
+builds e métricas) foram adequadas. A proposta inicial de Docker + Nix foi
+revista; a justificativa está em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
 | Critério | Peso | O que precisa existir neste projeto | Feito |
 |----------|------|-------------------------------------|-------|
-| DESC | 1.0 | Descrição do ambiente de teste: máquina (CPU, frequência fixa, HT desligado, *pinning*), imagem Docker/Nix com digest, versões e revisões do `nixpkgs` | [ ] |
+| DESC | 1.0 | Descrição do ambiente de teste: host (CPU, frequência, HT, *pinning*), Nix/`flake.lock`, revisões do `nixpkgs`, outputs e builds; explicar que não há imagem Docker no desenho revisto | [ ] |
 | RESULTS | 2.0 | Gráficos e tabelas preliminares das métricas principais (tempo até ótimo, taxa de resolvidas, *gap*, nós, memória), com tendências e comparações entre versões | [ ] |
 | DIFF | 1.0 | Lista de dificuldades encontradas e soluções adotadas | [ ] |
 | REPRO | 2.0 | Scripts versionados que reconstroem o ambiente e rodam os experimentos; logs brutos imutáveis | [ ] |

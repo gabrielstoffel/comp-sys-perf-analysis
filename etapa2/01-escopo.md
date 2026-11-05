@@ -31,11 +31,11 @@ Esta pergunta é consistente com o recorte atual. O conjunto pequeno não contro
 
 A seleção inicial para o piloto usa um release mais antigo e um mais recente por solver:
 
-| Solver | Versão mais antiga candidata | Versão mais recente candidata | Intervalo aproximado |
-|---|---:|---:|---:|
-| HiGHS | 1.2.2 (2022) | 1.15.1 (2026) | 4 anos |
-| CBC | 2.9.10 (2019) | 2.10.13 (2026) | 7 anos |
-| GLPK | 4.60 (2016) | 5.0 (2020) | 4 anos |
+| Solver | Candidato antigo | Ano | Candidato recente | Ano | Intervalo |
+|---|---:|---:|---:|---:|---:|
+| HiGHS | 1.2.2 | 2022 | 1.15.1 | 2026 | 4 anos |
+| CBC | 2.9.10 | 2019 | 2.10.13 | 2026 | 7 anos |
+| GLPK | 4.60 | 2016 | 5.0 | 2020 | 4 anos |
 
 Referências às fontes upstream: [HiGHS releases](https://github.com/ERGO-Code/HiGHS/releases) e [anúncio de binários v1.2.2](https://github.com/ERGO-Code/HiGHS/issues/746); [CBC releases](https://github.com/coin-or/Cbc/releases) e [arquivo de fontes COIN-OR](https://www.coin-or.org/download/source/Cbc/); [arquivo oficial de fontes GNU GLPK](https://ftp.gnu.org/gnu/glpk/).
 
@@ -43,6 +43,7 @@ Referências às fontes upstream: [HiGHS releases](https://github.com/ERGO-Code/
 
 - Dois pontos por solver permitem uma comparação preliminar entre endpoints sem tentar executar todo o histórico de versões. A Etapa 2 avalia progresso preliminar e validação do método; não exige uma varredura exaustiva de releases.
 - Os pares cobrem intervalos históricos relevantes para cada projeto e usam releases numerados, não builds de distribuições Linux.
+- Em cada par, a versão antiga serve como referência histórica e a recente representa o endpoint mais atual selecionado; o objetivo é comparar a diferença entre extremos, mantendo seis builds e um piloto de tamanho executável. Isso não identifica quando uma mudança de desempenho ocorreu.
 - HiGHS e CBC têm releases recentes em 2026; o upstream GLPK continua na versão 5.0, publicada em 2020. Portanto, as janelas de calendário diferem e a comparação principal de evolução será dentro de cada solver. Comparações entre solvers serão secundárias.
 - A escolha é para o piloto e depende de verificar construção reproduzível, execução e leitura da mesma instância MPS. Se um candidato antigo falhar nesses critérios, substituí-lo pelo release mais antigo viável e registrar a justificativa.
 - Comparar apenas dois pontos mostra diferença entre endpoints, não quando nem por qual mudança ela ocorreu. Não se deve inferir uma tendência contínua a partir deles.

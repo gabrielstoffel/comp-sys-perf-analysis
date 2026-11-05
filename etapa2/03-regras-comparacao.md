@@ -9,6 +9,7 @@ Comparar versões de HiGHS, CBC e GLPK ao resolver as mesmas instâncias de Set 
 - Uma observação corresponde a uma execução de **solver × versão × instância × repetição**.
 - Usar a mesma formulação matemática, objetivo, arquivo de instância e critério de parada para todas as versões. Registrar formato, conversão, opções, threads e seed quando aplicáveis.
 - Medir tempo de parede desde o início do processo do solver até a saída. Usar o mesmo limite de tempo de parede para todas as células do experimento; determinar seu valor no piloto e antes de iniciar a comparação final.
+- Aplicar limite estrito com um watchdog externo no harness, além de passar limite nativo ao solver quando disponível. O piloto GLPK 5.0 excedeu ligeiramente o `--tmlim 60`; guardar e distinguir tempo observado, limite externo, razão de parada e código de saída.
 - Registrar, quando disponíveis e com definição documentada: tempo de CPU, melhor solução inteira (incumbent), melhor limite dual, gap reportado pelo solver, nós de busca, uso máximo de memória e motivo de término. Medidas internas com semânticas diferentes são diagnósticas e não serão tratadas automaticamente como diretamente comparáveis.
 
 ## Categorias de resultado

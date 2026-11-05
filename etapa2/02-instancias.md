@@ -12,6 +12,8 @@ O piloto usará três instâncias públicas da coleção de Set Covering da OR-L
 
 Usar exatamente os mesmos arquivos e a mesma formulação matemática para HiGHS, CBC e GLPK. O piloto deve validar a interpretação da entrada, o objetivo, as restrições, o estado de término e a comparação dos valores objetivo. Se for necessária conversão de formato, preservar os arquivos de origem, automatizar a conversão e validar que ela não altera a instância.
 
+Os três arquivos foram obtidos e armazenados sem alteração em [`../data/raw/orlib/`](../data/raw/orlib/); as somas SHA-256 estão em [`../data/raw/orlib/SHA256SUMS`](../data/raw/orlib/SHA256SUMS). As dimensões observadas conferem com a tabela acima.
+
 ## Justificativa
 
 - A OR-Library é uma coleção pública estabelecida, com descrição dos conjuntos e do formato dos arquivos na [página oficial de Set Covering](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/scpinfo.html).
