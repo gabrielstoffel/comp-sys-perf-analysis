@@ -65,10 +65,13 @@ Critério de aprovação (código de saída 0): toda célula com build ok, statu
 |---|---|---|---|
 | [`smoke-20261105T012213-0300`](../data/runs/smoke-20261105T012213-0300/summary.md) | i5-1135G7 | 9/18 executadas | 3 builds falharam; HiGHS 1.15.1 mal classificado. Motivou as correções 001–005. Os números de HiGHS 1.15.1 dessa execução não valem. |
 | [`smoke-20261105T110058-0300`](../data/runs/smoke-20261105T110058-0300/summary.md) | i5-1135G7 | **18/18 aprovadas** | Commit `88a691b`, árvore do instrumento limpa (só o registro `prepare-solvers-*` não rastreado). Cinco dos seis caminhos do store iguais aos da tabela de [`run-smoke-test.md`](run-smoke-test.md), construídos em outra máquina. **GLPK 5.0 é o build antigo com patches** (`58bsn553…`), anterior à correção [`007`](fixes/007-patch-rule.md); as células de GLPK 5.0 precisam ser refeitas com `zvy2kvax…`. `loadavg` 2,60 no início (carga concorrente). |
+| [`smoke-20261105T135802-0300`](../data/runs/smoke-20261105T135802-0300/summary.md) | i5-1135G7 | **18/18 aprovadas** | Commit `1686b13`, árvore limpa. Os seis builds finais, incluindo o GLPK 5.0 sem patches (`zvy2kvax…`), nenhuma anotação. Anterior aos controles pelo Windows: sem plano de energia nem leituras de desempenho, então turbo provavelmente ligado. Vale como conferência do pipeline, não para tempos. |
 
 Execuções descartáveis na máquina de desenvolvimento (i7-1355U) não foram versionadas e não são registros do estudo.
 
-Observações da execução de 11:00 (uma execução por célula, não são resultados): em `scpnre1`, HiGHS 1.2.2 e 1.15.1 terminaram com o mesmo limite (25) e gap (13,79%), enquanto na máquina de desenvolvimento terminaram com 26 e 25. Diferenças pequenas no limite de tempo provavelmente são ruído, que o piloto de variabilidade deve quantificar.
+Índice de todos os registros, com o que cada um serve e não serve: [`../data/runs/README.md`](../data/runs/README.md).
+
+Observações (uma execução por célula, não são resultados): em `scpnre1`, HiGHS 1.2.2 terminou com limite 25 às 11:00 e 24 às 13:58, na mesma máquina e com o mesmo binário; HiGHS 1.15.1 terminou com 25 nas duas. Na máquina de desenvolvimento, 26 e 25. Diferenças pequenas no limite de tempo provavelmente são ruído, que o piloto de variabilidade deve quantificar.
 
 ## 4. Piloto de variabilidade
 

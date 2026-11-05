@@ -1,68 +1,109 @@
 # Próximos passos
 
-**Atualizado em:** 2026-11-05 · Estado do processo completo em [`process.md`](process.md).
+**Atualizado em:** 2026-11-05 · Processo completo em [`process.md`](process.md) · Registros de execução em [`../data/runs/README.md`](../data/runs/README.md).
 
-## 1. Reconferir o ambiente no i5-1135G7 (em andamento)
+## Onde estamos
+
+| Feito | Evidência |
+|---|---|
+| Seis solvers construídos de forma reprodutível (mesmos caminhos do store em duas máquinas), regra única de build | [`run-smoke-test.md`](run-smoke-test.md), [`fixes/007-patch-rule.md`](fixes/007-patch-rule.md) |
+| Harness validado: status, objetivo, solução verificada, tempos, memória, limite, gap, nós | smoke 18/18 no i5 em [`../data/runs/smoke-20261105T135802-0300/`](../data/runs/smoke-20261105T135802-0300/summary.md) |
+| `nix flake check`, árvore limpa obrigatória, ambiente de análise fixado | [`features/004`](features/004-flake-checks.md), [`005`](features/005-clean-tree-guard.md), [`006`](features/006-analysis-env.md) |
+| Controle de turbo e leitura do desempenho real pelo Windows, a partir do WSL | [`features/008-windows-host-controls.md`](features/008-windows-host-controls.md) (conferido só na máquina de desenvolvimento) |
+| Diagnóstico do que o WSL não permite medir | [`decisions/003-metricas-indisponiveis-wsl.md`](decisions/003-metricas-indisponiveis-wsl.md) |
+
+Ainda **não há resultado comparativo**: todas as execuções até agora são uma por célula e servem para validar o instrumento.
+
+## O que fazer agora, em ordem
+
+### 1. Smoke test no i5 com os controles do Windows
 
 ```sh
 git pull
-nix flake check          # constrói o GLPK 5.0 sem patches, roda testes e confere versões
-nix run .#smoke-test     # confirma 18/18 com o GLPK 5.0 novo (zvy2kvax…)
+nix flake check
+scripts/windows-power-plan.sh status      # deve listar problemas (plano Equilibrado)
+scripts/windows-power-plan.sh activate
+scripts/windows-power-plan.sh status      # deve terminar com "Windows host controls in place"
+BENCH_REQUIRE_HOST_CONTROLS=1 nix run .#smoke-test
+scripts/windows-power-plan.sh restore
 ```
 
-Commitar o registro `data/runs/prepare-solvers-*` dessa máquina, se o log de build deve ficar no repositório.
+Notebook na tomada, outros programas fechados, sem usar o computador durante a execução.
 
-## 2. Fixar a máquina e o protocolo de controle de ruído
+**Pronto quando:** `status` confirma os controles no i5; no `summary.md`, a coluna "Host perf max" fica perto de 100 % nas execuções com amostras; o registro é commitado com uma linha em [`../data/runs/README.md`](../data/runs/README.md). Se o CBC for morto pelo watchdog em `scpnre1` (`external_timeout`), é o problema conhecido do passo 3, não um erro novo; registre e siga.
 
-Máquina da campanha: **i5-1135G7**. Ela não é híbrida (4 núcleos iguais com HT) e já tem um smoke test completo. Todas as medições do estudo rodam nela; tempos de máquinas diferentes não são comparados.
+### 2. Estender o harness para repetições
 
-Controles, do mais simples ao mais forte. Registrar em cada execução quais foram aplicados:
+Hoje o harness roda cada célula uma vez. Para o piloto, ele precisa de:
 
-| Controle | Como | Disponível no WSL2? |
-|---|---|---|
-| Sem carga concorrente | fechar navegador, IDE, sincronização de nuvem, antivírus em varredura; não usar a máquina durante a campanha | sim; o harness deve recusar ou anotar `loadavg` alto antes de cada execução |
-| Energia estável | ligado na tomada | sim; o harness confere pelo Windows (`Win32_Battery`) |
-| Turbo desligado, mínimo 100 % | plano `solver-benchmark`: `scripts/windows-power-plan.sh activate` | **sim, pelo Windows**: o harness confere o plano e amostra o desempenho real a cada 1 s ([`features/008-windows-host-controls.md`](features/008-windows-host-controls.md)) |
-| Afinidade | `taskset -c <cpu>` em cada execução | parcial: fixa a vCPU, não o núcleo físico (o Hyper-V move vCPUs) |
-| Ordem aleatória + repetições | já no harness; repetições definidas pelo piloto | sim |
-| Linux nativo | rodar a campanha num Linux sem Windows por baixo | não é WSL; é o controle mais forte. Uma imagem USB NixOS com esses controles está pronta no branch `feature/benchmark-usb`, sem uso por enquanto |
+- número de repetições por célula (`SMOKE_REPETITIONS` ou equivalente), com todas as execuções na mesma ordem aleatória;
+- semente de solver por repetição: fixa (mede só ruído de tempo) ou diferente em cada uma (mede também a variabilidade do algoritmo; GLPK não tem semente);
+- seleção de instâncias (o piloto usa só `scp41` e `scpa1`);
+- folga do watchdog configurável.
 
-No WSL2, os drivers `cpufreq` e `intel_pstate` não ativam sob o Hyper-V, e instalar `cpupower`/`cpufrequtils` não muda isso ([`decisions/003-metricas-indisponiveis-wsl.md`](decisions/003-metricas-indisponiveis-wsl.md)). Turbo e frequência são controlados e lidos pelo Windows; SMT, pinning em núcleo físico e temperatura continuam como limitação.
+**Pronto quando:** testes cobrem a geração da ordem e das sementes, e uma execução descartável curta grava várias repetições por célula.
 
-Na campanha: `scripts/windows-power-plan.sh activate` antes, `BENCH_REQUIRE_HOST_CONTROLS=1` na execução, `scripts/windows-power-plan.sh restore` depois.
+### 3. Piloto de variabilidade no i5
 
-Docker **não** entra no caminho de medição. Ver a seção "Por que não Docker para reduzir ruído" abaixo.
+- 12 células (`scp41`, `scpa1` × 6 solvers) × ≥ 5 repetições, com o plano `solver-benchmark` ativo.
+- Duas rodadas: semente fixa e semente variando.
+- Uma rodada curta com `BENCH_HOST_SAMPLER=0`, para medir a intrusão do amostrador do Windows.
+- `scpnre1` com o limite candidato (por exemplo 300 s) em poucas repetições, para medir o estouro do CBC com o turbo desligado.
 
-## 3. Piloto de variabilidade
+**Decisões que saem daqui, registradas em `specs/decisions/`:**
 
-- 12 células de `scp41`/`scpa1` × ≥ 5 repetições, em ordem aleatória: primeiro com semente de solver fixa, depois variando a semente.
-- Com o plano `solver-benchmark` ativo; `loadavg` e o desempenho do Windows já são registrados por execução.
-- Comparar com e sem o amostrador do Windows (`BENCH_HOST_SAMPLER=0`), para medir sua intrusão.
-- Decidir a folga do watchdog: com o turbo desligado, o CBC estourou `-seconds 5` em até 10 s ([`features/008-windows-host-controls.md`](features/008-windows-host-controls.md#achado-o-limite-de-tempo-do-cbc-estoura-mais-com-o-turbo-desligado)).
-- Requer extensão do harness: repetições por célula, e opcionalmente afinidade (`taskset`, só em vCPU).
-- Decisões que saem do piloto: número de repetições (pelo coeficiente de variação), uso de pinning, limite de `scpnre1` (aumentar para por exemplo 300 s, ou manter 60 s e comparar gaps).
+1. número de repetições, pelo coeficiente de variação de cada célula;
+2. limite de tempo de `scpnre1` (aumentar ou manter 60 s e comparar por gap);
+3. folga do watchdog, ou tratamento do estouro do CBC como censura;
+4. se o amostrador fica ligado na campanha;
+5. se `scp41` serve para comparar tempos (≈0,02 s, perto do custo de iniciar o processo).
 
-## 4. Script do projeto experimental (DOE)
+### 4. Projeto experimental (DOE)
 
-Gera o arquivo de projeto: uma linha por execução planejada, com solver, versão, instância, repetição, semente, limite e posição na ordem aleatória. A campanha só executa esse arquivo.
+Script que gera o arquivo de projeto (CSV versionado): uma linha por execução planejada, com solver, versão, instância, repetição, semente, limite e posição na ordem aleatória (semente registrada). O harness passa a executar exatamente esse arquivo.
 
-## 5. Regra do gap antes da análise
+**Pronto quando:** o arquivo é gerado por script, revisado e commitado antes da campanha.
 
-CBC informa o limite da relaxação LP (21,379 em `scpnre1`), enquanto GLPK e HiGHS arredondam para cima. Fixar uma regra comum, como `ceil(limite)` quando os custos são inteiros. A comparação entre versões do mesmo solver não é afetada.
+### 5. Regra do gap
 
-## 6. Campanha e notebook de análise
+CBC informa o limite da relaxação LP (21,379 em `scpnre1`); GLPK e HiGHS arredondam para cima. Fixar uma regra comum antes da análise, por exemplo `ceil(limite)` quando todos os custos são inteiros. A comparação entre versões do mesmo solver não é afetada.
 
-Notebook em `analysis/`, executado com `nix run .#analysis`: taxa de prova de ótimo, tempo até o ótimo com ICs, gap no limite, memória.
+### 6. Campanha
 
-## 7. Entregáveis da Etapa 2
+Executar o arquivo de projeto no i5, com controles exigidos, árvore limpa e sem uso da máquina. Commitar os registros brutos sem edição.
 
-- DESC: ambiente, a partir de `environment.txt`, da tabela de builds e dos controles aplicados.
-- DIFF: dificuldades e soluções, a partir de `fixes/` 001–007.
-- Slides com os resultados do piloto.
+### 7. Notebook de análise
 
-## 8. Opcional para avaliação: imagem de container gerada pelo Nix
+Notebook em `analysis/`, executado por `nix run .#analysis`, que lê só os `results.csv` da campanha:
 
-Para quem for reproduzir sem instalar Nix: `nix build .#container` geraria uma imagem OCI (`dockerTools`) com os mesmos caminhos do store, para executar com `docker load` / `docker run`. Serve só para distribuição; as medições do estudo continuam nativas.
+- taxa de prova de ótimo por solver × versão × instância, com denominador;
+- tempo até ótimo: pontos individuais, mediana e IC por bootstrap, sem misturar instâncias;
+- gap no limite de tempo, para execuções sem prova;
+- memória e nós, comparados só dentro do mesmo solver;
+- desempenho do Windows durante as execuções, como verificação dos controles.
+
+### 8. Entregáveis da Etapa 2
+
+| Critério | De onde vem |
+|---|---|
+| DESC (ambiente) | `environment.txt` e `manifest.json` da campanha, tabela de builds em [`process.md`](process.md), controles em [`features/008`](features/008-windows-host-controls.md), limitações em [`decisions/003`](decisions/003-metricas-indisponiveis-wsl.md) |
+| RESULTS | notebook do passo 7 (no mínimo com os dados do piloto) |
+| DIFF | [`fixes/`](fixes/) 001–007 e os achados do piloto |
+| REPRO | `nix flake check`, `nix run .#smoke-test`, registros em `data/runs/` |
+| DOE, BOAS | passos 3–4: ordem aleatória, repetições, sementes, timeout, controles |
+| LITERAL, DSBOX | notebook Jupyter com pandas/polars, ambiente fixado |
+| PRES | slides a partir do notebook e desta lista |
+
+Se o tempo até a apresentação for curto, a ordem mínima é: passos 1–3, notebook com os dados do piloto, slides. O DOE completo e a campanha podem ficar para a Etapa 3, desde que o projeto já esteja gerado e documentado.
+
+## Em espera
+
+- Imagem USB NixOS com Linux nativo e controles completos (SMT, pinning em núcleo físico, frequência fixa pelo Linux): branch `feature/benchmark-usb`, sem uso por enquanto.
+- Imagem de container gerada pelo Nix, só para avaliadores executarem sem instalar Nix.
+
+## Limitações conhecidas no WSL (para o relatório)
+
+Sem controle de SMT, sem pinning em núcleo físico, sem temperatura, sem contadores de hardware, sem visibilidade do tempo tomado pelo Windows ([`decisions/003-metricas-indisponiveis-wsl.md`](decisions/003-metricas-indisponiveis-wsl.md)). Turbo e frequência mínima são controlados pelo Windows e conferidos a cada execução.
 
 ---
 
