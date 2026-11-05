@@ -6,6 +6,7 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 
 | Documento | Conteúdo | Estado |
 |---|---|---|
+| [`run-smoke-test.md`](run-smoke-test.md) | Comandos para preparar e executar o smoke test em qualquer máquina Linux x86_64 | referência |
 | [`process.md`](process.md) | Pipeline completo do estudo: pergunta → instâncias → builds → smoke test → piloto de variabilidade → DOE → campanha → extração → análise → comunicação | referência |
 | **Correções** | | |
 | [`fixes/001-glpk-4.60-c23.md`](fixes/001-glpk-4.60-c23.md) | GLPK 4.60 não compilava com GCC em C23 (`typedef int bool`) | resolvido |
@@ -29,6 +30,6 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 
 ## Estado em 2026-11-05
 
-- Os seis builds (GLPK 4.60/5.0, CBC 2.9.10/2.10.13, HiGHS 1.2.2/1.15.1) compilam e passam na verificação de versão: [`../data/runs/prepare-solvers-20261105T094409-0300/manifest.json`](../data/runs/prepare-solvers-20261105T094409-0300/manifest.json).
-- O smoke test refeito com o harness corrigido está registrado em [`process.md`](process.md#3-smoke-test).
+- Os seis builds (GLPK 4.60/5.0, CBC 2.9.10/2.10.13, HiGHS 1.2.2/1.15.1) compilam e passam na verificação de versão; os caminhos esperados no store estão em [`run-smoke-test.md`](run-smoke-test.md#2-preparar-os-solvers-uma-vez-por-máquina).
+- O harness corrigido passou nos critérios do smoke test em execuções descartáveis na máquina de desenvolvimento. O smoke test oficial ainda deve ser executado na máquina da campanha.
 - Próximo passo: piloto de variabilidade ([`process.md`](process.md#4-piloto-de-variabilidade)).

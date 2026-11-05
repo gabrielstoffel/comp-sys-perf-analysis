@@ -139,6 +139,34 @@
         gnu-time = pkgs.time;
       };
 
+      # Machine-independent entry points: the harness runs with Python, GNU time
+      # and git from the pinned nixpkgs, not from the host. The scripts are run
+      # from the checkout (not copied to the store) so outputs land in data/runs/.
+      # Usage (from the project root): nix run .#smoke-test / nix run .#prepare-solvers
+      apps.${system} =
+        let
+          mkApp = name: script: {
+            type = "app";
+            program = "${pkgs.writeShellApplication {
+              inherit name;
+              runtimeInputs = [ pkgs.python3 pkgs.time pkgs.git ];
+              text = ''
+                root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+                if [ ! -f "$root/flake.nix" ] || [ ! -f "$root/scripts/${script}" ]; then
+                  echo "${name}: run this from inside the project checkout" >&2
+                  exit 1
+                fi
+                cd "$root"
+                exec python3 -u "scripts/${script}" "$@"
+              '';
+            }}/bin/${name}";
+          };
+        in
+        {
+          smoke-test = mkApp "smoke-test" "smoke_test_solvers.py";
+          prepare-solvers = mkApp "prepare-solvers" "prepare_solvers.py";
+        };
+
       devShells.${system}.default = pkgs.mkShell {
         packages = [ pkgs.cbc pkgs.glpk pkgs.highs ];
       };

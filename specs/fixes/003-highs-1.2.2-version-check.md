@@ -31,8 +31,8 @@ Alternativa rejeitada: corrigir `HIGHS_VERSION_PATCH` com patch. Alteraria a fon
 
 ## Verificação
 
-- Build: `/nix/store/cl0jjfmd13wc94askd5y22lk3imc3bav-highs-1.2.2`; log em [`../../data/runs/build-fixes-20261105/highs-1_2_2.log`](../../data/runs/build-fixes-20261105/highs-1_2_2.log).
-- `prepare_solvers.py` marca os seis alvos como `READY`, e cada `*.version.txt` contém o banner esperado: [`../../data/runs/prepare-solvers-20261105T094409-0300/`](../../data/runs/prepare-solvers-20261105T094409-0300/).
+- Build: `/nix/store/cl0jjfmd13wc94askd5y22lk3imc3bav-highs-1.2.2` (log: `nix log .#highs-1_2_2`).
+- `nix run .#prepare-solvers` marca os seis alvos como `READY`, e o `*.version.txt` de cada um contém o banner esperado.
 - Testes de banner em [`../../tests/test_solver_results.py`](../../tests/test_solver_results.py) (`BannerTests`).
 
 ## Impacto no estudo

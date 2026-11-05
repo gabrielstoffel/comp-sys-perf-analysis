@@ -31,7 +31,7 @@ O problema é estrutural, porque o formato do log muda entre releases de um mesm
 ## Verificação
 
 - [`../../tests/test_solver_results.py`](../../tests/test_solver_results.py) usa como fixtures os logs e arquivos de solução reais, incluindo os três casos de HiGHS 1.15.1 que falharam e um caso de limite de tempo de cada solver. `python3 -m unittest discover -s tests` → 13 testes, OK.
-- No smoke test refeito, as 18 células têm status classificado e solução verificada (ver [`../process.md`](../process.md#3-smoke-test)).
+- Em execuções descartáveis do smoke test após a correção, as 18 células tiveram status classificado e solução verificada.
 
 ## Impacto no estudo
 

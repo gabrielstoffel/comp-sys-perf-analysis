@@ -1,9 +1,0 @@
-GLPSOL--GLPK LP/MIP Solver 5.0
-Parameter(s) specified in the command line:
- --freemps /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/smoke-20261105T094842-0300/raw/glpk-5_0.probe/probe.mps
- -w /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/smoke-20261105T094842-0300/raw/glpk-5_0.probe/probe.sol
-Reading problem data from '/home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/smoke-20261105T094842-0300/raw/glpk-5_0.probe/probe.mps'...
-Problem: PROBE
-Objective: OBJ
-/home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/smoke-20261105T094842-0300/raw/glpk-5_0.probe/probe.mps:6: row 'MARKER' not found
-MPS file processing error

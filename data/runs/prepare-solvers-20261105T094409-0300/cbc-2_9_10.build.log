@@ -1,5 +1,0 @@
-COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --out-link /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/.nix-roots/cbc-2_9_10 '.#cbc-2_9_10'
-warning: Git tree '/home/gcstoffel/git/ufrgs/comp-sys-perf-analysis' is dirty
-/nix/store/wg64qd90zycf4wws7qj80xi6sz4vbka2-cbc-2.9.10
-
-EXIT_CODE: 0

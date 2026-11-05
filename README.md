@@ -19,9 +19,18 @@ O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`et
 
 O processo completo do estudo (da pergunta à comunicação), as correções feitas e as funcionalidades do harness estão em [`specs/`](specs/README.md); comece por [`specs/process.md`](specs/process.md).
 
-Para preparar, construir e verificar as seis versões selecionadas dos solvers em uma máquina, execute `python3 scripts/prepare_solvers.py`. O comando reutiliza builds já presentes no store do Nix, cria raízes locais em `.nix-roots/` para evitar que a coleta de lixo remova os binários, e salva manifesto e logs em `data/runs/prepare-solvers-*`. Em outra máquina, use o mesmo comando a partir de um checkout que contenha `flake.lock`; após baixar dependências, `python3 scripts/prepare_solvers.py --offline` pode confirmar a preparação sem rede. Em máquina sem Nix instalado e sem root, use [`scripts/nix-userns.sh`](scripts/nix-userns.sh) ([`specs/fixes/006-nix-sem-root.md`](specs/fixes/006-nix-sem-root.md)).
+**Como executar o smoke test em qualquer máquina Linux x86_64:** [`specs/run-smoke-test.md`](specs/run-smoke-test.md). Resumo, na raiz do checkout:
 
-O smoke test (`python3 scripts/smoke_test_solvers.py`) executa uma vez cada solver × versão × instância e confere status, objetivo, solução e métricas. A última execução aprovou as 18 células: [`data/runs/smoke-20261105T094842-0300/summary.md`](data/runs/smoke-20261105T094842-0300/summary.md). Os testes do parsing rodam com `python3 -m unittest discover -s tests`.
+```sh
+nix run .#prepare-solvers   # uma vez por máquina: constrói e confere os seis solvers
+nix run .#smoke-test        # 18 execuções (≈7 min); saída em data/runs/smoke-<data>/
+```
+
+Sem Nix e sem root: `scripts/bootstrap-nix-userns.sh` uma vez e depois prefixe os comandos com `scripts/nix-userns.sh`. O harness usa Python, GNU time e git do `nixpkgs` travado, não do sistema.
+
+Detalhes da preparação: `prepare-solvers` executa `scripts/prepare_solvers.py`. O comando reutiliza builds já presentes no store do Nix, cria raízes locais em `.nix-roots/` para evitar que a coleta de lixo remova os binários, e salva manifesto e logs em `data/runs/prepare-solvers-*`. Após baixar dependências, `nix run .#prepare-solvers -- --offline` confirma a preparação sem rede.
+
+O smoke test executa uma vez cada solver × versão × instância e confere status, objetivo, solução e métricas. Os testes do parsing rodam com `python3 -m unittest discover -s tests`.
 
 ## Requisitos e critérios da Etapa 2
 

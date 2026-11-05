@@ -55,9 +55,9 @@ A primeira versão media RSS com `os.wait4` sobre o filho direto do Python. Test
 
 - `max_rss_kib` é o pico do processo do solver, sem filhos (os solvers não criam processos). Não inclui page cache de leitura do MPS.
 - `solver_time_seconds` tem definições diferentes entre solvers e serve só como diagnóstico. A métrica primária de tempo é `wall_seconds`.
-- O limite de tempo nativo não é rígido. GLPK chegou a ≈61 s com `--tmlim 60` no piloto, e CBC ≈6,1 s com 5 s no teste rápido. O watchdog só age em `limite + 10 s`.
+- O limite de tempo nativo não é rígido. GLPK chegou a ≈61 s com `--tmlim 60` no piloto, e CBC ≈6,1 s com `-seconds 5` em uma execução de conferência. O watchdog só age em `limite + 10 s`.
 
 ## Verificação
 
 - `python3 -m unittest discover -s tests` → 13 testes OK, incluindo parsing de limite dual, gap e nós para cada solver.
-- Smoke refeito: todas as colunas preenchidas nas 18 células ([`../process.md`](../process.md#3-smoke-test)).
+- Execuções descartáveis do smoke test: todas as colunas preenchidas nas 18 células.

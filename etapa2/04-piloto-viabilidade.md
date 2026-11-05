@@ -59,7 +59,7 @@ O comando GLPK `--tmlim 60` terminou com 61,57 segundos medidos pelo processo ex
 
 ## Atualização de 2026-11-05
 
-As ações abaixo foram concluídas até o item 4. Os seis builds existem e o smoke test aprovou as 18 células após as correções registradas em [`../specs/README.md`](../specs/README.md). O registro está em [`../specs/process.md`](../specs/process.md#3-smoke-test). A correção e o smoke refeito rodaram em outra máquina (i7-1355U), não no i5-1135G7 descrito na tabela de ambiente acima ([`../specs/fixes/006-nix-sem-root.md`](../specs/fixes/006-nix-sem-root.md)).
+As ações 1–3 abaixo foram concluídas: os seis builds existem após as correções registradas em [`../specs/README.md`](../specs/README.md). A ação 4 (smoke test) tem o harness corrigido e comandos em [`../specs/run-smoke-test.md`](../specs/run-smoke-test.md); falta executá-la na máquina da campanha. As correções foram feitas em outra máquina (i7-1355U), não no i5-1135G7 descrito na tabela de ambiente acima ([`../specs/fixes/006-nix-sem-root.md`](../specs/fixes/006-nix-sem-root.md)).
 
 ## Próximas ações (registro original)
 

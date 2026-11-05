@@ -1,6 +1,0 @@
-Running HiGHS 1.2.1 [date: 1980-01-01, git hash: n/a]
-Copyright (c) 2022 ERGO-Code under MIT licence terms
-WARNING: COLUMNS section contains row MARKER not in ROWS section
-duplicate column 
-ERROR:   Parser error reading /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/prepare-solvers-20261105T094409-0300/highs-1_2_2.probe/probe.mps
-Error loading file

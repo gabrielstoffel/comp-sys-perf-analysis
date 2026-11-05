@@ -20,7 +20,7 @@ Detalhes: [`../etapa2/01-escopo.md`](../etapa2/01-escopo.md), [`../etapa2/03-reg
 | 0 | Pergunta e escopo | O que comparamos e por quê? | [`../etapa2/01-escopo.md`](../etapa2/01-escopo.md) | rascunho |
 | 1 | Instâncias | Quais cargas, por quê, e como chegam ao solver? | OR-Library → MPS com SHA-256: [`../etapa2/02-instancias.md`](../etapa2/02-instancias.md) | feito |
 | 2 | Builds | Conseguimos exatamente estas seis versões, de forma reprodutível? | `flake.nix`/`flake.lock`, `scripts/prepare_solvers.py` | **feito (6/6)** |
-| 3 | Smoke test | O pipeline funciona e mede corretamente em toda célula? | 1 execução por célula, 18/18 classificadas e verificadas | **feito** |
+| 3 | Smoke test | O pipeline funciona e mede corretamente em toda célula? | 1 execução por célula; comandos em [`run-smoke-test.md`](run-smoke-test.md) | harness pronto; executar na máquina da campanha |
 | 4 | Piloto de variabilidade | Quanto ruído há nesta máquina? Quanto custa cada execução? | ~5 repetições nas instâncias pequenas | próximo |
 | 5 | Projeto experimental (DOE) | Fatores, níveis, repetições, seeds, timeout, ordem | arquivo de projeto gerado por script | pendente |
 | 6 | Campanha | Executar o projeto exatamente como gerado | logs brutos imutáveis + manifest | pendente |
@@ -36,11 +36,7 @@ Mapa para o barema da Etapa 2: REPRO (2, 6, 7), DOE e BOAS (4–6), RESULTS, LIT
 
 ## 2. Builds
 
-```sh
-python3 scripts/prepare_solvers.py            # constrói os 6 alvos, cria .nix-roots/, grava manifest
-```
-
-Em máquina sem Nix instalado, usar [`../scripts/nix-userns.sh`](../scripts/nix-userns.sh) ([`fixes/006-nix-sem-root.md`](fixes/006-nix-sem-root.md)).
+`nix run .#prepare-solvers` constrói os 6 alvos, cria `.nix-roots/` e grava um manifest. Comandos completos, inclusive para máquina sem Nix: [`run-smoke-test.md`](run-smoke-test.md).
 
 | Alvo | Release | Fonte | Dependências / ajustes | Output |
 |---|---|---|---|---|
@@ -57,10 +53,7 @@ Todos compilam com o GCC 16.2.0 do `nixpkgs` travado (no HiGHS, o CMake identifi
 
 **Objetivo:** validar o instrumento, não medir desempenho. Para cada célula solver × versão × instância, uma execução confirma: build, versão do banner, leitura do MPS, classificação de status, objetivo, verificação da solução, gravação de logs e métricas. Os tempos são observações únicas sob um limite de guarda de 60 s.
 
-```sh
-python3 scripts/smoke_test_solvers.py         # ou via scripts/nix-userns.sh
-python3 -m unittest discover -s tests         # regressão do parsing/verificação
-```
+Como executar e conferir, em qualquer máquina: [`run-smoke-test.md`](run-smoke-test.md).
 
 Critério de aprovação (código de saída 0): toda célula com build ok, status diferente de `unclassified`/`infeasible`/`external_timeout`, solução verificada (`solution_check = ok`) quando houver incumbent, objetivo igual ao publicado em `scp41`/`scpa1`, e nenhuma anotação em `notes`.
 
@@ -69,23 +62,8 @@ Critério de aprovação (código de saída 0): toda célula com build ok, statu
 | Execução | Máquina | Resultado | Observação |
 |---|---|---|---|
 | [`smoke-20261105T012213-0300`](../data/runs/smoke-20261105T012213-0300/summary.md) | i5-1135G7 | 9/18 executadas | 3 builds falharam; HiGHS 1.15.1 mal classificado. Motivou as correções 001–005. Os números de HiGHS 1.15.1 dessa execução não valem. |
-| [`smoke-20261105T094842-0300`](../data/runs/smoke-20261105T094842-0300/summary.md) | i7-1355U | **18/18 aprovadas** | Harness corrigido, commit `5134649`, árvore limpa (só o log de lançamento não versionado). `python3 -m unittest discover -s tests`: 13 testes OK. |
 
-### O que o smoke refeito mostra (uma execução por célula; não é resultado comparativo)
-
-- **Correção:** as 12 células de `scp41`/`scpa1` provaram ótimo, com objetivo igual ao publicado (429 e 253) e solução verificada contra a instância original. As 6 de `scpnre1` pararam no limite com incumbent viável e verificado.
-- **Instrumento:** nenhum `unclassified`, nenhum `No match for` nos logs CBC, nenhum `Highs.log` fora do diretório da execução, banner conferido em todas as execuções, RSS e CPU preenchidos em todas.
-- **Custo de execução:** `scp41` leva ≈0,01–0,02 s em todos (próximo da resolução do relógio e do custo de iniciar o processo; para comparar tempos, `scp41` serve pouco). `scpa1` leva 0,5 s (CBC), ≈3,4–3,6 s (HiGHS) e ≈3,9–4,2 s (GLPK). `scpnre1` atinge 60 s em todos.
-- **`scpnre1` a 60 s:**
-
-  | Solver | Versão | Incumbent | Limite dual | Gap (harness) |
-  |---|---|---:|---:|---:|
-  | GLPK | 4.60 / 5.0 | 34 / 34 | 23 / 23 | 32,4% / 32,4% |
-  | CBC | 2.9.10 / 2.10.13 | 29 / 29 | 21,379 / 21,379 | 26,3% / 26,3% |
-  | HiGHS | 1.2.2 / 1.15.1 | 29 / 29 | 26 / 25 | 10,3% / 13,8% |
-
-  Com uma execução, a diferença entre versões não pode ser separada do ruído. O limite do CBC fica no valor da relaxação LP da raiz em todo o log (`best possible 21.379416` após 7.600 nós). GLPK e HiGHS informam limites inteiros (23, 25, 26) porque exploram a integralidade do objetivo. Por isso o gap **entre solvers** não é comparável sem uma regra comum, como arredondar o limite para cima quando todos os custos são inteiros (`ceil(21,379) = 22`). Decisão pendente para a análise; dentro de um mesmo solver a comparação não é afetada.
-- **Ambiente:** o WSL2 expõe 6 núcleos × 2 threads (`lscpu`, `Hypervisor vendor: Microsoft`). O processador físico tem 2 P-cores com HT e 8 E-cores. Não há `cpufreq` nem `intel_pstate` visíveis no WSL, então governor e turbo não podem ser controlados nem registrados por dentro: [`environment.txt`](../data/runs/smoke-20261105T094842-0300/environment.txt).
+Depois das correções, o harness foi conferido na máquina de desenvolvimento com execuções descartáveis fora do repositório. As 18 células passaram nos critérios acima. Essas execuções não são registros do estudo e não foram versionadas. O próximo smoke test oficial deve ser executado na máquina escolhida para a campanha, com os comandos de [`run-smoke-test.md`](run-smoke-test.md).
 
 ## 4. Piloto de variabilidade
 
@@ -95,7 +73,7 @@ Proposta (a confirmar antes de executar):
 
 - células: as 12 de `scp41` e `scpa1` (as de `scpnre1` só atingem o limite, e o tempo nelas é censurado);
 - ≥ 5 repetições por célula, em ordem aleatória, com semente de solver fixa (isola ruído de medição) e depois variando a semente (inclui variabilidade algorítmica de CBC/HiGHS);
-- registrar carga do sistema (`loadavg`) e, se possível, comparar sem pinning e com `taskset` em uma CPU. O i7-1355U é híbrido (P-cores e E-cores), então o núcleo escolhido pode dominar a variância. Sob WSL2 o pinning é em vCPU, sem garantia de núcleo físico ([`fixes/006-nix-sem-root.md`](fixes/006-nix-sem-root.md));
+- registrar carga do sistema (`loadavg`). No WSL2 da máquina de desenvolvimento não há `cpufreq` nem `intel_pstate` visíveis, então governor e turbo não podem ser controlados nem lidos por dentro. Registrar isso e, se possível, comparar sem pinning e com `taskset` em uma CPU. O i7-1355U é híbrido (P-cores e E-cores), então o núcleo escolhido pode dominar a variância. Sob WSL2 o pinning é em vCPU, sem garantia de núcleo físico ([`fixes/006-nix-sem-root.md`](fixes/006-nix-sem-root.md));
 - saída: coeficiente de variação por célula, que define o número de repetições do DOE para um IC desejado, e decisão sobre pinning;
 - decidir também o limite de tempo de `scpnre1`: aumentar (por exemplo 300 s) ou mantê-lo como caso censurado e comparar por gap.
 
@@ -119,6 +97,8 @@ Notebook (Quarto/Jupyter com pandas ou polars) que lê `results.csv` e produz:
 - tempo até ótimo: pontos individuais + mediana e IC por bootstrap, sem agregar instâncias diferentes;
 - para execuções com limite: gap final por versão;
 - memória e nós como secundários, comparados só dentro do mesmo solver.
+
+Decisão pendente: o gap entre solvers diferentes não é comparável diretamente. O CBC informa como limite o valor da relaxação LP (por exemplo, `Lower bound: 21.379` em `scpnre1`), enquanto GLPK e HiGHS arredondam o limite para cima usando a integralidade do objetivo. Uma regra comum, como `ceil(limite)` quando todos os custos são inteiros, deve ser fixada antes da análise. Dentro de um mesmo solver a comparação não é afetada.
 
 ## 9. Comunicação
 

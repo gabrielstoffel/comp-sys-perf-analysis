@@ -13,7 +13,7 @@ Insights da submissão parcial do semestre anterior estão resumidos em [`insigh
 1. **Definir pergunta e escopo.** Escolher as versões de HiGHS, CBC e GLPK, além de um conjunto controlado de instâncias de Set Covering. A seleção preliminar é `scp41`, `scpa1` e `scpnre1` da OR-Library; ver [`01-escopo.md`](01-escopo.md) e [`02-instancias.md`](02-instancias.md). Manter o escopo inicial executável e explicável; confirmar compatibilidade no piloto.
 2. **Definir regras de comparação.** Regras preliminares para estados, métricas primárias/secundárias, gap e dados censurados por timeout estão em [`03-regras-comparacao.md`](03-regras-comparacao.md). O piloto fechará limite de tempo, repetições e eventual agregado; taxa de prova de ótimo e resultados por instância acompanham os tempos.
 3. **Executar piloto de viabilidade.** Os dados OR-Library agora estão disponíveis e GLPK 5.0 converteu/resolveu `scp41` e `scpa1`; `scpnre1` atingiu o limite experimental de 60 s com incumbent. Resultados e artefatos estão em [`04-piloto-viabilidade.md`](04-piloto-viabilidade.md) e [`../data/runs/pilot-glpk-5.0/README.md`](../data/runs/pilot-glpk-5.0/README.md). A decisão de ambiente revê Docker + Nix para Nix sem Docker no benchmark; o piloto de versões segue pendente para HiGHS/CBC e demais builds.
-   - Atualização de 2026-11-05: os seis builds compilam e o smoke test aprovou as 18 células com o harness corrigido. Correções, métricas e o processo de referência estão em [`../specs/`](../specs/README.md); próximo passo: piloto de variabilidade ([`../specs/process.md`](../specs/process.md#4-piloto-de-variabilidade)).
+   - Atualização de 2026-11-05: os seis builds compilam e o harness do smoke test foi corrigido; os comandos estão em [`../specs/run-smoke-test.md`](../specs/run-smoke-test.md). Correções, métricas e o processo de referência estão em [`../specs/`](../specs/README.md); próximo passo: piloto de variabilidade ([`../specs/process.md`](../specs/process.md#4-piloto-de-variabilidade)).
 4. **Finalizar projeto experimental.** A partir do piloto, registrar fatores, níveis, repetições, seeds, timeout e ordem em arquivo de projeto gerado. Aleatorizar a ordem e preservar logs brutos sem alterações.
 5. **Registrar ambiente real.** Capturar CPU, sistema operacional, versões/builds e dependências dos solvers, versão Nix, `flake.lock`, hashes e identificadores dos outputs, afinidade e frequência. Documentar controles indisponíveis e suas implicações; não há imagem de benchmark a identificar por digest no desenho atual.
 6. **Construir análise junto com a coleta.** Manter logs brutos, dados extraídos e análise em camadas separadas. Usar notebook para regenerar tabelas e gráficos preliminares, registrando interpretação e incertezas.
@@ -30,7 +30,7 @@ Insights da submissão parcial do semestre anterior estão resumidos em [`insigh
 
 - [ ] Item 1 — pergunta e escopo (rascunho iniciado; decisões pendentes)
 - [x] Item 2 — regras preliminares de comparação documentadas; limites e repetições ficam para o piloto
-- [ ] Item 3 — piloto comparativo: builds 6/6 e smoke test 18/18 feitos ([`../specs/process.md`](../specs/process.md#3-smoke-test)); falta o piloto de variabilidade
+- [ ] Item 3 — piloto comparativo: builds 6/6 e harness corrigidos ([`../specs/process.md`](../specs/process.md#3-smoke-test)); falta o smoke test oficial na máquina da campanha e o piloto de variabilidade
 - [ ] Item 4 — projeto experimental
 - [ ] Item 5 — registro de ambiente
 - [ ] Item 6 — análise reprodutível

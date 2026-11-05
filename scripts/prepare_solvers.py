@@ -73,11 +73,18 @@ def main() -> int:
         "--rebuild", action="store_true",
         help="ask Nix to rebuild outputs instead of accepting cached build results",
     )
+    parser.add_argument(
+        "--out-dir", type=Path, default=None,
+        help="where to write the preparation record (default: data/runs/prepare-solvers-<stamp>)",
+    )
     args = parser.parse_args()
 
     stamp = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
-    run_dir = ROOT / "data" / "runs" / f"prepare-solvers-{stamp}"
+    run_dir = args.out_dir or ROOT / "data" / "runs" / f"prepare-solvers-{stamp}"
+    if not run_dir.is_absolute():
+        run_dir = Path.cwd() / run_dir
     run_dir.mkdir(parents=True, exist_ok=False)
+    shown = run_dir.relative_to(ROOT) if run_dir.is_relative_to(ROOT) else run_dir
     roots_dir = ROOT / ".nix-roots"
     roots_dir.mkdir(exist_ok=True)
 
@@ -90,7 +97,7 @@ def main() -> int:
     if args.rebuild:
         nix.append("--rebuild")
 
-    log(f"Preparation record: {run_dir.relative_to(ROOT)}")
+    log(f"Preparation record: {shown}")
     log(f"Targets: {len(TARGETS)}; cached outputs are reused unless --rebuild is supplied")
     if args.offline:
         log("Offline mode: sources and dependencies must already be cached")
@@ -110,7 +117,7 @@ def main() -> int:
             binary = store_path / "bin" / executable
             if binary.is_file():
                 # Solve a tiny probe model and read the banner: HiGHS 1.2.2 has no --version.
-                version_ok, version_text = probe_version(target, binary, run_dir / f"{attr}.probe")
+                version_ok, version_text = probe_version(target, binary)
                 (run_dir / f"{attr}.version.txt").write_text(version_text, encoding="utf-8")
         record = {
             "solver": solver,
@@ -145,7 +152,7 @@ def main() -> int:
         "targets": records,
     }
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    log(f"Preparation manifest: {run_dir.relative_to(ROOT)}/manifest.json")
+    log(f"Preparation manifest: {shown}/manifest.json")
     if failed:
         log("One or more targets failed. Inspect the corresponding build log and version output.")
         return 1

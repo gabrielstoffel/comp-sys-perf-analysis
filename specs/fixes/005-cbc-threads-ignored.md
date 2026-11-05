@@ -25,7 +25,7 @@ O comando `threads` só existe em builds de CBC configurados com `--enable-cbc-p
 
 ## Verificação
 
-Os logs CBC do smoke test refeito não contêm mais `No match for`.
+Após a mudança, os logs CBC não contêm mais `No match for` (conferido em execução descartável).
 
 ## Lição
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -81,14 +82,17 @@ def probe_command(target: Target, binary: Path, model: Path, workdir: Path) -> l
     return [str(binary), "--solution_file", str(workdir / "probe.sol"), str(model)]
 
 
-def probe_version(target: Target, binary: Path, workdir: Path) -> tuple[bool, str]:
-    """Solve the probe model and check the banner. Returns (ok, captured output)."""
-    workdir.mkdir(parents=True, exist_ok=True)
-    model = workdir / "probe.mps"
-    model.write_text(PROBE_MPS, encoding="ascii")
-    result = subprocess.run(
-        probe_command(target, binary, model, workdir), cwd=workdir, text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, check=False,
-    )
+def probe_version(target: Target, binary: Path) -> tuple[bool, str]:
+    """Solve the probe model in a temporary directory and check the banner.
+
+    Returns (ok, captured output); the caller stores the output as evidence."""
+    with tempfile.TemporaryDirectory(prefix="solver-probe-") as tmp:
+        workdir = Path(tmp)
+        model = workdir / "probe.mps"
+        model.write_text(PROBE_MPS, encoding="ascii")
+        result = subprocess.run(
+            probe_command(target, binary, model, workdir), cwd=workdir, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, check=False,
+        )
     found = banner_version(target.solver, result.stdout)
     return found == target.reported_version, result.stdout

@@ -347,7 +347,7 @@ def main() -> int:
         if not binary.is_file():
             not_run(target, "missing_executable", str(store_path))
             continue
-        ok, probe_text = probe_version(target, binary, output / "raw" / f"{target.attr}.probe")
+        ok, probe_text = probe_version(target, binary)
         (output / "raw" / f"{target.attr}.version.txt").write_text(probe_text, encoding="utf-8")
         if not ok:
             log(f"ERROR: {target.solver} banner does not report {target.reported_version}; "
@@ -426,6 +426,7 @@ def main() -> int:
         "timestamp_local": stamp,
         "project_commit": project_commit,
         "git_status_before_run": git_status_before,
+        "python": {"executable": sys.executable, "version": sys.version.split()[0]},
         "nix_command": nix_prefix,
         "nix_version": optional_command(nix_prefix[:1] + ["--version"]),
         "cpu_model": optional_command(["bash", "-c", "grep -m1 'model name' /proc/cpuinfo"]),

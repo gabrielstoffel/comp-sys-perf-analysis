@@ -19,4 +19,4 @@ O `Highs.log` da raiz foi **movido sem alteração** (`git mv`) para [`../../dat
 
 ## Verificação
 
-No teste rápido e no smoke refeito, cada diretório HiGHS contém `highs.log`, e não surge `Highs.log` na raiz. O harness anota `highs.log not written` em `notes` caso o arquivo falte.
+Nas execuções de conferência, cada diretório HiGHS contém `highs.log`, e não surge `Highs.log` na raiz. O harness anota `highs.log not written` em `notes` caso o arquivo falte.
