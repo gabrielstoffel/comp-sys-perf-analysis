@@ -13,7 +13,11 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 | 2. Parcial | 20 | **Em andamento** |
 | 3. Final com relatório (ACM `sample-acmsmall.tex`) | 70 | Pendente |
 
-### Requisitos e critérios da Etapa 2
+### Plano de execução da Etapa 2
+
+O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md).
+
+## Requisitos e critérios da Etapa 2
 
 Objetivo: mostrar progresso efetivo e validar os métodos, discutindo se as
 escolhas da proposta (HiGHS/CBC/GLPK × versões, Set Covering, Docker + Nix,
