@@ -1,8 +1,0 @@
-GLPSOL: GLPK LP/MIP Solver, v4.60
-Parameter(s) specified in the command line:
- --freemps /tmp/solver-probe-qmym4leh/probe.mps -w /tmp/solver-probe-qmym4leh/probe.sol
-Reading problem data from '/tmp/solver-probe-qmym4leh/probe.mps'...
-Problem: PROBE
-Objective: OBJ
-/tmp/solver-probe-qmym4leh/probe.mps:6: row 'MARKER' not found
-MPS file processing error

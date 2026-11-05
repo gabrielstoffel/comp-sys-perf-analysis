@@ -1,5 +1,0 @@
-COMMAND: nix --extra-experimental-features 'nix-command flakes' build --print-build-logs --no-link --print-out-paths '.#glpk-5_0'
-warning: Git tree '/home/stoff/ufrgs/comp-sys-perf-analysis' is dirty
-/nix/store/58bsn553xgvqhmgvy7zhmdjk4w53sl7p-glpk-5.0
-
-EXIT_CODE: 0
