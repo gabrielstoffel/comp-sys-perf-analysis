@@ -1,0 +1,4 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' flake lock
+warning: Git tree '/home/stoff/ufrgs/comp-sys-perf-analysis' is dirty
+
+EXIT_CODE: 0

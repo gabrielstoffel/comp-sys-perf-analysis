@@ -1,0 +1,10 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.13 
+Build Date: Jan  1 1980 
+
+command line - /nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13/bin/cbc -version (default strategy 1)
+No match for version - ? for list of commands
+CoinSolver takes input from arguments ( - switches to stdin)
+Enter ? for list of commands or help
+Coin:Total time (CPU seconds):       0.00   (Wallclock seconds):       0.00
+

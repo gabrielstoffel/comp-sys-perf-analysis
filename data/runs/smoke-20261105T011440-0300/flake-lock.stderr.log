@@ -1,0 +1,17 @@
+warning: Git tree '/home/stoff/ufrgs/comp-sys-perf-analysis' is dirty
+unpacking 'https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz' into the Git cache...
+unpacking 'https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.9.10.tar.gz' into the Git cache...
+unpacking 'https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz' into the Git cache...
+unpacking 'https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.15.1.tar.gz' into the Git cache...
+unpacking 'https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz' into the Git cache...
+warning: updating lock file "/home/stoff/ufrgs/comp-sys-perf-analysis/flake.lock":
+• Added input 'cbc-2_10_13-src':
+    'https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz?narHash=sha256-/tGKB4axpnnG7MTYfYinUTtIzaEc2G7TNFuSfx6M9t0%3D' (2026-03-11)
+• Added input 'cbc-2_9_10-src':
+    'https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.9.10.tar.gz?narHash=sha256-nOeba4kY01XnoPyH8WiojCPF8QiojiIf3FhRFGTU9oo%3D' (2019-02-23)
+• Added input 'glpk-4_60-src':
+    'https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz?narHash=sha256-0DEK8za1O04qywn6gOMYX6hI4sHACr0MtlFqB8YWLsA%3D' (2016-04-01)
+• Added input 'highs-1_15_1-src':
+    'https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.15.1.tar.gz?narHash=sha256-oSAPwPK/ozwrlcopz8hiicRwruic9VHzYRm7LVFJEIY%3D' (2026-07-02)
+• Added input 'highs-1_2_2-src':
+    'https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz?narHash=sha256-omIHwpkO/YyxOFusiGI4wDD2%2BdZ%2BJERbh7WbmLQLz80%3D' (2022-04-08)

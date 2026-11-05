@@ -17,6 +17,8 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 
 O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md). A escolha de usar Nix sem Docker no caminho de medição está registrada em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
+Para preparar, construir e verificar as seis versões selecionadas dos solvers em uma máquina, execute `python3 scripts/prepare_solvers.py`. O comando reutiliza builds já presentes no store do Nix, cria raízes locais em `.nix-roots/` para evitar que a coleta de lixo remova os binários, e salva manifesto e logs em `data/runs/prepare-solvers-*`. Em outra máquina, use o mesmo comando a partir de um checkout que contenha `flake.lock`; após baixar dependências, `python3 scripts/prepare_solvers.py --offline` pode confirmar a preparação sem rede.
+
 ## Requisitos e critérios da Etapa 2
 
 Objetivo: mostrar progresso efetivo e validar os métodos, discutindo se as
