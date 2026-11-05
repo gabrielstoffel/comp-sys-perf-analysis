@@ -78,6 +78,7 @@ Proposta (a confirmar antes de executar):
 
 - células: as 12 de `scp41` e `scpa1` (as de `scpnre1` só atingem o limite, e o tempo nelas é censurado);
 - ≥ 5 repetições por célula, em ordem aleatória, com semente de solver fixa (isola ruído de medição) e depois variando a semente (inclui variabilidade algorítmica de CBC/HiGHS);
+- no WSL, com o plano de energia `solver-benchmark` (turbo desligado) e as leituras do Windows ([`features/008-windows-host-controls.md`](features/008-windows-host-controls.md));
 - registrar carga do sistema (`loadavg`). No WSL2 da máquina de desenvolvimento não há `cpufreq` nem `intel_pstate` visíveis, então governor e turbo não podem ser controlados nem lidos por dentro. Registrar isso e, se possível, comparar sem pinning e com `taskset` em uma CPU. O i7-1355U é híbrido (P-cores e E-cores), então o núcleo escolhido pode dominar a variância. Sob WSL2 o pinning é em vCPU, sem garantia de núcleo físico ([`fixes/006-nix-sem-root.md`](fixes/006-nix-sem-root.md));
 - saída: coeficiente de variação por célula, que define o número de repetições do DOE para um IC desejado, e decisão sobre pinning;
 - decidir também o limite de tempo de `scpnre1`: aumentar (por exemplo 300 s) ou mantê-lo como caso censurado e comparar por gap.

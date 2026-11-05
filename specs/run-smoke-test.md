@@ -76,6 +76,8 @@ Leva cerca de 7 minutos com o limite padrão de 60 s, pois as 6 células de `scp
 | `SMOKE_SOLVER_SEED` | não definido | semente de CBC e HiGHS; sem ela, cada solver usa a sua padrão |
 | `SMOKE_OUT_DIR` | `data/runs/smoke-<data>` | diretório de saída; use um caminho fora do repositório para execuções descartáveis |
 | `SMOKE_OFFLINE` | `0` | `1` passa `--offline` ao Nix (exige tudo já no store) |
+| `BENCH_REQUIRE_HOST_CONTROLS` | `0` | `1` recusa executar no WSL sem o plano `solver-benchmark` ativo, na tomada |
+| `BENCH_HOST_SAMPLER` | `1` | `0` desliga a amostragem do desempenho do Windows (1 por segundo) |
 | `ALLOW_DIRTY` | `0` | `1` permite executar com mudanças não commitadas em `scripts/`, `tests/`, `flake.*`, `data/raw`, `data/processed`; a execução fica marcada como suja no manifest |
 
 Para rodar em segundo plano e sobreviver ao fechamento do terminal:
@@ -86,6 +88,16 @@ tail -f /tmp/smoke.log
 ```
 
 **Árvore limpa.** O smoke test recusa executar (código 2) se houver mudanças não commitadas nos arquivos do instrumento, e lista quais são. Faça commit antes de uma execução que vai ser usada, ou use `ALLOW_DIRTY=1` só para testes ([`features/005-clean-tree-guard.md`](features/005-clean-tree-guard.md)).
+
+**No WSL, controles pelo Windows.** Antes de uma execução que vai ser usada, ative o plano de energia sem turbo e exija os controles; depois, volte ao plano anterior ([`features/008-windows-host-controls.md`](features/008-windows-host-controls.md)):
+
+```sh
+scripts/windows-power-plan.sh activate
+BENCH_REQUIRE_HOST_CONTROLS=1 nix run .#smoke-test
+scripts/windows-power-plan.sh restore
+```
+
+Com o turbo desligado, as execuções ficam mais lentas (no i7-1355U, cerca de 2,7× em `scpa1` no CBC). Não use o computador durante a execução e deixe-o na tomada.
 
 ## 4. Conferir o resultado
 

@@ -1,0 +1,23 @@
+GUID do Esquema de Energia: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
+  Alias GUID: SCHEME_BALANCED
+  GUID de Subgrupos: 54533251-82be-4824-96c1-47b60b740d00  (Gerenciamento de energia do processador)
+    Alias GUID: SUB_PROCESSOR
+    GUID de Configuração de Energia: be337238-0d82-4146-a960-4f3749d470c7  (Modo de aumento de desempenho de processador)
+      Alias GUID: PERFBOOSTMODE
+      Índice de Configurações Possíveis: 000
+      Nome Amigável de Configuração Possível: Desabilitado
+      Índice de Configurações Possíveis: 001
+      Nome Amigável de Configuração Possível: Habilitado
+      Índice de Configurações Possíveis: 002
+      Nome Amigável de Configuração Possível: Agressivo
+      Índice de Configurações Possíveis: 003
+      Nome Amigável de Configuração Possível: Habilitado para Eficiência
+      Índice de Configurações Possíveis: 004
+      Nome Amigável de Configuração Possível: Eficiência Agressiva
+      Índice de Configurações Possíveis: 005
+      Nome Amigável de Configuração Possível: Agressivo em Garantida
+      Índice de Configurações Possíveis: 006
+      Nome Amigável de Configuração Possível: Agressivo e Eficiente em Garantida
+    Índice de Configurações de Correntes Alternadas Atuais: 0x00000002
+    Índice de Configurações de Correntes Contínuas Atuais: 0x00000002
+

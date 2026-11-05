@@ -19,6 +19,12 @@ Environment variables:
   ALLOW_DIRTY               1 = run even with uncommitted changes in instrument
                             files (scripts/, tests/, flake.*, data/raw, data/processed);
                             the run is marked dirty in manifest.json
+  BENCH_REQUIRE_HOST_CONTROLS  1 = under WSL, refuse to run unless the Windows
+                            "solver-benchmark" power plan is active (turbo off,
+                            minimum state 100 %, on AC power); see
+                            scripts/windows-power-plan.sh
+  BENCH_HOST_SAMPLER        0 = do not sample Windows processor performance
+                            (default: sample once per second under WSL)
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ from pathlib import Path
 
 from orlib_scp_to_mps import parse_instance
 from provenance import require_clean, tree_state
+import windows_host
 from solver_results import parse, verify_cover
 from solver_targets import FEATURES, TARGETS, Target, banner_version, probe_version
 
@@ -58,6 +65,8 @@ FIELDS = [
     "solver_time_seconds", "objective", "dual_bound", "gap_percent", "solver_gap_raw", "nodes",
     "solution_check", "recomputed_cost", "reference_check",
     "banner_version", "solver_seed", "time_limit_seconds",
+    "started_epoch_ms", "ended_epoch_ms", "load_1m_before",
+    "host_samples", "host_max_cpu_perf_pct_max", "host_total_perf_pct_mean",
     "store_path", "model_sha256", "command", "notes",
 ]
 
@@ -245,8 +254,8 @@ def write_summary(path: Path, rows: list[dict[str, object]], time_limit: int) ->
         "extraction and solution verification. Not comparative performance results: one "
         f"observation per cell, {time_limit} s guard limit.",
         "",
-        "| Solver | Version | Instance | Build | Status | Objective | Dual bound | Gap (%) | Nodes | Wall (s) | Max RSS (MiB) | Solution check | Reference |",
-        "|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|---|",
+        "| Solver | Version | Instance | Build | Status | Objective | Dual bound | Gap (%) | Nodes | Wall (s) | Max RSS (MiB) | Host perf max (%) | Solution check | Reference |",
+        "|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
 
     def cell(row: dict[str, object], key: str, digits: int = 6) -> str:
@@ -268,9 +277,14 @@ def write_summary(path: Path, rows: list[dict[str, object]], time_limit: int) ->
             f"| {row['solver']} | {row['version']} | {row['instance']} | {row.get('build_status', '')} | "
             f"{row.get('status', '')} | {cell(row, 'objective')} | {cell(row, 'dual_bound')} | "
             f"{cell(row, 'gap_percent', 4)} | {cell(row, 'nodes')} | {cell(row, 'wall_seconds', 4)} | "
-            f"{rss_text} | {row.get('solution_check', '') or '—'} | {row.get('reference_check', '') or '—'} |"
+            f"{rss_text} | {cell(row, 'host_max_cpu_perf_pct_max', 4)} | "
+            f"{row.get('solution_check', '') or '—'} | {row.get('reference_check', '') or '—'} |"
         )
     lines += [
+        "",
+        "Host perf max: highest per-CPU processor performance Windows reported during the run, in % of nominal "
+        "(turbo raises it well above 100; runs above 110 are flagged when the benchmark plan is active); empty when no 1 s sample fell inside the run or not under WSL "
+        "(see specs/features/008-windows-host-controls.md).",
         "",
         "Gap is recomputed by the harness as 100·(primal − dual)/|primal|. Nodes are solver-specific "
         "and comparable only across versions of the same solver (see specs/features/001-harness-metrics.md).",
@@ -298,6 +312,14 @@ def main() -> int:
     if refusal:
         print(refusal, file=sys.stderr)
         return 2
+    host_before = windows_host.snapshot()
+    host_problems = windows_host.problems(host_before)
+    if host_problems and windows_host.required():
+        print("smoke-test: refusing to run: Windows host controls not in place (BENCH_REQUIRE_HOST_CONTROLS=1):\n  "
+              + "\n  ".join(host_problems), file=sys.stderr)
+        return 2
+    host_controlled = host_before.get("available") and not host_problems
+
     stamp = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
     output = Path(os.environ.get("SMOKE_OUT_DIR", ROOT / "data" / "runs" / f"smoke-{stamp}"))
     if not output.is_absolute():
@@ -311,6 +333,14 @@ def main() -> int:
     log(f"Settings: time_limit={time_limit}s, order_seed={seed}, solver_seed={solver_seed or 'default'}; "
         f"targets={len(TARGETS)}, instances={len(INSTANCES)}")
     environment = capture_environment(output / "environment.txt")
+    with (output / "environment.txt").open("a", encoding="utf-8") as stream:
+        stream.write("## windows_host\n" + json.dumps(host_before, indent=2, ensure_ascii=False) + "\n")
+    if host_controlled:
+        log("Windows host controls in place (power plan solver-benchmark: turbo off, minimum state 100 %)")
+    else:
+        log("WARNING: Windows host controls not in place (development run, timings not comparable):")
+        for problem in host_problems:
+            log(f"  - {problem}")
 
     nix_prefix = shlex.split(os.environ.get("NIX", "nix"))
     if os.environ.get("SMOKE_OFFLINE", "0").lower() in {"1", "true", "yes"}:
@@ -371,6 +401,51 @@ def main() -> int:
     cases = [(target, store_path, instance) for target, store_path in built for instance in INSTANCES]
     random.Random(seed).shuffle(cases)
     log(f"Starting {len(cases)} solver-instance runs in seeded randomized order")
+    sampler = windows_host.Sampler(output / "host_samples.csv")
+    sampling = os.environ.get("BENCH_HOST_SAMPLER", "1") != "0" and sampler.start()
+    if sampling:
+        log("Sampling Windows processor performance once per second into host_samples.csv")
+        time.sleep(3)  # let the sampler start before the first run
+    try:
+        run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
+    finally:
+        sampler.stop()
+    samples = windows_host.read_samples(output / "host_samples.csv")
+    for row in rows:
+        if "started_epoch_ms" not in row:
+            continue
+        summary = windows_host.summarize(samples, int(row["started_epoch_ms"]), int(row["ended_epoch_ms"]))
+        row.update({key: fmt(value) for key, value in summary.items()})
+        peak = summary["host_max_cpu_perf_pct_max"]
+        if host_controlled and peak is not None and peak > windows_host.TURBO_THRESHOLD_PCT:
+            row["notes"] = "; ".join(filter(None, [str(row.get("notes", "")),
+                                                   f"host reported {peak:g}% of nominal performance (turbo?)"]))
+
+    write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
+                  host_before, host_problems, sampling, stamp, gnu_time)
+    problems = [
+        row for row in rows
+        if row.get("build_status") != "ok"
+        or row.get("status") in {"unclassified", "infeasible", "external_timeout"}
+        or row.get("reference_check") == "mismatch"
+        or (row.get("status") in {"optimal", "feasible_limit"} and row.get("solution_check") != "ok")
+        or row.get("notes")
+    ]
+    for row in problems:
+        log(f"CHECK: {row['solver']} {row['version']} {row['instance']}: status={row.get('status')}, "
+            f"solution_check={row.get('solution_check')}, notes={row.get('notes', '')}")
+    log(f"{len(rows) - len(problems)}/{len(rows)} cells passed all checks")
+    return 1 if problems else 0
+
+
+def read_load() -> float | None:
+    try:
+        return float(Path("/proc/loadavg").read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances) -> None:
     for index, (target, store_path, instance) in enumerate(cases, start=1):
         model = ROOT / "data" / "processed" / "orlib-mps" / f"{instance}.mps"
         case_dir = output / "raw" / target.attr / instance
@@ -379,8 +454,11 @@ def main() -> int:
         command, solution = solve_command(target, binary, model, case_dir, time_limit, solver_seed)
         measured = [str(gnu_time), "-f", TIME_FORMAT, "-o", str(case_dir / "time.txt"), "--"] + command
         log(f"Run {index}/{len(cases)}: {target.solver} {target.version} on {instance}; limit={time_limit}s")
+        load_before = read_load()
+        started_ms = windows_host.now_ms()
         run = run_streamed(measured, case_dir / "combined.log", cwd=case_dir,
                            timeout=time_limit + WATCHDOG_GRACE_SECONDS, heartbeat_seconds=10)
+        ended_ms = windows_host.now_ms()
         usage = read_gnu_time(case_dir / "time.txt")
         text = str(run["output"])
         highs_log = case_dir / "highs.log"
@@ -413,6 +491,7 @@ def main() -> int:
             "solver_seed": "not_applicable" if target.solver == "GLPK" else (solver_seed if solver_seed is not None else "default"),
             "time_limit_seconds": time_limit, "store_path": str(store_path),
             "model_sha256": sha256(model), "command": shlex.join(command),
+            "started_epoch_ms": started_ms, "ended_epoch_ms": ended_ms, "load_1m_before": fmt(load_before),
         }
         for key, value in outcome.as_row().items():
             row[key] = fmt(value)
@@ -425,6 +504,8 @@ def main() -> int:
             f"objective={row['objective'] or '-'}; bound={row['dual_bound'] or '-'}; check={check}; "
             f"wall={run['wall_seconds']:.3f}s; rss={row['max_rss_kib'] or '-'} KiB; exit={run['exit_code']}")
 
+def write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
+                  host_before, host_problems, sampling, stamp, gnu_time) -> None:
     with (output / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
@@ -450,6 +531,11 @@ def main() -> int:
         "order_seed": seed,
         "solver_seed": solver_seed,
         "threads": 1,
+        "host_windows_before": host_before,
+        "host_windows_after": windows_host.snapshot(),
+        "host_controls_problems": host_problems,
+        "host_controls_required": windows_host.required(),
+        "host_sampler": "host_samples.csv, 1 s, WMI Win32_PerfFormattedData_Counters_ProcessorInformation" if sampling else None,
         "resource_measurement": f"{gnu_time} -f '{TIME_FORMAT}' (max RSS KiB, elapsed, user, sys, exit)",
         "flake_nix_sha256": sha256(ROOT / "flake.nix"),
         "flake_lock_sha256": sha256(ROOT / "flake.lock"),
@@ -464,19 +550,6 @@ def main() -> int:
     write_summary(output / "summary.md", rows, time_limit)
     log(f"Smoke matrix artifacts: {output.relative_to(ROOT) if output.is_relative_to(ROOT) else output}")
 
-    problems = [
-        row for row in rows
-        if row.get("build_status") != "ok"
-        or row.get("status") in {"unclassified", "infeasible", "external_timeout"}
-        or row.get("reference_check") == "mismatch"
-        or (row.get("status") in {"optimal", "feasible_limit"} and row.get("solution_check") != "ok")
-        or row.get("notes")
-    ]
-    for row in problems:
-        log(f"CHECK: {row['solver']} {row['version']} {row['instance']}: status={row.get('status')}, "
-            f"solution_check={row.get('solution_check')}, notes={row.get('notes', '')}")
-    log(f"{len(rows) - len(problems)}/{len(rows)} cells passed all checks")
-    return 1 if problems else 0
 
 
 if __name__ == "__main__":
