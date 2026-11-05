@@ -1,0 +1,260 @@
+{
+  "purpose": "single-run solver smoke matrix; validates the pipeline, not comparative results",
+  "timestamp_local": "20261105T181337-0300",
+  "project_commit": "017717eca9cda66ac183facf16b495d4ac98c07a",
+  "flake_rev": "017717eca9cda66ac183facf16b495d4ac98c07a",
+  "instrument_clean": true,
+  "dirty_run_allowed": false,
+  "instrument_changes": [],
+  "instrument_sha256": "fb30c471420c56e5afee51e02a13a8af37649b2bc751a499706d392bd00cbad0",
+  "git_status_before_run": [],
+  "python": {
+    "executable": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3",
+    "version": "3.14.8"
+  },
+  "nix_command": [
+    "nix",
+    "--extra-experimental-features",
+    "nix-command flakes"
+  ],
+  "nix_version": "nix (Nix) 2.35.4",
+  "cpu_model": "model name\t: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "uname": "Linux Gabriel 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux",
+  "time_limit_seconds": 60,
+  "watchdog_seconds": 70,
+  "order_seed": 20261105,
+  "solver_seed": null,
+  "threads": 1,
+  "host_windows_before": {
+    "available": true,
+    "active_scheme": {
+      "guid": "7d3a1b5e-5e1c-4b4f-9a1e-50b7e2c0a001",
+      "name": "solver-benchmark"
+    },
+    "processor_settings": {
+      "PROCTHROTTLEMAX": {
+        "ac": 99,
+        "dc": 99
+      },
+      "PROCTHROTTLEMIN": {
+        "ac": 100,
+        "dc": 100
+      },
+      "PERFBOOSTMODE": {
+        "ac": 0,
+        "dc": 0
+      },
+      "PROCTHROTTLEMAX1": {
+        "ac": 99,
+        "dc": 99
+      },
+      "PROCTHROTTLEMIN1": {
+        "ac": 100,
+        "dc": 100
+      }
+    },
+    "wmi": {
+      "percent_processor_performance": 83,
+      "processor_frequency_mhz": 2419,
+      "cpu_name": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "max_clock_speed_mhz": 2419,
+      "cores": 4,
+      "logical_processors": 8,
+      "battery_status": 2,
+      "os_caption": "Microsoft Windows 11 Home Single Language",
+      "os_build": "26200",
+      "on_ac_power": true
+    }
+  },
+  "host_windows_after": {
+    "available": true,
+    "active_scheme": {
+      "guid": "7d3a1b5e-5e1c-4b4f-9a1e-50b7e2c0a001",
+      "name": "solver-benchmark"
+    },
+    "processor_settings": {
+      "PROCTHROTTLEMAX": {
+        "ac": 99,
+        "dc": 99
+      },
+      "PROCTHROTTLEMIN": {
+        "ac": 100,
+        "dc": 100
+      },
+      "PERFBOOSTMODE": {
+        "ac": 0,
+        "dc": 0
+      },
+      "PROCTHROTTLEMAX1": {
+        "ac": 99,
+        "dc": 99
+      },
+      "PROCTHROTTLEMIN1": {
+        "ac": 100,
+        "dc": 100
+      }
+    },
+    "wmi": {
+      "percent_processor_performance": 86,
+      "processor_frequency_mhz": 2419,
+      "cpu_name": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+      "max_clock_speed_mhz": 2419,
+      "cores": 4,
+      "logical_processors": 8,
+      "battery_status": 2,
+      "os_caption": "Microsoft Windows 11 Home Single Language",
+      "os_build": "26200",
+      "on_ac_power": true
+    }
+  },
+  "host_controls_problems": [],
+  "host_controls_required": false,
+  "host_sampler": "host_samples.csv, 1 s, WMI Win32_PerfFormattedData_Counters_ProcessorInformation",
+  "resource_measurement": "/nix/store/b140qkky12n2fskhviv352sh9hphx0m9-time-1.10/bin/time -f '%M %e %U %S %x' (max RSS KiB, elapsed, user, sys, exit)",
+  "flake_nix_sha256": "3d38e6ecde20e4a9a2c43adcdabf0c29f2f21e123d78b8f3d381a2aff54c06b7",
+  "flake_lock_sha256": "272a69fecd2ab606cad77ec2254414ce02aa87428edf7d809bc4acfdd4eb66fb",
+  "instances": [
+    "scp41",
+    "scpa1",
+    "scpnre1"
+  ],
+  "known_optima": {
+    "scp41": 429.0,
+    "scpa1": 253.0
+  },
+  "mps_sha256": {
+    "scp41": "50bd53014edd658ef10a5c3aea96051a677625622cd4d78f94bfa19584a0883b",
+    "scpa1": "37a872dc3a4cd47851df76f264e929e1f472b5487c98e7067433ae97b27c693e",
+    "scpnre1": "f0f34049aff82e599ff469f102211d28b63f63d31ed74bd2eb10d8d36f8ab509"
+  },
+  "targets": [
+    {
+      "solver": "GLPK",
+      "version": "4.60",
+      "flake_attr": "glpk-4_60",
+      "reported_version": "4.60"
+    },
+    {
+      "solver": "GLPK",
+      "version": "5.0",
+      "flake_attr": "glpk-5_0",
+      "reported_version": "5.0"
+    },
+    {
+      "solver": "CBC",
+      "version": "2.9.10",
+      "flake_attr": "cbc-2_9_10",
+      "reported_version": "2.9.10"
+    },
+    {
+      "solver": "CBC",
+      "version": "2.10.13",
+      "flake_attr": "cbc-2_10_13",
+      "reported_version": "2.10.13"
+    },
+    {
+      "solver": "HiGHS",
+      "version": "1.2.2",
+      "flake_attr": "highs-1_2_2",
+      "reported_version": "1.2.1"
+    },
+    {
+      "solver": "HiGHS",
+      "version": "1.15.1",
+      "flake_attr": "highs-1_15_1",
+      "reported_version": "1.15.1"
+    }
+  ],
+  "run_order": [
+    {
+      "order": 1,
+      "attr": "glpk-5_0",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 2,
+      "attr": "highs-1_15_1",
+      "instance": "scp41"
+    },
+    {
+      "order": 3,
+      "attr": "glpk-4_60",
+      "instance": "scp41"
+    },
+    {
+      "order": 4,
+      "attr": "highs-1_2_2",
+      "instance": "scp41"
+    },
+    {
+      "order": 5,
+      "attr": "glpk-4_60",
+      "instance": "scpa1"
+    },
+    {
+      "order": 6,
+      "attr": "cbc-2_9_10",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 7,
+      "attr": "highs-1_2_2",
+      "instance": "scpa1"
+    },
+    {
+      "order": 8,
+      "attr": "cbc-2_9_10",
+      "instance": "scpa1"
+    },
+    {
+      "order": 9,
+      "attr": "cbc-2_10_13",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 10,
+      "attr": "highs-1_15_1",
+      "instance": "scpa1"
+    },
+    {
+      "order": 11,
+      "attr": "highs-1_2_2",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 12,
+      "attr": "glpk-4_60",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 13,
+      "attr": "cbc-2_10_13",
+      "instance": "scpa1"
+    },
+    {
+      "order": 14,
+      "attr": "cbc-2_10_13",
+      "instance": "scp41"
+    },
+    {
+      "order": 15,
+      "attr": "cbc-2_9_10",
+      "instance": "scp41"
+    },
+    {
+      "order": 16,
+      "attr": "glpk-5_0",
+      "instance": "scp41"
+    },
+    {
+      "order": 17,
+      "attr": "highs-1_15_1",
+      "instance": "scpnre1"
+    },
+    {
+      "order": 18,
+      "attr": "glpk-5_0",
+      "instance": "scpa1"
+    }
+  ]
+}
