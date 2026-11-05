@@ -13,6 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from provenance import tree_state
 from solver_targets import FEATURES, TARGETS, probe_version
 
 
@@ -147,6 +148,7 @@ def main() -> int:
         ).stdout.strip(),
         "flake_nix_sha256": sha256(ROOT / "flake.nix"),
         "flake_lock_sha256": sha256(ROOT / "flake.lock"),
+        "provenance": tree_state(ROOT),
         "offline": args.offline,
         "forced_rebuild": args.rebuild,
         "targets": records,

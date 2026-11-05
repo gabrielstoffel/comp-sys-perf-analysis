@@ -30,7 +30,7 @@ Insights da submissão parcial do semestre anterior estão resumidos em [`insigh
 
 - [ ] Item 1 — pergunta e escopo (rascunho iniciado; decisões pendentes)
 - [x] Item 2 — regras preliminares de comparação documentadas; limites e repetições ficam para o piloto
-- [ ] Item 3 — piloto comparativo: builds 6/6 e harness corrigidos ([`../specs/process.md`](../specs/process.md#3-smoke-test)); falta o smoke test oficial na máquina da campanha e o piloto de variabilidade
+- [ ] Item 3 — piloto comparativo: builds 6/6 e smoke test 18/18 no i5-1135G7 ([`../specs/process.md`](../specs/process.md#3-smoke-test)); falta reconferir GLPK 5.0 após a correção 007 e o piloto de variabilidade
 - [ ] Item 4 — projeto experimental
 - [ ] Item 5 — registro de ambiente
 - [ ] Item 6 — análise reprodutível

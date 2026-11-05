@@ -1,8 +1,11 @@
 {
   description = "Pinned solver builds for the Computer Systems Performance Analysis project";
 
-  inputs.nixpkgs.url =
-    "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1108269.13e53762c5af/nixexprs.tar.zst?narHash=sha256-ey4jOibbc003QnvG%2BD7j8S5w2m33vf0S800hWUMoDOI%3D";
+  # nixpkgs revision 13e53762c5af (26.11pre1108269, 2026-11-04). Until
+  # 2026-11-05 this was pinned through the equivalent channel tarball on
+  # releases.nixos.org; switching to the GitHub form left every package and
+  # check derivation unchanged (specs/decisions/001-nixpkgs-pin.md).
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/13e53762c5afaf384d4614e94527a9ccfafe41d0";
 
   inputs.glpk-4_60-src = {
     url = "https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz";
@@ -44,12 +47,13 @@
     flake = false;
   };
 
-  outputs = { nixpkgs, glpk-4_60-src, cbc-2_9_10-src, cbc-2_10_13-src
+  outputs = { self, nixpkgs, glpk-4_60-src, cbc-2_9_10-src, cbc-2_10_13-src
     , coinutils-2_10_15-src, osi-0_107_10-src, clp-1_16_12-src, cgl-0_59_11-src
     , highs-1_2_2-src, highs-1_15_1-src, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
+      lib = nixpkgs.lib;
 
       requireVersion = name: expected: package:
         if package.version != expected then
@@ -57,18 +61,26 @@
         else
           package;
 
-      glpk460 = pkgs.glpk.overrideAttrs (_: {
+      # Build rule for every solver (specs/fixes/007-patch-rule.md): upstream
+      # source with no source patches, built by the nixpkgs recipe; only
+      # compiler options needed by this toolchain are added.
+      #
+      # GLPK: both versions are built the same way. GCC 16 defaults to C23, where
+      # `bool` is a keyword, and GLPK's MiniSat (`typedef int bool`) does not
+      # compile; upstream recommends an older C standard, so both use -std=gnu17
+      # (optimisation flags stay -g -O2). nixpkgs' GLPK 5.0 patches are removed:
+      # Sage's error_recovery.patch changes behaviour on fatal errors, and
+      # Debian's gcc-15.patch fixes the same `bool` problem in the source (its
+      # Debian URL is also no longer served). See specs/fixes/001 and 007.
+      glpkUpstream = version: src: pkgs.glpk.overrideAttrs (_: {
         pname = "glpk";
-        version = "4.60";
-        name = "glpk-4.60";
-        src = glpk-4_60-src;
+        inherit version src;
+        name = "glpk-${version}";
         patches = [ ];
-        # GCC in this nixpkgs defaults to C23, where `bool` is a keyword and
-        # GLPK 4.60's `typedef int bool` (minisat.h) is an error. Compile with
-        # the GNU C17 dialect; optimisation flags are unchanged (-g -O2).
-        # See specs/fixes/001-glpk-4.60-c23.md.
         env.NIX_CFLAGS_COMPILE = "-std=gnu17";
       });
+      glpk460 = glpkUpstream "4.60" glpk-4_60-src;
+      glpk50 = glpkUpstream "5.0" pkgs.glpk.src;
       # Cbc 2.9.10 does not compile against the CoinUtils 2.11 / Osi 0.108 /
       # Clp 1.17 / Cgl 0.60 libraries in current nixpkgs. Build it like the
       # upstream Cbc-2.9.10.tgz: one source tree with the matching COIN-OR
@@ -122,53 +134,106 @@
         name = "highs-1.15.1";
         src = highs-1_15_1-src;
       });
-    in
-    {
-      packages.${system} = {
+
+      solvers = {
         glpk-4_60 = requireVersion "GLPK" "4.60" glpk460;
-        cbc-2_10_12 = requireVersion "CBC" "2.10.12" pkgs.cbc;
+        glpk-5_0 = requireVersion "GLPK" "5.0" glpk50;
         cbc-2_9_10 = requireVersion "CBC" "2.9.10" cbc2910;
         cbc-2_10_13 = requireVersion "CBC" "2.10.13" cbc21013;
-        glpk-5_0 = requireVersion "GLPK" "5.0" pkgs.glpk;
-        highs-1_14_0 = requireVersion "HiGHS" "1.14.0" pkgs.highs;
         highs-1_2_2 = requireVersion "HiGHS" "1.2.2" highs122;
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
+      };
+
+      # Files the checks need. Using a file set keeps unrelated changes (data/runs,
+      # docs) from invalidating the check derivations.
+      harnessSrc = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [ ./scripts ./tests ./data/raw/orlib ];
+      };
+
+      # Pinned analysis environment (specs/features/006-analysis-env.md).
+      analysisPython = pkgs.python3.withPackages (ps: [
+        ps.pandas ps.polars ps.matplotlib ps.jupyterlab ps.nbconvert ps.ipykernel
+      ]);
+
+      # Revision of the flake source being run. `self.rev` exists only for a clean
+      # git tree; `dirtyRev` is "<rev>-dirty". The harness records it and refuses
+      # dirty trees unless explicitly allowed (specs/features/005-clean-tree-guard.md).
+      flakeRev = self.rev or self.dirtyRev or "unknown";
+
+      # Machine-independent entry points: tools from the pinned nixpkgs, scripts
+      # run from the checkout so outputs land in data/runs/.
+      mkApp = name: runtimeInputs: command: {
+        type = "app";
+        program = "${pkgs.writeShellApplication {
+          inherit name runtimeInputs;
+          text = ''
+            root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+            if [ ! -f "$root/flake.nix" ] || [ ! -d "$root/scripts" ]; then
+              echo "${name}: run this from inside the project checkout" >&2
+              exit 1
+            fi
+            cd "$root"
+            export PROJECT_FLAKE_REV="${flakeRev}"
+            ${command}
+          '';
+        }}/bin/${name}";
+      };
+      harnessTools = [ pkgs.python3 pkgs.time pkgs.git ];
+    in
+    {
+      packages.${system} = solvers // {
         # Resource measurement for the harness (max RSS, user/sys CPU). Measuring
         # from Python with wait4 would include the harness's own RSS copied at
         # fork. See specs/features/001-harness-metrics.md.
         gnu-time = pkgs.time;
+        # Unmodified nixpkgs baselines from the earlier profile inventory
+        # (etapa2/05-decisao-ambiente.md). Not study targets.
+        cbc-2_10_12 = requireVersion "CBC" "2.10.12" pkgs.cbc;
+        highs-1_14_0 = requireVersion "HiGHS" "1.14.0" pkgs.highs;
       };
 
-      # Machine-independent entry points: the harness runs with Python, GNU time
-      # and git from the pinned nixpkgs, not from the host. The scripts are run
-      # from the checkout (not copied to the store) so outputs land in data/runs/.
-      # Usage (from the project root): nix run .#smoke-test / nix run .#prepare-solvers
-      apps.${system} =
-        let
-          mkApp = name: script: {
-            type = "app";
-            program = "${pkgs.writeShellApplication {
-              inherit name;
-              runtimeInputs = [ pkgs.python3 pkgs.time pkgs.git ];
-              text = ''
-                root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-                if [ ! -f "$root/flake.nix" ] || [ ! -f "$root/scripts/${script}" ]; then
-                  echo "${name}: run this from inside the project checkout" >&2
-                  exit 1
-                fi
-                cd "$root"
-                exec python3 -u "scripts/${script}" "$@"
-              '';
-            }}/bin/${name}";
-          };
-        in
-        {
-          smoke-test = mkApp "smoke-test" "smoke_test_solvers.py";
-          prepare-solvers = mkApp "prepare-solvers" "prepare_solvers.py";
-        };
+      apps.${system} = {
+        prepare-solvers = mkApp "prepare-solvers" harnessTools
+          ''exec python3 -u scripts/prepare_solvers.py "$@"'';
+        smoke-test = mkApp "smoke-test" harnessTools
+          ''exec python3 -u scripts/smoke_test_solvers.py "$@"'';
+        # Execute every notebook under analysis/ and write HTML next to it.
+        analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''
+          shopt -s nullglob
+          notebooks=(analysis/*.ipynb)
+          if [ ''${#notebooks[@]} -eq 0 ]; then
+            echo "analysis: no notebooks in analysis/ yet" >&2
+            exit 1
+          fi
+          exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"
+        '';
+      };
 
+      # `nix flake check`: everything that can be verified without measuring.
+      checks.${system} = {
+        # Parser, solution verification and banner tests on recorded fixtures.
+        unit-tests = pkgs.runCommand "unit-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''
+          cp -r ${harnessSrc} src && chmod -R u+w src && cd src
+          python3 -m unittest discover -s tests -v
+          touch $out
+        '';
+        # Each solver builds, solves the probe model and reports its expected version.
+        solver-probes = pkgs.runCommand "solver-probes" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          cp -r ${harnessSrc} src && chmod -R u+w src && cd src
+          python3 scripts/probe_solvers.py ${lib.concatStringsSep " "
+            (lib.mapAttrsToList (attr: drv: "${attr}=${drv}") solvers)}
+          touch $out
+        '';
+      } // solvers;
+
+      # Development shell: harness and analysis tools only. The solvers are not on
+      # PATH on purpose; the study binaries are reached through their store paths.
       devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.cbc pkgs.glpk pkgs.highs ];
+        packages = harnessTools ++ [ analysisPython ];
+        shellHook = ''
+          export PROJECT_FLAKE_REV="${flakeRev}"
+        '';
       };
     };
 }

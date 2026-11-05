@@ -105,6 +105,8 @@ O baseline está declarado no `flake.nix`, travado no lock e foi construído com
 
 ### Flake do projeto
 
+> Atualização de 2026-11-05: o `devShell` descrito abaixo foi substituído por um ambiente só com ferramentas de harness e análise, sem solvers no `PATH`; o `nixpkgs` passou a ser fixado por `github:NixOS/nixpkgs/<rev>` (mesma revisão); e o GLPK 5.0 perdeu os patches do nixpkgs. Ver [`../specs/features/006-analysis-env.md`](../specs/features/006-analysis-env.md), [`../specs/decisions/001-nixpkgs-pin.md`](../specs/decisions/001-nixpkgs-pin.md) e [`../specs/fixes/007-patch-rule.md`](../specs/fixes/007-patch-rule.md).
+
 Foi criado [`../flake.nix`](../flake.nix) com o mesmo tarball Nixpkgs e NAR hash apresentados pelo perfil. Ele expõe os pacotes já instalados como `glpk-5_0`, `cbc-2_10_12` e `highs-1_14_0`, com verificações de versão na avaliação, além de um `devShell` com esses executáveis. Também declara os cinco releases restantes usando fontes upstream versionadas como inputs não-flake; fontes e hashes ficam fixados em `flake.lock`, que o preparo e o smoke test consomem sem atualizá-lo. Os nomes dos pacotes indicam versões verificadas, não aliases dos alvos diferentes.
 
 O lock inicial foi gerado no Ubuntu/WSL. O primeiro build revelou incompatibilidade de metadados (`lastModified`) entre o lock e os dados do tarball; o lock foi atualizado com a revisão e timestamp que o Nix reportou, preservando o mesmo NAR hash. Em seguida, o build baseline foi concluído no WSL e os três outputs coincidiram exatamente com os caminhos do perfil já registrados:

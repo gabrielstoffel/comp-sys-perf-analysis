@@ -23,8 +23,11 @@ O processo completo do estudo (da pergunta à comunicação), as correções fei
 
 ```sh
 nix run .#prepare-solvers   # uma vez por máquina: constrói e confere os seis solvers
+nix flake check             # confere builds, versões e testes do harness, sem medir
 nix run .#smoke-test        # 18 execuções (≈7 min); saída em data/runs/smoke-<data>/
 ```
+
+O smoke test só executa com os arquivos do instrumento commitados ([`specs/features/005-clean-tree-guard.md`](specs/features/005-clean-tree-guard.md)). `nix develop` abre o ambiente de análise fixado, sem solvers no `PATH`.
 
 Sem Nix e sem root: `scripts/bootstrap-nix-userns.sh` uma vez e depois prefixe os comandos com `scripts/nix-userns.sh`. O harness usa Python, GNU time e git do `nixpkgs` travado, não do sistema.
 

@@ -20,7 +20,7 @@ Detalhes: [`../etapa2/01-escopo.md`](../etapa2/01-escopo.md), [`../etapa2/03-reg
 | 0 | Pergunta e escopo | O que comparamos e por quê? | [`../etapa2/01-escopo.md`](../etapa2/01-escopo.md) | rascunho |
 | 1 | Instâncias | Quais cargas, por quê, e como chegam ao solver? | OR-Library → MPS com SHA-256: [`../etapa2/02-instancias.md`](../etapa2/02-instancias.md) | feito |
 | 2 | Builds | Conseguimos exatamente estas seis versões, de forma reprodutível? | `flake.nix`/`flake.lock`, `scripts/prepare_solvers.py` | **feito (6/6)** |
-| 3 | Smoke test | O pipeline funciona e mede corretamente em toda célula? | 1 execução por célula; comandos em [`run-smoke-test.md`](run-smoke-test.md) | harness pronto; executar na máquina da campanha |
+| 3 | Smoke test | O pipeline funciona e mede corretamente em toda célula? | 1 execução por célula; comandos em [`run-smoke-test.md`](run-smoke-test.md) | **feito** no i5-1135G7 (18/18); refazer GLPK 5.0 após a correção 007 |
 | 4 | Piloto de variabilidade | Quanto ruído há nesta máquina? Quanto custa cada execução? | ~5 repetições nas instâncias pequenas | próximo |
 | 5 | Projeto experimental (DOE) | Fatores, níveis, repetições, seeds, timeout, ordem | arquivo de projeto gerado por script | pendente |
 | 6 | Campanha | Executar o projeto exatamente como gerado | logs brutos imutáveis + manifest | pendente |
@@ -41,11 +41,13 @@ Mapa para o barema da Etapa 2: REPRO (2, 6, 7), DOE e BOAS (4–6), RESULTS, LIT
 | Alvo | Release | Fonte | Dependências / ajustes | Output |
 |---|---|---|---|---|
 | `glpk-4_60` | GLPK 4.60 (2016) | `ftp.gnu.org` | `-std=gnu17` ([`001`](fixes/001-glpk-4.60-c23.md)) | `1gvmjaz0…-glpk-4.60` |
-| `glpk-5_0` | GLPK 5.0 (2020) | nixpkgs | patches nixpkgs | `58bsn553…-glpk-5.0` |
+| `glpk-5_0` | GLPK 5.0 (2020) | `ftp.gnu.org` (tarball do nixpkgs) | `-std=gnu17`; patches do nixpkgs removidos ([`007`](fixes/007-patch-rule.md)) | `zvy2kvax…-glpk-5.0` |
 | `cbc-2_9_10` | Cbc 2.9.10 (2019) | GitHub tag | CoinUtils 2.10.15, Osi 0.107.10, Clp 1.16.12, Cgl 0.59.11 embutidos; `-std=gnu++11` ([`002`](fixes/002-cbc-2.9.10-coin-stack.md)) | `wg64qd90…-cbc-2.9.10` |
 | `cbc-2_10_13` | Cbc 2.10.13 (2026) | GitHub tag | pilha nixpkgs: CoinUtils 2.11.10, Osi 0.108.11, Clp 1.17.11, Cgl 0.60.10 | `c7qwvkr3…-cbc-2.10.13` |
 | `highs-1_2_2` | HiGHS 1.2.2 (2022) | GitHub tag | sem `versionCheckPhase`; banner diz 1.2.1 ([`003`](fixes/003-highs-1.2.2-version-check.md)) | `cl0jjfmd…-highs-1.2.2` |
 | `highs-1_15_1` | HiGHS 1.15.1 (2026) | GitHub tag | — | `dxxqgvn4…-highs-1.15.1` |
+
+Regra de build: fonte upstream sem patches de fonte; só opções de compilador necessárias, iguais nas duas versões de um solver ([`fixes/007-patch-rule.md`](fixes/007-patch-rule.md)). `nixpkgs` fixado em `github:NixOS/nixpkgs/13e53762c5af…` ([`decisions/001-nixpkgs-pin.md`](decisions/001-nixpkgs-pin.md)). `nix flake check` confere builds, versões e harness ([`features/004-flake-checks.md`](features/004-flake-checks.md)).
 
 Todos compilam com o GCC 16.2.0 do `nixpkgs` travado (no HiGHS, o CMake identifica `GNU 16.2.0`; o pacote só usa ferramentas do Clang 21 para `ar`, `ranlib` e `strip`). Flags de otimização: GLPK `-O2`, CBC `-O3 -DNDEBUG`, HiGHS `CMAKE_BUILD_TYPE=Release`. Essa escolha mantém a toolchain fixa entre versões, mas os binários antigos não são os distribuídos na época.
 
@@ -62,8 +64,11 @@ Critério de aprovação (código de saída 0): toda célula com build ok, statu
 | Execução | Máquina | Resultado | Observação |
 |---|---|---|---|
 | [`smoke-20261105T012213-0300`](../data/runs/smoke-20261105T012213-0300/summary.md) | i5-1135G7 | 9/18 executadas | 3 builds falharam; HiGHS 1.15.1 mal classificado. Motivou as correções 001–005. Os números de HiGHS 1.15.1 dessa execução não valem. |
+| [`smoke-20261105T110058-0300`](../data/runs/smoke-20261105T110058-0300/summary.md) | i5-1135G7 | **18/18 aprovadas** | Commit `88a691b`, árvore do instrumento limpa (só o registro `prepare-solvers-*` não rastreado). Cinco dos seis caminhos do store iguais aos da tabela de [`run-smoke-test.md`](run-smoke-test.md), construídos em outra máquina. **GLPK 5.0 é o build antigo com patches** (`58bsn553…`), anterior à correção [`007`](fixes/007-patch-rule.md); as células de GLPK 5.0 precisam ser refeitas com `zvy2kvax…`. `loadavg` 2,60 no início (carga concorrente). |
 
-Depois das correções, o harness foi conferido na máquina de desenvolvimento com execuções descartáveis fora do repositório. As 18 células passaram nos critérios acima. Essas execuções não são registros do estudo e não foram versionadas. O próximo smoke test oficial deve ser executado na máquina escolhida para a campanha, com os comandos de [`run-smoke-test.md`](run-smoke-test.md).
+Execuções descartáveis na máquina de desenvolvimento (i7-1355U) não foram versionadas e não são registros do estudo.
+
+Observações da execução de 11:00 (uma execução por célula, não são resultados): em `scpnre1`, HiGHS 1.2.2 e 1.15.1 terminaram com o mesmo limite (25) e gap (13,79%), enquanto na máquina de desenvolvimento terminaram com 26 e 25. Diferenças pequenas no limite de tempo provavelmente são ruído, que o piloto de variabilidade deve quantificar.
 
 ## 4. Piloto de variabilidade
 
@@ -87,11 +92,11 @@ Um script gera o arquivo de projeto (CSV, versionado) com uma linha por execuç�
 
 ## 6–7. Campanha e extração
 
-O mesmo harness do smoke test, lendo o arquivo de projeto. Os dados brutos em `data/runs/<campanha>/raw/` nunca são editados. `results.csv` é derivado e pode ser regenerado a partir dos brutos.
+O mesmo harness do smoke test, lendo o arquivo de projeto, sempre com a árvore limpa ([`features/005-clean-tree-guard.md`](features/005-clean-tree-guard.md)). Os dados brutos em `data/runs/<campanha>/raw/` nunca são editados. `results.csv` é derivado e pode ser regenerado a partir dos brutos.
 
 ## 8. Análise
 
-Notebook (Quarto/Jupyter com pandas ou polars) que lê `results.csv` e produz:
+Notebook Jupyter em `analysis/`, executado por `nix run .#analysis` no ambiente fixado ([`features/006-analysis-env.md`](features/006-analysis-env.md)), que lê `results.csv` e produz:
 
 - taxa de prova de ótimo por solver × versão × instância, com denominador;
 - tempo até ótimo: pontos individuais + mediana e IC por bootstrap, sem agregar instâncias diferentes;

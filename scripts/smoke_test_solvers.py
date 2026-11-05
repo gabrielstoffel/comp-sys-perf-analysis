@@ -16,6 +16,9 @@ Environment variables:
   SMOKE_OUT_DIR             output directory (default data/runs/smoke-<stamp>)
   SMOKE_OFFLINE             1 = pass --offline to nix
   NIX                       nix command (default "nix"), split with shlex
+  ALLOW_DIRTY               1 = run even with uncommitted changes in instrument
+                            files (scripts/, tests/, flake.*, data/raw, data/processed);
+                            the run is marked dirty in manifest.json
 """
 
 from __future__ import annotations
@@ -37,6 +40,7 @@ import time
 from pathlib import Path
 
 from orlib_scp_to_mps import parse_instance
+from provenance import require_clean, tree_state
 from solver_results import parse, verify_cover
 from solver_targets import FEATURES, TARGETS, Target, banner_version, probe_version
 
@@ -289,9 +293,12 @@ def main() -> int:
         print("SMOKE_TIME_LIMIT_SECONDS must be positive", file=sys.stderr)
         return 2
 
+    provenance = tree_state(ROOT)
+    refusal = require_clean(provenance, "smoke-test")
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return 2
     stamp = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
-    project_commit = optional_command(["git", "rev-parse", "HEAD"])
-    git_status_before = optional_command(["git", "status", "--porcelain"])
     output = Path(os.environ.get("SMOKE_OUT_DIR", ROOT / "data" / "runs" / f"smoke-{stamp}"))
     if not output.is_absolute():
         output = ROOT / output
@@ -299,6 +306,8 @@ def main() -> int:
     (output / "raw").mkdir()
     (output / "build").mkdir()
     log(f"Smoke run directory: {output}")
+    if not provenance["instrument_clean"]:
+        log("WARNING: instrument files have uncommitted changes (ALLOW_DIRTY=1); run marked dirty")
     log(f"Settings: time_limit={time_limit}s, order_seed={seed}, solver_seed={solver_seed or 'default'}; "
         f"targets={len(TARGETS)}, instances={len(INSTANCES)}")
     environment = capture_environment(output / "environment.txt")
@@ -424,8 +433,13 @@ def main() -> int:
     manifest = {
         "purpose": "single-run solver smoke matrix; validates the pipeline, not comparative results",
         "timestamp_local": stamp,
-        "project_commit": project_commit,
-        "git_status_before_run": git_status_before,
+        "project_commit": provenance["commit"],
+        "flake_rev": provenance["flake_rev"],
+        "instrument_clean": provenance["instrument_clean"],
+        "dirty_run_allowed": provenance["allow_dirty"],
+        "instrument_changes": provenance["instrument_changes"],
+        "instrument_sha256": provenance["instrument_sha256"],
+        "git_status_before_run": provenance["git_status"],
         "python": {"executable": sys.executable, "version": sys.version.split()[0]},
         "nix_command": nix_prefix,
         "nix_version": optional_command(nix_prefix[:1] + ["--version"]),
