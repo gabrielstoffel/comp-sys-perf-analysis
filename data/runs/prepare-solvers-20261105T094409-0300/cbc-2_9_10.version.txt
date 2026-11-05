@@ -1,0 +1,20 @@
+Welcome to the CBC MILP Solver 
+Version: 2.9.10 
+Build Date: Jan  1 1980 
+
+command line - /nix/store/wg64qd90zycf4wws7qj80xi6sz4vbka2-cbc-2.9.10/bin/cbc /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/data/runs/prepare-solvers-20261105T094409-0300/cbc-2_9_10.probe/probe.mps -solve -quit (default strategy 1)
+At line 1 NAME PROBE
+At line 2 ROWS
+At line 5 COLUMNS
+Bad image at line 6 <  MARKER MARKER INTORG >
+Bad image at line 9 <  MARKER MARKER INTEND >
+At line 10 RHS
+At line 12 BOUNDS
+No match for column   at line 13 <  BV BND X1 >
+At line 15 ENDATA
+Problem PROBE has 1 rows, 2 columns and 2 elements
+Coin0008I PROBE read with 3 errors
+There were 3 errors on input
+** Current model not valid
+Total time (CPU seconds):       0.00   (Wallclock seconds):       0.00
+

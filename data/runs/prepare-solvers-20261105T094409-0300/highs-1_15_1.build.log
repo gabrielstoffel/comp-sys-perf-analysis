@@ -1,0 +1,5 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --out-link /home/gcstoffel/git/ufrgs/comp-sys-perf-analysis/.nix-roots/highs-1_15_1 '.#highs-1_15_1'
+warning: Git tree '/home/gcstoffel/git/ufrgs/comp-sys-perf-analysis' is dirty
+/nix/store/dxxqgvn4gxsl35kjgsqh0gks7f6lg117-highs-1.15.1
+
+EXIT_CODE: 0
