@@ -99,6 +99,10 @@ tail -f /tmp/smoke.log
 
 Se o resultado vai ou não para o repositório é decisão de quem executa. A saída padrão fica em `data/runs/`, que o git **não** ignora.
 
+## Medições do estudo
+
+Este guia serve para conferir o pipeline em qualquer máquina. As medições que entram no estudo rodam em Linux nativo com controles de ruído: [`native-linux-run.md`](native-linux-run.md).
+
 ## O que depende da máquina
 
 Os binários e as ferramentas não dependem da máquina. Hardware, kernel, frequência e carga dependem e são registrados em `environment.txt`/`manifest.json`, mas não controlados. Por isso o resultado de status, objetivo e verificação deve ser o mesmo em qualquer máquina, e os tempos não.

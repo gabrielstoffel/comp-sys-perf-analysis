@@ -19,6 +19,14 @@ Environment variables:
   ALLOW_DIRTY               1 = run even with uncommitted changes in instrument
                             files (scripts/, tests/, flake.*, data/raw, data/processed);
                             the run is marked dirty in manifest.json
+  BENCH_SOLVERS_FILE        JSON with prebuilt store paths (benchmark live system:
+                            /etc/benchmark/solvers.json); skips nix build; refused
+                            if built from a different flake.nix/flake.lock
+  BENCH_REQUIRE_CONTROLS    1 = refuse to run unless the noise controls are in
+                            place (scripts/machine_controls.py)
+  BENCH_CPU                 CPU to pin each solver run to (taskset -c)
+  BENCH_MAX_LOAD            wait (up to 120 s) before each run until the 1-minute
+                            load average is below this value
 """
 
 from __future__ import annotations
@@ -40,6 +48,7 @@ import time
 from pathlib import Path
 
 from orlib_scp_to_mps import parse_instance
+import machine_controls
 from provenance import require_clean, tree_state
 from solver_results import parse, verify_cover
 from solver_targets import FEATURES, TARGETS, Target, banner_version, probe_version
@@ -58,6 +67,8 @@ FIELDS = [
     "solver_time_seconds", "objective", "dual_bound", "gap_percent", "solver_gap_raw", "nodes",
     "solution_check", "recomputed_cost", "reference_check",
     "banner_version", "solver_seed", "time_limit_seconds",
+    "pinned_cpu", "load_wait_seconds", "load_1m_before", "cpu_khz_before", "cpu_khz_after",
+    "max_temp_c_before", "max_temp_c_after",
     "store_path", "model_sha256", "command", "notes",
 ]
 
@@ -207,6 +218,21 @@ def solve_command(target: Target, binary: Path, model: Path, case_dir: Path,
     return [str(binary), "--options_file", str(options), "--solution_file", str(solution), str(model)], solution
 
 
+def load_prebuilt() -> dict | str | None:
+    """Store paths baked into the benchmark image, or an error message, or None."""
+    path_text = os.environ.get("BENCH_SOLVERS_FILE", "").strip()
+    if not path_text:
+        return None
+    data = json.loads(Path(path_text).read_text(encoding="utf-8"))
+    mismatched = [name for name, key in (("flake.nix", "flake_nix_sha256"), ("flake.lock", "flake_lock_sha256"))
+                  if sha256(ROOT / name) != data.get(key)]
+    if mismatched:
+        return (f"smoke-test: refusing to run: the benchmark image was built from a different "
+                f"{' and '.join(mismatched)} (image: {data.get('flake_rev')}). Check out that commit, "
+                f"or rebuild the image from this one (nix build .#benchmark-iso).")
+    return data
+
+
 def capture_environment(path: Path) -> dict[str, str | None]:
     probes = {
         "date": ["date", "--iso-8601=seconds"],
@@ -298,6 +324,20 @@ def main() -> int:
     if refusal:
         print(refusal, file=sys.stderr)
         return 2
+    pinned_cpu = machine_controls.pinned_cpu_from_env()
+    max_load_text = os.environ.get("BENCH_MAX_LOAD", "").strip()
+    max_load = float(max_load_text) if max_load_text else None
+    controls_before = machine_controls.snapshot()
+    control_problems = machine_controls.problems(controls_before, pinned_cpu)
+    if control_problems and machine_controls.required():
+        print("smoke-test: refusing to run: noise controls not in place (BENCH_REQUIRE_CONTROLS=1):\n  "
+              + "\n  ".join(control_problems), file=sys.stderr)
+        return 2
+    prebuilt = load_prebuilt()
+    if isinstance(prebuilt, str):
+        print(prebuilt, file=sys.stderr)
+        return 2
+
     stamp = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
     output = Path(os.environ.get("SMOKE_OUT_DIR", ROOT / "data" / "runs" / f"smoke-{stamp}"))
     if not output.is_absolute():
@@ -311,6 +351,12 @@ def main() -> int:
     log(f"Settings: time_limit={time_limit}s, order_seed={seed}, solver_seed={solver_seed or 'default'}; "
         f"targets={len(TARGETS)}, instances={len(INSTANCES)}")
     environment = capture_environment(output / "environment.txt")
+    if control_problems:
+        log("WARNING: noise controls not in place (development run, timings not comparable):")
+        for problem in control_problems:
+            log(f"  - {problem}")
+    else:
+        log(f"Noise controls in place; solver runs pinned to CPU {pinned_cpu}")
 
     nix_prefix = shlex.split(os.environ.get("NIX", "nix"))
     if os.environ.get("SMOKE_OFFLINE", "0").lower() in {"1", "true", "yes"}:
@@ -320,15 +366,19 @@ def main() -> int:
     rows: list[dict[str, object]] = []
     built: list[tuple[Target, Path]] = []
 
-    log("Building measurement tool .#gnu-time")
-    tool = run_streamed(nix_prefix + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths", ".#gnu-time"],
-                        output / "build" / "gnu-time.log", cwd=ROOT)
-    tool_paths = [line.strip() for line in str(tool["output"]).splitlines()
-                  if line.strip().startswith("/nix/store/") and line.strip().endswith("-time-1.10")]
-    if tool["exit_code"] != 0 or len(tool_paths) != 1:
-        log("ERROR: could not build .#gnu-time; resource measurement unavailable")
-        return 1
-    gnu_time = Path(tool_paths[0]) / "bin" / "time"
+    if prebuilt:
+        log(f"Using prebuilt store paths from {os.environ['BENCH_SOLVERS_FILE']} (image built from {prebuilt.get('flake_rev')})")
+        gnu_time = Path(prebuilt["gnu_time"]) / "bin" / "time"
+    else:
+        log("Building measurement tool .#gnu-time")
+        tool = run_streamed(nix_prefix + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths", ".#gnu-time"],
+                            output / "build" / "gnu-time.log", cwd=ROOT)
+        tool_paths = [line.strip() for line in str(tool["output"]).splitlines()
+                      if line.strip().startswith("/nix/store/") and line.strip().endswith("-time-1.10")]
+        if tool["exit_code"] != 0 or len(tool_paths) != 1:
+            log("ERROR: could not build .#gnu-time; resource measurement unavailable")
+            return 1
+        gnu_time = Path(tool_paths[0]) / "bin" / "time"
 
     def not_run(target: Target, build_status: str, store_path: str = "") -> None:
         for instance in INSTANCES:
@@ -337,17 +387,22 @@ def main() -> int:
                          "store_path": store_path, "time_limit_seconds": time_limit})
 
     for target in TARGETS:
-        log(f"Building {target.solver} {target.version} from .#{target.attr}")
-        result = run_streamed(
-            nix_prefix + ["build", "--no-update-lock-file", "--print-build-logs", "--no-link",
-                          "--print-out-paths", f".#{target.attr}"],
-            output / "build" / f"{target.attr}.log", cwd=ROOT,
-        )
-        plain = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", str(result["output"]))
-        suffix = f"-{target.solver.lower()}-{target.version}"
-        store_paths = [line.strip() for line in plain.replace("\r", "\n").splitlines()
-                       if line.strip().startswith("/nix/store/") and line.strip().endswith(suffix)]
-        if result["exit_code"] != 0 or len(store_paths) != 1:
+        if prebuilt:
+            store_paths = [prebuilt["targets"][target.attr]] if target.attr in prebuilt["targets"] else []
+            build_ok = bool(store_paths) and Path(store_paths[0]).is_dir()
+        else:
+            log(f"Building {target.solver} {target.version} from .#{target.attr}")
+            result = run_streamed(
+                nix_prefix + ["build", "--no-update-lock-file", "--print-build-logs", "--no-link",
+                              "--print-out-paths", f".#{target.attr}"],
+                output / "build" / f"{target.attr}.log", cwd=ROOT,
+            )
+            plain = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", str(result["output"]))
+            suffix = f"-{target.solver.lower()}-{target.version}"
+            store_paths = [line.strip() for line in plain.replace("\r", "\n").splitlines()
+                           if line.strip().startswith("/nix/store/") and line.strip().endswith(suffix)]
+            build_ok = result["exit_code"] == 0 and len(store_paths) == 1
+        if not build_ok:
             log(f"ERROR: build failed for {target.attr}; see build/{target.attr}.log")
             not_run(target, "failed")
             continue
@@ -377,10 +432,18 @@ def main() -> int:
         case_dir.mkdir(parents=True, exist_ok=True)
         binary = store_path / "bin" / target.executable
         command, solution = solve_command(target, binary, model, case_dir, time_limit, solver_seed)
-        measured = [str(gnu_time), "-f", TIME_FORMAT, "-o", str(case_dir / "time.txt"), "--"] + command
-        log(f"Run {index}/{len(cases)}: {target.solver} {target.version} on {instance}; limit={time_limit}s")
+        pinning = ["taskset", "-c", str(pinned_cpu)] if pinned_cpu is not None else []
+        # GNU time stays outside the pinned CPU; the solver (exec'd by taskset) runs on it.
+        measured = [str(gnu_time), "-f", TIME_FORMAT, "-o", str(case_dir / "time.txt"), "--"] + pinning + command
+        load, waited = machine_controls.wait_for_low_load(max_load)
+        if max_load is not None and load is not None and load >= max_load:
+            log(f"WARNING: load {load:.2f} still >= {max_load} after {waited:.0f}s; running anyway (recorded)")
+        before = machine_controls.point_sample(machine_controls.snapshot(), pinned_cpu)
+        log(f"Run {index}/{len(cases)}: {target.solver} {target.version} on {instance}; limit={time_limit}s; "
+            f"cpu={pinned_cpu if pinned_cpu is not None else 'any'}; load={before['load_1m']}")
         run = run_streamed(measured, case_dir / "combined.log", cwd=case_dir,
                            timeout=time_limit + WATCHDOG_GRACE_SECONDS, heartbeat_seconds=10)
+        after = machine_controls.point_sample(machine_controls.snapshot(), pinned_cpu)
         usage = read_gnu_time(case_dir / "time.txt")
         text = str(run["output"])
         highs_log = case_dir / "highs.log"
@@ -412,6 +475,10 @@ def main() -> int:
             "banner_version": banner or "",
             "solver_seed": "not_applicable" if target.solver == "GLPK" else (solver_seed if solver_seed is not None else "default"),
             "time_limit_seconds": time_limit, "store_path": str(store_path),
+            "pinned_cpu": "" if pinned_cpu is None else pinned_cpu,
+            "load_wait_seconds": f"{waited:.1f}", "load_1m_before": fmt(before["load_1m"]),
+            "cpu_khz_before": fmt(before["cur_khz"]), "cpu_khz_after": fmt(after["cur_khz"]),
+            "max_temp_c_before": fmt(before["max_temp_c"]), "max_temp_c_after": fmt(after["max_temp_c"]),
             "model_sha256": sha256(model), "command": shlex.join(command),
         }
         for key, value in outcome.as_row().items():
@@ -450,6 +517,13 @@ def main() -> int:
         "order_seed": seed,
         "solver_seed": solver_seed,
         "threads": 1,
+        "controls_required": machine_controls.required(),
+        "controls_problems": control_problems,
+        "controls_before": controls_before,
+        "controls_after": machine_controls.snapshot(),
+        "pinned_cpu": pinned_cpu,
+        "max_load": max_load,
+        "prebuilt_solvers": prebuilt or None,
         "resource_measurement": f"{gnu_time} -f '{TIME_FORMAT}' (max RSS KiB, elapsed, user, sys, exit)",
         "flake_nix_sha256": sha256(ROOT / "flake.nix"),
         "flake_lock_sha256": sha256(ROOT / "flake.lock"),

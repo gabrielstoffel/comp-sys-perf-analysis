@@ -7,6 +7,8 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 | Documento | Conteúdo | Estado |
 |---|---|---|
 | [`run-smoke-test.md`](run-smoke-test.md) | Comandos para preparar e executar o smoke test em qualquer máquina Linux x86_64 | referência |
+| [`native-linux-run.md`](native-linux-run.md) | Como gerar, gravar e usar o pendrive NixOS de benchmark no i5 | referência |
+| [`next-steps.md`](next-steps.md) | Próximos passos, controle de ruído e por que Docker não entra no caminho de medição | referência |
 | [`process.md`](process.md) | Pipeline completo do estudo: pergunta → instâncias → builds → smoke test → piloto de variabilidade → DOE → campanha → extração → análise → comunicação | referência |
 | **Correções** | | |
 | [`fixes/001-glpk-4.60-c23.md`](fixes/001-glpk-4.60-c23.md) | GLPK 4.60 não compilava com GCC em C23 (`typedef int bool`) | resolvido |
@@ -23,6 +25,7 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 | [`features/004-flake-checks.md`](features/004-flake-checks.md) | `nix flake check`: testes, builds e versões dos solvers | implementado |
 | [`features/005-clean-tree-guard.md`](features/005-clean-tree-guard.md) | Smoke test recusa código não commitado; proveniência no manifest | implementado |
 | [`features/006-analysis-env.md`](features/006-analysis-env.md) | `nix develop` / `nix run .#analysis` com Python de análise fixado; solvers fora do `PATH` | implementado |
+| [`features/007-noise-controls.md`](features/007-noise-controls.md) | Controles de ruído (SMT, turbo, frequência fixa, núcleo isolado, pinning, carga) aplicados pela imagem e exigidos pelo harness | implementado; falta 1.º boot |
 | **Decisões** | | |
 | [`decisions/001-nixpkgs-pin.md`](decisions/001-nixpkgs-pin.md) | `nixpkgs` fixado por `github:NixOS/nixpkgs/<rev>` (mesma revisão, mesmos builds) | adotada |
 | [`decisions/002-plataforma-e-hardware.md`](decisions/002-plataforma-e-hardware.md) | Só `x86_64-linux`; hardware registrado, não controlado | adotada |

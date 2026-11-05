@@ -179,7 +179,29 @@
           '';
         }}/bin/${name}";
       };
-      harnessTools = [ pkgs.python3 pkgs.time pkgs.git ];
+      harnessTools = [ pkgs.python3 pkgs.time pkgs.git pkgs.util-linux ];
+
+      # Live USB system for measurements (nixos/benchmark-iso.nix). The image
+      # records which flake it was built from; the harness compares this with
+      # the checkout before using the solvers in the image.
+      benchmarkSystem = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit solvers;
+          gnuTime = pkgs.time;
+          buildInfo = {
+            flake_rev = flakeRev;
+            short_rev = if self ? rev then builtins.substring 0 7 self.rev
+              else "${builtins.substring 0 7 flakeRev}-dirty";
+            flake_nix_sha256 = builtins.hashFile "sha256" ./flake.nix;
+            flake_lock_sha256 = builtins.hashFile "sha256" ./flake.lock;
+          };
+        };
+        modules = [
+          "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix"
+          ./nixos/benchmark-iso.nix
+        ];
+      };
     in
     {
       packages.${system} = solvers // {
@@ -187,6 +209,8 @@
         # from Python with wait4 would include the harness's own RSS copied at
         # fork. See specs/features/001-harness-metrics.md.
         gnu-time = pkgs.time;
+        # Bootable image for the measurement machine: nix build .#benchmark-iso
+        benchmark-iso = benchmarkSystem.config.system.build.isoImage;
         # Unmodified nixpkgs baselines from the earlier profile inventory
         # (etapa2/05-decisao-ambiente.md). Not study targets.
         cbc-2_10_12 = requireVersion "CBC" "2.10.12" pkgs.cbc;
@@ -209,6 +233,8 @@
           exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"
         '';
       };
+
+      nixosConfigurations.benchmark = benchmarkSystem;
 
       # `nix flake check`: everything that can be verified without measuring.
       checks.${system} = {
