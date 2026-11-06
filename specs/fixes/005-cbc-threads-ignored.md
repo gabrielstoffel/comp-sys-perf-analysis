@@ -4,7 +4,7 @@
 
 ## Sintoma
 
-O harness chamava `cbc <modelo> -threads 1 -seconds 60 -solve -solution …`. Os dois builds de CBC respondem (ver logs CBC em [`../../data/runs/smoke-20261105T012213-0300/raw/`](../../data/runs/smoke-20261105T012213-0300/raw/)):
+O harness chamava `cbc <modelo> -threads 1 -seconds 60 -solve -solution …`. Os dois builds de CBC respondem (ver logs CBC em `data/runs/smoke-20261105T012213-0300/raw/`, removido; ver commit `017717e`):
 
 ```
 No match for threads - ? for list of commands

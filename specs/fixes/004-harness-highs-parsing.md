@@ -4,7 +4,7 @@
 
 ## Sintoma
 
-No smoke test de 2026-11-05 ([`../../data/runs/smoke-20261105T012213-0300/summary.md`](../../data/runs/smoke-20261105T012213-0300/summary.md)), as três execuções de HiGHS 1.15.1 ficaram sem objetivo: `scp41` e `scpa1` como `unclassified` e `scpnre1` como `timeout_no_solution`. Os logs brutos mostram outra coisa:
+No smoke test de 2026-11-05 (`data/runs/smoke-20261105T012213-0300/summary.md`, removido; ver commit `017717e`), as três execuções de HiGHS 1.15.1 ficaram sem objetivo: `scp41` e `scpa1` como `unclassified` e `scpnre1` como `timeout_no_solution`. Os logs brutos mostram outra coisa:
 
 | Instância | Log bruto (`Solving report`) | Registrado |
 |---|---|---|

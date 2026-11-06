@@ -42,5 +42,5 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 ## Estado em 2026-11-05
 
 - Os seis builds (GLPK 4.60/5.0, CBC 2.9.10/2.10.13, HiGHS 1.2.2/1.15.1) compilam e passam na verificação de versão; os caminhos esperados no store estão em [`run-smoke-test.md`](run-smoke-test.md#2-preparar-os-solvers-uma-vez-por-máquina).
-- Smoke test aprovado (18/18) no i5-1135G7: [`../data/runs/smoke-20261105T110058-0300/summary.md`](../data/runs/smoke-20261105T110058-0300/summary.md). Ele usou o GLPK 5.0 anterior à correção [`007`](fixes/007-patch-rule.md), que precisa ser reconferido.
+- Smoke test aprovado (18/18) no i5-1135G7 com os seis builds finais: [`../data/runs/smoke-20261105T135802-0300/summary.md`](../data/runs/smoke-20261105T135802-0300/summary.md). Ainda sem os controles de energia do Windows; os tempos não valem.
 - Próximo passo: piloto de variabilidade ([`process.md`](process.md#4-piloto-de-variabilidade)).

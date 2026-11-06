@@ -1,6 +1,6 @@
 # Próximos passos
 
-**Atualizado em:** 2026-11-05 · Processo completo em [`process.md`](process.md) · Registros de execução em [`../data/runs/README.md`](../data/runs/README.md).
+**Atualizado em:** 2026-11-05 · Plano detalhado da Etapa 2, com justificativas e critérios: [`../etapa2/09-plano-detalhado.md`](../etapa2/09-plano-detalhado.md) · Processo completo em [`process.md`](process.md) · Registros de execução em [`../data/runs/README.md`](../data/runs/README.md).
 
 ## Onde estamos
 

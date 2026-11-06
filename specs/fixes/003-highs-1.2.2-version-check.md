@@ -4,7 +4,7 @@
 
 ## Sintoma
 
-A compilação terminou, mas o build falhou na fase de instalação ([`../../data/runs/smoke-20261105T012213-0300/build/highs-1_2_2.log`](../../data/runs/smoke-20261105T012213-0300/build/highs-1_2_2.log)):
+A compilação terminou, mas o build falhou na fase de instalação (`data/runs/smoke-20261105T012213-0300/build/highs-1_2_2.log`, removido; ver commit `017717e`):
 
 ```
 Executing versionCheckPhase

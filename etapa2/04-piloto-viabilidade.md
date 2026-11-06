@@ -40,7 +40,7 @@ Cada instância foi executada uma vez, em ordem `scp41`, `scpa1`, `scpnre1`, com
 
 Os objetivos 429 e 253 coincidem com valores ótimos publicados para `scp41` e `scpa1`. Para `scpnre1`, o objetivo 34 é uma solução viável, não uma prova de ótimo; a referência da OR-Library para esta família é heurística.
 
-Logs, soluções, tempos, RSS, códigos de saída e versão estão preservados em [`../data/runs/pilot-glpk-5.0/`](../data/runs/pilot-glpk-5.0/). GLPK retornou código de processo zero mesmo no caso não ótimo, então a classificação deve analisar também status e log, não só o exit code.
+Logs, soluções, tempos, RSS, códigos de saída e versão estão preservados em `data/runs/pilot-glpk-5.0/` (removido; ver commit `017717e`). GLPK retornou código de processo zero mesmo no caso não ótimo, então a classificação deve analisar também status e log, não só o exit code.
 
 ### Implicação para limites de tempo
 

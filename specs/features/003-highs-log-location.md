@@ -15,7 +15,7 @@ O HiGHS grava por padrão `Highs.log` no diretório de trabalho. O harness antig
 
 ## Dado antigo
 
-O `Highs.log` da raiz foi **movido sem alteração** (`git mv`) para [`../../data/runs/smoke-20261105T012213-0300/raw/highs-1_15_1/Highs.log`](../../data/runs/smoke-20261105T012213-0300/raw/highs-1_15_1/Highs.log), o diretório da execução que o produziu. O conteúdo contém três banners `Running HiGHS 1.15.1`.
+O `Highs.log` da raiz foi **movido sem alteração** (`git mv`) para `data/runs/smoke-20261105T012213-0300/raw/highs-1_15_1/Highs.log` (removido; ver commit `017717e`), o diretório da execução que o produziu. O conteúdo contém três banners `Running HiGHS 1.15.1`.
 
 ## Verificação
 

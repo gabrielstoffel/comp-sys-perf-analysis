@@ -3,6 +3,7 @@
 Fixtures in tests/fixtures/ are solver outputs; the only edit is that this checkout's
 absolute path in log lines was replaced by "<project>" (and /tmp paths by "<case>"):
 * cbc-2.10.13-*, highs-1.15.1-*: copied from data/runs/smoke-20261105T012213-0300/raw/
+  (record removed from the tree; it exists at commit 017717e)
 * glpk-4.60-*, glpk-5.0-*, highs-1.2.2-*: produced on 2026-11-05 while fixing the harness
   (glpk-4.60 and highs-1.2.2 with a 5 s limit on scpnre1).
 
