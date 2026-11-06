@@ -20,7 +20,7 @@ Environment variables:
   SMOKE_OFFLINE             1 = pass --offline to nix
   NIX                       nix command (default "nix"), split with shlex
   ALLOW_DIRTY               1 = run even with uncommitted changes in instrument
-                            files (scripts/, tests/, flake.*, data/raw, data/processed);
+                            files (scripts/, tests/, flake.*, data/raw, data/expected, data/processed);
                             the run is marked dirty in manifest.json
   BENCH_REQUIRE_HOST_CONTROLS  1 = under WSL, refuse to run unless the Windows
                             "solver-benchmark" power plan is active (turbo off,
@@ -48,7 +48,9 @@ import sys
 import time
 from pathlib import Path
 
-from orlib_scp_to_mps import parse_instance
+from event_log import EventLog
+from instances import EXPECTED_MPS_SHA256, InstanceIntegrityError, load_instance_set
+from orlib_scp_to_mps import read_orlib
 from provenance import require_clean, tree_state
 import windows_host
 from solver_results import parse, verify_cover
@@ -370,6 +372,26 @@ def main() -> int:
         return 1
     gnu_time = Path(tool_paths[0]) / "bin" / "time"
 
+    # Models come from the Nix package .#instances and must match the committed
+    # hashes (etapa2/features/001-instances-pipeline.md). Events go to events.jsonl.
+    events_file = (output / "events.jsonl").open("a", encoding="utf-8")
+    events = EventLog(events_file, sys.stderr)
+    log("Building instance set .#instances")
+    built_instances = run_streamed(
+        nix_prefix + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths", ".#instances"],
+        output / "build" / "instances.log", cwd=ROOT)
+    instance_paths = [line.strip() for line in str(built_instances["output"]).splitlines()
+                      if line.strip().startswith("/nix/store/") and line.strip().endswith("-orlib-scp-instances")]
+    if built_instances["exit_code"] != 0 or len(instance_paths) != 1:
+        log("ERROR: could not build .#instances; see build/instances.log")
+        return 1
+    try:
+        instance_set = load_instance_set(Path(instance_paths[0]), INSTANCES, events)
+    except InstanceIntegrityError as error:
+        log(f"ERROR: {error}")
+        return 1
+    log(f"Instance set verified against {EXPECTED_MPS_SHA256.relative_to(ROOT)}: {instance_set.store_path}")
+
     def not_run(target: Target, build_status: str, store_path: str = "") -> None:
         for instance in INSTANCES:
             rows.append({"solver": target.solver, "version": target.version, "instance": instance,
@@ -408,7 +430,8 @@ def main() -> int:
             f"(banner {target.reported_version}) -> {store_path}")
         built.append((target, store_path))
 
-    instances = {name: parse_instance(ROOT / "data" / "raw" / "orlib" / f"{name}.txt") for name in INSTANCES}
+    # Solutions are verified against the raw OR-Library files, independently of the MPS.
+    instances = {name: read_orlib(ROOT / "data" / "raw" / "orlib" / f"{name}.txt") for name in INSTANCES}
     cases = [(target, store_path, instance) for target, store_path in built for instance in INSTANCES]
     random.Random(seed).shuffle(cases)
     log(f"Starting {len(cases)} solver-instance runs in seeded randomized order")
@@ -418,7 +441,7 @@ def main() -> int:
         log("Sampling Windows processor performance once per second into host_samples.csv")
         time.sleep(3)  # let the sampler start before the first run
     try:
-        run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
+        run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances, instance_set.models)
     finally:
         sampler.stop()
     samples = windows_host.read_samples(output / "host_samples.csv")
@@ -433,7 +456,8 @@ def main() -> int:
                                                    f"host reported {peak:g}% of nominal performance (turbo?)"]))
 
     write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
-                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec)
+                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec, instance_set)
+    events_file.close()
     problems = [
         row for row in rows
         if row.get("build_status") != "ok"
@@ -456,9 +480,9 @@ def read_load() -> float | None:
         return None
 
 
-def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances) -> None:
+def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances, models) -> None:
     for index, (target, store_path, instance) in enumerate(cases, start=1):
-        model = ROOT / "data" / "processed" / "orlib-mps" / f"{instance}.mps"
+        model = models[instance]
         case_dir = output / "raw" / target.attr / instance
         case_dir.mkdir(parents=True, exist_ok=True)
         binary = store_path / "bin" / target.executable
@@ -479,7 +503,7 @@ def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
         banner = banner_version(target.solver, text)
         if banner != target.reported_version:
             outcome.notes.append(f"banner reports {banner}, expected {target.reported_version}")
-        costs, row_columns = instances[instance]
+        costs, row_columns = instances[instance].costs, instances[instance].rows
         check, recomputed = verify_cover(costs, row_columns, outcome.columns, outcome.objective)
         if instance in KNOWN_OPTIMA and outcome.objective is not None:
             reference = "match" if abs(outcome.objective - KNOWN_OPTIMA[instance]) < 1e-6 else "mismatch"
@@ -516,7 +540,8 @@ def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
             f"wall={run['wall_seconds']:.3f}s; rss={row['max_rss_kib'] or '-'} KiB; exit={run['exit_code']}")
 
 def write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
-                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec) -> None:
+                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec,
+                  instance_set) -> None:
     with (output / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
@@ -552,7 +577,10 @@ def write_results(output, rows, cases, time_limit, seed, solver_seed, provenance
         "flake_lock_sha256": sha256(ROOT / "flake.lock"),
         "instances": INSTANCES,
         "known_optima": KNOWN_OPTIMA,
-        "mps_sha256": {name: sha256(ROOT / "data" / "processed" / "orlib-mps" / f"{name}.mps") for name in INSTANCES},
+        "mps_sha256": instance_set.mps_sha256,
+        "instances_store_path": str(instance_set.store_path),
+        "instances_converter_sha256": instance_set.manifest.get("converter_sha256"),
+        "expected_mps_sha256_file": str(EXPECTED_MPS_SHA256.relative_to(ROOT)),
         "target_selection": target_spec,
         "targets": [{"solver": t.solver, "version": t.version, "flake_attr": t.attr,
                      "reported_version": t.reported_version, "toolchain": t.toolchain} for t in targets],

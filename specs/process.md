@@ -32,7 +32,7 @@ Mapa para o barema da Etapa 2: REPRO (2, 6, 7), DOE e BOAS (4–6), RESULTS, LIT
 
 ## 1. Instâncias
 
-`scp41` (200×1.000), `scpa1` (300×3.000) e `scpnre1` (500×5.000) da OR-Library, convertidas por [`../scripts/orlib_scp_to_mps.py`](../scripts/orlib_scp_to_mps.py). Originais e hashes em `data/raw/orlib/`, MPS e hashes em `data/processed/orlib-mps/`. Ótimos publicados: `scp41` = 429, `scpa1` = 253; `scpnre1` tem só referência heurística.
+`scp41` (200×1.000), `scpa1` (300×3.000) e `scpnre1` (500×5.000) da OR-Library, convertidas por [`../scripts/orlib_scp_to_mps.py`](../scripts/orlib_scp_to_mps.py) dentro do build Nix `.#instances`. Originais e hashes em `data/raw/orlib/`; hashes esperados dos MPS em `data/expected/orlib-mps.sha256`, conferidos por `nix flake check` e por toda execução ([`../etapa2/features/001-instances-pipeline.md`](../etapa2/features/001-instances-pipeline.md)). Ótimos publicados: `scp41` = 429, `scpa1` = 253; `scpnre1` tem só referência heurística.
 
 ## 2. Builds
 

@@ -26,7 +26,7 @@ Os arquivos originais estão em [`../data/raw/orlib/`](../data/raw/orlib/) e os 
 
 O script [`../scripts/orlib_scp_to_mps.py`](../scripts/orlib_scp_to_mps.py) converte o formato texto OR-Library para MPS livre. Uma verificação independente leu os incumbents de GLPK e conferiu, contra os arquivos originais, que todas as linhas estão cobertas e que o custo recalculado coincide com o objetivo reportado.
 
-Durante a primeira execução, GLPK rejeitou o MPS por causa da formatação das linhas `COLUMNS`. O conversor foi corrigido para emitir registros MPS recuados; após isso, todos os três arquivos foram lidos e os resultados passaram na conferência de viabilidade e objetivo. Os MPS gerados e seus hashes estão em [`../data/processed/orlib-mps/`](../data/processed/orlib-mps/).
+Durante a primeira execução, GLPK rejeitou o MPS por causa da formatação das linhas `COLUMNS`. O conversor foi corrigido para emitir registros MPS recuados; após isso, todos os três arquivos foram lidos e os resultados passaram na conferência de viabilidade e objetivo. Os MPS gerados ficaram em `data/processed/orlib-mps/` até o commit `a5f46bb`; desde então são construídos pelo pacote Nix `.#instances`, com os mesmos bytes ([`features/001-instances-pipeline.md`](features/001-instances-pipeline.md)).
 
 ## Resultados GLPK 5.0
 

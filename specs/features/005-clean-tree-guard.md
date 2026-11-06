@@ -8,7 +8,7 @@ Os solvers são identificados por caminhos do store, mas o harness também faz p
 
 ## Comportamento
 
-- **Arquivos do instrumento:** `scripts/`, `tests/`, `flake.nix`, `flake.lock`, `data/raw/`, `data/processed/`. Mudanças em documentação, slides ou `data/runs/` não contam.
+- **Arquivos do instrumento:** `scripts/`, `tests/`, `flake.nix`, `flake.lock`, `data/raw/`, `data/expected/`, `data/processed/`. Mudanças em documentação, slides ou `data/runs/` não contam.
 - **Bloqueio:** o smoke test **recusa executar** (código 2) se houver mudanças não commitadas, inclusive arquivos novos não rastreados, nesses caminhos. A mensagem lista os arquivos.
 - **Exceção explícita:** `ALLOW_DIRTY=1` permite uma execução de desenvolvimento, que fica marcada como suja no manifest. O log também avisa.
 - **Registro** em `manifest.json` de toda execução:
