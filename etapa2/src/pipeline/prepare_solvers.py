@@ -31,7 +31,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .event_log import EventLog
+from .logger import Logger
 from .solvers import (
     NIX_FEATURES, SolverTarget, check_compiler, load_catalog, probe, select_targets,
 )
@@ -53,10 +53,10 @@ def _write_atomic(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
-def _run_logged(command: list[str], logfile: Path, events: EventLog, kind: str,
+def _run_logged(command: list[str], logfile: Path, log: Logger, kind: str,
                 **fields) -> tuple[int, str]:
     logfile.parent.mkdir(parents=True, exist_ok=True)
-    events.emit(f"{kind}.started", command=shlex.join(command), **fields)
+    log.info(f"{kind}.started", command=shlex.join(command), **fields)
     captured: list[str] = []
     with logfile.open("w", encoding="utf-8") as out:
         out.write(f"COMMAND: {shlex.join(command)}\n\n")
@@ -70,7 +70,7 @@ def _run_logged(command: list[str], logfile: Path, events: EventLog, kind: str,
             captured.append(line)
         code = proc.wait()
         out.write(f"\nEXIT_CODE: {code}\n")
-    events.emit(f"{kind}.finished", exit_code=code, **fields)
+    log.info(f"{kind}.finished", exit_code=code, **fields)
     return code, "".join(captured)
 
 
@@ -158,19 +158,19 @@ def main(argv: list[str] | None = None) -> int:
     run_dir.mkdir(parents=True, exist_ok=False)
     roots = ROOT / ".nix-roots"
     roots.mkdir(exist_ok=True)
-    events_file = (run_dir / "events.jsonl").open("w", encoding="utf-8")
-    events = EventLog(events_file, sys.stderr)
+    log_file = (run_dir / "log.jsonl").open("w", encoding="utf-8")
+    log = Logger(log_file, sys.stderr)
 
     # Catalogue load and selection are instrument steps: log them (and any
     # failure) to the record before anything is built.
     try:
         catalog = load_catalog(
             nix=nix[:1] + ["--extra-experimental-features", " ".join(NIX_FEATURES)],
-            events=events)
-        targets = select_targets(catalog, args.targets, events=events)
+            log=log)
+        targets = select_targets(catalog, args.targets, log=log)
     except Exception as error:  # noqa: BLE001 - surface any catalogue/selection error
-        events.emit("prepare_solvers.failed", reason=str(error))
-        events_file.close()
+        log.error("prepare_solvers.failed", reason=str(error))
+        log_file.close()
         parser.error(str(error))
 
     build_opts: list[str] = ["build", "--no-update-lock-file", "--print-build-logs",
@@ -198,18 +198,18 @@ def main(argv: list[str] | None = None) -> int:
         manifest["status"] = status
         manifest["updated"] = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
         _write_atomic(run_dir / "manifest.json", json.dumps(manifest, indent=2) + "\n")
-        events.emit("manifest.written", path=str(run_dir / "manifest.json"), status=status)
+        log.info("manifest.written", path=str(run_dir / "manifest.json"), status=status)
 
-    events.emit("prepare_solvers.started", selection=args.targets, out_dir=str(run_dir),
-                targets=[t.attr for t in targets])
+    log.info("prepare_solvers.started", selection=args.targets, out_dir=str(run_dir),
+             targets=[t.attr for t in targets])
     flush("running")
 
     failed = False
     try:
         for target in targets:
             rec = by_attr[target.attr]
-            events.emit("prepare_target.started", attr=target.attr, solver=target.solver,
-                        version=target.version, toolchain=target.toolchain)
+            log.info("prepare_target.started", attr=target.attr, solver=target.solver,
+                     version=target.version, toolchain=target.toolchain)
             link = roots / target.attr
 
             dry_cmd = nix + ["build", "--dry-run", f".#{target.attr}"]
@@ -219,17 +219,17 @@ def main(argv: list[str] | None = None) -> int:
                           f"COMMAND: {shlex.join(dry_cmd)}\n\n{dry.stdout}\nEXIT_CODE: {dry.returncode}\n")
             pending = _pending_toolchain(dry.stdout, target)
             if pending and not args.allow_toolchain_build:
-                events.emit("toolchain.not_cached", attr=target.attr, derivations=pending)
+                log.warn("toolchain.not_cached", attr=target.attr, derivations=pending)
                 rec["status"] = "skipped"
                 rec["toolchain_derivations_to_build"] = pending
                 failed = True
-                events.emit("prepare_target.finished", attr=target.attr, status="skipped")
+                log.warn("prepare_target.finished", attr=target.attr, status="skipped")
                 flush("running")
                 continue
-            events.emit("toolchain.cached", attr=target.attr)
+            log.info("toolchain.cached", attr=target.attr)
 
             code, _ = _run_logged(nix + build_opts + ["--out-link", str(link), f".#{target.attr}"],
-                                  run_dir / f"{target.attr}.build.log", events, "build_solver",
+                                  run_dir / f"{target.attr}.build.log", log, "build_solver",
                                   attr=target.attr)
             rec["build_exit_code"] = code
             store_path = link.resolve() if link.exists() else None
@@ -237,39 +237,40 @@ def main(argv: list[str] | None = None) -> int:
             if code != 0 or store_path is None:
                 rec["status"] = "failed"
                 failed = True
-                events.emit("prepare_target.finished", attr=target.attr, status="failed")
+                log.error("prepare_target.finished", attr=target.attr, status="failed")
                 flush("running")
                 continue
 
             binary = store_path / "bin" / target.executable
-            probe_result = probe(target, binary, events=events)
+            probe_result = probe(target, binary, log=log)
             (run_dir / f"{target.attr}.probe.txt").write_text(probe_result.output, encoding="utf-8")
             rec["probe"] = {"ok": probe_result.ok, "banner_version": probe_result.banner_version,
                             "objective": probe_result.objective, "exit_code": probe_result.exit_code}
 
-            compiler_result = check_compiler(target, store_path, events=events)
+            compiler_result = check_compiler(target, store_path, log=log)
             rec["compiler"] = {"expected": compiler_result.expected,
                                "found": compiler_result.found, "ok": compiler_result.ok}
 
             if probe_result.ok and compiler_result.ok:
                 rec["status"] = "ready"
+                log.info("prepare_target.finished", attr=target.attr, status="ready",
+                         store_path=rec["store_path"])
             else:
                 rec["status"] = "mismatch"
                 failed = True
-            events.emit("prepare_target.finished", attr=target.attr, status=rec["status"],
-                        store_path=rec["store_path"])
+                log.error("prepare_target.finished", attr=target.attr, status="mismatch",
+                          store_path=rec["store_path"])
             flush("running")
     except KeyboardInterrupt:
-        events.emit("prepare_solvers.interrupted")
+        log.warn("prepare_solvers.interrupted")
         flush("interrupted")
-        events_file.close()
+        log_file.close()
         return 130
 
     ready = sum(1 for r in manifest["targets"] if r["status"] == "ready")
     flush("completed")
-    events.emit("prepare_solvers.finished", ready=ready, total=len(targets),
-                failed=failed)
-    events_file.close()
+    log.info("prepare_solvers.finished", ready=ready, total=len(targets), failed=failed)
+    log_file.close()
     print(f"\n{ready}/{len(targets)} targets ready. Record: {run_dir}")
     return 1 if failed else 0
 

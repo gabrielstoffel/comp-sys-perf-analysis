@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from .event_log import EventLog
+from .logger import Logger, NullLogger
 from .orlib_scp_to_mps import SetCoverInstance, to_mps
 
 NIX_FEATURES = ["nix-command", "flakes"]
@@ -120,15 +120,16 @@ def _validate_entry(attr: str, raw: dict) -> SolverTarget:
     )
 
 
-def parse_catalog(text: str, events: EventLog | None = None) -> dict[str, SolverTarget]:
+def parse_catalog(text: str, log: Logger | None = None) -> dict[str, SolverTarget]:
     """Validate the JSON produced by ``nix eval --json .#solverTargets``.
 
-    On the first invalid entry, logs ``load_catalog.invalid`` (if an event log is
-    given) and raises :class:`CatalogError`.
+    On the first invalid entry, logs ``load_catalog.invalid`` at error level (if
+    a logger is given) and raises :class:`CatalogError`.
     """
+    log = log or NullLogger()
+
     def fail(message: str) -> CatalogError:
-        if events is not None:
-            events.emit("load_catalog.invalid", reason=message)
+        log.error("load_catalog.invalid", reason=message)
         return CatalogError(message)
 
     try:
@@ -151,37 +152,44 @@ def parse_catalog(text: str, events: EventLog | None = None) -> dict[str, Solver
     return catalog
 
 
-def load_catalog(nix: list[str] | None = None, events: EventLog | None = None,
+def load_catalog(nix: list[str] | None = None, log: Logger | None = None,
                  flake: str = ".") -> dict[str, SolverTarget]:
-    """Read and validate the catalogue from the flake."""
+    """Read and validate the catalogue from the flake.
+
+    Logs ``load_catalog.started`` then ``.finished`` (info), or ``.failed``
+    (error) on a Nix failure.
+    """
+    log = log or NullLogger()
     command = (nix or ["nix"]) + ["--extra-experimental-features", " ".join(NIX_FEATURES),
                                   "eval", "--json", f"{flake}#solverTargets"]
-    if events is not None:
-        events.emit("load_catalog.started", source=" ".join(command))
+    log.info("load_catalog.started", source=" ".join(command))
     result = subprocess.run(command, text=True, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, check=False)
     if result.returncode != 0:
-        if events is not None:
-            events.emit("load_catalog.failed", exit_code=result.returncode, stderr=result.stderr)
+        log.error("load_catalog.failed", exit_code=result.returncode, stderr=result.stderr)
         raise CatalogError(f"nix eval failed ({result.returncode}): {result.stderr.strip()}")
-    catalog = parse_catalog(result.stdout, events=events)
-    if events is not None:
-        events.emit("load_catalog.finished", count=len(catalog), targets=sorted(catalog))
+    catalog = parse_catalog(result.stdout, log=log)
+    log.info("load_catalog.finished", count=len(catalog), targets=sorted(catalog))
     return catalog
 
 
 def select_targets(catalog: dict[str, SolverTarget], spec: str,
-                   events: EventLog | None = None) -> list[SolverTarget]:
-    """'current', 'era', 'all', 'solver:<name>', or a comma-separated attr list."""
+                   log: Logger | None = None) -> list[SolverTarget]:
+    """'current', 'era', 'all', 'solver:<name>', or a comma-separated attr list.
+
+    Logs ``select_targets.started`` then ``.finished`` (info), or
+    ``select_targets.invalid`` (error) on a bad spec.
+    """
+    log = log or NullLogger()
+    log.info("select_targets.started", spec=spec or "all")
+
     def fail(message: str) -> ValueError:
-        if events is not None:
-            events.emit("select_targets.invalid", spec=spec, reason=message)
+        log.error("select_targets.invalid", spec=spec, reason=message)
         return ValueError(message)
 
     selected = _select(catalog, spec, fail)
-    if events is not None:
-        events.emit("select_targets.finished", spec=spec or "all",
-                    selected=[t.attr for t in selected])
+    log.info("select_targets.finished", spec=spec or "all",
+             selected=[t.attr for t in selected])
     return selected
 
 
@@ -275,9 +283,15 @@ def _probe_command(solver: str, binary: Path, model: Path, workdir: Path) -> lis
     return [str(binary), "--solution_file", str(workdir / "probe.sol"), str(model)]
 
 
-def probe(target: SolverTarget, binary: Path, events: EventLog | None = None,
+def probe(target: SolverTarget, binary: Path, log: Logger | None = None,
           timeout: float = 60.0) -> ProbeResult:
-    """Solve the probe model and check the banner version and the objective (== 1)."""
+    """Solve the probe model and check the banner version and the objective (== 1).
+
+    Logs ``probe.started`` then ``probe.finished`` (info). This is the
+    build-verification probe (a trivial model), not a measured study run.
+    """
+    log = log or NullLogger()
+    log.info("probe.started", attr=target.attr, expected_version=target.reported_version)
     with tempfile.TemporaryDirectory(prefix="solver-probe-") as tmp:
         workdir = Path(tmp)
         model = workdir / "probe.mps"
@@ -293,10 +307,10 @@ def probe(target: SolverTarget, binary: Path, events: EventLog | None = None,
             output, exit_code = (error.output or ""), -1
     found = banner_version(target.solver, output)
     objective = objective_value(target.solver, output)
-    ok = (found == target.reported_version and objective is not None and abs(objective - 1.0) < 1e-6)
-    if events is not None:
-        events.emit("probe.finished", attr=target.attr, banner_version=found,
-                    expected_version=target.reported_version, objective=objective, ok=ok)
+    ok = (found == target.reported_version and objective is not None
+          and abs(objective - 1.0) < 1e-6)
+    log.info("probe.finished", attr=target.attr, banner_version=found,
+             expected_version=target.reported_version, objective=objective, ok=ok)
     return ProbeResult(ok=ok, banner_version=found, objective=objective,
                        exit_code=exit_code, output=output)
 
@@ -366,22 +380,123 @@ def _inspect_files(target: SolverTarget, store_path: Path) -> list[Path]:
 
 
 def check_compiler(target: SolverTarget, store_path: Path,
-                   events: EventLog | None = None) -> CompilerResult:
+                   log: Logger | None = None) -> CompilerResult:
     """Require the catalogue's expected GCC in every inspected ELF's .comment.
+
+    Logs ``check_compiler.started``, a ``compiler.file_inspected`` per file, then
+    ``check_compiler.finished`` (info).
 
     A file whose .comment lists no GCC version (fully stripped, or non-ELF) makes
     the check fail: the expected compiler cannot be absent from a file we expect
     GCC to have built.
     """
+    log = log or NullLogger()
+    log.info("check_compiler.started", attr=target.attr, expected=target.compiler)
     found: dict[str, list[str]] = {}
     for path in _inspect_files(target, store_path):
         versions = comment_gcc_versions(path)
         found[str(path.relative_to(store_path))] = versions
-        if events is not None:
-            events.emit("compiler.file_inspected", attr=target.attr,
-                        file=str(path.relative_to(store_path)), gcc_versions=versions)
+        log.info("compiler.file_inspected", attr=target.attr,
+                 file=str(path.relative_to(store_path)), gcc_versions=versions)
     ok = bool(found) and all(target.compiler in versions for versions in found.values())
-    if events is not None:
-        events.emit("compiler.checked", attr=target.attr, expected=target.compiler,
-                    found=found, ok=ok)
+    log.info("check_compiler.finished", attr=target.attr, expected=target.compiler,
+             found=found, ok=ok)
     return CompilerResult(expected=target.compiler, found=found, ok=ok)
+
+
+# --- resolve: a verified binary and its identity for the harness (R1) --------
+
+
+@dataclass(frozen=True)
+class SolverBuild:
+    """A target resolved to a built, probed, compiler-checked binary.
+
+    The harness obtains one of these per target before measuring, and records
+    its identity (store path, compiler, nixpkgs, banner) on every run so that
+    comparability (P10: only compare runs of the same store path) is auditable.
+    """
+
+    target: SolverTarget
+    store_path: Path
+    executable: Path          # store_path / "bin" / target.executable
+    banner_version: str       # from the probe just run
+    compiler_found: dict[str, list[str]]  # inspected file -> GCC versions
+
+    def identity(self) -> dict[str, object]:
+        """The fields every run record stores to pin this build's identity."""
+        return {
+            "attr": self.target.attr,
+            "solver": self.target.solver,
+            "version": self.target.version,
+            "toolchain": self.target.toolchain,
+            "nixpkgs": self.target.nixpkgs,
+            "compiler": self.target.compiler,
+            "store_path": str(self.store_path),
+            "executable": str(self.executable),
+            "banner_version": self.banner_version,
+        }
+
+
+def resolve(attr: str, catalog: dict[str, SolverTarget],
+            nix: list[str] | None = None, log: Logger | None = None,
+            flake: str = ".") -> SolverBuild:
+    """Build (if needed) and verify one target, returning a usable binary + identity.
+
+    Logs ``resolve_build.started`` then ``.finished`` (info), or ``.failed``
+    (error) on any divergence; the nested probe and compiler steps log their own
+    lifecycle. Steps:
+      1. look the attr up in the catalogue;
+      2. build the store path with ``--no-link`` (already cached after
+         prepare-solvers, so this is fast and makes resolve usable standalone);
+      3. check the realised path matches the catalogue's ``out_path``;
+      4. probe: the binary solves the probe model to the expected version and
+         objective 1;
+      5. compiler: the expected GCC is present in the binary's ELF ``.comment``.
+
+    Any divergence raises :class:`SolverBuildError` (logged as ``.failed``); the
+    harness refuses to measure an unverified binary (P6).
+    """
+    log = log or NullLogger()
+    log.info("resolve_build.started", attr=attr)
+
+    def fail(reason: str) -> SolverBuildError:
+        log.error("resolve_build.failed", attr=attr, reason=reason)
+        return SolverBuildError(f"{attr}: {reason}")
+
+    if attr not in catalog:
+        raise fail(f"unknown target; known {sorted(catalog)}")
+    target = catalog[attr]
+
+    base = (nix or ["nix"]) + ["--extra-experimental-features", " ".join(NIX_FEATURES)]
+    build = subprocess.run(
+        base + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths",
+                f"{flake}#{attr}"],
+        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    if build.returncode != 0:
+        raise fail(f"nix build failed ({build.returncode}): {build.stderr.strip()}")
+    store_path = Path(build.stdout.strip().splitlines()[-1]) if build.stdout.strip() else None
+    if store_path is None or not store_path.exists():
+        raise fail("nix build produced no store path")
+    if str(store_path) != str(target.out_path):
+        raise fail(f"built {store_path} != catalogue out_path {target.out_path}")
+
+    binary = store_path / "bin" / target.executable
+    if not binary.is_file():
+        raise fail(f"executable {target.executable} missing from {store_path}")
+
+    probe_result = probe(target, binary, log=log)
+    if not probe_result.ok:
+        raise fail(f"probe failed: banner {probe_result.banner_version!r} "
+                   f"(want {target.reported_version!r}), objective {probe_result.objective}")
+
+    compiler_result = check_compiler(target, store_path, log=log)
+    if not compiler_result.ok:
+        raise fail(f"compiler check failed: want {compiler_result.expected}, "
+                   f"found {compiler_result.found}")
+
+    result = SolverBuild(target=target, store_path=store_path, executable=binary,
+                         banner_version=probe_result.banner_version or "",
+                         compiler_found=compiler_result.found)
+    log.info("resolve_build.finished", attr=attr, store_path=str(store_path),
+             banner_version=result.banner_version, compiler=target.compiler)
+    return result

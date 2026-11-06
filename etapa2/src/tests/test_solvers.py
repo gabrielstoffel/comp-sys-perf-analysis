@@ -18,12 +18,15 @@ from pathlib import Path
 
 from pipeline.solvers import (
     CatalogError,
+    SolverBuild,
+    SolverBuildError,
     banner_version,
     check_compiler,
     comment_gcc_versions,
     objective_value,
     parse_catalog,
     probe_model_text,
+    resolve,
     select_targets,
 )
 
@@ -317,37 +320,45 @@ class CheckCompilerTests(unittest.TestCase):
 
 
 class EventLoggingTests(unittest.TestCase):
-    """Preparation/instrument steps emit structured events."""
+    """Preparation/instrument steps emit structured log lines."""
 
     def _log(self):
         stream = io.StringIO()
-        from pipeline.event_log import EventLog
-        return EventLog(stream, timestamps=False), stream
+        from pipeline.logger import Logger
+        return Logger(stream, timestamps=False), stream
 
     def _kinds(self, stream):
         return [json.loads(line)["event_kind"] for line in stream.getvalue().splitlines()]
 
+    def _levels(self, stream):
+        return {json.loads(line)["event_kind"]: json.loads(line)["level"]
+                for line in stream.getvalue().splitlines()}
+
     def test_parse_catalog_logs_invalid(self):
-        events, stream = self._log()
+        log, stream = self._log()
         with self.assertRaises(CatalogError):
-            parse_catalog("not json", events=events)
+            parse_catalog("not json", log=log)
         self.assertIn("load_catalog.invalid", self._kinds(stream))
+        self.assertEqual(self._levels(stream)["load_catalog.invalid"], "error")
 
     def test_select_targets_logs_selection(self):
         catalog = parse_catalog(json.dumps({"glpk-4_60": _entry()}))
-        events, stream = self._log()
-        select_targets(catalog, "all", events=events)
-        events_out = [json.loads(line) for line in stream.getvalue().splitlines()]
-        finished = [e for e in events_out if e["event_kind"] == "select_targets.finished"]
+        log, stream = self._log()
+        select_targets(catalog, "all", log=log)
+        lines = [json.loads(line) for line in stream.getvalue().splitlines()]
+        kinds = [e["event_kind"] for e in lines]
+        self.assertIn("select_targets.started", kinds)
+        finished = [e for e in lines if e["event_kind"] == "select_targets.finished"]
         self.assertEqual(len(finished), 1)
         self.assertEqual(finished[0]["data"]["selected"], ["glpk-4_60"])
+        self.assertEqual(finished[0]["level"], "info")
 
     def test_select_targets_logs_invalid(self):
         catalog = parse_catalog(json.dumps({"glpk-4_60": _entry()}))
-        events, stream = self._log()
+        log, stream = self._log()
         with self.assertRaises(ValueError):
-            select_targets(catalog, "glpk-9_9", events=events)
-        self.assertIn("select_targets.invalid", self._kinds(stream))
+            select_targets(catalog, "glpk-9_9", log=log)
+        self.assertEqual(self._levels(stream)["select_targets.invalid"], "error")
 
     def test_check_compiler_logs_each_file(self):
         import tempfile
@@ -355,11 +366,105 @@ class EventLoggingTests(unittest.TestCase):
         (store / "bin").mkdir(parents=True)
         (store / "bin" / "glpsol").write_bytes(_make_elf64(b"\x00GCC: (GNU) 16.2.0\x00"))
         target = parse_catalog(json.dumps({"glpk-4_60": _entry()}))["glpk-4_60"]
-        events, stream = self._log()
-        check_compiler(target, store, events=events)
+        log, stream = self._log()
+        check_compiler(target, store, log=log)
         kinds = self._kinds(stream)
         self.assertIn("compiler.file_inspected", kinds)
-        self.assertIn("compiler.checked", kinds)
+        self.assertIn("check_compiler.started", kinds)
+        self.assertIn("check_compiler.finished", kinds)
+
+
+class ResolveTests(unittest.TestCase):
+    """resolve() verifies a built binary and returns its identity (T1).
+
+    nix build, probe and check_compiler are stubbed (each has its own tests);
+    these exercise resolve's orchestration: path match, failure propagation,
+    identity, and events. A realistic /nix/store path is used (the validator
+    requires it); the path's existence is stubbed since no real store exists here.
+    """
+
+    STORE = "/nix/store/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-glpk-4.60"
+
+    def setUp(self):
+        from unittest import mock
+        self.mock = mock
+        self.catalog = parse_catalog(json.dumps({"glpk-4_60": _entry(out_path=self.STORE)}))
+
+    def _patch(self, *, build_path=None, build_rc=0, probe_ok=True,
+               probe_banner="4.60", compiler_ok=True):
+        """Context managers patching nix build, probe, check_compiler, and path checks."""
+        from contextlib import ExitStack
+        from pipeline import solvers
+        build_path = self.STORE if build_path is None else build_path
+        run = self.mock.Mock(returncode=build_rc, stdout=build_path + "\n", stderr="err")
+        probe_result = solvers.ProbeResult(ok=probe_ok, banner_version=probe_banner,
+                                           objective=1.0 if probe_ok else None,
+                                           exit_code=0, output="")
+        compiler_result = solvers.CompilerResult(expected="16.2.0",
+                                                 found={"bin/glpsol": ["16.2.0"]}, ok=compiler_ok)
+        stack = ExitStack()
+        stack.enter_context(self.mock.patch.object(solvers.subprocess, "run", return_value=run))
+        stack.enter_context(self.mock.patch.object(solvers, "probe", return_value=probe_result))
+        stack.enter_context(self.mock.patch.object(solvers, "check_compiler",
+                                                   return_value=compiler_result))
+        # The resolved store path and the executable "exist".
+        stack.enter_context(self.mock.patch.object(solvers.Path, "exists", lambda self: True))
+        stack.enter_context(self.mock.patch.object(solvers.Path, "is_file", lambda self: True))
+        return stack
+
+    def test_unknown_attr_raises(self):
+        with self.assertRaises(SolverBuildError):
+            resolve("nope", self.catalog)
+
+    def test_resolve_success(self):
+        with self._patch():
+            build = resolve("glpk-4_60", self.catalog)
+        self.assertIsInstance(build, SolverBuild)
+        self.assertEqual(str(build.store_path), self.STORE)
+        self.assertEqual(str(build.executable), self.STORE + "/bin/glpsol")
+        self.assertEqual(build.banner_version, "4.60")
+
+    def test_identity_pins_store_and_compiler(self):
+        with self._patch():
+            ident = resolve("glpk-4_60", self.catalog).identity()
+        self.assertEqual(ident["store_path"], self.STORE)
+        self.assertEqual(ident["compiler"], "16.2.0")
+        self.assertEqual(ident["attr"], "glpk-4_60")
+
+    def test_build_failure_raises(self):
+        with self._patch(build_rc=1), self.assertRaises(SolverBuildError):
+            resolve("glpk-4_60", self.catalog)
+
+    def test_store_path_mismatch_raises(self):
+        with self._patch(build_path="/nix/store/other-glpk-4.60"), self.assertRaises(SolverBuildError):
+            resolve("glpk-4_60", self.catalog)
+
+    def test_probe_failure_raises(self):
+        with self._patch(probe_ok=False), self.assertRaises(SolverBuildError):
+            resolve("glpk-4_60", self.catalog)
+
+    def test_compiler_mismatch_raises(self):
+        with self._patch(compiler_ok=False), self.assertRaises(SolverBuildError):
+            resolve("glpk-4_60", self.catalog)
+
+    def test_emits_resolve_events(self):
+        from pipeline.logger import Logger
+        stream = io.StringIO()
+        with self._patch():
+            resolve("glpk-4_60", self.catalog, log=Logger(stream, timestamps=False))
+        kinds = [json.loads(line)["event_kind"] for line in stream.getvalue().splitlines()]
+        self.assertIn("resolve_build.started", kinds)
+        self.assertIn("resolve_build.finished", kinds)
+
+    def test_failure_emits_failed_event(self):
+        from pipeline.logger import Logger
+        stream = io.StringIO()
+        with self._patch(build_rc=1), self.assertRaises(SolverBuildError):
+            resolve("glpk-4_60", self.catalog, log=Logger(stream, timestamps=False))
+        lines = [json.loads(line) for line in stream.getvalue().splitlines()]
+        failed = [e for e in lines if e["event_kind"] == "resolve_build.failed"]
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(failed[0]["level"], "error")
 
 
 if __name__ == "__main__":
