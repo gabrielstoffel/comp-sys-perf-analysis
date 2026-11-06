@@ -1,0 +1,2 @@
+Command exited with non-zero status 1
+259592 60.15 59.69 0.45 1

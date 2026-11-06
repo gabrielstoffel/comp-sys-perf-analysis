@@ -1,0 +1,85 @@
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option threads to 1
+Set option time_limit to 60
+Set option random_seed to 20261109
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261106T180102-0300/raw/highs-1_15_1__scpnre1__r3/solution"
+Number of BV entries in BOUNDS section is 5000
+MIP scpnre1 has 500 rows; 5000 cols; 249448 nonzeros; 5000 integer variables (5000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+500 rows, 5000 cols, 249448 nonzeros 0s
+500 rows, 5000 cols, 249448 nonzeros 0s
+Presolve reductions: rows 500(-0); columns 5000(-0); nonzeros 249448(-0) - Not reduced
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   500 rows
+   5000 cols (5000 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   249448 nonzeros
+   Thread count 1 (of 8 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            255616             Large        0      0      0         0     0.5s
+ J       0       0         0   0.00%   -inf            255539             Large        0      0      0         0     0.9s
+ S       0       0         0   0.00%   0               145              100.00%        0      0      0         0     1.2s
+ R       0       0         0   0.00%   21.37941621     144               85.15%        0      0      0       319     1.3s
+ L       0       0         0   0.00%   21.40499511     29                26.19%        1      1      6       329    10.6s
+
+92.0% inactive integer columns, restarting
+Model after restart has 500 rows, 398 cols (398 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 19912 nonzeros
+
+         0       0         0   0.00%   21.44673413     29                26.05%        1      0      0      8074    14.1s
+         0       0         0   0.00%   21.44673413     29                26.05%        1      1      8      8105    14.1s
+         9       0         1   0.39%   21.4896778      29                25.90%      123      4    316     26179    20.1s
+        37       1        15   4.00%   21.4896778      29                25.90%      279      4   1353     61232    25.2s
+       195      12        88  14.83%   21.83389341     29                24.71%      594     11   3904     93199    30.2s
+       468      49       206  21.64%   22.3794847      29                22.83%     1496      9   7913    116832    35.2s
+       877      82       395  31.75%   22.81888062     29                21.31%     1800     13   9079    139801    40.2s
+      1324     131       595  40.64%   23.26913616     29                19.76%     3155     10   8755    161592    45.3s
+      1738     157       789  44.68%   23.53234411     29                18.85%     4772      6   9951    183137    50.3s
+      2243     195      1022  46.00%   23.61849881     29                18.56%     6010      9   9346    206192    55.3s
+      2645     227      1210  48.26%   23.61849881     29                18.56%     7091      7   9652    223992    60.0s
+
+Solving report
+  Model             scpnre1
+  Status            Time limit reached
+  Primal bound      29
+  Dual bound        24
+  Gap               17.24% (tolerance: 0.01%)
+  P-D integral      19.4595595269
+  Solution status   feasible
+                    29 (objective)
+                    0 (bound viol.)
+                    6.82320866474e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            60.00
+                    1.67 (Presolve)
+                        MIP    time [calls] = 0.44 [1]
+                        subMIP time [calls] = 1.23 [31]
+                    58.32 (Solve)
+                        MIP    time [calls] = 43.92 [1]
+                        subMIP time [calls] = 14.40 [31]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [31]
+  Max sub-MIP depth 12
+  Nodes             2645
+  Repair LPs        0
+  LP iterations     223992
+                    103579 (strong br.)
+                    3251 (separation)
+                    11985 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261106T180102-0300/raw/highs-1_15_1__scpnre1__r3/solution

@@ -1,0 +1,36 @@
+{
+  "run_id": "glpk-4_60__scp41__r3",
+  "order": 27,
+  "design": {
+    "solver": "GLPK",
+    "version": "4.60",
+    "build_attr": "glpk-4_60",
+    "instance": "scp41",
+    "repetition": 3,
+    "solver_seed": null,
+    "time_limit_seconds": 60
+  },
+  "identity": {
+    "attr": "glpk-4_60",
+    "solver": "GLPK",
+    "version": "4.60",
+    "toolchain": "current",
+    "nixpkgs": "13e53762c5af",
+    "compiler": "16.2.0",
+    "store_path": "/nix/store/1gvmjaz03cnd9y39bhf1fhmp4zdvfy90-glpk-4.60",
+    "executable": "/nix/store/1gvmjaz03cnd9y39bhf1fhmp4zdvfy90-glpk-4.60/bin/glpsol",
+    "banner_version": "4.60"
+  },
+  "mps_sha256": "50bd53014edd658ef10a5c3aea96051a677625622cd4d78f94bfa19584a0883b",
+  "measurements": {
+    "wall_seconds": 0.033147813999676146,
+    "cpu_user_seconds": 0.02,
+    "cpu_sys_seconds": 0.0,
+    "max_rss_kib": 4548,
+    "time_limit_seconds": 60,
+    "watchdog_limit_seconds": 75.0,
+    "watchdog_fired": false,
+    "termination": "process_exit",
+    "exit_code": 0
+  }
+}
