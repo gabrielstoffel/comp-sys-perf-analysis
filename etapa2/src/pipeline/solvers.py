@@ -1,0 +1,345 @@
+"""Solver catalogue, probe (does it solve?) and compiler check (which GCC built it?).
+
+The catalogue is read from the flake (`nix eval --json .#solverTargets`), the
+single source of every target's attributes; the Python side keeps no parallel
+list, so Nix and Python cannot drift (etapa2/features/002-solver-targets.md).
+
+Two checks the earlier code did not do (see that feature doc, E4 and E6):
+
+* **Probe that actually solves.** The old probe used a malformed MPS with
+  ``MARKER INTORG`` lines no solver could parse, so it only scraped the version
+  banner out of a parse-error message. Here the probe model is written by the
+  project's own MPS writer (:func:`pipeline.orlib_scp_to_mps.to_mps`), the exact
+  format the real instances use, and the probe requires the optimal objective.
+
+* **Compiler verified in the binary.** The expected GCC per target is the
+  ``compiler`` field of the catalogue, which the flake EVALUATES from the
+  toolchain that builds the target (``stdenv.cc.cc.version``): current builds
+  report 16.2.0, era builds 5.3.0 / 7.3.0 / 9.3.0 / 10.3.0
+  (specs/decisions/004-toolchain.md). The check reads ``GCC: (GNU) x.y.z`` from
+  the ELF ``.comment`` section of the binary and the solver's own shared
+  libraries and requires the expected version to be present.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import struct
+import subprocess
+import tempfile
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from .event_log import EventLog
+from .orlib_scp_to_mps import OBJECTIVE_ROW, SetCoverInstance, to_mps
+
+NIX_FEATURES = ["nix-command", "flakes"]
+KNOWN_SOLVERS = ("GLPK", "CBC", "HiGHS")
+
+
+class CatalogError(RuntimeError):
+    """A catalogue entry is missing a field, has a wrong type, or is inconsistent."""
+
+
+class SolverBuildError(RuntimeError):
+    """A resolved binary differs from the catalogue (version, objective, compiler)."""
+
+
+@dataclass(frozen=True)
+class SolverTarget:
+    """One validated catalogue entry."""
+
+    attr: str
+    solver: str
+    version: str
+    release_date: date
+    toolchain: str
+    nixpkgs: str
+    compiler: str          # expected GCC version, evaluated from the build toolchain
+    executable: str
+    reported_version: str  # banner string; == version except HiGHS 1.2.2 -> 1.2.1
+    out_path: Path
+
+    @property
+    def is_era(self) -> bool:
+        return self.toolchain != "current"
+
+
+@dataclass(frozen=True)
+class ProbeResult:
+    ok: bool
+    banner_version: str | None
+    objective: float | None
+    exit_code: int
+    output: str
+
+
+@dataclass(frozen=True)
+class CompilerResult:
+    expected: str
+    found: dict[str, list[str]]  # inspected file (relative) -> GCC versions in its .comment
+    ok: bool
+
+
+# --- catalogue ---------------------------------------------------------------
+
+_REQUIRED_FIELDS = {
+    "attr": str, "solver": str, "version": str, "release_date": str,
+    "toolchain": str, "nixpkgs": str, "compiler": str,
+    "executable": str, "reported_version": str, "out_path": str,
+}
+
+
+def _validate_entry(attr: str, raw: dict) -> SolverTarget:
+    for field, kind in _REQUIRED_FIELDS.items():
+        if field not in raw:
+            raise CatalogError(f"{attr}: missing field {field!r}")
+        if not isinstance(raw[field], kind):
+            raise CatalogError(f"{attr}: field {field!r} must be {kind.__name__}, "
+                               f"got {type(raw[field]).__name__}")
+    if raw["attr"] != attr:
+        raise CatalogError(f"{attr}: entry's attr field is {raw['attr']!r}")
+    if raw["solver"] not in KNOWN_SOLVERS:
+        raise CatalogError(f"{attr}: unknown solver {raw['solver']!r}; known {KNOWN_SOLVERS}")
+    try:
+        release = date.fromisoformat(raw["release_date"])
+    except ValueError as error:
+        raise CatalogError(f"{attr}: bad release_date {raw['release_date']!r}: {error}") from error
+    is_era = raw["toolchain"] != "current"
+    if is_era != attr.endswith("-era"):
+        raise CatalogError(f"{attr}: toolchain {raw['toolchain']!r} and the -era suffix disagree")
+    if not raw["out_path"].startswith("/nix/store/"):
+        raise CatalogError(f"{attr}: out_path {raw['out_path']!r} is not under /nix/store/")
+    return SolverTarget(
+        attr=attr, solver=raw["solver"], version=raw["version"], release_date=release,
+        toolchain=raw["toolchain"], nixpkgs=raw["nixpkgs"], compiler=raw["compiler"],
+        executable=raw["executable"], reported_version=raw["reported_version"],
+        out_path=Path(raw["out_path"]),
+    )
+
+
+def parse_catalog(text: str) -> dict[str, SolverTarget]:
+    """Validate the JSON produced by ``nix eval --json .#solverTargets``."""
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise CatalogError(f"catalogue is not valid JSON: {error}") from error
+    if not isinstance(data, dict) or not data:
+        raise CatalogError("catalogue must be a non-empty object")
+    catalog = {attr: _validate_entry(attr, raw) for attr, raw in data.items()}
+    # No repeated version within the same (solver, toolchain).
+    seen: dict[tuple[str, str, str], str] = {}
+    for target in catalog.values():
+        key = (target.solver, target.toolchain, target.version)
+        if key in seen:
+            raise CatalogError(f"{target.attr}: duplicates {seen[key]} for {key}")
+        seen[key] = target.attr
+    return catalog
+
+
+def load_catalog(nix: list[str] | None = None, events: EventLog | None = None,
+                 flake: str = ".") -> dict[str, SolverTarget]:
+    """Read and validate the catalogue from the flake."""
+    command = (nix or ["nix"]) + ["--extra-experimental-features", " ".join(NIX_FEATURES),
+                                  "eval", "--json", f"{flake}#solverTargets"]
+    if events is not None:
+        events.emit("load_catalog.started", source=" ".join(command))
+    result = subprocess.run(command, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, check=False)
+    if result.returncode != 0:
+        if events is not None:
+            events.emit("load_catalog.failed", exit_code=result.returncode, stderr=result.stderr)
+        raise CatalogError(f"nix eval failed ({result.returncode}): {result.stderr.strip()}")
+    catalog = parse_catalog(result.stdout)
+    if events is not None:
+        events.emit("load_catalog.finished", targets=sorted(catalog))
+    return catalog
+
+
+def select_targets(catalog: dict[str, SolverTarget], spec: str) -> list[SolverTarget]:
+    """'current', 'era', 'all', 'solver:<name>', or a comma-separated attr list."""
+    spec = (spec or "all").strip()
+    if spec == "all":
+        return [catalog[a] for a in sorted(catalog)]
+    if spec == "current":
+        return [catalog[a] for a in sorted(catalog) if not catalog[a].is_era]
+    if spec == "era":
+        return [catalog[a] for a in sorted(catalog) if catalog[a].is_era]
+    if spec.startswith("solver:"):
+        name = spec.split(":", 1)[1]
+        if name not in KNOWN_SOLVERS:
+            raise ValueError(f"unknown solver {name!r}; known {KNOWN_SOLVERS}")
+        return [catalog[a] for a in sorted(catalog) if catalog[a].solver == name]
+    wanted = [item.strip() for item in spec.split(",") if item.strip()]
+    unknown = [name for name in wanted if name not in catalog]
+    if unknown:
+        raise ValueError(f"unknown targets {unknown}; known {sorted(catalog)}")
+    seen: set[str] = set()
+    ordered: list[SolverTarget] = []
+    for name in wanted:  # preserve given order, drop repeats
+        if name not in seen:
+            seen.add(name)
+            ordered.append(catalog[name])
+    return ordered
+
+
+# --- version banner ----------------------------------------------------------
+
+# Banners observed in the pinned builds:
+#   GLPK 4.x  "GLPSOL: GLPK LP/MIP Solver, v4.60"
+#   GLPK 5.0  "GLPSOL--GLPK LP/MIP Solver 5.0"
+#   CBC       "Version: 2.10.13"
+#   HiGHS 1.2 "Running HiGHS 1.2.1 [date: ...]"
+#   HiGHS 1.x "Running HiGHS 1.15.1 (git hash: n/a)"
+_BANNER = {
+    "GLPK": re.compile(r"GLPK LP/MIP Solver,?\s+v?(\d+\.\d+(?:\.\d+)?)"),
+    "CBC": re.compile(r"Version:\s*(\d+\.\d+(?:\.\d+)?)"),
+    "HiGHS": re.compile(r"(?:Running HiGHS|HiGHS version)\s+(\d+\.\d+\.\d+)"),
+}
+
+
+def banner_version(solver: str, text: str) -> str | None:
+    match = _BANNER[solver].search(text)
+    return match.group(1) if match else None
+
+
+# --- probe model and objective ----------------------------------------------
+
+# Minimal Set Covering: two binary columns of cost 1, one row both cover.
+# Optimum = pick either column, objective 1. Written by the project's own MPS
+# writer so the probe uses the same format the real instances do.
+PROBE_INSTANCE = SetCoverInstance(name="probe", costs=(1, 1), rows=((1, 2),))
+
+
+def probe_model_text() -> str:
+    return to_mps(PROBE_INSTANCE)
+
+
+_OBJECTIVE = {
+    "GLPK": re.compile(r"Objective:\s*" + re.escape(OBJECTIVE_ROW) + r"\s*=\s*([-\d.eE+]+)"),
+    "CBC": re.compile(r"Objective value:\s*([-\d.eE+]+)"),
+    "HiGHS": re.compile(r"Objective value\s*:\s*([-\d.eE+]+)"),
+}
+
+
+def objective_value(solver: str, text: str) -> float | None:
+    match = _OBJECTIVE[solver].search(text)
+    return float(match.group(1)) if match else None
+
+
+def _probe_command(solver: str, binary: Path, model: Path, workdir: Path) -> list[str]:
+    if solver == "GLPK":
+        return [str(binary), "--freemps", str(model), "-o", str(workdir / "probe.sol")]
+    if solver == "CBC":
+        return [str(binary), str(model), "-solve", "-solution", str(workdir / "probe.sol")]
+    return [str(binary), "--solution_file", str(workdir / "probe.sol"), str(model)]
+
+
+def probe(target: SolverTarget, binary: Path, events: EventLog | None = None,
+          timeout: float = 60.0) -> ProbeResult:
+    """Solve the probe model and check the banner version and the objective (== 1)."""
+    with tempfile.TemporaryDirectory(prefix="solver-probe-") as tmp:
+        workdir = Path(tmp)
+        model = workdir / "probe.mps"
+        model.write_text(probe_model_text(), encoding="ascii")
+        try:
+            run = subprocess.run(
+                _probe_command(target.solver, binary, model, workdir),
+                cwd=workdir, text=True, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, timeout=timeout, check=False,
+            )
+            output, exit_code = run.stdout, run.returncode
+        except subprocess.TimeoutExpired as error:
+            output, exit_code = (error.output or ""), -1
+    found = banner_version(target.solver, output)
+    objective = objective_value(target.solver, output)
+    ok = (found == target.reported_version and objective is not None and abs(objective - 1.0) < 1e-6)
+    if events is not None:
+        events.emit("probe.finished", attr=target.attr, banner_version=found,
+                    expected_version=target.reported_version, objective=objective, ok=ok)
+    return ProbeResult(ok=ok, banner_version=found, objective=objective,
+                       exit_code=exit_code, output=output)
+
+
+# --- compiler from the ELF .comment section ----------------------------------
+
+_GCC_COMMENT = re.compile(rb"GCC: \([^)]*\) (\d+\.\d+\.\d+)")
+
+
+def comment_gcc_versions(path: Path) -> list[str]:
+    """GCC versions in an ELF file's ``.comment`` section, in order, de-duplicated.
+
+    Minimal ELF64 reader: header -> section header table -> the section named
+    ``.comment`` (found via the section-header string table). No external tool.
+    Returns [] for a non-ELF file or one without a ``.comment`` section.
+    """
+    data = path.read_bytes()
+    if data[:4] != b"\x7fELF" or len(data) < 64:
+        return []
+    if data[4] != 2:  # EI_CLASS: only ELF64 is produced by these builds
+        return []
+    little = data[5] == 1
+    end = "<" if little else ">"
+    # ELF64 header fields we need: e_shoff (0x28, 8), e_shentsize (0x3a, 2),
+    # e_shnum (0x3c, 2), e_shstrndx (0x3e, 2).
+    e_shoff = struct.unpack_from(end + "Q", data, 0x28)[0]
+    e_shentsize = struct.unpack_from(end + "H", data, 0x3A)[0]
+    e_shnum = struct.unpack_from(end + "H", data, 0x3C)[0]
+    e_shstrndx = struct.unpack_from(end + "H", data, 0x3E)[0]
+    if e_shoff == 0 or e_shnum == 0 or e_shstrndx >= e_shnum:
+        return []
+
+    def section(i: int) -> tuple[int, int, int]:
+        base = e_shoff + i * e_shentsize
+        sh_name = struct.unpack_from(end + "I", data, base + 0x00)[0]
+        sh_offset = struct.unpack_from(end + "Q", data, base + 0x18)[0]
+        sh_size = struct.unpack_from(end + "Q", data, base + 0x20)[0]
+        return sh_name, sh_offset, sh_size
+
+    _, shstr_off, shstr_size = section(e_shstrndx)
+    shstrtab = data[shstr_off:shstr_off + shstr_size]
+
+    def name_at(offset: int) -> bytes:
+        stop = shstrtab.find(b"\x00", offset)
+        return shstrtab[offset:stop if stop != -1 else None]
+
+    for i in range(e_shnum):
+        sh_name, sh_offset, sh_size = section(i)
+        if name_at(sh_name) == b".comment":
+            blob = data[sh_offset:sh_offset + sh_size]
+            versions: list[str] = []
+            for match in _GCC_COMMENT.finditer(blob):
+                found = match.group(1).decode("ascii")
+                if found not in versions:
+                    versions.append(found)
+            return versions
+    return []
+
+
+def _inspect_files(target: SolverTarget, store_path: Path) -> list[Path]:
+    files = [store_path / "bin" / target.executable]
+    lib = store_path / "lib"
+    if lib.is_dir():
+        files += sorted(p for p in lib.iterdir()
+                        if p.is_file() and (".so" in p.name))
+    return [p for p in files if p.is_file()]
+
+
+def check_compiler(target: SolverTarget, store_path: Path,
+                   events: EventLog | None = None) -> CompilerResult:
+    """Require the catalogue's expected GCC in every inspected ELF's .comment.
+
+    A file whose .comment lists no GCC version (fully stripped, or non-ELF) makes
+    the check fail: the expected compiler cannot be absent from a file we expect
+    GCC to have built.
+    """
+    found: dict[str, list[str]] = {}
+    for path in _inspect_files(target, store_path):
+        found[str(path.relative_to(store_path))] = comment_gcc_versions(path)
+    ok = bool(found) and all(target.compiler in versions for versions in found.values())
+    if events is not None:
+        events.emit("compiler.checked", attr=target.attr, expected=target.compiler,
+                    found=found, ok=ok)
+    return CompilerResult(expected=target.compiler, found=found, ok=ok)

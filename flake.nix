@@ -253,6 +253,80 @@
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
+      # Solver catalogue (etapa2/features/002-solver-targets.md §7.1): the single
+      # source of every target's attributes, read by the Python pipeline with
+      # `nix eval --json .#solverTargets`. The Python side keeps no list of its
+      # own, so Nix and Python cannot drift apart. `compiler` and `out_path` are
+      # EVALUATED from the toolchain that builds each target (not hand-written):
+      # moving nixpkgs updates them automatically, so the verification always
+      # checks the binary against the compiler that actually built it.
+      #
+      # `compiler` = stdenv.cc.cc.version of the toolchain used by the target:
+      #   current builds -> pkgs (GCC 16.2.0 at the pinned nixpkgs)
+      #   era builds     -> the era nixpkgs (GCC 5.3.0 / 7.3.0 / 9.3.0 / 10.3.0,
+      #                     specs/decisions/004-toolchain.md, verified 2026-11-06)
+      # `reported_version` = the banner string; equal to `version` except
+      #   HiGHS 1.2.2, whose binary prints 1.2.1 (specs/fixes/003).
+      executableOf = solver:
+        if solver == "GLPK" then "glpsol"
+        else if solver == "CBC" then "cbc"
+        else "highs";
+      mkTarget = { solver, version, attr, toolchain, nixpkgsRev, compiler, package
+                 , releaseDate, reportedVersion ? version }: {
+        inherit solver version attr toolchain compiler;
+        nixpkgs = nixpkgsRev;
+        release_date = releaseDate;
+        reported_version = reportedVersion;
+        executable = executableOf solver;
+        out_path = package.outPath;
+      };
+      currentGcc = pkgs.stdenv.cc.cc.version;       # 16.2.0 at the pinned nixpkgs
+      solverTargets = {
+        # Current toolchain (GCC 16.2.0). release_date sources: GNU tarball
+        # Last-Modified (GLPK), GitHub tag commit date (CBC, HiGHS).
+        glpk-4_60 = mkTarget { solver = "GLPK"; version = "4.60"; attr = "glpk-4_60";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.glpk-4_60; releaseDate = "2016-04-01"; };
+        glpk-4_65 = mkTarget { solver = "GLPK"; version = "4.65"; attr = "glpk-4_65";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.glpk-4_65; releaseDate = "2018-02-16"; };
+        glpk-5_0 = mkTarget { solver = "GLPK"; version = "5.0"; attr = "glpk-5_0";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.glpk-5_0; releaseDate = "2020-12-16"; };
+        cbc-2_9_10 = mkTarget { solver = "CBC"; version = "2.9.10"; attr = "cbc-2_9_10";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_9_10; releaseDate = "2019-02-23"; };
+        cbc-2_10_8 = mkTarget { solver = "CBC"; version = "2.10.8"; attr = "cbc-2_10_8";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_10_8; releaseDate = "2022-05-05"; };
+        cbc-2_10_13 = mkTarget { solver = "CBC"; version = "2.10.13"; attr = "cbc-2_10_13";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_10_13; releaseDate = "2026-03-11"; };
+        highs-1_2_2 = mkTarget { solver = "HiGHS"; version = "1.2.2"; attr = "highs-1_2_2";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_2_2; releaseDate = "2022-04-08"; reportedVersion = "1.2.1"; };
+        highs-1_9_0 = mkTarget { solver = "HiGHS"; version = "1.9.0"; attr = "highs-1_9_0";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_9_0; releaseDate = "2024-12-21"; };
+        highs-1_15_1 = mkTarget { solver = "HiGHS"; version = "1.15.1"; attr = "highs-1_15_1";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_15_1; releaseDate = "2026-07-02"; };
+        # Era toolchains (specs/decisions/004-toolchain.md): compiler evaluated
+        # from each era nixpkgs, so it tracks the pinned old toolchain exactly.
+        glpk-4_60-era = mkTarget { solver = "GLPK"; version = "4.60"; attr = "glpk-4_60-era";
+          toolchain = "nixos-16.03"; nixpkgsRev = "dda40aa8d18c"; compiler = p1603.stdenv.cc.cc.version;
+          package = eraSolvers.glpk-4_60-era; releaseDate = "2016-04-01"; };
+        glpk-5_0-era = mkTarget { solver = "GLPK"; version = "5.0"; attr = "glpk-5_0-era";
+          toolchain = "nixos-20.09"; nixpkgsRev = "1c1f5649bb9c"; compiler = p2009.stdenv.cc.cc.version;
+          package = eraSolvers.glpk-5_0-era; releaseDate = "2020-12-16"; };
+        cbc-2_9_10-era = mkTarget { solver = "CBC"; version = "2.9.10"; attr = "cbc-2_9_10-era";
+          toolchain = "nixos-18.09"; nixpkgsRev = "a7e559a55045"; compiler = p1809.stdenv.cc.cc.version;
+          package = eraSolvers.cbc-2_9_10-era; releaseDate = "2019-02-23"; };
+        highs-1_2_2-era = mkTarget { solver = "HiGHS"; version = "1.2.2"; attr = "highs-1_2_2-era";
+          toolchain = "nixos-21.11"; nixpkgsRev = "eabc38219184"; compiler = p2111.stdenv.cc.cc.version;
+          package = eraSolvers.highs-1_2_2-era; releaseDate = "2022-04-08"; reportedVersion = "1.2.1"; };
+      };
+
       # Instance set (etapa2/features/001-instances-pipeline.md, sections 7.3-7.5).
       # OR-Library files converted to MPS inside a Nix build. The only inputs are
       # the converter and its logger, the raw files with their SHA256SUMS, and
@@ -317,6 +391,12 @@
       devTools = [ pkgs.python3 pkgs.time pkgs.git ];
     in
     {
+      # Solver catalogue as a flake output, read by the Python pipeline with
+      # `nix eval --json .#solverTargets` (etapa2/features/002-solver-targets.md).
+      # Evaluating this needs only the nixpkgs sources (no build), so it works
+      # without the binary cache.
+      solverTargets = solverTargets;
+
       # Era builds are packages but not part of `nix flake check` yet: building
       # them needs the old toolchains from cache.nixos.org, which not every
       # machine reaches (specs/decisions/004-toolchain.md).
@@ -333,6 +413,12 @@
       };
 
       apps.${system} = {
+        # Build and verify solver binaries: probe-solves + ELF compiler check,
+        # per-target manifest (etapa2/features/002-solver-targets.md).
+        prepare-solvers = mkApp "prepare-solvers" [ pkgs.python3 pkgs.git pkgs.nix ] ''
+          export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
+          exec python3 -m pipeline.prepare_solvers "$@"
+        '';
         # Execute every notebook under analysis/ and write HTML next to it.
         analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''
           shopt -s nullglob
@@ -364,6 +450,43 @@
           cmp ${expectedMps} SHA256SUMS
           touch "$out"
         '';
+        # Catalogue integrity (etapa2/features/002-solver-targets.md R3): every
+        # current-toolchain catalogue entry has a matching package with the same
+        # version and store path, and vice versa. Evaluation only; no solver is
+        # built. Era entries are excluded here because their packages are not in
+        # `nix flake check` (they need cache.nixos.org, decision 004).
+        solver-catalog =
+          let
+            currentCatalog = lib.filterAttrs (_: t: t.toolchain == "current") solverTargets;
+            catalogJson = pkgs.writeText "catalog.json" (builtins.toJSON currentCatalog);
+            # name -> {version, out_path} straight from the packages under study.
+            packageMeta = lib.mapAttrs (_: p: { version = p.version; out_path = p.outPath; }) solvers;
+            packageJson = pkgs.writeText "packages.json" (builtins.toJSON packageMeta);
+          in
+          pkgs.runCommand "solver-catalog" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+            python3 - "${catalogJson}" "${packageJson}" <<'PY'
+            import json, sys
+            catalog = json.load(open(sys.argv[1]))
+            packages = json.load(open(sys.argv[2]))
+            errors = []
+            cat_attrs, pkg_attrs = set(catalog), set(packages)
+            for missing in sorted(cat_attrs - pkg_attrs):
+                errors.append(f"catalogue entry {missing!r} has no package")
+            for missing in sorted(pkg_attrs - cat_attrs):
+                errors.append(f"package {missing!r} is not in the catalogue")
+            for attr in sorted(cat_attrs & pkg_attrs):
+                c, p = catalog[attr], packages[attr]
+                if c["version"] != p["version"]:
+                    errors.append(f"{attr}: catalogue version {c['version']} != package {p['version']}")
+                if c["out_path"] != p["out_path"]:
+                    errors.append(f"{attr}: catalogue out_path != package out_path")
+            if errors:
+                print("\n".join(errors), file=sys.stderr)
+                sys.exit(1)
+            print(f"catalogue and {len(pkg_attrs)} packages agree")
+            PY
+            touch "$out"
+          '';
       };
 
       # Development shell: pipeline and analysis tools only. The solvers are not on
