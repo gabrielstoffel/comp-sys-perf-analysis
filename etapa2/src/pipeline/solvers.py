@@ -154,11 +154,7 @@ def parse_catalog(text: str, log: Logger | None = None) -> dict[str, SolverTarge
 
 def load_catalog(nix: list[str] | None = None, log: Logger | None = None,
                  flake: str = ".") -> dict[str, SolverTarget]:
-    """Read and validate the catalogue from the flake.
-
-    Logs ``load_catalog.started`` then ``.finished`` (info), or ``.failed``
-    (error) on a Nix failure.
-    """
+    """Read and validate the catalogue (``.#solverTargets``) from the flake."""
     log = log or NullLogger()
     command = (nix or ["nix"]) + ["--extra-experimental-features", " ".join(NIX_FEATURES),
                                   "eval", "--json", f"{flake}#solverTargets"]
@@ -175,11 +171,8 @@ def load_catalog(nix: list[str] | None = None, log: Logger | None = None,
 
 def select_targets(catalog: dict[str, SolverTarget], spec: str,
                    log: Logger | None = None) -> list[SolverTarget]:
-    """'current', 'era', 'all', 'solver:<name>', or a comma-separated attr list.
-
-    Logs ``select_targets.started`` then ``.finished`` (info), or
-    ``select_targets.invalid`` (error) on a bad spec.
-    """
+    """Pick targets by ``current``, ``era``, ``all``, ``solver:<name>``, or a
+    comma-separated list of attrs. An unknown spec raises ValueError."""
     log = log or NullLogger()
     log.info("select_targets.started", spec=spec or "all")
 
@@ -287,8 +280,7 @@ def probe(target: SolverTarget, binary: Path, log: Logger | None = None,
           timeout: float = 60.0) -> ProbeResult:
     """Solve the probe model and check the banner version and the objective (== 1).
 
-    Logs ``probe.started`` then ``probe.finished`` (info). This is the
-    build-verification probe (a trivial model), not a measured study run.
+    This is the build-verification probe (a trivial model), not a measured run.
     """
     log = log or NullLogger()
     log.info("probe.started", attr=target.attr, expected_version=target.reported_version)
@@ -383,9 +375,6 @@ def check_compiler(target: SolverTarget, store_path: Path,
                    log: Logger | None = None) -> CompilerResult:
     """Require the catalogue's expected GCC in every inspected ELF's .comment.
 
-    Logs ``check_compiler.started``, a ``compiler.file_inspected`` per file, then
-    ``check_compiler.finished`` (info).
-
     A file whose .comment lists no GCC version (fully stripped, or non-ELF) makes
     the check fail: the expected compiler cannot be absent from a file we expect
     GCC to have built.
@@ -440,21 +429,12 @@ class SolverBuild:
 def resolve(attr: str, catalog: dict[str, SolverTarget],
             nix: list[str] | None = None, log: Logger | None = None,
             flake: str = ".") -> SolverBuild:
-    """Build (if needed) and verify one target, returning a usable binary + identity.
+    """Build and verify one target, returning a usable binary and its identity.
 
-    Logs ``resolve_build.started`` then ``.finished`` (info), or ``.failed``
-    (error) on any divergence; the nested probe and compiler steps log their own
-    lifecycle. Steps:
-      1. look the attr up in the catalogue;
-      2. build the store path with ``--no-link`` (already cached after
-         prepare-solvers, so this is fast and makes resolve usable standalone);
-      3. check the realised path matches the catalogue's ``out_path``;
-      4. probe: the binary solves the probe model to the expected version and
-         objective 1;
-      5. compiler: the expected GCC is present in the binary's ELF ``.comment``.
-
-    Any divergence raises :class:`SolverBuildError` (logged as ``.failed``); the
-    harness refuses to measure an unverified binary (P6).
+    The binary is built (reusing the cache from prepare-solvers), then its store
+    path, the version and objective it prints on the probe model, and the GCC in
+    its ELF ``.comment`` are all checked against the catalogue. Anything that
+    disagrees raises SolverBuildError and the harness will not measure it (P6).
     """
     log = log or NullLogger()
     log.info("resolve_build.started", attr=attr)
@@ -464,39 +444,49 @@ def resolve(attr: str, catalog: dict[str, SolverTarget],
         return SolverBuildError(f"{attr}: {reason}")
 
     if attr not in catalog:
-        raise fail(f"unknown target; known {sorted(catalog)}")
+        raise fail(f"there is no target {attr!r}")
     target = catalog[attr]
 
+    # Build the store path. --no-link because we only want the path, not a
+    # symlink in the tree; it is already in the store after prepare-solvers.
     base = (nix or ["nix"]) + ["--extra-experimental-features", " ".join(NIX_FEATURES)]
     build = subprocess.run(
         base + ["build", "--no-update-lock-file", "--no-link", "--print-out-paths",
                 f"{flake}#{attr}"],
         text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
     if build.returncode != 0:
-        raise fail(f"nix build failed ({build.returncode}): {build.stderr.strip()}")
+        raise fail(f"the build failed ({build.returncode}): {build.stderr.strip()}")
+
     store_path = Path(build.stdout.strip().splitlines()[-1]) if build.stdout.strip() else None
     if store_path is None or not store_path.exists():
-        raise fail("nix build produced no store path")
+        raise fail("the build produced no store path")
     if str(store_path) != str(target.out_path):
-        raise fail(f"built {store_path} != catalogue out_path {target.out_path}")
+        raise fail(f"the build gave {store_path}, but the catalogue expects {target.out_path}")
 
     binary = store_path / "bin" / target.executable
     if not binary.is_file():
-        raise fail(f"executable {target.executable} missing from {store_path}")
+        raise fail(f"the build has no {target.executable} under bin/")
 
+    # Does it actually solve, and report the version we expect?
     probe_result = probe(target, binary, log=log)
     if not probe_result.ok:
-        raise fail(f"probe failed: banner {probe_result.banner_version!r} "
-                   f"(want {target.reported_version!r}), objective {probe_result.objective}")
+        raise fail(f"the probe did not pass: it reported version "
+                   f"{probe_result.banner_version!r} (expected {target.reported_version!r}) "
+                   f"and objective {probe_result.objective}")
 
+    # Was it built by the compiler the catalogue says?
     compiler_result = check_compiler(target, store_path, log=log)
     if not compiler_result.ok:
-        raise fail(f"compiler check failed: want {compiler_result.expected}, "
+        raise fail(f"the compiler does not match: expected {compiler_result.expected}, "
                    f"found {compiler_result.found}")
 
-    result = SolverBuild(target=target, store_path=store_path, executable=binary,
-                         banner_version=probe_result.banner_version or "",
-                         compiler_found=compiler_result.found)
+    result = SolverBuild(
+        target=target,
+        store_path=store_path,
+        executable=binary,
+        banner_version=probe_result.banner_version or "",
+        compiler_found=compiler_result.found,
+    )
     log.info("resolve_build.finished", attr=attr, store_path=str(store_path),
              banner_version=result.banner_version, compiler=target.compiler)
     return result
