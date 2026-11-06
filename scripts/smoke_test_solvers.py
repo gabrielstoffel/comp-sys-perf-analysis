@@ -14,6 +14,9 @@ Environment variables:
                             and HiGHS (random_seed); unset = solver default.
                             GLPK's branch-and-cut has no seed.
   SMOKE_OUT_DIR             output directory (default data/runs/smoke-<stamp>)
+  SMOKE_TARGETS             current (default: six builds, pinned nixpkgs), era (old
+                            releases with their era compiler), all, or comma-separated
+                            flake attributes; see scripts/solver_targets.py
   SMOKE_OFFLINE             1 = pass --offline to nix
   NIX                       nix command (default "nix"), split with shlex
   ALLOW_DIRTY               1 = run even with uncommitted changes in instrument
@@ -49,7 +52,7 @@ from orlib_scp_to_mps import parse_instance
 from provenance import require_clean, tree_state
 import windows_host
 from solver_results import parse, verify_cover
-from solver_targets import FEATURES, TARGETS, Target, banner_version, probe_version
+from solver_targets import FEATURES, Target, banner_version, probe_version, select_targets
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +62,7 @@ KNOWN_OPTIMA = {"scp41": 429.0, "scpa1": 253.0}
 WATCHDOG_GRACE_SECONDS = 10
 
 FIELDS = [
-    "order", "solver", "version", "instance", "build_attr", "build_status",
+    "order", "solver", "version", "instance", "build_attr", "toolchain", "build_status",
     "status", "termination", "exit_code",
     "wall_seconds", "time_elapsed_seconds", "user_cpu_seconds", "sys_cpu_seconds", "max_rss_kib",
     "solver_time_seconds", "objective", "dual_bound", "gap_percent", "solver_gap_raw", "nodes",
@@ -254,8 +257,8 @@ def write_summary(path: Path, rows: list[dict[str, object]], time_limit: int) ->
         "extraction and solution verification. Not comparative performance results: one "
         f"observation per cell, {time_limit} s guard limit.",
         "",
-        "| Solver | Version | Instance | Build | Status | Objective | Dual bound | Gap (%) | Nodes | Wall (s) | Max RSS (MiB) | Host perf max (%) | Solution check | Reference |",
-        "|---|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| Solver | Version | Toolchain | Instance | Build | Status | Objective | Dual bound | Gap (%) | Nodes | Wall (s) | Max RSS (MiB) | Host perf max (%) | Solution check | Reference |",
+        "|---|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
 
     def cell(row: dict[str, object], key: str, digits: int = 6) -> str:
@@ -270,11 +273,12 @@ def write_summary(path: Path, rows: list[dict[str, object]], time_limit: int) ->
         except (TypeError, ValueError):
             return str(value)
 
-    for row in sorted(rows, key=lambda r: (str(r["solver"]), str(r["version"]), str(r["instance"]))):
+    for row in sorted(rows, key=lambda r: (str(r["solver"]), str(r["version"]), str(r.get("toolchain", "")),
+                                           str(r["instance"]))):
         rss = row.get("max_rss_kib")
         rss_text = f"{int(rss) / 1024:.1f}" if rss not in ("", None) else "—"
         lines.append(
-            f"| {row['solver']} | {row['version']} | {row['instance']} | {row.get('build_status', '')} | "
+            f"| {row['solver']} | {row['version']} | {row.get('toolchain', '')} | {row['instance']} | {row.get('build_status', '')} | "
             f"{row.get('status', '')} | {cell(row, 'objective')} | {cell(row, 'dual_bound')} | "
             f"{cell(row, 'gap_percent', 4)} | {cell(row, 'nodes')} | {cell(row, 'wall_seconds', 4)} | "
             f"{rss_text} | {cell(row, 'host_max_cpu_perf_pct_max', 4)} | "
@@ -302,6 +306,12 @@ def main() -> int:
         solver_seed = int(raw_solver_seed) if raw_solver_seed else None
     except ValueError:
         print("SMOKE_TIME_LIMIT_SECONDS, SMOKE_SEED and SMOKE_SOLVER_SEED must be integers", file=sys.stderr)
+        return 2
+    target_spec = os.environ.get("SMOKE_TARGETS", "current")
+    try:
+        targets = select_targets(target_spec)
+    except ValueError as error:
+        print(f"SMOKE_TARGETS: {error}", file=sys.stderr)
         return 2
     if time_limit <= 0:
         print("SMOKE_TIME_LIMIT_SECONDS must be positive", file=sys.stderr)
@@ -331,7 +341,7 @@ def main() -> int:
     if not provenance["instrument_clean"]:
         log("WARNING: instrument files have uncommitted changes (ALLOW_DIRTY=1); run marked dirty")
     log(f"Settings: time_limit={time_limit}s, order_seed={seed}, solver_seed={solver_seed or 'default'}; "
-        f"targets={len(TARGETS)}, instances={len(INSTANCES)}")
+        f"targets={target_spec} ({len(targets)}), instances={len(INSTANCES)}")
     environment = capture_environment(output / "environment.txt")
     with (output / "environment.txt").open("a", encoding="utf-8") as stream:
         stream.write("## windows_host\n" + json.dumps(host_before, indent=2, ensure_ascii=False) + "\n")
@@ -363,10 +373,11 @@ def main() -> int:
     def not_run(target: Target, build_status: str, store_path: str = "") -> None:
         for instance in INSTANCES:
             rows.append({"solver": target.solver, "version": target.version, "instance": instance,
-                         "build_attr": target.attr, "build_status": build_status, "status": "not_run",
+                         "build_attr": target.attr, "toolchain": target.toolchain,
+                         "build_status": build_status, "status": "not_run",
                          "store_path": store_path, "time_limit_seconds": time_limit})
 
-    for target in TARGETS:
+    for target in targets:
         log(f"Building {target.solver} {target.version} from .#{target.attr}")
         result = run_streamed(
             nix_prefix + ["build", "--no-update-lock-file", "--print-build-logs", "--no-link",
@@ -478,7 +489,7 @@ def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
             reference = "not_applicable"
         row = {
             "order": index, "solver": target.solver, "version": target.version, "instance": instance,
-            "build_attr": target.attr, "build_status": "ok",
+            "build_attr": target.attr, "toolchain": target.toolchain, "build_status": "ok",
             "termination": "watchdog_kill" if run["timed_out"] else "process_exit",
             "exit_code": run["exit_code"],
             "wall_seconds": f"{run['wall_seconds']:.6f}",
@@ -542,8 +553,9 @@ def write_results(output, rows, cases, time_limit, seed, solver_seed, provenance
         "instances": INSTANCES,
         "known_optima": KNOWN_OPTIMA,
         "mps_sha256": {name: sha256(ROOT / "data" / "processed" / "orlib-mps" / f"{name}.mps") for name in INSTANCES},
+        "target_selection": target_spec,
         "targets": [{"solver": t.solver, "version": t.version, "flake_attr": t.attr,
-                     "reported_version": t.reported_version} for t in TARGETS],
+                     "reported_version": t.reported_version, "toolchain": t.toolchain} for t in targets],
         "run_order": [{"order": i, "attr": t.attr, "instance": inst} for i, (t, _, inst) in enumerate(cases, start=1)],
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

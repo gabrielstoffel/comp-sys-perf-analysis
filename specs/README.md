@@ -29,6 +29,7 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 | [`decisions/001-nixpkgs-pin.md`](decisions/001-nixpkgs-pin.md) | `nixpkgs` fixado por `github:NixOS/nixpkgs/<rev>` (mesma revisão, mesmos builds) | adotada |
 | [`decisions/002-plataforma-e-hardware.md`](decisions/002-plataforma-e-hardware.md) | Só `x86_64-linux`; hardware registrado, não controlado | adotada |
 | [`decisions/003-metricas-indisponiveis-wsl.md`](decisions/003-metricas-indisponiveis-wsl.md) | Por que frequência, turbo, temperatura e contadores não existem no Linux do WSL2 | adotada |
+| [`decisions/004-toolchain.md`](decisions/004-toolchain.md) | Compilador como fator: versões antigas também compiladas com o GCC da sua época (`*-era`) | adotada; builds a conferir no i5 |
 
 ## Convenções
 

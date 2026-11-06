@@ -47,9 +47,34 @@
     flake = false;
   };
 
+  # Era toolchains (specs/decisions/004-toolchain.md): for each old release, the
+  # stable NixOS release that was current on the solver's release date, i.e.
+  # the compiler and libraries a user had when that version came out. Pinned at
+  # that release's last channel build (releases.nixos.org/nixos/<release>/
+  # <last build>/git-revision); stable branches keep their compiler version, so
+  # a commit later than the solver release still has the era compiler.
+  # Imported as plain source (flake = false): these releases predate flakes.
+  inputs.nixpkgs-16_03 = {  # GLPK 4.60 (2016-04-01): GCC 5.3.0
+    url = "github:NixOS/nixpkgs/dda40aa8d18c836cecf64742ace96e14662afdc6";
+    flake = false;
+  };
+  inputs.nixpkgs-18_09 = {  # CBC 2.9.10 (2019-02-23): GCC 7.3.0
+    url = "github:NixOS/nixpkgs/a7e559a5504572008567383c3dc8e142fa7a8633";
+    flake = false;
+  };
+  inputs.nixpkgs-20_09 = {  # GLPK 5.0 (2020-12-16): GCC 9.3.0
+    url = "github:NixOS/nixpkgs/1c1f5649bb9c1b0d98637c8c365228f57126f361";
+    flake = false;
+  };
+  inputs.nixpkgs-21_11 = {  # HiGHS 1.2.2 (2022-04-08): GCC 10.3.0
+    url = "github:NixOS/nixpkgs/eabc38219184cc3e04a974fe31857d8e0eac098d";
+    flake = false;
+  };
+
   outputs = { self, nixpkgs, glpk-4_60-src, cbc-2_9_10-src, cbc-2_10_13-src
     , coinutils-2_10_15-src, osi-0_107_10-src, clp-1_16_12-src, cgl-0_59_11-src
-    , highs-1_2_2-src, highs-1_15_1-src, ... }:
+    , highs-1_2_2-src, highs-1_15_1-src
+    , nixpkgs-16_03, nixpkgs-18_09, nixpkgs-20_09, nixpkgs-21_11, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -86,11 +111,7 @@
       # upstream Cbc-2.9.10.tgz: one source tree with the matching COIN-OR
       # projects as subdirectories and the top-level meta-configure.
       # See specs/fixes/002-cbc-2.9.10-coin-stack.md.
-      cbc2910 = pkgs.stdenv.mkDerivation {
-        pname = "cbc";
-        version = "2.9.10";
-        src = cbc-2_9_10-src;
-        postUnpack = ''
+      cbc2910Unpack = ''
           chmod -R u+w "$sourceRoot"
           cp -r ${coinutils-2_10_15-src}/CoinUtils "$sourceRoot/CoinUtils"
           cp -r ${osi-0_107_10-src}/Osi "$sourceRoot/Osi"
@@ -98,6 +119,11 @@
           cp -r ${cgl-0_59_11-src}/Cgl "$sourceRoot/Cgl"
           chmod -R u+w "$sourceRoot"
         '';
+      cbc2910 = pkgs.stdenv.mkDerivation {
+        pname = "cbc";
+        version = "2.9.10";
+        src = cbc-2_9_10-src;
+        postUnpack = cbc2910Unpack;
         nativeBuildInputs = [ pkgs.pkg-config ];
         buildInputs = [ pkgs.zlib pkgs.bzip2 ];
         # Era-appropriate C++ dialect (GCC 16 defaults to C++20); ADD_CXXFLAGS
@@ -134,6 +160,53 @@
         name = "highs-1.15.1";
         src = highs-1_15_1-src;
       });
+
+      # Era builds (specs/decisions/004-toolchain.md). Same upstream sources and
+      # the same build options as the current builds above, with the stdenv
+      # (compiler, glibc, binutils, hardening defaults) and libraries of the
+      # era nixpkgs. No -std flags: each era compiler's default dialect is the
+      # one the code was written for. Old mkDerivation has no pname, so `name`
+      # and `version` are given explicitly.
+      eraPkgs = src: import src { inherit system; config = { }; };
+      p1603 = eraPkgs nixpkgs-16_03;
+      p1809 = eraPkgs nixpkgs-18_09;
+      p2009 = eraPkgs nixpkgs-20_09;
+      p2111 = eraPkgs nixpkgs-21_11;
+      # Current GLPK builds use the nixpkgs recipe: --with-gmp, make check.
+      glpkEra = p: version: src: p.stdenv.mkDerivation {
+        name = "glpk-${version}";
+        inherit version src;
+        buildInputs = [ p.gmp ];
+        configureFlags = [ "--with-gmp" ];
+        doCheck = true;
+      };
+      # Current CBC 2.9.10 build minus the -std flags (GCC 7 defaults: gnu++14, gnu11).
+      cbcEra = p: p.stdenv.mkDerivation {
+        name = "cbc-2.9.10";
+        version = "2.9.10";
+        src = cbc-2_9_10-src;
+        postUnpack = cbc2910Unpack;
+        nativeBuildInputs = [ p.pkgconfig ];
+        buildInputs = [ p.zlib p.bzip2 ];
+        configureFlags = [ "--disable-dependency-tracking" ];
+        hardeningDisable = [ "format" ];
+        enableParallelBuilding = true;
+      };
+      # Current HiGHS builds: CMake, Release build type (default of the nixpkgs
+      # CMake hook in both eras), no extra flags.
+      highsEra = p: version: src: p.stdenv.mkDerivation {
+        name = "highs-${version}";
+        inherit version src;
+        nativeBuildInputs = [ p.cmake ];
+        cmakeFlags = [ "-DBUILD_TESTING=OFF" ];  # as the current nixpkgs CMake hook sets
+        enableParallelBuilding = true;
+      };
+      eraSolvers = {
+        glpk-4_60-era = requireVersion "GLPK" "4.60" (glpkEra p1603 "4.60" glpk-4_60-src);
+        glpk-5_0-era = requireVersion "GLPK" "5.0" (glpkEra p2009 "5.0" pkgs.glpk.src);
+        cbc-2_9_10-era = requireVersion "CBC" "2.9.10" (cbcEra p1809);
+        highs-1_2_2-era = requireVersion "HiGHS" "1.2.2" (highsEra p2111 "1.2.2" highs-1_2_2-src);
+      };
 
       solvers = {
         glpk-4_60 = requireVersion "GLPK" "4.60" glpk460;
@@ -182,7 +255,10 @@
       harnessTools = [ pkgs.python3 pkgs.time pkgs.git ];
     in
     {
-      packages.${system} = solvers // {
+      # Era builds are packages but not part of `nix flake check` yet: building
+      # them needs the old toolchains from cache.nixos.org, which not every
+      # machine reaches (specs/decisions/004-toolchain.md).
+      packages.${system} = solvers // eraSolvers // {
         # Resource measurement for the harness (max RSS, user/sys CPU). Measuring
         # from Python with wait4 would include the harness's own RSS copied at
         # fork. See specs/features/001-harness-metrics.md.

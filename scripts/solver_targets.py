@@ -23,8 +23,10 @@ class Target:
     attr: str              # flake package attribute
     executable: str        # program name under <store path>/bin
     reported_version: str  # version string expected in the binary's banner
+    toolchain: str = "current"  # "current" (pinned nixpkgs, GCC 16) or the era nixpkgs release
 
 
+# Builds with the current pinned nixpkgs (one toolchain for every version).
 TARGETS = [
     Target("GLPK", "4.60", "glpk-4_60", "glpsol", "4.60"),
     Target("GLPK", "5.0", "glpk-5_0", "glpsol", "5.0"),
@@ -33,6 +35,34 @@ TARGETS = [
     Target("HiGHS", "1.2.2", "highs-1_2_2", "highs", "1.2.1"),
     Target("HiGHS", "1.15.1", "highs-1_15_1", "highs", "1.15.1"),
 ]
+
+# The same releases built with the compiler and libraries of the stable NixOS
+# release current at each solver release (specs/decisions/004-toolchain.md).
+# CBC 2.10.13 and HiGHS 1.15.1 (2026) have no separate era build: their era
+# toolchain is the current one.
+ERA_TARGETS = [
+    Target("GLPK", "4.60", "glpk-4_60-era", "glpsol", "4.60", "nixos-16.03 (GCC 5.3.0)"),
+    Target("GLPK", "5.0", "glpk-5_0-era", "glpsol", "5.0", "nixos-20.09 (GCC 9.3.0)"),
+    Target("CBC", "2.9.10", "cbc-2_9_10-era", "cbc", "2.9.10", "nixos-18.09 (GCC 7.3.0)"),
+    Target("HiGHS", "1.2.2", "highs-1_2_2-era", "highs", "1.2.1", "nixos-21.11 (GCC 10.3.0)"),
+]
+
+
+def select_targets(spec: str) -> list[Target]:
+    """'current' (default), 'era', 'all', or a comma-separated list of flake attributes."""
+    spec = spec.strip() or "current"
+    if spec == "current":
+        return list(TARGETS)
+    if spec == "era":
+        return list(ERA_TARGETS)
+    if spec == "all":
+        return TARGETS + ERA_TARGETS
+    by_attr = {target.attr: target for target in TARGETS + ERA_TARGETS}
+    wanted = [name.strip() for name in spec.split(",") if name.strip()]
+    unknown = [name for name in wanted if name not in by_attr]
+    if unknown:
+        raise ValueError(f"unknown targets {unknown}; known: {sorted(by_attr)}")
+    return [by_attr[name] for name in wanted]
 
 FEATURES = ["nix-command", "flakes"]
 
