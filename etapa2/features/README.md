@@ -14,3 +14,4 @@ Os requisitos P1–P10 de "pipeline em código" estão propostos em [`001-instan
 |---|---|---|
 | [001](001-instances-pipeline.md) | Pipeline de instâncias: OR-Library → MPS como build Nix, hashes esperados, conferência no harness, regra de comparabilidade, log de eventos | implementada; integração com o harness adiada |
 | [002](002-solver-targets.md) | Alvos de solver: catálogo único no flake, preparação com proteção de cache e registro incremental, conferência de versão (banner) e compilador (ELF), interface para o harness | proposta em revisão |
+| [003](003-harness.md) | Harness de medição: executa o projeto experimental, impõe watchdog externo, mede tempo/RSS, lê status e objetivo do arquivo de solução, verifica a solução de forma independente, grava registros brutos imutáveis | proposta em revisão |

@@ -157,14 +157,30 @@ class BannerTests(unittest.TestCase):
 
 
 class ObjectiveTests(unittest.TestCase):
+    # Real final-objective lines from each version's probe output
+    # (data/runs/prepare-20261106T121332-0300). The probe found objective 1.
     def test_glpk(self):
-        self.assertEqual(objective_value("GLPK", "Objective:  OBJ = 1 (MINimum)"), 1.0)
+        text = "+     2: >>>>>   1.000000000e+00 >=   1.000000000e+00   0.0% (1; 0)\n" \
+               "+     2: mip =   1.000000000e+00 >=     tree is empty   0.0% (0; 1)\n" \
+               "INTEGER OPTIMAL SOLUTION FOUND"
+        self.assertEqual(objective_value("GLPK", text), 1.0)
+
+    def test_glpk_ignores_intermediate_mip_lines(self):
+        text = "+     2: mip =     not found yet >=              -inf        (1; 0)\n" \
+               "+     2: mip =   1.000000000e+00 >=     tree is empty   0.0% (0; 1)"
+        self.assertEqual(objective_value("GLPK", text), 1.0)
 
     def test_cbc(self):
-        self.assertEqual(objective_value("CBC", "Objective value:                1.00000000"), 1.0)
+        # CBC prints decoy lines before the real objective; must pick the right one.
+        text = "Continuous objective value is 1 - 0.00 seconds\n" \
+               "Cuts at root node changed objective from 1 to -1.79769e+308\n" \
+               "Result - Optimal solution found\n" \
+               "Objective value:                1.00000000"
+        self.assertEqual(objective_value("CBC", text), 1.0)
 
     def test_highs(self):
-        self.assertEqual(objective_value("HiGHS", "Objective value     :  1.0000000000e+00"), 1.0)
+        text = "Solving report\n  Status            Optimal\n  Primal bound      1\n  Dual bound        1"
+        self.assertEqual(objective_value("HiGHS", text), 1.0)
 
     def test_missing(self):
         self.assertIsNone(objective_value("GLPK", "no objective printed"))

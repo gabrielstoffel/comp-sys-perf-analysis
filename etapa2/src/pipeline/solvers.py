@@ -33,7 +33,7 @@ from datetime import date
 from pathlib import Path
 
 from .event_log import EventLog
-from .orlib_scp_to_mps import OBJECTIVE_ROW, SetCoverInstance, to_mps
+from .orlib_scp_to_mps import SetCoverInstance, to_mps
 
 NIX_FEATURES = ["nix-command", "flakes"]
 KNOWN_SOLVERS = ("GLPK", "CBC", "HiGHS")
@@ -243,16 +243,28 @@ def probe_model_text() -> str:
     return to_mps(PROBE_INSTANCE)
 
 
+# The probe only confirms the solver reached the optimum (objective 1). The
+# final-objective line differs by solver AND changes between versions, so each
+# pattern is anchored to a stable, unambiguous marker (verified against the real
+# probe output of every version in scope, data/runs/prepare-20261106T121332):
+#   GLPK  (4.60/4.65/5.0): "+  N: mip = <obj> >= tree is empty"  (final incumbent)
+#   CBC   (2.9.10/2.10.x): "Objective value: <obj>"  (not the earlier
+#         "Continuous objective value" / "changed objective from" lines)
+#   HiGHS (1.2.2/1.9.0/1.15.1): the "Primal bound <obj>" line of Solving report
+# The full study objective is read from the solution file at analysis time, not
+# from the log (feature 003 §2.3); this is only the build-verification probe.
 _OBJECTIVE = {
-    "GLPK": re.compile(r"Objective:\s*" + re.escape(OBJECTIVE_ROW) + r"\s*=\s*([-\d.eE+]+)"),
+    "GLPK": re.compile(r"mip =\s*([-\d.eE+]+)\s*>=\s*tree is empty"),
     "CBC": re.compile(r"Objective value:\s*([-\d.eE+]+)"),
-    "HiGHS": re.compile(r"Objective value\s*:\s*([-\d.eE+]+)"),
+    "HiGHS": re.compile(r"Primal bound\s+([-\d.eE+]+)"),
 }
 
 
 def objective_value(solver: str, text: str) -> float | None:
-    match = _OBJECTIVE[solver].search(text)
-    return float(match.group(1)) if match else None
+    """Objective of a solved probe, or None. Returns the last match (GLPK prints
+    intermediate 'mip =' lines before the final one)."""
+    matches = _OBJECTIVE[solver].findall(text)
+    return float(matches[-1]) if matches else None
 
 
 def _probe_command(solver: str, binary: Path, model: Path, workdir: Path) -> list[str]:
