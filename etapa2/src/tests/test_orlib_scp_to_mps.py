@@ -50,7 +50,8 @@ class ReadOrlibTests(unittest.TestCase):
 
     def test_study_instances(self):
         # Dimensions from the files' headers; nonzeros counted on 2026-11-05 (etapa2/02-instancias.md).
-        expected = {"scp41": (200, 1000, 4009), "scpa1": (300, 3000, 18091), "scpnre1": (500, 5000, 249448)}
+        expected = {"scp41": (200, 1000, 4009), "scpa1": (300, 3000, 18091), "scpb1": (300, 3000, 44921),
+                    "scpc1": (400, 4000, 32041), "scpnre1": (500, 5000, 249448)}
         for name, (rows, columns, nonzeros) in expected.items():
             with self.subTest(instance=name):
                 instance = read_orlib(RAW / f"{name}.txt")

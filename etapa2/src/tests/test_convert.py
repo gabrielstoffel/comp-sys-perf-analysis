@@ -20,7 +20,7 @@ from pipeline.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, ma
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data" / "raw" / "orlib"
 EXPECTED_MPS = REPO / "data" / "expected" / "orlib-mps.sha256"
-STUDY = ["scp41", "scpa1", "scpnre1"]
+STUDY = ["scp41", "scpa1", "scpb1", "scpc1", "scpnre1"]
 
 
 def expected_hashes() -> dict[str, str]:
@@ -87,7 +87,7 @@ class ReadChecksumsTests(unittest.TestCase):
         return path
 
     def test_study_checksums(self):
-        self.assertEqual(sorted(read_checksums(RAW / "SHA256SUMS")), ["scp41.txt", "scpa1.txt", "scpnre1.txt"])
+        self.assertEqual(sorted(read_checksums(RAW / "SHA256SUMS")), [f"{name}.txt" for name in STUDY])
 
     def test_binary_marker_and_blank_lines(self):
         digest = "a" * 64

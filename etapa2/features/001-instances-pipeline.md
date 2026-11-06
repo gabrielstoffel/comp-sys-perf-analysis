@@ -106,12 +106,16 @@ Python do nixpkgs travado (flake.lock) ─────────┤
 
 ## 7. Desenho dos componentes
 
-### 7.1 Dados brutos (sem mudança)
+### 7.1 Dados brutos
+
+`scpb1` e `scpc1` foram acrescentadas em 2026-11-05 pela tarefa T7 (motivo em [`../02-instancias.md`](../02-instancias.md)).
 
 | Instância | Fonte | SHA-256 (início) | Linhas × colunas | Referência |
 |---|---|---|---|---|
 | `scp41` | <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scp41.txt> | `85788fe1…` | 200 × 1.000 | ótimo 429 (Beasley 1987) |
 | `scpa1` | <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpa1.txt> | `e47f63dc…` | 300 × 3.000 | ótimo 253 (Beasley 1987) |
+| `scpb1` | <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpb1.txt> | `301b3235…` | 300 × 3.000 | ótimo publicado (Beasley 1987), valor a conferir |
+| `scpc1` | <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpc1.txt> | `2edb7c60…` | 400 × 4.000 | ótimo publicado (Beasley 1987), valor a conferir |
 | `scpnre1` | <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpnre1.txt> | `d47ed626…` | 500 × 5.000 | só heurística (Beasley 1990) |
 
 Descrição da coleção, formato e referências: <https://people.brunel.ac.uk/~mastjjb/jeb/orlib/scpinfo.html>. Escolha das instâncias: [`../02-instancias.md`](../02-instancias.md).
