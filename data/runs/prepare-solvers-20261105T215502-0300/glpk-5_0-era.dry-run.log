@@ -1,0 +1,3 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --dry-run '.#glpk-5_0-era'
+
+EXIT_CODE: 0

@@ -1,0 +1,54 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --dry-run '.#highs-1_2_2-era'
+copying path '/nix/store/9ks8076lanzwp09dmwy5r3racihsc1ip-source' from 'https://cache.nixos.org'...
+this derivation will be built:
+  /nix/store/r72kgdl9bxn9fnifav09ba640m2kp9f9-highs-1.2.2.drv
+these 47 paths will be fetched (72.3 MiB download, 320.1 MiB unpacked):
+  /nix/store/l08nllrqjsjdsskv38fmp8gk01inbfyd-acl-2.3.1
+  /nix/store/qlskv9gbwl81xb2sl1yra6rvk9br5bck-attr-2.5.1
+  /nix/store/dfqckm5is1k13q24sv1hxpmj2yhlsjlj-bash-5.1-p8
+  /nix/store/8pjwvcn5513hgq7g0v1192w17jsgn7k8-binutils-2.35.2
+  /nix/store/8rmwwv30162vnhn5l74m0vjiyq7dnm90-binutils-wrapper-2.35.2
+  /nix/store/dwg2bk188x6axq8xk7ikzc8w2v7gddnd-bzip2-1.0.6.0.2
+  /nix/store/kwk9gwaly79cwkmv4msd8rj8hyva299m-bzip2-1.0.6.0.2-bin
+  /nix/store/c19pfwa36mw6xb30f2vi105nvs5956lv-cmake-3.21.2
+  /nix/store/i9q0jv6qnvg7zal98rqi7aq31k3p89hw-coreutils-9.0
+  /nix/store/sfqiwkkyffz5yiifs5g9qgawf69s5lsx-curl-7.79.1
+  /nix/store/58yya3k69fkk5x0gfazw1h3qjf1plgii-diffutils-3.8
+  /nix/store/75qbaxxl99sjzp6jpr2y6263jhlpkw6k-ed-1.17
+  /nix/store/djnfvbvkiv8yynavrl0bwl070sb2ppya-expand-response-params
+  /nix/store/59phzzp836wb09gmnhydzn3hyib13cah-expat-2.4.7
+  /nix/store/dykv06vzcn128bmwi19fm640xkdp747f-findutils-4.8.0
+  /nix/store/cznzsql8cs7nv6g6gflf1724r7d4s9lz-gawk-5.1.1
+  /nix/store/gwdq0r345gjpnsbllqjgrb8c8z23aiw9-gcc-10.3.0
+  /nix/store/mc6f3fxw7zv1gshdff7wyb17kyxhymnd-gcc-10.3.0-lib
+  /nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0
+  /nix/store/0xxjx37fcy2nl3yz6igmv4mag2a7giq6-glibc-2.33-123
+  /nix/store/al0y3y2668icw7mzhagbb8ywg93dgnzh-glibc-2.33-123-bin
+  /nix/store/nzgdh8ak106kqk1snc0b3ckna8gjx354-glibc-2.33-123-dev
+  /nix/store/kil8r0780pvzzm2kfljvwd407fdcfa2k-gnugrep-3.7
+  /nix/store/p30hamqm7fn0i7p8fq81d0ijv0gg0b9g-gnumake-4.3
+  /nix/store/mbj7jqg5cgzsc8nml56n3x4ymq3gca5q-gnused-4.8
+  /nix/store/gapgxqfyny37b2i6xbcmdzb9vnqar6y0-gnutar-1.34
+  /nix/store/296s5ywm9hw8ia9hr9j80z47rv51v6y9-gzip-1.12
+  /nix/store/q9zm3mmcfr702jqgi1kqhr2zjc3ka2hj-keyutils-1.6.3-lib
+  /nix/store/6vgixrxs0grlzj7k7glhffpi02bdpc30-libarchive-3.5.3-lib
+  /nix/store/9m6s8517cnvd9xjawfljafscngj534l7-libidn2-2.3.2
+  /nix/store/sxwqxjcqjxqa25chy8k4lg6di2lsy2zk-libkrb5-1.18
+  /nix/store/drbyp7dgw4bi760zsyy6b7hzxp32zj28-libssh2-1.10.0
+  /nix/store/qs1qmd4h87ig18alpvsr018fx16h1zra-libunistring-0.9.10
+  /nix/store/mh6w8scbn06lx1yh5m1wkzb9b8p10ghq-libuv-1.42.0
+  /nix/store/8n9aasc90l7g9xydaax462i9rr6pnm2d-libxml2-2.9.12
+  /nix/store/3zwby038sph2lwvyz93nch1nfm9pafsa-linux-headers-5.14
+  /nix/store/fmxkxd21yf4qklf4b07p8va881m0giq8-nghttp2-1.43.0-lib
+  /nix/store/dmhq727zgz5zixq1vz22kqji5y1bgm5i-openssl-1.1.1o
+  /nix/store/k51ba3zyi52q66yyvc4lba96ndc3fvx0-patch-2.7.6
+  /nix/store/fdjqirgff4vyv92vqa2b59fr1zppj45n-patchelf-0.13
+  /nix/store/m1w5nsbr2gi3h5hal0jsh161xj30xsmh-pcre-8.44
+  /nix/store/7jfbjqpzmlrp8m7y6w06ib9n6shwz2sg-rhash-1.4.2
+  /nix/store/b6ak2wii6k6j7m606c67rwyng1m7whnx-stdenv-linux
+  /nix/store/ga29fi1zxjyir4znwmrkp9y94r8mncba-xz-5.2.5
+  /nix/store/9wvdg6ayndlmhan3ccz938l0k9hvgxg9-xz-5.2.5-bin
+  /nix/store/2yy85x1bhwmynzmpr4n29caxpfm0bkk4-zlib-1.2.12
+  /nix/store/hb5dwgf40w3kfili25km58b08w9m6xwm-zstd-1.5.2
+
+EXIT_CODE: 0

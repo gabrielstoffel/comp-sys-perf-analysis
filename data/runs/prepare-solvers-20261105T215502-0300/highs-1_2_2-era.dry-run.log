@@ -1,0 +1,5 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --dry-run '.#highs-1_2_2-era'
+this derivation will be built:
+  /nix/store/r72kgdl9bxn9fnifav09ba640m2kp9f9-highs-1.2.2.drv
+
+EXIT_CODE: 0

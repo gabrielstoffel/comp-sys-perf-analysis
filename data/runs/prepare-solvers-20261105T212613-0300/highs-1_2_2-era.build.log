@@ -1,0 +1,277 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/highs-1_2_2-era '.#highs-1_2_2-era'
+this derivation will be built:
+  /nix/store/r72kgdl9bxn9fnifav09ba640m2kp9f9-highs-1.2.2.drv
+these 47 paths will be fetched (72.3 MiB download, 320.1 MiB unpacked):
+  /nix/store/l08nllrqjsjdsskv38fmp8gk01inbfyd-acl-2.3.1
+  /nix/store/qlskv9gbwl81xb2sl1yra6rvk9br5bck-attr-2.5.1
+  /nix/store/dfqckm5is1k13q24sv1hxpmj2yhlsjlj-bash-5.1-p8
+  /nix/store/8pjwvcn5513hgq7g0v1192w17jsgn7k8-binutils-2.35.2
+  /nix/store/8rmwwv30162vnhn5l74m0vjiyq7dnm90-binutils-wrapper-2.35.2
+  /nix/store/dwg2bk188x6axq8xk7ikzc8w2v7gddnd-bzip2-1.0.6.0.2
+  /nix/store/kwk9gwaly79cwkmv4msd8rj8hyva299m-bzip2-1.0.6.0.2-bin
+  /nix/store/c19pfwa36mw6xb30f2vi105nvs5956lv-cmake-3.21.2
+  /nix/store/i9q0jv6qnvg7zal98rqi7aq31k3p89hw-coreutils-9.0
+  /nix/store/sfqiwkkyffz5yiifs5g9qgawf69s5lsx-curl-7.79.1
+  /nix/store/58yya3k69fkk5x0gfazw1h3qjf1plgii-diffutils-3.8
+  /nix/store/75qbaxxl99sjzp6jpr2y6263jhlpkw6k-ed-1.17
+  /nix/store/djnfvbvkiv8yynavrl0bwl070sb2ppya-expand-response-params
+  /nix/store/59phzzp836wb09gmnhydzn3hyib13cah-expat-2.4.7
+  /nix/store/dykv06vzcn128bmwi19fm640xkdp747f-findutils-4.8.0
+  /nix/store/cznzsql8cs7nv6g6gflf1724r7d4s9lz-gawk-5.1.1
+  /nix/store/gwdq0r345gjpnsbllqjgrb8c8z23aiw9-gcc-10.3.0
+  /nix/store/mc6f3fxw7zv1gshdff7wyb17kyxhymnd-gcc-10.3.0-lib
+  /nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0
+  /nix/store/0xxjx37fcy2nl3yz6igmv4mag2a7giq6-glibc-2.33-123
+  /nix/store/al0y3y2668icw7mzhagbb8ywg93dgnzh-glibc-2.33-123-bin
+  /nix/store/nzgdh8ak106kqk1snc0b3ckna8gjx354-glibc-2.33-123-dev
+  /nix/store/kil8r0780pvzzm2kfljvwd407fdcfa2k-gnugrep-3.7
+  /nix/store/p30hamqm7fn0i7p8fq81d0ijv0gg0b9g-gnumake-4.3
+  /nix/store/mbj7jqg5cgzsc8nml56n3x4ymq3gca5q-gnused-4.8
+  /nix/store/gapgxqfyny37b2i6xbcmdzb9vnqar6y0-gnutar-1.34
+  /nix/store/296s5ywm9hw8ia9hr9j80z47rv51v6y9-gzip-1.12
+  /nix/store/q9zm3mmcfr702jqgi1kqhr2zjc3ka2hj-keyutils-1.6.3-lib
+  /nix/store/6vgixrxs0grlzj7k7glhffpi02bdpc30-libarchive-3.5.3-lib
+  /nix/store/9m6s8517cnvd9xjawfljafscngj534l7-libidn2-2.3.2
+  /nix/store/sxwqxjcqjxqa25chy8k4lg6di2lsy2zk-libkrb5-1.18
+  /nix/store/drbyp7dgw4bi760zsyy6b7hzxp32zj28-libssh2-1.10.0
+  /nix/store/qs1qmd4h87ig18alpvsr018fx16h1zra-libunistring-0.9.10
+  /nix/store/mh6w8scbn06lx1yh5m1wkzb9b8p10ghq-libuv-1.42.0
+  /nix/store/8n9aasc90l7g9xydaax462i9rr6pnm2d-libxml2-2.9.12
+  /nix/store/3zwby038sph2lwvyz93nch1nfm9pafsa-linux-headers-5.14
+  /nix/store/fmxkxd21yf4qklf4b07p8va881m0giq8-nghttp2-1.43.0-lib
+  /nix/store/dmhq727zgz5zixq1vz22kqji5y1bgm5i-openssl-1.1.1o
+  /nix/store/k51ba3zyi52q66yyvc4lba96ndc3fvx0-patch-2.7.6
+  /nix/store/fdjqirgff4vyv92vqa2b59fr1zppj45n-patchelf-0.13
+  /nix/store/m1w5nsbr2gi3h5hal0jsh161xj30xsmh-pcre-8.44
+  /nix/store/7jfbjqpzmlrp8m7y6w06ib9n6shwz2sg-rhash-1.4.2
+  /nix/store/b6ak2wii6k6j7m606c67rwyng1m7whnx-stdenv-linux
+  /nix/store/ga29fi1zxjyir4znwmrkp9y94r8mncba-xz-5.2.5
+  /nix/store/9wvdg6ayndlmhan3ccz938l0k9hvgxg9-xz-5.2.5-bin
+  /nix/store/2yy85x1bhwmynzmpr4n29caxpfm0bkk4-zlib-1.2.12
+  /nix/store/hb5dwgf40w3kfili25km58b08w9m6xwm-zstd-1.5.2
+copying path '/nix/store/3zwby038sph2lwvyz93nch1nfm9pafsa-linux-headers-5.14' from 'https://cache.nixos.org'...
+copying path '/nix/store/qs1qmd4h87ig18alpvsr018fx16h1zra-libunistring-0.9.10' from 'https://cache.nixos.org'...
+copying path '/nix/store/9m6s8517cnvd9xjawfljafscngj534l7-libidn2-2.3.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/0xxjx37fcy2nl3yz6igmv4mag2a7giq6-glibc-2.33-123' from 'https://cache.nixos.org'...
+copying path '/nix/store/qlskv9gbwl81xb2sl1yra6rvk9br5bck-attr-2.5.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/dfqckm5is1k13q24sv1hxpmj2yhlsjlj-bash-5.1-p8' from 'https://cache.nixos.org'...
+copying path '/nix/store/dwg2bk188x6axq8xk7ikzc8w2v7gddnd-bzip2-1.0.6.0.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/djnfvbvkiv8yynavrl0bwl070sb2ppya-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/75qbaxxl99sjzp6jpr2y6263jhlpkw6k-ed-1.17' from 'https://cache.nixos.org'...
+copying path '/nix/store/59phzzp836wb09gmnhydzn3hyib13cah-expat-2.4.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/cznzsql8cs7nv6g6gflf1724r7d4s9lz-gawk-5.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/mc6f3fxw7zv1gshdff7wyb17kyxhymnd-gcc-10.3.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/296s5ywm9hw8ia9hr9j80z47rv51v6y9-gzip-1.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/q9zm3mmcfr702jqgi1kqhr2zjc3ka2hj-keyutils-1.6.3-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/p30hamqm7fn0i7p8fq81d0ijv0gg0b9g-gnumake-4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/dmhq727zgz5zixq1vz22kqji5y1bgm5i-openssl-1.1.1o' from 'https://cache.nixos.org'...
+copying path '/nix/store/mbj7jqg5cgzsc8nml56n3x4ymq3gca5q-gnused-4.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/mh6w8scbn06lx1yh5m1wkzb9b8p10ghq-libuv-1.42.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/al0y3y2668icw7mzhagbb8ywg93dgnzh-glibc-2.33-123-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/fmxkxd21yf4qklf4b07p8va881m0giq8-nghttp2-1.43.0-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/2yy85x1bhwmynzmpr4n29caxpfm0bkk4-zlib-1.2.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/ga29fi1zxjyir4znwmrkp9y94r8mncba-xz-5.2.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/7jfbjqpzmlrp8m7y6w06ib9n6shwz2sg-rhash-1.4.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/m1w5nsbr2gi3h5hal0jsh161xj30xsmh-pcre-8.44' from 'https://cache.nixos.org'...
+copying path '/nix/store/k51ba3zyi52q66yyvc4lba96ndc3fvx0-patch-2.7.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/kwk9gwaly79cwkmv4msd8rj8hyva299m-bzip2-1.0.6.0.2-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/l08nllrqjsjdsskv38fmp8gk01inbfyd-acl-2.3.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/sxwqxjcqjxqa25chy8k4lg6di2lsy2zk-libkrb5-1.18' from 'https://cache.nixos.org'...
+copying path '/nix/store/nzgdh8ak106kqk1snc0b3ckna8gjx354-glibc-2.33-123-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/drbyp7dgw4bi760zsyy6b7hzxp32zj28-libssh2-1.10.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/8n9aasc90l7g9xydaax462i9rr6pnm2d-libxml2-2.9.12' from 'https://cache.nixos.org'...
+copying path '/nix/store/8pjwvcn5513hgq7g0v1192w17jsgn7k8-binutils-2.35.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/hb5dwgf40w3kfili25km58b08w9m6xwm-zstd-1.5.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/kil8r0780pvzzm2kfljvwd407fdcfa2k-gnugrep-3.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/fdjqirgff4vyv92vqa2b59fr1zppj45n-patchelf-0.13' from 'https://cache.nixos.org'...
+copying path '/nix/store/gapgxqfyny37b2i6xbcmdzb9vnqar6y0-gnutar-1.34' from 'https://cache.nixos.org'...
+copying path '/nix/store/i9q0jv6qnvg7zal98rqi7aq31k3p89hw-coreutils-9.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/9wvdg6ayndlmhan3ccz938l0k9hvgxg9-xz-5.2.5-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/sfqiwkkyffz5yiifs5g9qgawf69s5lsx-curl-7.79.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/gwdq0r345gjpnsbllqjgrb8c8z23aiw9-gcc-10.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/6vgixrxs0grlzj7k7glhffpi02bdpc30-libarchive-3.5.3-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/58yya3k69fkk5x0gfazw1h3qjf1plgii-diffutils-3.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/dykv06vzcn128bmwi19fm640xkdp747f-findutils-4.8.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/c19pfwa36mw6xb30f2vi105nvs5956lv-cmake-3.21.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/8rmwwv30162vnhn5l74m0vjiyq7dnm90-binutils-wrapper-2.35.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/b6ak2wii6k6j7m606c67rwyng1m7whnx-stdenv-linux' from 'https://cache.nixos.org'...
+building '/nix/store/r72kgdl9bxn9fnifav09ba640m2kp9f9-highs-1.2.2.drv'...
+highs> unpacking sources
+highs> unpacking source archive /nix/store/lhz3ixzafjb60953sgk9h2ssxjinrgb3-source
+highs> source root is source
+highs> patching sources
+highs> configuring
+highs> fixing cmake files...
+highs> cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/share/doc/HIGHS -DCMAKE_INSTALL_INFODIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/include -DCMAKE_INSTALL_SBINDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/8pjwvcn5513hgq7g0v1192w17jsgn7k8-binutils-2.35.2/bin/ranlib -DCMAKE_AR=/nix/store/8pjwvcn5513hgq7g0v1192w17jsgn7k8-binutils-2.35.2/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/sc3k8h7y5g9pmqkwpcp2ymgb4n5q5hym-highs-1.2.2 -DBUILD_TESTING=OFF
+highs> -- The CXX compiler identification is GNU 10.3.0
+highs> -- The C compiler identification is GNU 10.3.0
+highs> -- Detecting CXX compiler ABI info
+highs> -- Detecting CXX compiler ABI info - done
+highs> -- Check for working CXX compiler: /nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0/bin/g++ - skipped
+highs> -- Detecting CXX compile features
+highs> -- Detecting CXX compile features - done
+highs> -- Detecting C compiler ABI info
+highs> -- Detecting C compiler ABI info - done
+highs> -- Check for working C compiler: /nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0/bin/gcc - skipped
+highs> -- Detecting C compile features
+highs> -- Detecting C compile features - done
+highs> -- Performing Test HIGHS_HAVE_MM_PAUSE
+highs> -- Performing Test HIGHS_HAVE_MM_PAUSE - Success
+highs> -- Performing Test HIGHS_HAVE_BUILTIN_CLZ
+highs> -- Performing Test HIGHS_HAVE_BUILTIN_CLZ - Success
+highs> -- Performing Test flag_supported
+highs> -- Performing Test flag_supported - Success
+highs> -- Performing Test flag_supported
+highs> -- Performing Test flag_supported - Success
+highs> -- Performing Test flag_supported
+highs> -- Performing Test flag_supported - Success
+highs> -- Performing Test flag_supported
+highs> -- Performing Test flag_supported - Success
+highs> -- Performing Test flag_supported
+highs> -- Performing Test flag_supported - Success
+highs> -- Looking for a Fortran compiler
+highs> -- Looking for a Fortran compiler - NOTFOUND
+highs> -- Looking for a CSharp compiler
+highs> -- Looking for a CSharp compiler - NOTFOUND
+highs> -- Performing Test NO_OMIT_FRAME_POINTER_FLAG_SUPPORTED
+highs> -- Performing Test NO_OMIT_FRAME_POINTER_FLAG_SUPPORTED - Success
+highs> -- Git hash: n/a
+highs> -- Compilation date: 1980-01-01
+highs> -- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE)
+highs> -- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) (Required is at least version "1.2.3")
+highs> -- Build shared libraries: ON
+highs> -- Build type: Release
+highs> -- No CSharp support
+highs> -- Looking for pthread.h
+highs> -- Looking for pthread.h - found
+highs> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+highs> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+highs> -- Looking for pthread_create in pthreads
+highs> -- Looking for pthread_create in pthreads - not found
+highs> -- Looking for pthread_create in pthread
+highs> -- Looking for pthread_create in pthread - found
+highs> -- Found Threads: TRUE
+highs> -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+highs> -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+highs> -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+highs> -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+highs> -- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+highs> -- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+highs> -- Configuring done
+highs> -- Generating done
+highs> CMake Warning:
+highs>   Manually-specified variables were not used by the project:
+highs> 
+highs>     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+highs>     CMAKE_INSTALL_BINDIR
+highs>     CMAKE_INSTALL_DOCDIR
+highs>     CMAKE_INSTALL_INCLUDEDIR
+highs>     CMAKE_INSTALL_INFODIR
+highs>     CMAKE_INSTALL_LIBDIR
+highs>     CMAKE_INSTALL_LIBEXECDIR
+highs>     CMAKE_INSTALL_LOCALEDIR
+highs>     CMAKE_INSTALL_MANDIR
+highs>     CMAKE_INSTALL_OLDINCLUDEDIR
+highs>     CMAKE_INSTALL_SBINDIR
+highs>     CMAKE_POLICY_DEFAULT_CMP0025
+highs> 
+highs> 
+highs> -- Build files have been written to: /build/source/build
+highs> building
+highs> build flags: -j8 -l8 SHELL=/nix/store/dfqckm5is1k13q24sv1hxpmj2yhlsjlj-bash-5.1-p8/bin/bash
+highs> [  0%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_factorize.c.o
+highs> [  1%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_solve_dense.c.o
+highs> [  1%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_build_factors.c.o
+highs> [  2%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_factorize_bump.c.o
+highs> [  2%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_markowitz.c.o
+highs> [  3%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_initialize.c.o
+highs> [  3%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_solve_sparse.c.o
+highs> [  4%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_setup_bump.c.o
+highs> [  5%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_get_factors.c.o
+highs> [  6%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_solve_for_update.c.o
+highs> [  6%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_condest.c.o
+highs> [  7%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_file.c.o
+highs> [  7%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_internal.c.o
+highs> [  8%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_singletons.c.o
+highs> [  9%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_matrix_norm.c.o
+highs> [  9%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_solve_symbolic.c.o
+highs> [ 10%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_update.c.o
+highs> [ 10%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_initialize.c.o
+highs> [ 11%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_solve_sparse.c.o
+highs> [ 12%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_pivot.c.o
+highs> [ 12%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_solve_dense.c.o
+highs> [ 13%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_solve_triangular.c.o
+highs> [ 13%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_object.c.o
+highs> [ 14%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/basiclu_update.c.o
+highs> [ 15%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_dfs.c.o
+highs> [ 15%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_garbage_perm.c.o
+highs> [ 16%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_residual_test.c.o
+highs> [ 16%] Building C object src/CMakeFiles/libbasiclu.dir/ipm/basiclu/src/lu_solve_for_update.c.o
+highs> [ 17%] Linking C shared library ../lib/libbasiclu.so
+highs> [ 17%] Built target libbasiclu
+highs> [ 18%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/basiclu_kernel.cc.o
+highs> [ 19%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/basiclu_wrapper.cc.o
+highs> [ 19%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/basis.cc.o
+highs> [ 20%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/conjugate_residuals.cc.o
+highs> [ 20%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/control.cc.o
+highs> [ 21%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/crossover.cc.o
+highs> [ 22%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/diagonal_precond.cc.o
+highs> [ 22%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/forrest_tomlin.cc.o
+highs> [ 23%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/guess_basis.cc.o
+highs> [ 23%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/indexed_vector.cc.o
+highs> [ 24%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/info.cc.o
+highs> [ 25%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/ipm.cc.o
+highs> [ 25%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/ipx_c.cc.o
+highs> [ 26%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/iterate.cc.o
+highs> [ 26%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/kkt_solver.cc.o
+highs> [ 27%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/kkt_solver_basis.cc.o
+highs> [ 28%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/kkt_solver_diag.cc.o
+highs> [ 29%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/lp_solver.cc.o
+highs> [ 29%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/linear_operator.cc.o
+highs> [ 29%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/lu_factorization.cc.o
+highs> [ 30%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/lu_update.cc.o
+highs> [ 31%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/maxvolume.cc.o
+highs> [ 31%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/model.cc.o
+highs> [ 32%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/normal_matrix.cc.o
+highs> [ 32%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/sparse_matrix.cc.o
+highs> [ 33%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/sparse_utils.cc.o
+highs> [ 34%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/splitted_normal_matrix.cc.o
+highs> [ 34%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/starting_basis.cc.o
+highs> [ 35%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/symbolic_invert.cc.o
+highs> [ 35%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/timer.cc.o
+highs> [ 36%] Building CXX object src/CMakeFiles/libipx.dir/ipm/ipx/src/utils.cc.o
+highs> [ 37%] Linking CXX shared library ../lib/libipx.so
+highs> [ 37%] Built target libipx
+highs> [ 37%] Building CXX object src/CMakeFiles/libhighs.dir/io/FilereaderEms.cpp.o
+highs> [ 39%] Building CXX object src/CMakeFiles/libhighs.dir/io/FilereaderLp.cpp.o
+highs> [ 39%] Building CXX object src/CMakeFiles/libhighs.dir/__/extern/filereaderlp/reader.cpp.o
+highs> [ 37%] Building CXX object src/CMakeFiles/libhighs.dir/io/Filereader.cpp.o
+highs> [ 40%] Building CXX object src/CMakeFiles/libhighs.dir/io/HighsIO.cpp.o
+highs> [ 41%] Building CXX object src/CMakeFiles/libhighs.dir/io/FilereaderMps.cpp.o
+highs> [ 42%] Building CXX object src/CMakeFiles/libhighs.dir/io/HMpsFF.cpp.o
+highs> [ 42%] Building CXX object src/CMakeFiles/libhighs.dir/io/HMPSIO.cpp.o
+highs> [ 42%] Building CXX object src/CMakeFiles/libhighs.dir/io/LoadOptions.cpp.o
+highs> [ 43%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/Highs.cpp.o
+highs> [ 44%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsDebug.cpp.o
+highs> [ 44%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsInfo.cpp.o
+highs> [ 45%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsInfoDebug.cpp.o
+highs> [ 45%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsDeprecated.cpp.o
+highs> [ 46%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsInterface.cpp.o
+highs> [ 47%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsLp.cpp.o
+highs> [ 47%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsLpUtils.cpp.o
+highs> [ 48%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsModelUtils.cpp.o
+highs> [ 48%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsRanging.cpp.o
+highs> [ 49%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsSolution.cpp.o
+highs> [ 50%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsSolutionDebug.cpp.o
+highs> [ 50%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsSolve.cpp.o
+highs> [ 51%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsStatus.cpp.o
+highs> [ 51%] Building CXX object src/CMakeFiles/libhighs.dir/lp_data/HighsOptions.cpp.o
+highs> [ 52%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsMipSolver.cpp.o
+highs> [ 53%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsMipSolverData.cpp.o
+highs> [ 53%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsDomain.cpp.o
+highs> [ 54%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsDynamicRowMatrix.cpp.o
+highs> [ 54%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsLpRelaxation.cpp.o
+highs> [ 55%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsSeparation.cpp.o
+highs> [ 56%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsSeparator.cpp.o
+highs> [ 56%] Building CXX object src/CMakeFiles/libhighs.dir/mip/HighsTableauSeparator.cpp.o
