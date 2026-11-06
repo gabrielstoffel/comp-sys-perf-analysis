@@ -149,8 +149,8 @@
         name = "highs-1.2.2";
         src = highs-1_2_2-src;
         # nixpkgs' versionCheckHook runs `highs --version`, an option HiGHS
-        # 1.2.2 does not have; the compile itself succeeds. The harness checks
-        # the version from the run banner instead.
+        # 1.2.2 does not have; the compile itself succeeds. The version is
+        # checked from the solver's run banner instead.
         # See specs/fixes/003-highs-1.2.2-version-check.md.
         doInstallCheck = false;
       });
@@ -217,32 +217,24 @@
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
-      # Files the checks need. Using a file set keeps unrelated changes (data/runs,
-      # docs) from invalidating the check derivations.
-      harnessSrc = lib.fileset.toSource {
-        root = ./.;
-        fileset = lib.fileset.unions [ ./scripts ./tests ./data/raw/orlib ];
-      };
-
       # Pinned analysis environment (specs/features/006-analysis-env.md).
       analysisPython = pkgs.python3.withPackages (ps: [
         ps.pandas ps.polars ps.matplotlib ps.jupyterlab ps.nbconvert ps.ipykernel
       ]);
 
       # Revision of the flake source being run. `self.rev` exists only for a clean
-      # git tree; `dirtyRev` is "<rev>-dirty". The harness records it and refuses
-      # dirty trees unless explicitly allowed (specs/features/005-clean-tree-guard.md).
+      # git tree; `dirtyRev` is "<rev>-dirty".
       flakeRev = self.rev or self.dirtyRev or "unknown";
 
-      # Machine-independent entry points: tools from the pinned nixpkgs, scripts
-      # run from the checkout so outputs land in data/runs/.
+      # Machine-independent entry points: tools from the pinned nixpkgs, run from
+      # the checkout.
       mkApp = name: runtimeInputs: command: {
         type = "app";
         program = "${pkgs.writeShellApplication {
           inherit name runtimeInputs;
           text = ''
             root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-            if [ ! -f "$root/flake.nix" ] || [ ! -d "$root/scripts" ]; then
+            if [ ! -f "$root/flake.nix" ]; then
               echo "${name}: run this from inside the project checkout" >&2
               exit 1
             fi
@@ -252,7 +244,7 @@
           '';
         }}/bin/${name}";
       };
-      harnessTools = [ pkgs.python3 pkgs.time pkgs.git ];
+      devTools = [ pkgs.python3 pkgs.time pkgs.git ];
     in
     {
       # Era builds are packages but not part of `nix flake check` yet: building
@@ -270,10 +262,6 @@
       };
 
       apps.${system} = {
-        prepare-solvers = mkApp "prepare-solvers" harnessTools
-          ''exec python3 -u scripts/prepare_solvers.py "$@"'';
-        smoke-test = mkApp "smoke-test" harnessTools
-          ''exec python3 -u scripts/smoke_test_solvers.py "$@"'';
         # Execute every notebook under analysis/ and write HTML next to it.
         analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''
           shopt -s nullglob
@@ -286,27 +274,14 @@
         '';
       };
 
-      # `nix flake check`: everything that can be verified without measuring.
-      checks.${system} = {
-        # Parser, solution verification and banner tests on recorded fixtures.
-        unit-tests = pkgs.runCommand "unit-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''
-          cp -r ${harnessSrc} src && chmod -R u+w src && cd src
-          python3 -m unittest discover -s tests -v
-          touch $out
-        '';
-        # Each solver builds, solves the probe model and reports its expected version.
-        solver-probes = pkgs.runCommand "solver-probes" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-          cp -r ${harnessSrc} src && chmod -R u+w src && cd src
-          python3 scripts/probe_solvers.py ${lib.concatStringsSep " "
-            (lib.mapAttrsToList (attr: drv: "${attr}=${drv}") solvers)}
-          touch $out
-        '';
-      } // solvers;
+      # `nix flake check`: the six current solver builds. Pipeline checks are
+      # added by etapa2/features/001-instances-pipeline.md (tasks T4).
+      checks.${system} = solvers;
 
-      # Development shell: harness and analysis tools only. The solvers are not on
+      # Development shell: pipeline and analysis tools only. The solvers are not on
       # PATH on purpose; the study binaries are reached through their store paths.
       devShells.${system}.default = pkgs.mkShell {
-        packages = harnessTools ++ [ analysisPython ];
+        packages = devTools ++ [ analysisPython ];
         shellHook = ''
           export PROJECT_FLAKE_REV="${flakeRev}"
         '';
