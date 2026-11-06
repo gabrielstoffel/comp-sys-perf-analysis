@@ -19,7 +19,14 @@ from pipeline.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, ma
 
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data" / "raw" / "orlib"
-COMMITTED_MPS = REPO / "data" / "processed" / "orlib-mps"
+EXPECTED_MPS = REPO / "data" / "expected" / "orlib-mps.sha256"
+STUDY = ["scp41", "scpa1", "scpnre1"]
+
+
+def expected_hashes() -> dict[str, str]:
+    """{instance: expected MPS SHA-256} from data/expected/orlib-mps.sha256."""
+    return {Path(name).stem: digest for digest, name in
+            (line.split("  ") for line in EXPECTED_MPS.read_text().splitlines())}
 
 # 3 rows, 4 columns. Row 1 is covered by columns 1 and 2, row 2 by 2 and 3, row 3 by 4.
 TINY = "3 4\n 5 1 2 7\n 2 1 2\n 2 2 3\n 1 4\n"
@@ -66,11 +73,11 @@ class ToMpsTests(unittest.TestCase):
         self.assertIn("    X000002 OBJ 9\n", to_mps(instance))
         self.assertNotIn("X000002 OBJ 9 R", to_mps(instance))
 
-    def test_committed_models_are_reproduced_byte_for_byte(self):
-        for name in ["scp41", "scpa1", "scpnre1"]:
+    def test_study_models_have_the_expected_hashes(self):
+        for name, digest in expected_hashes().items():
             with self.subTest(instance=name):
                 generated = to_mps(read_orlib(RAW / f"{name}.txt")).encode("ascii")
-                self.assertEqual(generated, (COMMITTED_MPS / f"{name}.mps").read_bytes())
+                self.assertEqual(hashlib.sha256(generated).hexdigest(), digest)
 
 
 class ReadChecksumsTests(unittest.TestCase):
@@ -106,12 +113,10 @@ class BuildTests(unittest.TestCase):
 
     def test_study_instances(self):
         entries = build(RAW, self.out, quiet())
-        self.assertEqual([entry["name"] for entry in entries], ["scp41", "scpa1", "scpnre1"])
-        expected_sums = "".join(f"{(COMMITTED_MPS / f'{n}.mps.sha256').read_text().split()[0]}  {n}.mps\n"
-                                for n in ["scp41", "scpa1", "scpnre1"])
-        self.assertEqual((self.out / "SHA256SUMS").read_text(), expected_sums)
-        for name in ["scp41", "scpa1", "scpnre1"]:
-            self.assertEqual((self.out / f"{name}.mps").read_bytes(), (COMMITTED_MPS / f"{name}.mps").read_bytes())
+        self.assertEqual([entry["name"] for entry in entries], STUDY)
+        self.assertEqual((self.out / "SHA256SUMS").read_text(), EXPECTED_MPS.read_text())
+        for name, digest in expected_hashes().items():
+            self.assertEqual(hashlib.sha256((self.out / f"{name}.mps").read_bytes()).hexdigest(), digest)
 
     def test_manifest_contents(self):
         build(RAW, self.out, quiet())

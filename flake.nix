@@ -217,6 +217,40 @@
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
+      # Instance set (etapa2/features/001-instances-pipeline.md, sections 7.3-7.5).
+      # OR-Library files converted to MPS inside a Nix build. The only inputs are
+      # the converter and its logger, the raw files with their SHA256SUMS, and
+      # Python from the pinned nixpkgs, so the output and its store path change
+      # only when one of those changes. The build fails if a raw file differs
+      # from SHA256SUMS. Output: <name>.mps, SHA256SUMS, instances.json; the build
+      # events (with timestamps) stay in the build log, not in the output.
+      instanceInputs = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [
+          ./etapa2/src/pipeline/__init__.py
+          ./etapa2/src/pipeline/event_log.py
+          ./etapa2/src/pipeline/orlib_scp_to_mps.py
+          (lib.fileset.fileFilter (file: file.hasExt "txt" || file.name == "SHA256SUMS") ./data/raw/orlib)
+        ];
+      };
+      instances = pkgs.runCommand "orlib-scp-instances" {
+        nativeBuildInputs = [ pkgs.python3 ];
+        PYTHONDONTWRITEBYTECODE = "1";
+      } ''
+        cd ${instanceInputs}/etapa2/src
+        python3 -m pipeline.orlib_scp_to_mps build \
+          --raw-dir ${instanceInputs}/data/raw/orlib --out "$out"
+      '';
+
+      # Expected SHA-256 of every built model, committed (design section 7.4).
+      expectedMps = ./data/expected/orlib-mps.sha256;
+
+      # Pipeline code, its tests and the data the tests read.
+      pipelineTestInputs = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [ ./etapa2/src ./data/raw/orlib ./data/expected ];
+      };
+
       # Pinned analysis environment (specs/features/006-analysis-env.md).
       analysisPython = pkgs.python3.withPackages (ps: [
         ps.pandas ps.polars ps.matplotlib ps.jupyterlab ps.nbconvert ps.ipykernel
@@ -251,6 +285,7 @@
       # them needs the old toolchains from cache.nixos.org, which not every
       # machine reaches (specs/decisions/004-toolchain.md).
       packages.${system} = solvers // eraSolvers // {
+        inherit instances;
         # Resource measurement for the harness (max RSS, user/sys CPU). Measuring
         # from Python with wait4 would include the harness's own RSS copied at
         # fork. See specs/features/001-harness-metrics.md.
@@ -274,9 +309,26 @@
         '';
       };
 
-      # `nix flake check`: the six current solver builds. Pipeline checks are
-      # added by etapa2/features/001-instances-pipeline.md (tasks T4).
-      checks.${system} = solvers;
+      # `nix flake check`: the six current solver builds and the pipeline checks.
+      checks.${system} = solvers // {
+        # Unit tests of etapa2/src (etapa2/features/).
+        pipeline-tests = pkgs.runCommand "pipeline-tests" {
+          nativeBuildInputs = [ pkgs.python3 ];
+          PYTHONDONTWRITEBYTECODE = "1";
+        } ''
+          cd ${pipelineTestInputs}/etapa2/src
+          python3 -m unittest discover -s tests -v
+          touch "$out"
+        '';
+        # The built models are byte-identical to the committed expected hashes;
+        # cmp also catches an instance added to or missing from the build.
+        instance-data = pkgs.runCommand "instance-data" { } ''
+          cd ${instances}
+          sha256sum -c ${expectedMps}
+          cmp ${expectedMps} SHA256SUMS
+          touch "$out"
+        '';
+      };
 
       # Development shell: pipeline and analysis tools only. The solvers are not on
       # PATH on purpose; the study binaries are reached through their store paths.
