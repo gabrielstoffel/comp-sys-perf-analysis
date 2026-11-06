@@ -11,12 +11,25 @@
     url = "https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz";
     flake = false;
   };
+  # GLPK 4.65 (2018-02-16): last of the 4.x series; interior point of the
+  # Etapa 2 subset (specs/decisions/008-version-selection.md).
+  inputs.glpk-4_65-src = {
+    url = "https://ftp.gnu.org/gnu/glpk/glpk-4.65.tar.gz";
+    flake = false;
+  };
   inputs.cbc-2_9_10-src = {
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.9.10.tar.gz";
     flake = false;
   };
   inputs.cbc-2_10_13-src = {
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz";
+    flake = false;
+  };
+  # CBC 2.10.8 (2022-05-05): interior point of the Etapa 2 subset
+  # (specs/decisions/008-version-selection.md). Built like 2.10.13, against the
+  # current nixpkgs COIN-OR stack (only 2.9.10 needs the bundled 2019 libraries).
+  inputs.cbc-2_10_8-src = {
+    url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz";
     flake = false;
   };
   # COIN-OR libraries released together with Cbc 2.9.10 (2019-02-22/23); the
@@ -40,6 +53,12 @@
   };
   inputs.highs-1_2_2-src = {
     url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz";
+    flake = false;
+  };
+  # HiGHS 1.9.0 (2024-12-21): interior point of the Etapa 2 subset
+  # (specs/decisions/008-version-selection.md). Built like 1.15.1.
+  inputs.highs-1_9_0-src = {
+    url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.9.0.tar.gz";
     flake = false;
   };
   inputs.highs-1_15_1-src = {
@@ -71,9 +90,10 @@
     flake = false;
   };
 
-  outputs = { self, nixpkgs, glpk-4_60-src, cbc-2_9_10-src, cbc-2_10_13-src
+  outputs = { self, nixpkgs, glpk-4_60-src, glpk-4_65-src, cbc-2_9_10-src
+    , cbc-2_10_13-src, cbc-2_10_8-src
     , coinutils-2_10_15-src, osi-0_107_10-src, clp-1_16_12-src, cgl-0_59_11-src
-    , highs-1_2_2-src, highs-1_15_1-src
+    , highs-1_2_2-src, highs-1_9_0-src, highs-1_15_1-src
     , nixpkgs-16_03, nixpkgs-18_09, nixpkgs-20_09, nixpkgs-21_11, ... }:
     let
       system = "x86_64-linux";
@@ -105,6 +125,7 @@
         env.NIX_CFLAGS_COMPILE = "-std=gnu17";
       });
       glpk460 = glpkUpstream "4.60" glpk-4_60-src;
+      glpk465 = glpkUpstream "4.65" glpk-4_65-src;
       glpk50 = glpkUpstream "5.0" pkgs.glpk.src;
       # Cbc 2.9.10 does not compile against the CoinUtils 2.11 / Osi 0.108 /
       # Clp 1.17 / Cgl 0.60 libraries in current nixpkgs. Build it like the
@@ -143,6 +164,12 @@
         name = "cbc-2.10.13";
         src = cbc-2_10_13-src;
       });
+      cbc2108 = pkgs.cbc.overrideAttrs (_: {
+        pname = "cbc";
+        version = "2.10.8";
+        name = "cbc-2.10.8";
+        src = cbc-2_10_8-src;
+      });
       highs122 = pkgs.highs.overrideAttrs (_: {
         pname = "highs";
         version = "1.2.2";
@@ -159,6 +186,12 @@
         version = "1.15.1";
         name = "highs-1.15.1";
         src = highs-1_15_1-src;
+      });
+      highs190 = pkgs.highs.overrideAttrs (_: {
+        pname = "highs";
+        version = "1.9.0";
+        name = "highs-1.9.0";
+        src = highs-1_9_0-src;
       });
 
       # Era builds (specs/decisions/004-toolchain.md). Same upstream sources and
@@ -210,10 +243,13 @@
 
       solvers = {
         glpk-4_60 = requireVersion "GLPK" "4.60" glpk460;
+        glpk-4_65 = requireVersion "GLPK" "4.65" glpk465;
         glpk-5_0 = requireVersion "GLPK" "5.0" glpk50;
         cbc-2_9_10 = requireVersion "CBC" "2.9.10" cbc2910;
+        cbc-2_10_8 = requireVersion "CBC" "2.10.8" cbc2108;
         cbc-2_10_13 = requireVersion "CBC" "2.10.13" cbc21013;
         highs-1_2_2 = requireVersion "HiGHS" "1.2.2" highs122;
+        highs-1_9_0 = requireVersion "HiGHS" "1.9.0" highs190;
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 

@@ -84,7 +84,7 @@ O escopo estará pronto para orientar o piloto quando houver uma tabela com:
 
 | Decisão | Valor definido | Justificativa/evidência |
 |---|---|---|
-| Solvers e versões | Amostragem anual: GLPK 4 versões, CBC 6, HiGHS 6 (15 no total), condicionais à viabilidade e ao custo do piloto | Regra reproduzível (um por ano, último do ano, + baseline) em [`../specs/decisions/008-version-selection.md`](../specs/decisions/008-version-selection.md); trajetória por solver responde *quando* o desempenho muda |
+| Solvers e versões | **Parcial: 3 por solver (9 builds)** — GLPK 4.60/4.65/5.0, CBC 2.9.10/2.10.8/2.10.13, HiGHS 1.2.2/1.9.0/1.15.1. Campanha completa (Etapa 3): 15 | Subconjunto nested da regra anual em [`../specs/decisions/008-version-selection.md`](../specs/decisions/008-version-selection.md) (baseline + recente + interior); 3 pontos já mostram trajetória e cabem com repetições no i5 |
 | Instâncias públicas/sintéticas | `scp41` (200×1.000), `scpa1` (300×3.000), `scpnre1` (500×5.000); sem sintéticas no piloto | OR-Library primária; três escalas crescentes; detalhes e ressalvas em [`02-instancias.md`](02-instancias.md) |
 | Fatores e níveis | Pendente | Pendente |
 | Métricas primárias/secundárias | Pendente | Pendente |

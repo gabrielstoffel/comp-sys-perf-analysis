@@ -13,6 +13,19 @@
         "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz"
       }
     },
+    "cbc-2_10_8-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1651785450,
+        "narHash": "sha256-3WjgjZataRb7QPQPo2LJGNehflw0/dXquCwnGPG0z4Y=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz"
+      }
+    },
     "cbc-2_9_10-src": {
       "flake": false,
       "locked": {
@@ -78,6 +91,19 @@
         "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz"
       }
     },
+    "glpk-4_65-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1518771883,
+        "narHash": "sha256-eOX/XGZlkjUITUp8tawP5+YHEfcOVV0xT9hAycUQPBk=",
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.65.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.65.tar.gz"
+      }
+    },
     "highs-1_15_1-src": {
       "flake": false,
       "locked": {
@@ -102,6 +128,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz"
+      }
+    },
+    "highs-1_9_0-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1734741641,
+        "narHash": "sha256-VUbYg1NRoRk0IzO6y+NaWnfjOuIYoM8pfPPqJcG7Bbo=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.9.0.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.9.0.tar.gz"
       }
     },
     "nixpkgs": {
@@ -204,13 +243,16 @@
     "root": {
       "inputs": {
         "cbc-2_10_13-src": "cbc-2_10_13-src",
+        "cbc-2_10_8-src": "cbc-2_10_8-src",
         "cbc-2_9_10-src": "cbc-2_9_10-src",
         "cgl-0_59_11-src": "cgl-0_59_11-src",
         "clp-1_16_12-src": "clp-1_16_12-src",
         "coinutils-2_10_15-src": "coinutils-2_10_15-src",
         "glpk-4_60-src": "glpk-4_60-src",
+        "glpk-4_65-src": "glpk-4_65-src",
         "highs-1_15_1-src": "highs-1_15_1-src",
         "highs-1_2_2-src": "highs-1_2_2-src",
+        "highs-1_9_0-src": "highs-1_9_0-src",
         "nixpkgs": "nixpkgs",
         "nixpkgs-16_03": "nixpkgs-16_03",
         "nixpkgs-18_09": "nixpkgs-18_09",

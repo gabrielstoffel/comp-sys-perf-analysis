@@ -87,6 +87,33 @@ Isso mantém o desenho honesto (a pergunta "evolução do código" é respondida
 - **Comparação entre solvers continua secundária:** com contagens e janelas de calendário diferentes, os três não formam um fator balanceado comparável lado a lado. A evolução *dentro* de cada solver (pergunta primária) é analisada na linha do tempo própria de cada um.
 - **Custo e BOAS/REPRO:** 15 versões × instâncias × repetições é uma campanha bem maior do que a planejada. O número de repetições `r` ainda é decidido pelo piloto (D1 em 09-plano). O número final de versões **efetivamente medidas** fica condicionado à estimativa de custo/variabilidade do piloto: se a campanha não couber num tempo que permita ≥ 3 repetições e seja repetível, reduz-se a densidade (p. ex. anos alternados em HiGHS/CBC) e registra-se a redução. Não se maximiza versões à custa de não conseguir medir com repetições.
 
+## Etapa 2 (parcial): subconjunto de 3 por solver
+
+A lista completa (15 versões) é o alvo da campanha da Etapa 3. Para a **parcial**,
+mede-se um subconjunto de **3 versões por solver**, escolhido por uma regra
+derivada da regra anual acima: **baseline (release in-scope mais antigo) +
+release mais recente + um ponto interior próximo ao meio do intervalo.** Três
+pontos já distinguem "tendência contínua" de "salto em um único release" — o que
+dois endpoints não fazem — mantendo a campanha executável com repetições no i5.
+
+| Solver | Subconjunto (ano) | Nº |
+|---|---|---:|
+| GLPK | 4.60 (2016), 4.65 (2018), 5.0 (2020) | 3 |
+| CBC | 2.9.10 (2019), 2.10.8 (2022), 2.10.13 (2026) | 3 |
+| HiGHS | 1.2.2 (2022), 1.9.0 (2024), 1.15.1 (2026) | 3 |
+
+**9 builds** no total (vs. 6 hoje). O ponto interior do GLPK é 4.65 (último da
+série 4.x, fronteira mais significativa que um ponto no meio da série) e não
+4.64. Os 9 são um **subconjunto** dos 15: nada construído ou medido na parcial é
+descartado na Etapa 3, que só acrescenta as versões restantes.
+
+Limitação: três pontos localizam uma mudança apenas como "antes ou depois do
+meio", não mais fino que isso. Adequado para a parcial; declarado como limitação
+para não inferir tendência fina de três pontos.
+
+Como 6 das 9 já existem no `flake.nix`, a parcial acrescenta **3 builds**:
+GLPK 4.65, CBC 2.10.8, HiGHS 1.9.0.
+
 ## Alternativas consideradas
 
 | Alternativa | Avaliação |
@@ -103,6 +130,29 @@ Isso mantém o desenho honesto (a pergunta "evolução do código" é respondida
 - As datas usadas são `Last-Modified` do tarball GNU (GLPK) e data do commit da tag (CBC, HiGHS); para CBC/HiGHS a data da tag pode diferir em dias da publicação do release.
 - O número final de versões medidas depende do piloto (acima); esta lista é o alvo, não um compromisso de campanha.
 - As versões antigas são compiladas com GCC 16 no eixo primário (regra [`007`](../fixes/007-patch-rule.md) e correções 001–003 podem ser necessárias para as novas versões antigas de CBC/GLPK). Cada ajuste necessário vira uma correção em `specs/fixes/`.
+
+## Estado de verificação dos 3 builds da parcial (2026-11-06)
+
+As fontes de GLPK 4.65, CBC 2.10.8 e HiGHS 1.9.0 foram fixadas no `flake.lock`
+(narHash e datas conferidas: 2018-02-16, 2022-05-05, 2024-12-21). Na máquina de
+desenvolvimento (WSL2, Ubuntu 26.04):
+
+- **Verificado:** os 9 alvos de solver **avaliam** sem erro (`nix flake check`
+  completou a fase de avaliação e produziu `.drv` válidos para os três novos); os
+  guardas `requireVersion` passaram, ou seja, os tarballs reportam de fato as
+  versões 4.65 / 2.10.8 / 1.9.0.
+- **Não verificado nesta máquina:** que os três **compilam e ligam**. O
+  `cache.nixos.org` não é alcançável deste host, então `nix flake check` cairia
+  no build a partir do bootstrap stage0 (877 derivações), inviável aqui e que
+  ainda esbarra em hosts inalcançáveis (ex.: `download.savannah.gnu.org`) no meio
+  do bootstrap.
+
+**Pendência:** rodar `nix flake check` numa máquina com acesso ao cache binário
+(ou com a toolchain já no store) para confirmar o build dos três. GLPK 4.65 é
+baixo risco (mesmo caminho de build do 4.60, que funciona); CBC 2.10.8 e
+HiGHS 1.9.0 usam a receita atual do nixpkgs (como 2.10.13 e 1.15.1) e podem
+exigir um ajuste — nesse caso, uma correção em `specs/fixes/`, como foram as
+001–003 para as versões antigas originais.
 
 ## Próximos passos
 
