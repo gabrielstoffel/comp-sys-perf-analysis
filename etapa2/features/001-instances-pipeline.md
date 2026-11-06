@@ -215,7 +215,7 @@ A chave de comparação seria o **hash do modelo**, não o caminho do store nem 
 
 Dois conversores que geram os mesmos bytes produzem execuções comparáveis; o mesmo conversor aplicado a originais diferentes, não.
 
-### 7.8 Log de eventos (`etapa2/src/pipeline/event_log.py`)
+### 7.8 Log de eventos (`etapa2/src/pipeline/logger.py`)
 
 **Formato pedido:** uma linha JSON por evento, com duas chaves:
 
@@ -235,7 +235,7 @@ Dois conversores que geram os mesmos bytes produzem execuções comparáveis; o 
 **API proposta:**
 
 ```python
-events = EventLog(sys.stderr)                 # ou EventLog(arquivo, sys.stderr)
+events = Logger(sys.stderr)                 # ou Logger(arquivo, sys.stderr)
 events.emit("raw_file.verified", file="scp41.txt", sha256="…")
 with events.step("convert_instance", instance="scp41") as result:
     ...
@@ -336,7 +336,7 @@ Em ordem; cada passo termina com seus testes passando e é um commit separado.
 
 | Passo | Mudança | Pronto quando |
 |---|---|---|
-| 1 | `scripts/event_log.py` e testes | testes do logger passam |
+| 1 | `pipeline/logger.py` e testes | testes do logger passam |
 | 2 | Reescrever `orlib_scp_to_mps.py` (`read_orlib`, `to_mps`, `convert`, `build`) e testes; atualizar quem usa `parse_instance` | saída byte a byte igual aos `.mps` atuais; testes passam |
 | 3 | Hashes esperados commitados; `.#instances` e check em `flake.nix` | `nix flake check` passa; teste negativo falha; `--rebuild` sem divergência |
 | 4 | `scripts/instances.py` e integração no harness; `data/expected` no *clean-tree guard* | smoke curto descartável passa com os campos de R8 e `events.jsonl` |
@@ -370,7 +370,7 @@ Plano original, anterior à mudança para `etapa2/src/`; os arquivos atuais est�
 
 | Arquivo | Mudança |
 |---|---|
-| `scripts/event_log.py` | novo |
+| `pipeline/logger.py` | novo |
 | `scripts/orlib_scp_to_mps.py` | reescrito |
 | `scripts/instances.py` | novo |
 | `scripts/smoke_test_solvers.py` | constrói `.#instances`, confere, usa e registra os modelos |

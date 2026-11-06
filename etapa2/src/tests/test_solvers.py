@@ -319,7 +319,7 @@ class CheckCompilerTests(unittest.TestCase):
         self.assertFalse(check_compiler(self._target(), store).ok)
 
 
-class EventLoggingTests(unittest.TestCase):
+class LoggingTests(unittest.TestCase):
     """Preparation/instrument steps emit structured log lines."""
 
     def _log(self):

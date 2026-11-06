@@ -44,7 +44,7 @@ O harness **guarda a saída bruta** de cada execução (stdout, arquivo de solu�
 | Regra de comparabilidade (mesmos modelos entre execuções) | `instances.py`: `require_same_models` | 003 garante que execuções comparadas usaram o mesmo MPS |
 | Catálogo de alvos (solver, versão, compilador, executável, caminho) | `flake.nix`: `solverTargets`; `solvers.py`: `load_catalog`, `SolverTarget` | 003 identifica cada alvo e registra sua identidade por execução |
 | Binário conferido: versão, compilador (ELF), resolve sonda | `solvers.py`: `probe`, `check_compiler`; `prepare_solvers.py` | 003 só mede alvos já `ready`; usa a mesma lógica de parsing de banner/objetivo da sonda |
-| Log de eventos estruturado | `event_log.py`: `EventLog` | 003 emite seus eventos de execução aqui (§7.7) |
+| Logger estruturado | `logger.py`: `Logger` | 003 emite seus eventos de execução aqui (§7.7) |
 | Sonda que resolve um modelo mínimo e lê o objetivo | `solvers.py`: `probe_model_text`, `banner_version`, `objective_value` | o executor de 003 é a generalização da sonda: mesma montagem de comando e leitura de objetivo, agora sobre instâncias reais e com medição |
 
 ### 2.2 A criar nesta funcionalidade

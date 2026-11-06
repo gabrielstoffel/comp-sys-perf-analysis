@@ -180,7 +180,7 @@ class SolverTarget:          # uma entrada do catálogo, validada
     toolchain: str; nixpkgs: str; compiler: str
     executable: str; reported_version: str; out_path: Path
 
-def load_catalog(nix: NixCommand, events: EventLog) -> dict[str, SolverTarget]
+def load_catalog(nix: NixCommand, events: Logger) -> dict[str, SolverTarget]
 def select_targets(catalog, spec: str) -> list[SolverTarget]          # R4
 def banner_version(solver: str, text: str) -> str | None              # R8
 def probe(target, binary: Path, events) -> ProbeResult                # R8, R10

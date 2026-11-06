@@ -17,9 +17,6 @@ holds the event's fields. Unless turned off, the logger adds ``data.timestamp``
     log.info("resolve_build.started", attr="glpk-4_60")
     log.warn("option.rejected", option="-threads", evidence="No match for threads")
     log.error("resolve_build.failed", attr="glpk-4_60", reason="nix build failed")
-
-This is separate from pipeline.event_log.EventLog (feature 001): same JSON-lines
-shape, but a leveled call style instead of a context manager.
 """
 
 from __future__ import annotations

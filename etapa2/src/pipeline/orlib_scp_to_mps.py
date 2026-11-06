@@ -26,7 +26,7 @@ Commands (run from etapa2/src):
 
 ``build`` checks every file listed in ``DIR/SHA256SUMS`` against its hash, then
 converts each one and writes ``OUT/<name>.mps``, ``OUT/SHA256SUMS`` and
-``OUT/instances.json``. Events (pipeline.event_log) go to stderr.
+``OUT/instances.json``. Log lines (pipeline.logger) go to stderr.
 
 Design: etapa2/features/001-instances-pipeline.md, sections 7.2 and 7.3.
 """
@@ -42,7 +42,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from pipeline.event_log import EventLog
+from pipeline.logger import Logger
 
 
 INTEGER = re.compile(r"-?[0-9]+")  # plain decimal; rejects forms int() accepts, such as "1_000" or "+5"
@@ -220,9 +220,10 @@ MANIFEST_FORMAT_VERSION = 1
 CONVERTER = "etapa2/src/pipeline/orlib_scp_to_mps.py"
 
 
-def convert(source: Path, destination: Path, events: EventLog) -> dict[str, object]:
+def convert(source: Path, destination: Path, log: Logger) -> dict[str, object]:
     """Convert one file; return its entry for instances.json."""
-    with events.step("convert_instance", instance=source.stem, source=source.name) as result:
+    log.info("convert_instance.started", instance=source.stem, source=source.name)
+    try:
         instance = read_orlib(source)
         mps = to_mps(instance).encode("ascii")
         destination.write_bytes(mps)
@@ -239,11 +240,15 @@ def convert(source: Path, destination: Path, events: EventLog) -> dict[str, obje
             "mps_file": destination.name,
             "mps_sha256": sha256_hex(mps),
         }
-        result.update(rows=instance.row_count, columns=instance.column_count, mps_sha256=entry["mps_sha256"])
+    except Exception as error:  # noqa: BLE001 - log then re-raise
+        log.error("convert_instance.failed", instance=source.stem, error=str(error))
+        raise
+    log.info("convert_instance.finished", instance=source.stem,
+             rows=instance.row_count, columns=instance.column_count, mps_sha256=entry["mps_sha256"])
     return entry
 
 
-def verify_raw_files(raw_dir: Path, events: EventLog) -> list[Path]:
+def verify_raw_files(raw_dir: Path, log: Logger) -> list[Path]:
     """Check every file listed in raw_dir/SHA256SUMS; return them sorted by name."""
     expected = read_checksums(raw_dir / "SHA256SUMS")
     verified = []
@@ -253,25 +258,26 @@ def verify_raw_files(raw_dir: Path, events: EventLog) -> list[Path]:
             raise RawDataError(f"{name} is listed in SHA256SUMS but missing from {raw_dir}")
         actual = sha256_hex(path.read_bytes())
         if actual != expected[name]:
-            events.emit("raw_file.mismatch", file=name, expected_sha256=expected[name], actual_sha256=actual)
+            log.error("raw_file.mismatch", file=name, expected_sha256=expected[name], actual_sha256=actual)
             raise RawDataError(f"{name}: SHA-256 is {actual}, SHA256SUMS says {expected[name]}")
-        events.emit("raw_file.verified", file=name, sha256=actual)
+        log.info("raw_file.verified", file=name, sha256=actual)
         verified.append(path)
     return verified
 
 
-def build(raw_dir: Path, out_dir: Path, events: EventLog) -> list[dict[str, object]]:
+def build(raw_dir: Path, out_dir: Path, log: Logger) -> list[dict[str, object]]:
     """Verify all raw files first, then convert each one and write the instance set.
 
     Nothing is written if any raw file fails its check. ``out_dir`` must not
     exist or be empty, so no file from an earlier build can be mixed in.
     """
-    with events.step("build_instances", raw_dir=raw_dir, out_dir=out_dir) as result:
+    log.info("build_instances.started", raw_dir=raw_dir, out_dir=out_dir)
+    try:
         if out_dir.exists() and any(out_dir.iterdir()):
             raise RawDataError(f"{out_dir} is not empty")
-        sources = verify_raw_files(raw_dir, events)
+        sources = verify_raw_files(raw_dir, log)
         out_dir.mkdir(parents=True, exist_ok=True)
-        entries = [convert(source, out_dir / f"{source.stem}.mps", events) for source in sources]
+        entries = [convert(source, out_dir / f"{source.stem}.mps", log) for source in sources]
 
         sums = "".join(f"{entry['mps_sha256']}  {entry['mps_file']}\n" for entry in entries)
         (out_dir / "SHA256SUMS").write_text(sums, encoding="ascii")
@@ -282,14 +288,17 @@ def build(raw_dir: Path, out_dir: Path, events: EventLog) -> list[dict[str, obje
             "instances": entries,
         }
         (out_dir / "instances.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="ascii")
-        result.update(instances=[entry["name"] for entry in entries])
+    except Exception as error:  # noqa: BLE001 - log then re-raise
+        log.error("build_instances.failed", raw_dir=raw_dir, out_dir=out_dir, error=str(error))
+        raise
+    log.info("build_instances.finished", instances=[entry["name"] for entry in entries])
     return entries
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m pipeline.orlib_scp_to_mps",
                                      description="Convert OR-Library Set Covering files to MPS.")
-    parser.add_argument("--no-timestamps", action="store_true", help="omit data.timestamp from events")
+    parser.add_argument("--no-timestamps", action="store_true", help="omit data.timestamp from log lines")
     commands = parser.add_subparsers(dest="command", required=True)
     one = commands.add_parser("convert", help="convert one file")
     one.add_argument("source", type=Path)
@@ -299,12 +308,12 @@ def main(argv: list[str] | None = None) -> int:
     many.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
 
-    events = EventLog(sys.stderr, timestamps=not args.no_timestamps)
+    log = Logger(sys.stderr, timestamps=not args.no_timestamps)
     try:
         if args.command == "convert":
-            convert(args.source, args.destination, events)
+            convert(args.source, args.destination, log)
         else:
-            build(args.raw_dir, args.out, events)
+            build(args.raw_dir, args.out, log)
     except (InstanceFormatError, RawDataError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

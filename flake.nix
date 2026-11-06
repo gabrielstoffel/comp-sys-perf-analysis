@@ -338,7 +338,7 @@
         root = ./.;
         fileset = lib.fileset.unions [
           ./etapa2/src/pipeline/__init__.py
-          ./etapa2/src/pipeline/event_log.py
+          ./etapa2/src/pipeline/logger.py
           ./etapa2/src/pipeline/orlib_scp_to_mps.py
           (lib.fileset.fileFilter (file: file.hasExt "txt" || file.name == "SHA256SUMS") ./data/raw/orlib)
         ];

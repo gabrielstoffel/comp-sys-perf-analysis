@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.event_log import EventLog
+from pipeline.logger import Logger
 from pipeline.instances import (EXPECTED_MPS_SHA256, InstanceIntegrityError, load_instance_set,
                                 read_expected, require_same_models)
 from pipeline.orlib_scp_to_mps import build
@@ -22,8 +22,8 @@ RAW = REPO / "data" / "raw" / "orlib"
 TINY = "3 4\n 5 1 2 7\n 2 1 2\n 2 2 3\n 1 4\n"
 
 
-def quiet() -> EventLog:
-    return EventLog(io.StringIO(), timestamps=False)
+def quiet() -> Logger:
+    return Logger(io.StringIO(), timestamps=False)
 
 
 def event_kinds(stream: io.StringIO) -> list[str]:
@@ -44,7 +44,7 @@ class TinySetTests(unittest.TestCase):
 
     def test_matching_models_load(self):
         stream = io.StringIO()
-        loaded = load_instance_set(self.store, ["tiny"], EventLog(stream, timestamps=False), self.expected)
+        loaded = load_instance_set(self.store, ["tiny"], Logger(stream, timestamps=False), self.expected)
         self.assertEqual(loaded.models, {"tiny": self.store / "tiny.mps"})
         self.assertEqual(loaded.mps_sha256, read_expected(self.expected))
         self.assertEqual(loaded.manifest["instances"][0]["name"], "tiny")
@@ -55,7 +55,7 @@ class TinySetTests(unittest.TestCase):
         (self.store / "tiny.mps").write_text("NAME TINY\nENDATA\n")
         stream = io.StringIO()
         with self.assertRaisesRegex(InstanceIntegrityError, "tiny: built model has SHA-256"):
-            load_instance_set(self.store, ["tiny"], EventLog(stream, timestamps=False), self.expected)
+            load_instance_set(self.store, ["tiny"], Logger(stream, timestamps=False), self.expected)
         self.assertEqual(event_kinds(stream), ["verify_instances.started", "expected_hashes.loaded",
                                                "instance.mismatch", "verify_instances.failed"])
 
@@ -92,10 +92,11 @@ class RequireSameModelsTests(unittest.TestCase):
         manifests = {"run-a": {"mps_sha256": {"scp41": "aa", "scpa1": "bb"}},
                      "run-b": {"mps_sha256": {"scp41": "aa"}}}
         stream = io.StringIO()
-        self.assertEqual(require_same_models(manifests, EventLog(stream, timestamps=False)),
+        self.assertEqual(require_same_models(manifests, Logger(stream, timestamps=False)),
                          {"scp41": "aa", "scpa1": "bb"})
         started, finished = [json.loads(line) for line in stream.getvalue().splitlines()]
-        self.assertEqual(started, {"event_kind": "check_comparability.started", "data": {"runs": ["run-a", "run-b"]}})
+        self.assertEqual(started, {"level": "info", "event_kind": "check_comparability.started",
+                                   "data": {"runs": ["run-a", "run-b"]}})
         self.assertEqual(finished["event_kind"], "check_comparability.finished")
         self.assertEqual(finished["data"]["mps_sha256"], {"scp41": "aa", "scpa1": "bb"})
 
@@ -103,7 +104,7 @@ class RequireSameModelsTests(unittest.TestCase):
         manifests = {"run-a": {"mps_sha256": {"scp41": "a" * 64}}, "run-b": {"mps_sha256": {"scp41": "c" * 64}}}
         stream = io.StringIO()
         with self.assertRaises(InstanceIntegrityError) as raised:
-            require_same_models(manifests, EventLog(stream, timestamps=False))
+            require_same_models(manifests, Logger(stream, timestamps=False))
         message = str(raised.exception)
         for fragment in ["scp41", "run-a", "run-b", "a" * 12, "c" * 12]:
             self.assertIn(fragment, message)
@@ -118,7 +119,7 @@ class RequireSameModelsTests(unittest.TestCase):
             stream = io.StringIO()
             with self.subTest(manifest=manifest), self.assertRaisesRegex(InstanceIntegrityError, "run-b"):
                 require_same_models({"run-a": {"mps_sha256": {"scp41": "aa"}}, "run-b": manifest},
-                                    EventLog(stream, timestamps=False))
+                                    Logger(stream, timestamps=False))
             self.assertIn("comparability.unrecorded_models", event_kinds(stream))
 
     def test_result_does_not_depend_on_order(self):

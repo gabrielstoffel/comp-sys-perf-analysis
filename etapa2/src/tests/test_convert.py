@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.event_log import EventLog
+from pipeline.logger import Logger
 from pipeline.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, main, read_checksums,
                                        read_orlib, to_mps)
 
@@ -55,8 +55,8 @@ ENDATA
 """
 
 
-def quiet() -> EventLog:
-    return EventLog(io.StringIO(), timestamps=False)
+def quiet() -> Logger:
+    return Logger(io.StringIO(), timestamps=False)
 
 
 def sha256_line(text: str, name: str) -> str:
@@ -149,7 +149,7 @@ class BuildTests(unittest.TestCase):
         self.tiny_raw(checksums="0" * 64 + "  data/raw/orlib/tiny.txt\n")
         stream = io.StringIO()
         with self.assertRaises(RawDataError):
-            build(self.raw, self.out, EventLog(stream, timestamps=False))
+            build(self.raw, self.out, Logger(stream, timestamps=False))
         self.assertFalse(self.out.exists())
         kinds = [json.loads(line)["event_kind"] for line in stream.getvalue().splitlines()]
         self.assertEqual(kinds, ["build_instances.started", "raw_file.mismatch", "build_instances.failed"])
@@ -169,7 +169,7 @@ class BuildTests(unittest.TestCase):
     def test_event_sequence(self):
         self.tiny_raw()
         stream = io.StringIO()
-        build(self.raw, self.out, EventLog(stream, timestamps=False))
+        build(self.raw, self.out, Logger(stream, timestamps=False))
         events = [json.loads(line) for line in stream.getvalue().splitlines()]
         self.assertEqual([e["event_kind"] for e in events], [
             "build_instances.started", "raw_file.verified", "convert_instance.started",
