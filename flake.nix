@@ -419,6 +419,14 @@
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.prepare_solvers "$@"
         '';
+        # Run an experimental design and keep the raw output we analyse
+        # (etapa2/features/003-harness.md). `nix` is a runtime input because the
+        # runner builds .#gnu-time, .#instances and each solver through Nix as it
+        # measures; GNU time is reached by its store path, not from PATH.
+        harness = mkApp "harness" [ pkgs.python3 pkgs.git pkgs.nix ] ''
+          export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
+          exec python3 -m pipeline.run_harness "$@"
+        '';
         # Execute every notebook under analysis/ and write HTML next to it.
         analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''
           shopt -s nullglob

@@ -1,0 +1,10 @@
+run_id,order,solver,version,build_attr,instance,repetition,solver_seed,time_limit_seconds
+cbc-2_10_8__scp41__r1,1,CBC,2.10.8,cbc-2_10_8,scp41,1,20261106,60
+glpk-4_60__scp41__r1,2,GLPK,4.60,glpk-4_60,scp41,1,,60
+highs-1_15_1__scp41__r1,3,HiGHS,1.15.1,highs-1_15_1,scp41,1,20261106,60
+glpk-5_0__scp41__r1,4,GLPK,5.0,glpk-5_0,scp41,1,,60
+cbc-2_9_10__scp41__r1,5,CBC,2.9.10,cbc-2_9_10,scp41,1,20261106,60
+highs-1_2_2__scp41__r1,6,HiGHS,1.2.2,highs-1_2_2,scp41,1,20261106,60
+glpk-4_65__scp41__r1,7,GLPK,4.65,glpk-4_65,scp41,1,,60
+highs-1_9_0__scp41__r1,8,HiGHS,1.9.0,highs-1_9_0,scp41,1,20261106,60
+cbc-2_10_13__scp41__r1,9,CBC,2.10.13,cbc-2_10_13,scp41,1,20261106,60

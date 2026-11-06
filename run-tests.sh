@@ -22,10 +22,12 @@
 #   2. nix run .#prepare-solvers     — build + probe-solve + compiler-check the 9
 #                                      targets; writes data/runs/prepare-<stamp>/
 #
-# Build/verify only; no benchmark measurement. Era builds are out of scope here
-# (secondary toolchain study, decision 004); check them by hand with
-# `nix run .#prepare-solvers -- --targets era`. The catalogue/instance checks
-# live in `nix flake check`; run FLAKE_CHECK=1 ./run-tests.sh to include them.
+# Build/verify only; no benchmark measurement. To measure, run the smoke harness
+# with ./run-smoke-test.sh (it builds what it needs and writes the logs we
+# analyse). Era builds are out of scope here (secondary toolchain study, decision
+# 004); check them by hand with `nix run .#prepare-solvers -- --targets era`. The
+# catalogue/instance checks live in `nix flake check`; run FLAKE_CHECK=1
+# ./run-tests.sh to include them.
 #
 # Usage:
 #   ./run-tests.sh                 # 9 current builds
