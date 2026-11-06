@@ -1,4 +1,0 @@
-COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --no-link --print-out-paths '.#gnu-time'
-/nix/store/b140qkky12n2fskhviv352sh9hphx0m9-time-1.10
-
-EXIT_CODE: 0

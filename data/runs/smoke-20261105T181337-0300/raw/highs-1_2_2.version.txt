@@ -1,6 +1,0 @@
-Running HiGHS 1.2.1 [date: 1980-01-01, git hash: n/a]
-Copyright (c) 2022 ERGO-Code under MIT licence terms
-WARNING: COLUMNS section contains row MARKER not in ROWS section
-duplicate column 
-ERROR:   Parser error reading /tmp/solver-probe-a136t6az/probe.mps
-Error loading file
