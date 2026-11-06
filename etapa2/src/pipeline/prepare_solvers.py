@@ -151,13 +151,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     nix = _nix_base(args)
-    try:
-        catalog = load_catalog(nix=nix[:1] + ["--extra-experimental-features",
-                                              " ".join(NIX_FEATURES)])
-        targets = select_targets(catalog, args.targets)
-    except Exception as error:  # noqa: BLE001 - surface any catalogue/selection error
-        parser.error(str(error))
-
     stamp = dt.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S%z")
     run_dir = args.out_dir or ROOT / "data" / "runs" / f"prepare-{stamp}"
     if not run_dir.is_absolute():
@@ -167,6 +160,18 @@ def main(argv: list[str] | None = None) -> int:
     roots.mkdir(exist_ok=True)
     events_file = (run_dir / "events.jsonl").open("w", encoding="utf-8")
     events = EventLog(events_file, sys.stderr)
+
+    # Catalogue load and selection are instrument steps: log them (and any
+    # failure) to the record before anything is built.
+    try:
+        catalog = load_catalog(
+            nix=nix[:1] + ["--extra-experimental-features", " ".join(NIX_FEATURES)],
+            events=events)
+        targets = select_targets(catalog, args.targets, events=events)
+    except Exception as error:  # noqa: BLE001 - surface any catalogue/selection error
+        events.emit("prepare_solvers.failed", reason=str(error))
+        events_file.close()
+        parser.error(str(error))
 
     build_opts: list[str] = ["build", "--no-update-lock-file", "--print-build-logs",
                              "--print-out-paths"]

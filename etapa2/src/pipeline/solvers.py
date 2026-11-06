@@ -120,21 +120,33 @@ def _validate_entry(attr: str, raw: dict) -> SolverTarget:
     )
 
 
-def parse_catalog(text: str) -> dict[str, SolverTarget]:
-    """Validate the JSON produced by ``nix eval --json .#solverTargets``."""
+def parse_catalog(text: str, events: EventLog | None = None) -> dict[str, SolverTarget]:
+    """Validate the JSON produced by ``nix eval --json .#solverTargets``.
+
+    On the first invalid entry, logs ``load_catalog.invalid`` (if an event log is
+    given) and raises :class:`CatalogError`.
+    """
+    def fail(message: str) -> CatalogError:
+        if events is not None:
+            events.emit("load_catalog.invalid", reason=message)
+        return CatalogError(message)
+
     try:
         data = json.loads(text)
     except json.JSONDecodeError as error:
-        raise CatalogError(f"catalogue is not valid JSON: {error}") from error
+        raise fail(f"catalogue is not valid JSON: {error}") from error
     if not isinstance(data, dict) or not data:
-        raise CatalogError("catalogue must be a non-empty object")
-    catalog = {attr: _validate_entry(attr, raw) for attr, raw in data.items()}
+        raise fail("catalogue must be a non-empty object")
+    try:
+        catalog = {attr: _validate_entry(attr, raw) for attr, raw in data.items()}
+    except CatalogError as error:
+        raise fail(str(error)) from None
     # No repeated version within the same (solver, toolchain).
     seen: dict[tuple[str, str, str], str] = {}
     for target in catalog.values():
         key = (target.solver, target.toolchain, target.version)
         if key in seen:
-            raise CatalogError(f"{target.attr}: duplicates {seen[key]} for {key}")
+            raise fail(f"{target.attr}: duplicates {seen[key]} for {key}")
         seen[key] = target.attr
     return catalog
 
@@ -152,14 +164,28 @@ def load_catalog(nix: list[str] | None = None, events: EventLog | None = None,
         if events is not None:
             events.emit("load_catalog.failed", exit_code=result.returncode, stderr=result.stderr)
         raise CatalogError(f"nix eval failed ({result.returncode}): {result.stderr.strip()}")
-    catalog = parse_catalog(result.stdout)
+    catalog = parse_catalog(result.stdout, events=events)
     if events is not None:
-        events.emit("load_catalog.finished", targets=sorted(catalog))
+        events.emit("load_catalog.finished", count=len(catalog), targets=sorted(catalog))
     return catalog
 
 
-def select_targets(catalog: dict[str, SolverTarget], spec: str) -> list[SolverTarget]:
+def select_targets(catalog: dict[str, SolverTarget], spec: str,
+                   events: EventLog | None = None) -> list[SolverTarget]:
     """'current', 'era', 'all', 'solver:<name>', or a comma-separated attr list."""
+    def fail(message: str) -> ValueError:
+        if events is not None:
+            events.emit("select_targets.invalid", spec=spec, reason=message)
+        return ValueError(message)
+
+    selected = _select(catalog, spec, fail)
+    if events is not None:
+        events.emit("select_targets.finished", spec=spec or "all",
+                    selected=[t.attr for t in selected])
+    return selected
+
+
+def _select(catalog: dict[str, SolverTarget], spec: str, fail) -> list[SolverTarget]:
     spec = (spec or "all").strip()
     if spec == "all":
         return [catalog[a] for a in sorted(catalog)]
@@ -170,12 +196,12 @@ def select_targets(catalog: dict[str, SolverTarget], spec: str) -> list[SolverTa
     if spec.startswith("solver:"):
         name = spec.split(":", 1)[1]
         if name not in KNOWN_SOLVERS:
-            raise ValueError(f"unknown solver {name!r}; known {KNOWN_SOLVERS}")
+            raise fail(f"unknown solver {name!r}; known {KNOWN_SOLVERS}")
         return [catalog[a] for a in sorted(catalog) if catalog[a].solver == name]
     wanted = [item.strip() for item in spec.split(",") if item.strip()]
     unknown = [name for name in wanted if name not in catalog]
     if unknown:
-        raise ValueError(f"unknown targets {unknown}; known {sorted(catalog)}")
+        raise fail(f"unknown targets {unknown}; known {sorted(catalog)}")
     seen: set[str] = set()
     ordered: list[SolverTarget] = []
     for name in wanted:  # preserve given order, drop repeats
@@ -337,7 +363,11 @@ def check_compiler(target: SolverTarget, store_path: Path,
     """
     found: dict[str, list[str]] = {}
     for path in _inspect_files(target, store_path):
-        found[str(path.relative_to(store_path))] = comment_gcc_versions(path)
+        versions = comment_gcc_versions(path)
+        found[str(path.relative_to(store_path))] = versions
+        if events is not None:
+            events.emit("compiler.file_inspected", attr=target.attr,
+                        file=str(path.relative_to(store_path)), gcc_versions=versions)
     ok = bool(found) and all(target.compiler in versions for versions in found.values())
     if events is not None:
         events.emit("compiler.checked", attr=target.attr, expected=target.compiler,

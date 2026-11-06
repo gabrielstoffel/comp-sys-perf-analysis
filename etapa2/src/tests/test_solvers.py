@@ -300,5 +300,51 @@ class CheckCompilerTests(unittest.TestCase):
         self.assertFalse(check_compiler(self._target(), store).ok)
 
 
+class EventLoggingTests(unittest.TestCase):
+    """Preparation/instrument steps emit structured events."""
+
+    def _log(self):
+        stream = io.StringIO()
+        from pipeline.event_log import EventLog
+        return EventLog(stream, timestamps=False), stream
+
+    def _kinds(self, stream):
+        return [json.loads(line)["event_kind"] for line in stream.getvalue().splitlines()]
+
+    def test_parse_catalog_logs_invalid(self):
+        events, stream = self._log()
+        with self.assertRaises(CatalogError):
+            parse_catalog("not json", events=events)
+        self.assertIn("load_catalog.invalid", self._kinds(stream))
+
+    def test_select_targets_logs_selection(self):
+        catalog = parse_catalog(json.dumps({"glpk-4_60": _entry()}))
+        events, stream = self._log()
+        select_targets(catalog, "all", events=events)
+        events_out = [json.loads(line) for line in stream.getvalue().splitlines()]
+        finished = [e for e in events_out if e["event_kind"] == "select_targets.finished"]
+        self.assertEqual(len(finished), 1)
+        self.assertEqual(finished[0]["data"]["selected"], ["glpk-4_60"])
+
+    def test_select_targets_logs_invalid(self):
+        catalog = parse_catalog(json.dumps({"glpk-4_60": _entry()}))
+        events, stream = self._log()
+        with self.assertRaises(ValueError):
+            select_targets(catalog, "glpk-9_9", events=events)
+        self.assertIn("select_targets.invalid", self._kinds(stream))
+
+    def test_check_compiler_logs_each_file(self):
+        import tempfile
+        store = Path(tempfile.mkdtemp()) / "store-glpk-4.60"
+        (store / "bin").mkdir(parents=True)
+        (store / "bin" / "glpsol").write_bytes(_make_elf64(b"\x00GCC: (GNU) 16.2.0\x00"))
+        target = parse_catalog(json.dumps({"glpk-4_60": _entry()}))["glpk-4_60"]
+        events, stream = self._log()
+        check_compiler(target, store, events=events)
+        kinds = self._kinds(stream)
+        self.assertIn("compiler.file_inspected", kinds)
+        self.assertIn("compiler.checked", kinds)
+
+
 if __name__ == "__main__":
     unittest.main()
