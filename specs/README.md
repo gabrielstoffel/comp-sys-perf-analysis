@@ -1,5 +1,7 @@
 # Especificações, correções e funcionalidades
 
+> **Registro da fase anterior.** Os documentos desta pasta descrevem o harness em `scripts/` e `tests/`, removido no commit `818cc7f` (consultável no histórico). Builds dos solvers, correções 001–007 e decisões continuam valendo; o pipeline novo e seus requisitos estão em [`../etapa2/features/`](../etapa2/features/README.md).
+
 Este diretório registra **como** o estudo é executado e **por que** cada mudança técnica foi feita. Os documentos de etapa em [`../etapa2/`](../etapa2/) continuam sendo os entregáveis da disciplina (escopo, instâncias, regras de comparação, decisões); aqui ficam o processo de referência e o histórico de problemas e soluções. Esse histórico também alimenta o critério DIFF da Etapa 2.
 
 ## Índice
@@ -43,5 +45,5 @@ Este diretório registra **como** o estudo é executado e **por que** cada mudan
 ## Estado em 2026-11-05
 
 - Os seis builds (GLPK 4.60/5.0, CBC 2.9.10/2.10.13, HiGHS 1.2.2/1.15.1) compilam e passam na verificação de versão; os caminhos esperados no store estão em [`run-smoke-test.md`](run-smoke-test.md#2-preparar-os-solvers-uma-vez-por-máquina).
-- Smoke test aprovado (18/18) no i5-1135G7 com os seis builds finais: [`../data/runs/smoke-20261105T135802-0300/summary.md`](../data/runs/smoke-20261105T135802-0300/summary.md). Ainda sem os controles de energia do Windows; os tempos não valem.
+- Smoke test aprovado (18/18) no i5-1135G7 com os seis builds finais: `data/runs/smoke-20261105T135802-0300/summary.md` (removido; ver commit `64f0049`). Ainda sem os controles de energia do Windows; os tempos não valem.
 - Próximo passo: piloto de variabilidade ([`process.md`](process.md#4-piloto-de-variabilidade)).

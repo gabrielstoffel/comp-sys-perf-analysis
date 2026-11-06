@@ -36,7 +36,7 @@ Quem faz o quê: as execuções de medição rodam no **i5** (máquina da campan
 
 ## F0. Fechar a validação do instrumento no i5
 
-**O que fazer.** Executar o smoke test no i5 com o plano de energia `solver-benchmark` e `BENCH_REQUIRE_HOST_CONTROLS=1` (comandos em [`../specs/next-steps.md`](../specs/next-steps.md#1-smoke-test-no-i5-com-os-controles-do-windows)). Commitar o registro e acrescentar uma linha em [`../data/runs/README.md`](../data/runs/README.md).
+**O que fazer.** Executar o smoke test no i5 com o plano de energia `solver-benchmark` e `BENCH_REQUIRE_HOST_CONTROLS=1` (comandos em [`../specs/next-steps.md`](../specs/next-steps.md#1-smoke-test-no-i5-com-os-controles-do-windows)). Commitar o registro e acrescentar uma linha em `data/runs/README.md` (removido; ver commit `64f0049`).
 
 **Por quê.** Os controles pelo Windows só foram conferidos na máquina de desenvolvimento. Antes de gastar uma hora de piloto, é preciso saber que no i5 o plano é aceito, o turbo de fato desliga (coluna "Host perf max" perto de 100 %) e nada novo quebra. É a regra do smoke test: sem 18/18 com controles, não se mede.
 
@@ -259,7 +259,7 @@ Atualizar a seção do [`../README.md`](../README.md) para cobrir os seis itens 
 | DESC | `etapa2/06-ambiente.md`; `environment.txt`/`manifest.json` dos registros; [`../specs/run-smoke-test.md`](../specs/run-smoke-test.md); slide 3 |
 | RESULTS | `analysis/etapa2.ipynb` (T1, F1–F7); slides 7–9 |
 | DIFF | `etapa2/07-dificuldades.md`; [`../specs/fixes/`](../specs/fixes/); slide 10 |
-| REPRO | `flake.nix`/`flake.lock`, `nix flake check`, `nix run .#smoke-test`, `nix run .#analysis`; guarda de árvore limpa; [`../data/runs/README.md`](../data/runs/README.md); caminhos do store iguais em duas máquinas |
+| REPRO | `flake.nix`/`flake.lock`, `nix flake check`, `nix run .#smoke-test`, `nix run .#analysis`; guarda de árvore limpa; `data/runs/README.md` (removido; ver commit `64f0049`); caminhos do store iguais em duas máquinas |
 | DOE | `scripts/make_design.py`, `designs/*.csv` versionados, execução por `--design`; slide 5 |
 | LITERAL | `analysis/etapa2.ipynb` com interpretação; `etapa2/caderno.md` |
 | BOAS | projetos com ordem aleatória, r ≥ 3, sementes registradas e variando, limite e watchdog, plano de energia exigido e verificado por execução; decisões D1–D6; slide 6 |

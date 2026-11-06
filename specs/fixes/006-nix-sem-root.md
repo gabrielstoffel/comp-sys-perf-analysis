@@ -25,7 +25,7 @@ Nesta máquina, `nix` não estava instalado, o usuário não tinha `sudo` sem se
 
 ## Decisão
 
-- [`../../scripts/bootstrap-nix-userns.sh`](../../scripts/bootstrap-nix-userns.sh) instala Nix 2.35.4 sem root, com o SHA-256 conferido. [`../../scripts/nix-userns.sh`](../../scripts/nix-userns.sh) monta o store em `/nix` e executa qualquer comando com `nix` no `PATH`.
+- `scripts/bootstrap-nix-userns.sh` (removido; ver commit `e01bfc4`) instala Nix 2.35.4 sem root, com o SHA-256 conferido. `scripts/nix-userns.sh` (removido; ver commit `e01bfc4`) monta o store em `/nix` e executa qualquer comando com `nix` no `PATH`.
 - Nenhuma configuração específica de máquina vai para o repositório. Nesta máquina, o espelho TUNA de `cache.nixos.org` ficou em `~/.config/nix/nix.conf`, mantendo como chave confiável **só** a oficial `cache.nixos.org-1:6NCHdD59…`. Caminhos não assinados pela NixOS seriam rejeitados.
 - O harness roda por `nix run .#smoke-test` / `nix run .#prepare-solvers`, com Python, GNU time e git do `nixpkgs` travado. `nix flake check` confere o ambiente. Assim o mesmo comando funciona em qualquer Linux x86_64, com ou sem Nix instalado: [`../run-smoke-test.md`](../run-smoke-test.md).
 - Como os caminhos do store dependem só das derivações, os três builds que já existiam (GLPK 5.0, CBC 2.10.13, HiGHS 1.15.1; GLPK 5.0 ainda com os patches do nixpkgs, antes da correção [`007`](007-patch-rule.md)) deram **os mesmos caminhos** do smoke de 01:22 na outra máquina (`58bsn553…`, `c7qwvkr3…`, `dxxqgvn4…`). Isso é uma verificação de reprodutibilidade do lado do software.

@@ -43,7 +43,7 @@ O desenho resultante, por solver, cruza versão × compilador. Para o GLPK é um
 
 ## Evidência de viabilidade
 
-- [`../../data/runs/era-toolchain-20261105T210305-0300/report.txt`](../../data/runs/era-toolchain-20261105T210305-0300/report.txt): no i5, GCC, glibc e stdenv de 17.03, 19.03 e 22.05 estão no cache.nixos.org e um `nix build --dry-run` só construiria a sonda. As revisões finais (16.03, 18.09, 20.09, 21.11) foram escolhidas depois, pela regra de data acima, e ainda precisam da mesma conferência; o `prepare-solvers` a faz antes de compilar (abaixo).
+- `data/runs/era-toolchain-20261105T210305-0300/report.txt` (removido; ver commit `64f0049`): no i5, GCC, glibc e stdenv de 17.03, 19.03 e 22.05 estão no cache.nixos.org e um `nix build --dry-run` só construiria a sonda. As revisões finais (16.03, 18.09, 20.09, 21.11) foram escolhidas depois, pela regra de data acima, e ainda precisam da mesma conferência; o `prepare-solvers` a faz antes de compilar (abaixo).
 - As revisões antigas avaliam no Nix 2.35 e os quatro atributos resolvem para os compiladores da tabela.
 - Os seis builds atuais não mudaram: mesmos caminhos do store depois desta alteração.
 

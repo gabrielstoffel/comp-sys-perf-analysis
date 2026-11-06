@@ -24,7 +24,7 @@ O mesmo verificador do harness tinha um terceiro problema: esperava `GLPK LP/MIP
 ## Decisão
 
 - No `flake.nix`, `doInstallCheck = false` para `highs122`. A fonte continua identificada pelo hash travado do tarball da tag `v1.2.2` em `flake.lock`.
-- Em [`../../scripts/solver_targets.py`](../../scripts/solver_targets.py), cada alvo passa a ter `version` (release estudado) e `reported_version` (o que o banner imprime). Só HiGHS 1.2.2 difere: `reported_version = "1.2.1"`, com o motivo documentado no próprio arquivo.
+- Em `scripts/solver_targets.py` (removido; ver commit `e01bfc4`), cada alvo passa a ter `version` (release estudado) e `reported_version` (o que o banner imprime). Só HiGHS 1.2.2 difere: `reported_version = "1.2.1"`, com o motivo documentado no próprio arquivo.
 - A verificação de versão deixou de depender de flags `--version`, que variam entre releases. O harness resolve um modelo de sonda mínimo (`min x1 + x2`, `x1 + x2 ≥ 1`, binárias) com cada binário e lê o banner com um regex por solver. O banner também é conferido em toda execução do smoke test (coluna `banner_version`).
 
 Alternativa rejeitada: corrigir `HIGHS_VERSION_PATCH` com patch. Alteraria a fonte do release e faria o binário diferir do que upstream distribuiu.
@@ -33,7 +33,7 @@ Alternativa rejeitada: corrigir `HIGHS_VERSION_PATCH` com patch. Alteraria a fon
 
 - Build: `/nix/store/cl0jjfmd13wc94askd5y22lk3imc3bav-highs-1.2.2` (log: `nix log .#highs-1_2_2`).
 - `nix run .#prepare-solvers` marca os seis alvos como `READY`, e o `*.version.txt` de cada um contém o banner esperado.
-- Testes de banner em [`../../tests/test_solver_results.py`](../../tests/test_solver_results.py) (`BannerTests`).
+- Testes de banner em `tests/test_solver_results.py` (removido; ver commit `e01bfc4`) (`BannerTests`).
 
 ## Impacto no estudo
 

@@ -31,5 +31,5 @@ Empacotar os scripts como derivação e registrar o caminho do store. Isso ident
 
 ## Verificação
 
-- [`../../tests/test_provenance.py`](../../tests/test_provenance.py) cria um repositório git temporário: árvore limpa executa; edição em documento não bloqueia; script modificado bloqueia e muda o hash; script novo não rastreado bloqueia; `ALLOW_DIRTY=1` libera.
+- `tests/test_provenance.py` (removido; ver commit `e01bfc4`) cria um repositório git temporário: árvore limpa executa; edição em documento não bloqueia; script modificado bloqueia e muda o hash; script novo não rastreado bloqueia; `ALLOW_DIRTY=1` libera.
 - Com as mudanças desta funcionalidade ainda não commitadas, `nix run .#smoke-test` recusou executar e listou os seis arquivos alterados.

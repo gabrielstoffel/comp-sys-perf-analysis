@@ -26,11 +26,11 @@ O problema é estrutural, porque o formato do log muda entre releases de um mesm
   - HiGHS: `--solution_file` (`Model status` / `# Primal solution values` / `Objective` / `# Columns`), igual em 1.2.2 e 1.15.1.
 - O log é usado só para o que não está no arquivo de solução: razão de término (por exemplo `TIME LIMIT EXCEEDED` no GLPK), limite dual, nós e tempo interno.
 - O código de saída nunca classifica sozinho: GLPK retorna 0 também no caso não ótimo e HiGHS 1.2.2 retorna 1 no limite de tempo.
-- A lógica de parsing saiu do runner para um módulo próprio, [`../../scripts/solver_results.py`](../../scripts/solver_results.py), com testes de regressão.
+- A lógica de parsing saiu do runner para um módulo próprio, `scripts/solver_results.py` (removido; ver commit `e01bfc4`), com testes de regressão.
 
 ## Verificação
 
-- [`../../tests/test_solver_results.py`](../../tests/test_solver_results.py) usa como fixtures os logs e arquivos de solução reais, incluindo os três casos de HiGHS 1.15.1 que falharam e um caso de limite de tempo de cada solver. `python3 -m unittest discover -s tests` → 13 testes, OK.
+- `tests/test_solver_results.py` (removido; ver commit `e01bfc4`) usa como fixtures os logs e arquivos de solução reais, incluindo os três casos de HiGHS 1.15.1 que falharam e um caso de limite de tempo de cada solver. `python3 -m unittest discover -s tests` → 13 testes, OK.
 - Em execuções descartáveis do smoke test após a correção, as 18 células tiveram status classificado e solução verificada.
 
 ## Impacto no estudo

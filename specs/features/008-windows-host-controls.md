@@ -8,7 +8,7 @@ O Linux do WSL2 não vê nem controla frequência, turbo ou temperatura ([`../de
 
 ## Plano de energia `solver-benchmark`
 
-[`../../scripts/windows-power-plan.sh`](../../scripts/windows-power-plan.sh) cria (de forma idempotente, com GUID fixo `7d3a1b5e-…-50b7e2c0a001`) uma cópia do plano Equilibrado com, na tomada e na bateria:
+`scripts/windows-power-plan.sh` (removido; ver commit `e01bfc4`) cria (de forma idempotente, com GUID fixo `7d3a1b5e-…-50b7e2c0a001`) uma cópia do plano Equilibrado com, na tomada e na bateria:
 
 | Configuração (`powercfg` alias) | Valor | Efeito |
 |---|---|---|

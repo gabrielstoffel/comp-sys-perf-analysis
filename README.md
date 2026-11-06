@@ -17,23 +17,20 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 
 O plano detalhado da entrega, com o porquê de cada passo e o critério que ele atende, está em [`etapa2/09-plano-detalhado.md`](etapa2/09-plano-detalhado.md). O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md). A escolha de usar Nix sem Docker no caminho de medição está registrada em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
-O processo completo do estudo (da pergunta à comunicação), as correções feitas e as funcionalidades do harness estão em [`specs/`](specs/README.md); comece por [`specs/process.md`](specs/process.md).
+### Estado do código
 
-**Como executar o smoke test em qualquer máquina Linux x86_64:** [`specs/run-smoke-test.md`](specs/run-smoke-test.md). Resumo, na raiz do checkout:
+O pipeline está sendo reconstruído em [`etapa2/src/`](etapa2/src/), uma funcionalidade por vez, cada uma com desenho revisado antes da implementação: [`etapa2/features/`](etapa2/features/README.md). O harness anterior (`scripts/`, `tests/`, smoke test, `prepare-solvers`) foi removido no commit `818cc7f` e pode ser consultado no histórico; o processo e as correções daquela fase estão em [`specs/`](specs/README.md).
+
+O que existe hoje, na raiz do checkout (Linux x86_64 com Nix):
 
 ```sh
-nix run .#prepare-solvers   # uma vez por máquina: constrói e confere os seis solvers
-nix flake check             # confere builds, versões e testes do harness, sem medir
-nix run .#smoke-test        # 18 execuções (≈7 min); saída em data/runs/smoke-<data>/
+nix flake check                       # builds dos seis solvers, testes do pipeline e integridade das instâncias
+nix build .#instances -o result-instances   # instâncias OR-Library convertidas para MPS (feature 001)
+nix build .#glpk-4_60-era             # um solver; atributos em flake.nix (seis atuais e quatro com compilador da época)
+cd etapa2/src && python3 -m unittest discover -s tests -v   # testes do pipeline sem Nix
 ```
 
-O smoke test só executa com os arquivos do instrumento commitados ([`specs/features/005-clean-tree-guard.md`](specs/features/005-clean-tree-guard.md)). `nix develop` abre o ambiente de análise fixado, sem solvers no `PATH`.
-
-Sem Nix e sem root: `scripts/bootstrap-nix-userns.sh` uma vez e depois prefixe os comandos com `scripts/nix-userns.sh`. O harness usa Python, GNU time e git do `nixpkgs` travado, não do sistema.
-
-Detalhes da preparação: `prepare-solvers` executa `scripts/prepare_solvers.py`. O comando reutiliza builds já presentes no store do Nix, cria raízes locais em `.nix-roots/` para evitar que a coleta de lixo remova os binários, e salva manifesto e logs em `data/runs/prepare-solvers-*`. Após baixar dependências, `nix run .#prepare-solvers -- --offline` confirma a preparação sem rede.
-
-O smoke test executa uma vez cada solver × versão × instância e confere status, objetivo, solução e métricas. Os testes do parsing rodam com `python3 -m unittest discover -s tests`.
+`nix develop` abre o ambiente de análise fixado, sem solvers no `PATH`. Ainda não há comando de medição: o harness volta numa funcionalidade própria.
 
 ## Requisitos e critérios da Etapa 2
 

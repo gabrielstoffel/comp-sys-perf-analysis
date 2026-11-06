@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Data | 2026-11-05 |
-| Estado | **proposta em revisão**; implementação por tarefas em [`001-instances-pipeline-tasks.md`](001-instances-pipeline-tasks.md), código em [`../src/`](../src/); decisões abertas na §14 |
+| Estado | **implementada** (T1–T7, [`001-instances-pipeline-tasks.md`](001-instances-pipeline-tasks.md), código em [`../src/`](../src/)), exceto a integração com o harness (R7, R8), que passa para a funcionalidade do harness; decisões D1–D7 (§14) seguiram a proposta |
 | Autor | Gabriel Stoffel, com assistente de IA (§17) |
 | Critérios da Etapa 2 | REPRO (cadeia fonte → modelo → execução reconstruível), BOAS (entrada fixa e conferida em toda execução), LITERAL/DSBOX (dados de entrada auditáveis pela análise) |
 
@@ -250,9 +250,13 @@ with events.step("convert_instance", instance="scp41") as result:
 | `raw_file.verified` | `build` | `file`, `sha256` |
 | `raw_file.mismatch` | `build` | `file`, `expected_sha256`, `actual_sha256` |
 | `convert_instance.started` / `.finished` / `.failed` | `convert` | `instance`, `source`; `rows`, `columns`, `mps_sha256` (finished) |
-| `verify_instances.started` / `.finished` / `.failed` | harness | `store_path`, `instances`; `converter_sha256` (finished) |
-| `instance.verified` | harness | `instance`, `mps_sha256` |
-| `instance.mismatch` | harness | `instance`, `expected_sha256`, `actual_sha256` |
+| `verify_instances.started` / `.finished` / `.failed` | `load_instance_set` (chamada pelo harness) | `store_path`, `instances`; `converter_sha256` (finished) |
+| `instance.verified` | `load_instance_set` | `instance`, `mps_sha256` |
+| `instance.mismatch` | `load_instance_set` | `instance`, `expected_sha256`, `actual_sha256` |
+| `expected_hashes.loaded` | `load_instance_set` | `path`, `instances` |
+| `check_comparability.started` / `.finished` / `.failed` | `require_same_models` | `runs`; `mps_sha256` comum (finished) |
+| `comparability.conflict` | `require_same_models` | `instance`, `first_run`, `first_sha256`, `run`, `sha256` |
+| `comparability.unrecorded_models` | `require_same_models` | `run` |
 
 Leitura: `jq -c 'select(.event_kind | endswith(".failed"))' events.jsonl` lista falhas.
 

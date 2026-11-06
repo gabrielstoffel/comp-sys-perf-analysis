@@ -1,13 +1,15 @@
 # Próximos passos
 
-**Atualizado em:** 2026-11-05 · Plano detalhado da Etapa 2, com justificativas e critérios: [`../etapa2/09-plano-detalhado.md`](../etapa2/09-plano-detalhado.md) · Processo completo em [`process.md`](process.md) · Registros de execução em [`../data/runs/README.md`](../data/runs/README.md).
+> **Obsoleto desde 2026-11-05 (commit `818cc7f`).** O código descrito aqui (`scripts/`, `tests/`, `nix run .#smoke-test`, `nix run .#prepare-solvers`) foi removido; o pipeline está sendo reconstruído em [`../etapa2/src/`](../etapa2/src/) a partir das funcionalidades em [`../etapa2/features/`](../etapa2/features/README.md). Este documento fica como registro.
+
+**Atualizado em:** 2026-11-05 · Plano detalhado da Etapa 2, com justificativas e critérios: [`../etapa2/09-plano-detalhado.md`](../etapa2/09-plano-detalhado.md) · Processo completo em [`process.md`](process.md) · Registros de execução em `data/runs/README.md` (removido; ver commit `64f0049`).
 
 ## Onde estamos
 
 | Feito | Evidência |
 |---|---|
 | Seis solvers construídos de forma reprodutível (mesmos caminhos do store em duas máquinas), regra única de build | [`run-smoke-test.md`](run-smoke-test.md), [`fixes/007-patch-rule.md`](fixes/007-patch-rule.md) |
-| Harness validado: status, objetivo, solução verificada, tempos, memória, limite, gap, nós | smoke 18/18 no i5 em [`../data/runs/smoke-20261105T135802-0300/`](../data/runs/smoke-20261105T135802-0300/summary.md) |
+| Harness validado: status, objetivo, solução verificada, tempos, memória, limite, gap, nós | smoke 18/18 no i5 em `data/runs/smoke-20261105T135802-0300/summary.md` (removido; ver commit `64f0049`) |
 | `nix flake check`, árvore limpa obrigatória, ambiente de análise fixado | [`features/004`](features/004-flake-checks.md), [`005`](features/005-clean-tree-guard.md), [`006`](features/006-analysis-env.md) |
 | Controle de turbo e leitura do desempenho real pelo Windows, a partir do WSL | [`features/008-windows-host-controls.md`](features/008-windows-host-controls.md) (conferido só na máquina de desenvolvimento) |
 | Diagnóstico do que o WSL não permite medir | [`decisions/003-metricas-indisponiveis-wsl.md`](decisions/003-metricas-indisponiveis-wsl.md) |
@@ -30,7 +32,7 @@ scripts/windows-power-plan.sh restore
 
 Notebook na tomada, outros programas fechados, sem usar o computador durante a execução.
 
-**Pronto quando:** `status` confirma os controles no i5; no `summary.md`, a coluna "Host perf max" fica perto de 100 % nas execuções com amostras; o registro é commitado com uma linha em [`../data/runs/README.md`](../data/runs/README.md). Se o CBC for morto pelo watchdog em `scpnre1` (`external_timeout`), é o problema conhecido do passo 3, não um erro novo; registre e siga.
+**Pronto quando:** `status` confirma os controles no i5; no `summary.md`, a coluna "Host perf max" fica perto de 100 % nas execuções com amostras; o registro é commitado com uma linha em `data/runs/README.md` (removido; ver commit `64f0049`). Se o CBC for morto pelo watchdog em `scpnre1` (`external_timeout`), é o problema conhecido do passo 3, não um erro novo; registre e siga.
 
 ### 2. Estender o harness para repetições
 

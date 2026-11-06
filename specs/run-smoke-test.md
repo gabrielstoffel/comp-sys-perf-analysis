@@ -1,5 +1,7 @@
 # Como executar o smoke test
 
+> **Obsoleto desde 2026-11-05 (commit `818cc7f`).** O código descrito aqui (`scripts/`, `tests/`, `nix run .#smoke-test`, `nix run .#prepare-solvers`) foi removido; o pipeline está sendo reconstruído em [`../etapa2/src/`](../etapa2/src/) a partir das funcionalidades em [`../etapa2/features/`](../etapa2/features/README.md). Este documento fica como registro.
+
 O smoke test executa uma vez cada célula solver × versão × instância (6 × 3 = 18) e confere build, versão, leitura do MPS, status, objetivo, verificação da solução e métricas. Ele valida o instrumento e não produz resultados comparativos ([`process.md`](process.md#3-smoke-test)).
 
 Os comandos são os mesmos em qualquer máquina **Linux x86_64**. Os solvers, o Python, o GNU time e o git usados pelo harness vêm do `nixpkgs` travado em `flake.lock`, não do sistema. A máquina só precisa fornecer Nix e, para conferir a versão, o checkout do projeto.

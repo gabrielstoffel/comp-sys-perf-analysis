@@ -24,9 +24,9 @@ Frequência fixa, desativação de hyper-threading e pinning não foram confirma
 
 Os arquivos originais estão em [`../data/raw/orlib/`](../data/raw/orlib/) e os SHA-256 em [`../data/raw/orlib/SHA256SUMS`](../data/raw/orlib/SHA256SUMS). As dimensões conferidas são `scp41` 200×1.000, `scpa1` 300×3.000 e `scpnre1` 500×5.000.
 
-O script [`../scripts/orlib_scp_to_mps.py`](../scripts/orlib_scp_to_mps.py) converte o formato texto OR-Library para MPS livre. Uma verificação independente leu os incumbents de GLPK e conferiu, contra os arquivos originais, que todas as linhas estão cobertas e que o custo recalculado coincide com o objetivo reportado.
+O script `scripts/orlib_scp_to_mps.py` (removido; ver commit `e01bfc4`) converte o formato texto OR-Library para MPS livre. Uma verificação independente leu os incumbents de GLPK e conferiu, contra os arquivos originais, que todas as linhas estão cobertas e que o custo recalculado coincide com o objetivo reportado.
 
-Durante a primeira execução, GLPK rejeitou o MPS por causa da formatação das linhas `COLUMNS`. O conversor foi corrigido para emitir registros MPS recuados; após isso, todos os três arquivos foram lidos e os resultados passaram na conferência de viabilidade e objetivo. Os MPS gerados e seus hashes estão em [`../data/processed/orlib-mps/`](../data/processed/orlib-mps/).
+Durante a primeira execução, GLPK rejeitou o MPS por causa da formatação das linhas `COLUMNS`. O conversor foi corrigido para emitir registros MPS recuados; após isso, todos os três arquivos foram lidos e os resultados passaram na conferência de viabilidade e objetivo. Os MPS gerados e seus hashes estão em `data/processed/orlib-mps` (removido; ver commit `9dbaafc`).
 
 ## Resultados GLPK 5.0
 

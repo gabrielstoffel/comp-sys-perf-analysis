@@ -12,4 +12,4 @@ Os requisitos P1–P10 de "pipeline em código" estão propostos em [`001-instan
 
 | # | Funcionalidade | Estado |
 |---|---|---|
-| [001](001-instances-pipeline.md) | Pipeline de instâncias: OR-Library → MPS como build Nix, hashes esperados, conferência no harness, regra de comparabilidade, log de eventos | proposta em revisão |
+| [001](001-instances-pipeline.md) | Pipeline de instâncias: OR-Library → MPS como build Nix, hashes esperados, conferência no harness, regra de comparabilidade, log de eventos | implementada; integração com o harness adiada |
