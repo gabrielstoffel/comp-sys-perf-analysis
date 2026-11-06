@@ -419,6 +419,14 @@
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.prepare_solvers "$@"
         '';
+        # Generate an experimental design (DOE) the harness runs: full factorial
+        # of solver versions x instances, replicated and randomised with recorded
+        # seeds (etapa2/features/003-harness.md §2.3). `nix` is a runtime input
+        # because it reads the solver catalogue through `nix eval`.
+        make-design = mkApp "make-design" [ pkgs.python3 pkgs.git pkgs.nix ] ''
+          export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
+          exec python3 -m pipeline.make_design "$@"
+        '';
         # Run an experimental design and keep the raw output we analyse
         # (etapa2/features/003-harness.md). `nix` is a runtime input because the
         # runner builds .#gnu-time, .#instances and each solver through Nix as it
