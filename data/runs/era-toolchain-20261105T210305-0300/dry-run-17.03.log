@@ -1,0 +1,36 @@
+this derivation will be built:
+  /nix/store/7w0s962866lxh5dhsl64qmxbj00a0s9a-era-toolchain-probe-17.03.drv
+these 33 paths will be fetched (47.2 MiB download, 195.6 MiB unpacked):
+  /nix/store/20wpnj8f7xa8yfrc1jmpxr3cgbas1yrj-acl-2.2.52
+  /nix/store/wcm4nnq35ha6np33dlvmwm53kb610na7-attr-2.4.47
+  /nix/store/lpk84rsbha199vm3k54498lqv2jswqj8-bash-4.4-p5
+  /nix/store/3iggy4d1wdwivs4kx9ic90npiwxvnrr8-binutils-2.27
+  /nix/store/681f2q7npfgr6394dg3yqc7mh0n2wns9-binutils-2.27-lib
+  /nix/store/51ngwlglxvvamq65r007bjy6l1bz6h3a-bzip2-1.0.6.0.1
+  /nix/store/f2fg211g8zy5k624dwx0g7z32cm148mr-bzip2-1.0.6.0.1-bin
+  /nix/store/5gkbcnkk57d8w5vs3b6mqjlsbfd38mr6-coreutils-8.28
+  /nix/store/l7bxx96n9mwrz7bbqasdraxx5xmhg735-diffutils-3.5
+  /nix/store/nksx3w4zvpz04n2m5cz484h8aks5a569-ed-1.14.1
+  /nix/store/hmp3dkkwjgrxzijir41nn3lliyr34l67-findutils-4.6.0
+  /nix/store/bvs3nyfflhsb75cfn4ff2a6xnksdzx9f-gawk-4.1.3
+  /nix/store/2m6v6lnmnf9521ixd5v0x4qrmjkn30ws-gcc-5.4.0
+  /nix/store/lc9cdddv2xv45ighz8znsanjfgkcdgbx-gcc-5.4.0-lib
+  /nix/store/m8rsaj7brnpzihh8b6f1fd4p1r9d433p-gcc-5.4.0-man
+  /nix/store/d1qj1hzkg6af29dhjk49khmhjvqg29ka-gcc-wrapper-5.4.0
+  /nix/store/kjwbqnh13dxh6w4pk2gb3ddmhpiaihqg-glibc-2.25
+  /nix/store/5r9l4szwzwlszqvqsj4s4ch7mnjpby2c-glibc-2.25-bin
+  /nix/store/97mn9nbanzl8dm4gqza2d0jnzgi4zxj4-glibc-2.25-dev
+  /nix/store/r6s8rcd28wsk4gwviyc93343bq5zwlqq-gnugrep-3.0
+  /nix/store/adjkz7lhgvl3y3hpkzfsmpk15f0jrnmr-gnumake-4.2.1
+  /nix/store/xk38vw7z7bfr8173vdwfrfamxqcaj7hi-gnused-4.4
+  /nix/store/g3skr3kss1fqqzl5viyg178qbcp4cdky-gnutar-1.29
+  /nix/store/kdx0bwfy20q6blpgpdb7psbn1y435r56-gzip-1.8
+  /nix/store/vdi4hvn87n19x3i9m8vd1iihmf823fky-linux-headers-4.4.10
+  /nix/store/1hdv6h68f7xy9k0lhxqf26saz0w0r39i-patch-2.7.5
+  /nix/store/sxngsdy5y53j8fkb912hbpgamb2bpv5q-patchelf-0.9
+  /nix/store/9ngvanddznmrbf74cvy0pmrqimk3i56x-paxctl-0.9
+  /nix/store/fwxgxaclys016hlvk68lbl0ipx5nc95l-pcre-8.40
+  /nix/store/p4avr9pw3sa68ivryc490fvqmnws0zyv-stdenv
+  /nix/store/fks1j8lzsmda1lcg1hw43w33m9cs1i0b-xz-5.2.2
+  /nix/store/vkbh4xbgxvx3v9813d4kdwv8ggwrp038-xz-5.2.2-bin
+  /nix/store/sg6ri2jj92sbv7f4rvchzr00d24pi4nq-zlib-1.2.11

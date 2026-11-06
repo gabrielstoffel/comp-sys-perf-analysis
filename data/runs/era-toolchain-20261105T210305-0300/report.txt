@@ -1,0 +1,44 @@
+# Era toolchain cache check
+date: 2026-11-05T21:03:05-03:00
+host: Gabriel 5.15.167.4-microsoft-standard-WSL2
+nix: nix (Nix) 2.35.4
+project commit: 132c7cf2fcd183a0fef318cf99076415c502bb41
+cache queried: https://cache.nixos.org
+substituters used by dry-run: https://cache.nixos.org/
+
+## nixpkgs 17.03 (for GLPK 4.60 (2016)), commit 78e9665b48ff45d3e29f45b3ebeb6fc6c6e19922
+compiler: gcc-5.4.0
+paths: gcc=/nix/store/2m6v6lnmnf9521ixd5v0x4qrmjkn30ws-gcc-5.4.0 glibc=/nix/store/kjwbqnh13dxh6w4pk2gb3ddmhpiaihqg-glibc-2.25 stdenv=/nix/store/p4avr9pw3sa68ivryc490fvqmnws0zyv-stdenv
+narinfo 200 (in cache) 2m6v6lnmnf9521ixd5v0x4qrmjkn30ws-gcc-5.4.0
+narinfo 200 (in cache) kjwbqnh13dxh6w4pk2gb3ddmhpiaihqg-glibc-2.25
+narinfo 200 (in cache) p4avr9pw3sa68ivryc490fvqmnws0zyv-stdenv
+dry-run started 21:03:11 (can take minutes; log: dry-run-17.03.log)
+dry-run exit 0 at 21:03:12
+would fetch: 33 paths; would build: only the probe
+verdict: READY (toolchain downloadable; only the solver itself would be compiled)
+
+## nixpkgs 19.03 (for CBC 2.9.10 (2019)), commit 34c7eb7545d155cc5b6f499b23a7cb1c96ab4d59
+compiler: gcc-7.4.0
+paths: gcc=/nix/store/0dr9rz1qjvxlg9mnknw5ycaj51mwc6ji-gcc-7.4.0 glibc=/nix/store/h0p0h3rh1q4i2yavzm3yqi716s9yaj2f-glibc-2.27 stdenv=/nix/store/134s5x8d9phlphg4yg20qkw86abyyg4b-stdenv-linux
+narinfo 200 (in cache) 0dr9rz1qjvxlg9mnknw5ycaj51mwc6ji-gcc-7.4.0
+narinfo 200 (in cache) h0p0h3rh1q4i2yavzm3yqi716s9yaj2f-glibc-2.27
+narinfo 200 (in cache) 134s5x8d9phlphg4yg20qkw86abyyg4b-stdenv-linux
+dry-run started 21:03:20 (can take minutes; log: dry-run-19.03.log)
+dry-run exit 0 at 21:03:20
+would fetch: 35 paths; would build: only the probe
+verdict: READY (toolchain downloadable; only the solver itself would be compiled)
+
+## nixpkgs 22.05 (for HiGHS 1.2.2 (2022)), commit 380be19fbd2d9079f677978361792cb25e8a3635
+compiler: gcc-11.3.0
+paths: gcc=/nix/store/jma71mvzwdrcm6qc5izvskvzfsii5mk7-gcc-11.3.0 glibc=/nix/store/b2hc0i92l22ir2kavnjn3z5z6mzabbvm-glibc-2.34-210 stdenv=/nix/store/fq0pag250md12fzzfvd1mf6m5g6gslk9-stdenv-linux
+narinfo 200 (in cache) jma71mvzwdrcm6qc5izvskvzfsii5mk7-gcc-11.3.0
+narinfo 200 (in cache) b2hc0i92l22ir2kavnjn3z5z6mzabbvm-glibc-2.34-210
+narinfo 200 (in cache) fq0pag250md12fzzfvd1mf6m5g6gslk9-stdenv-linux
+dry-run started 21:03:32 (can take minutes; log: dry-run-22.05.log)
+dry-run exit 0 at 21:03:33
+would fetch: 47 paths; would build: only the probe
+verdict: READY (toolchain downloadable; only the solver itself would be compiled)
+
+
+summary: 3 of 3 eras ready
+record: /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/era-toolchain-20261105T210305-0300
