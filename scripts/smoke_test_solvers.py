@@ -433,7 +433,7 @@ def main() -> int:
                                                    f"host reported {peak:g}% of nominal performance (turbo?)"]))
 
     write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
-                  host_before, host_problems, sampling, stamp, gnu_time)
+                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec)
     problems = [
         row for row in rows
         if row.get("build_status") != "ok"
@@ -516,7 +516,7 @@ def run_cases(cases, rows, output, gnu_time, time_limit, solver_seed, instances)
             f"wall={run['wall_seconds']:.3f}s; rss={row['max_rss_kib'] or '-'} KiB; exit={run['exit_code']}")
 
 def write_results(output, rows, cases, time_limit, seed, solver_seed, provenance, environment, nix_prefix,
-                  host_before, host_problems, sampling, stamp, gnu_time) -> None:
+                  host_before, host_problems, sampling, stamp, gnu_time, targets, target_spec) -> None:
     with (output / "results.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, extrasaction="ignore")
         writer.writeheader()
