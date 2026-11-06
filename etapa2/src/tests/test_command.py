@@ -79,15 +79,24 @@ class RejectedOptionsTests(unittest.TestCase):
         log = "No match for threads - ? for list of commands\nResult - Optimal solution found\n"
         self.assertEqual(rejected_options("CBC", log), ["threads"])
 
-    def test_highs_all_accepted(self):
+    def test_highs_new_version_echoes_and_is_accepted(self):
+        # HiGHS 1.15.1 echoes each option; no rejection error means all taken.
         log = ("Set option threads to 1\nSet option random_seed to 42\n"
                "Set option time_limit to 60\n")
         self.assertEqual(rejected_options("HiGHS", log), [])
 
-    def test_highs_reports_missing_confirmation(self):
-        # time_limit never confirmed -> reported as not accepted.
-        log = "Set option threads to 1\nSet option random_seed to 42\n"
-        self.assertEqual(rejected_options("HiGHS", log), ["time_limit"])
+    def test_highs_old_version_silent_is_accepted(self):
+        # HiGHS 1.2.2 / 1.9.0 accept options silently: no "Set option" lines and
+        # no rejection error -> nothing is rejected (regression for the false
+        # warnings the smoke test surfaced).
+        log = ("Running HiGHS 1.2.1 [date: ...]\nPresolving model\n"
+               "Solving report\n  Status Optimal\n  Primal bound 429\n")
+        self.assertEqual(rejected_options("HiGHS", log), [])
+
+    def test_highs_reports_a_rejected_option(self):
+        # A genuinely bad option: HiGHS names it in an error (fix 003).
+        log = "ERROR:   Error parsing options: Option 'thread' does not exist\n"
+        self.assertEqual(rejected_options("HiGHS", log), ["thread"])
 
     def test_glpk_has_no_option_echo(self):
         self.assertEqual(rejected_options("GLPK", "anything"), [])

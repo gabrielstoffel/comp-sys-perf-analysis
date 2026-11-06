@@ -285,15 +285,31 @@ def _run_one(campaign: Campaign, build: SolverBuild, row: DesignRow) -> Measurem
     result = run_cell(build, command, raw, row.time_limit_seconds, campaign.watchdog_grace,
                       campaign.gnu_time, row.run_id, log=log)
 
-    # Read the solver's own log only to catch an option it silently ignored (R2).
-    solver_log = (raw / "stdout.txt").read_text(encoding="utf-8", errors="replace")
-    rejected_options(row.solver, solver_log, log=log)
+    # Check the solver did not silently drop an option (R2). Different HiGHS
+    # versions write to stdout, stderr or HiGHS.log, so read all of them.
+    solver_output = _solver_output(raw)
+    rejected_options(row.solver, solver_output, log=log)
 
     # Write run.json last: once it exists, the cell counts as finished (resume
     # uses this), so it must come after every other artefact.
     _write_run_json(raw, row, build, campaign.instances, result)
     log.info("run_record.written", run_id=row.run_id, path=str(raw))
     return result
+
+
+def _solver_output(raw: Path) -> str:
+    """All the text a solver printed, joined, for the option-acceptance check.
+
+    HiGHS writes its messages to different places across versions — stdout,
+    stderr, or a HiGHS.log file it opens in the working directory — so we read
+    whichever of these exist and concatenate them.
+    """
+    parts = []
+    for name in ("stdout.txt", "stderr.txt", "HiGHS.log"):
+        path = raw / name
+        if path.is_file():
+            parts.append(path.read_text(encoding="utf-8", errors="replace"))
+    return "\n".join(parts)
 
 
 def _write_run_json(raw: Path, row: DesignRow, build: SolverBuild,

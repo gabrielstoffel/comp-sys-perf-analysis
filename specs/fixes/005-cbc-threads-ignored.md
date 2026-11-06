@@ -29,4 +29,4 @@ Após a mudança, os logs CBC não contêm mais `No match for` (conferido em exe
 
 ## Lição
 
-Opções desconhecidas podem ser ignoradas em silêncio. Sempre conferir no log se cada opção foi aceita. HiGHS imprime `Set option … to …` e CBC imprime `… was changed from … to …` para opções aceitas.
+Opções desconhecidas podem ser ignoradas em silêncio. Sempre conferir no log se cada opção foi aceita. CBC imprime `… was changed from … to …` (aceita) e `No match for …` (rejeitada); HiGHS **recente** imprime `Set option … to …`, mas versões antigas (1.2.2, 1.9.0) aceitam em silêncio — o sinal confiável entre versões é a mensagem de rejeição, não a de aceitação (ver [`008`](008-highs-option-check-false-warning.md)).

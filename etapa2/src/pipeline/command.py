@@ -144,28 +144,35 @@ def _highs(binary, model, solution, workdir, time_limit, seed) -> SolverCommand:
 
 # --- checking the log accepted every option ----------------------------------
 
-# CBC lists each option it did not understand; HiGHS does not, so for HiGHS we
-# confirm the options we set were taken instead.
+# A solver that does not understand an option often keeps running and ignores
+# it, so we read its log for the proof. Both CBC and HiGHS NAME an option they
+# rejected, so we look for that explicit rejection — not for a confirmation of
+# acceptance, which older HiGHS does not print:
+#   CBC  : "No match for threads"                             (fix 005)
+#   HiGHS: "Error parsing options: Option 'x' does not exist"  (fix 003)
+# Treating "no confirmation" as rejection was wrong: HiGHS 1.2.2 and 1.9.0
+# accept threads/random_seed/time_limit silently and only 1.15.1 echoes
+# "Set option ... to ...", so the older versions looked rejected when they were
+# not. Reading the explicit error instead works across all studied versions.
 _CBC_REJECTED = re.compile(r"No match for (\S+)")
-_HIGHS_SET = re.compile(r"Set option (\w+) to \S+")
-_HIGHS_OPTIONS = ("threads", "random_seed", "time_limit")
+_HIGHS_REJECTED = re.compile(r"Option '([^']+)' does not exist")
 
 
 def rejected_options(solver: str, log_text: str, log: Logger | None = None) -> list[str]:
-    """Options the solver silently ignored, read from its log; empty when all
-    were accepted.
+    """Options the solver reported it could not apply, read from its log; empty
+    when none were rejected.
 
-    CBC names what it rejected; for HiGHS we report any option we set that the
-    log does not confirm. Each ignored option logs ``option.rejected`` (warn);
-    a clean check logs ``options.accepted``.
+    Both CBC and HiGHS name an option they did not understand, so we match that
+    message. The absence of any such message means every option was taken (older
+    HiGHS accepts silently). Each rejected option logs ``option.rejected``
+    (warn); a clean check logs ``options.accepted``.
     """
     log = log or NullLogger()
 
     if solver == "CBC":
         rejected = _CBC_REJECTED.findall(log_text)
     elif solver == "HiGHS":
-        confirmed = set(_HIGHS_SET.findall(log_text))
-        rejected = [name for name in _HIGHS_OPTIONS if name not in confirmed]
+        rejected = _HIGHS_REJECTED.findall(log_text)
     else:
         # GLPK takes its settings as plain flags and does not echo them.
         rejected = []
