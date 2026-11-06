@@ -78,7 +78,7 @@ Leva cerca de 7 minutos com o limite padrão de 60 s, pois as 6 células de `scp
 | `SMOKE_OFFLINE` | `0` | `1` passa `--offline` ao Nix (exige tudo já no store) |
 | `BENCH_REQUIRE_HOST_CONTROLS` | `0` | `1` recusa executar no WSL sem o plano `solver-benchmark` ativo, na tomada |
 | `BENCH_HOST_SAMPLER` | `1` | `0` desliga a amostragem do desempenho do Windows (1 por segundo) |
-| `ALLOW_DIRTY` | `0` | `1` permite executar com mudanças não commitadas em `scripts/`, `tests/`, `flake.*`, `data/raw`, `data/expected`, `data/processed`; a execução fica marcada como suja no manifest |
+| `ALLOW_DIRTY` | `0` | `1` permite executar com mudanças não commitadas em `scripts/`, `tests/`, `flake.*`, `data/raw`, `data/processed`; a execução fica marcada como suja no manifest |
 
 Para rodar em segundo plano e sobreviver ao fechamento do terminal:
 

@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from orlib_scp_to_mps import read_orlib  # noqa: E402
+from orlib_scp_to_mps import parse_instance  # noqa: E402
 from solver_results import harness_gap, parse, verify_cover  # noqa: E402
 from solver_targets import TARGETS, banner_version  # noqa: E402
 
@@ -31,7 +31,7 @@ def outcome(name: str, solver: str):
 
 
 def instance(name: str):
-    return read_orlib(ROOT / "data" / "raw" / "orlib" / f"{name}.txt")
+    return parse_instance(ROOT / "data" / "raw" / "orlib" / f"{name}.txt")
 
 
 class ParserTests(unittest.TestCase):
@@ -41,8 +41,8 @@ class ParserTests(unittest.TestCase):
         self.assertAlmostEqual(result.objective, objective, places=6)
         self.assertAlmostEqual(result.dual_bound, dual, places=6)
         self.assertEqual(result.nodes, nodes)
-        data = instance(name.split("-")[2])
-        self.assertEqual(verify_cover(data.costs, data.rows, result.columns, result.objective)[0], "ok")
+        costs, rows = instance(name.split("-")[2])
+        self.assertEqual(verify_cover(costs, rows, result.columns, result.objective)[0], "ok")
         return result
 
     def test_glpk_optimal(self):
@@ -72,8 +72,7 @@ class ParserTests(unittest.TestCase):
 
 class VerificationTests(unittest.TestCase):
     def setUp(self):
-        data = instance("scp41")
-        self.costs, self.rows = data.costs, data.rows
+        self.costs, self.rows = instance("scp41")
         self.columns = outcome("glpk-5.0-scp41-optimal", "GLPK").columns
 
     def test_uncovered_row_detected(self):

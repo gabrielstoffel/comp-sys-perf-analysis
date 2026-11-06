@@ -17,8 +17,6 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 
 O plano detalhado da entrega, com o porquê de cada passo e o critério que ele atende, está em [`etapa2/09-plano-detalhado.md`](etapa2/09-plano-detalhado.md). O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md). A escolha de usar Nix sem Docker no caminho de medição está registrada em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
-As funcionalidades do pipeline em código (requisitos, desenho e verificação) estão em [`etapa2/features/`](etapa2/features/README.md), começando pelo pipeline de instâncias.
-
 O processo completo do estudo (da pergunta à comunicação), as correções feitas e as funcionalidades do harness estão em [`specs/`](specs/README.md); comece por [`specs/process.md`](specs/process.md).
 
 **Como executar o smoke test em qualquer máquina Linux x86_64:** [`specs/run-smoke-test.md`](specs/run-smoke-test.md). Resumo, na raiz do checkout:

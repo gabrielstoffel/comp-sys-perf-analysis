@@ -217,30 +217,11 @@
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
-      # Instance set (etapa2/features/001-instances-pipeline.md): OR-Library
-      # files converted to MPS inside a Nix build. The inputs are only the
-      # converter, the event logger, the raw files and their SHA256SUMS, and
-      # Python from the pinned nixpkgs, so the output (and its store path) changes
-      # only when one of those changes. The build fails if a raw file differs
-      # from SHA256SUMS. Output: <name>.mps, SHA256SUMS, instances.json.
-      instanceInputs = lib.fileset.toSource {
-        root = ./.;
-        fileset = lib.fileset.unions [
-          ./scripts/orlib_scp_to_mps.py
-          ./scripts/event_log.py
-          (lib.fileset.fileFilter (file: file.hasExt "txt" || file.name == "SHA256SUMS") ./data/raw/orlib)
-        ];
-      };
-      instances = pkgs.runCommand "orlib-scp-instances" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-        python3 ${instanceInputs}/scripts/orlib_scp_to_mps.py build \
-          --raw-dir ${instanceInputs}/data/raw/orlib --out $out
-      '';
-
       # Files the checks need. Using a file set keeps unrelated changes (data/runs,
       # docs) from invalidating the check derivations.
       harnessSrc = lib.fileset.toSource {
         root = ./.;
-        fileset = lib.fileset.unions [ ./scripts ./tests ./data/raw/orlib ./data/expected ];
+        fileset = lib.fileset.unions [ ./scripts ./tests ./data/raw/orlib ];
       };
 
       # Pinned analysis environment (specs/features/006-analysis-env.md).
@@ -278,7 +259,6 @@
       # them needs the old toolchains from cache.nixos.org, which not every
       # machine reaches (specs/decisions/004-toolchain.md).
       packages.${system} = solvers // eraSolvers // {
-        inherit instances;
         # Resource measurement for the harness (max RSS, user/sys CPU). Measuring
         # from Python with wait4 would include the harness's own RSS copied at
         # fork. See specs/features/001-harness-metrics.md.
@@ -312,13 +292,6 @@
         unit-tests = pkgs.runCommand "unit-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.git ]; } ''
           cp -r ${harnessSrc} src && chmod -R u+w src && cd src
           python3 -m unittest discover -s tests -v
-          touch $out
-        '';
-        # The built models are byte-identical to the committed expected hashes.
-        instance-data = pkgs.runCommand "instance-data" { } ''
-          cd ${instances}
-          sha256sum -c ${./data/expected/orlib-mps.sha256}
-          cmp ${./data/expected/orlib-mps.sha256} SHA256SUMS
           touch $out
         '';
         # Each solver builds, solves the probe model and reports its expected version.

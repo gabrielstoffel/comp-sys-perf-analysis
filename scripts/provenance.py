@@ -17,7 +17,7 @@ from pathlib import Path
 
 # Paths whose content can change what a run measures or how it is classified.
 # Edits elsewhere (docs, slides, data/runs/) do not block a run.
-INSTRUMENT_PATHS = ["scripts", "tests", "flake.nix", "flake.lock", "data/raw", "data/expected", "data/processed"]
+INSTRUMENT_PATHS = ["scripts", "tests", "flake.nix", "flake.lock", "data/raw", "data/processed"]
 ALLOW_DIRTY_VARIABLE = "ALLOW_DIRTY"
 
 
