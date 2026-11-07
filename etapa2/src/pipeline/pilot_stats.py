@@ -59,7 +59,8 @@ def ci95_halfwidth_fraction(times: list[float]) -> float:
     """The 95% CI half-width of the mean, as a fraction of the mean.
 
     This is the "margin of error" of the mean, relative to the mean itself:
-    ``t * s / (sqrt(n) * mean)``. It is what decision D1 drives below a target.
+    ``t * s / (sqrt(n) * mean)``. Report it with every mean so a reader sees the
+    uncertainty (aula 01); it is not compared against a fixed threshold.
     """
     n = len(times)
     if n < 2:
@@ -71,20 +72,34 @@ def ci95_halfwidth_fraction(times: list[float]) -> float:
     return t95(n - 1) * std / (math.sqrt(n) * mean)
 
 
-def repetitions_for_precision(cv: float, target: float = 0.05,
-                              minimum: int = 3, maximum: int = 10) -> int:
-    """How many repetitions make the 95% CI half-width of the mean <= target
-    (default 5%), given a coefficient of variation ``cv`` (decision D1).
+def predicted_halfwidth(cv: float, r: int) -> float:
+    """The 95% CI half-width of the mean (as a fraction of the mean) we would get
+    with ``r`` repetitions at a coefficient of variation ``cv``.
 
-    Solves ``t(r-1) * cv / sqrt(r) <= target`` for r. Because t depends on r,
-    this iterates: start at the minimum, grow r until the predicted half-width
-    meets the target, and clamp to [minimum, maximum].
+    ``t(r-1) * cv / sqrt(r)``. Used to report the precision a chosen r achieves,
+    and to compare precision across candidate r values. There is no fixed target:
+    the class does not prescribe one (aula 09/05). What matters is reporting the
+    interval honestly and whether it is small enough to tell the versions apart.
+    """
+    if cv <= 0 or r < 2:
+        return 0.0
+    return t95(r - 1) * cv / math.sqrt(r)
+
+
+def repetitions_for_precision(cv: float, target: float,
+                              minimum: int = 3, maximum: int = 20) -> int:
+    """The smallest r in [minimum, maximum] whose 95% CI half-width is <= target.
+
+    A helper for exploring the precision/cost trade-off, NOT a hard rule: we do
+    not gate the campaign on a fixed target (the class prescribes none). The
+    campaign's r is chosen from resolving power and the time budget — see the
+    pilot notebook and etapa2/10-piloto.md. Returns ``maximum`` when even that
+    does not reach ``target`` (the caller reports the shortfall).
     """
     if cv <= 0:
         return minimum
 
     for r in range(minimum, maximum + 1):
-        predicted_halfwidth = t95(r - 1) * cv / math.sqrt(r)
-        if predicted_halfwidth <= target:
+        if predicted_halfwidth(cv, r) <= target:
             return r
     return maximum

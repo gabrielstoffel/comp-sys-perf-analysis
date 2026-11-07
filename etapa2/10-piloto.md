@@ -197,33 +197,41 @@ poderíamos (sem querer) escolher o que favorece uma conclusão. Fixar a regra a
 é a prática honesta. Cada decisão vira um arquivo em `specs/decisions/` com os
 números do piloto que a sustentam.
 
-### D1 — Quantas repetições (`r`) na campanha?
+### D1 — Quantas repetições (`r`) na campanha?  → **r = 20**
 
 **Pergunta:** quantas vezes cada célula precisa ser medida para a média ser
-confiável?
+confiável o bastante para distinguir as versões?
 
-**Regra (definida antes do piloto):** escolher o menor `r` tal que a meia-largura
-do IC de 95% do tempo de parede fique **≤ 5%** da média — ou seja, `CV·t/√r ≤ 0.05`.
-Resolvendo para `r`:
+**Como decidimos (sem meta fixa de precisão).** A disciplina **não** prescreve um
+limiar de erro (ex. 5%); o que ela exige é *reportar o intervalo de confiança* e
+não afirmar diferenças menores que ele (aula 01), mantendo o experimento
+finalizável (aula 09: "não planeje experimentos grandes demais"). Então olhamos o
+trade-off entre precisão e custo, usando o CV da pior célula de scpa1 (~15%, com
+semente variando — ver D2) e os tempos medidos no piloto:
 
-```
-r ≥ (t · CV / 0.05)²
-```
+| `r` | precisão (meia-largura IC 95%) | custo da campanha (scpa1+scpnre1, 9 versões) |
+|---:|---|---|
+| 5 | ±19% | ~50 min |
+| 10 | ±11% | ~1,7 h |
+| **20** | **±7%** | **~3,3 h** |
+| 36 | ±5% | ~6 h |
 
-com **mínimo 3 e máximo 10** (piso para ter dispersão; teto para a campanha caber
-no tempo da máquina). O `CV` usado é o **maior** (ou um percentil alto) observado
-entre as células do piloto, para que o `r` seja suficiente até na célula mais
-barulhenta.
+A curva `t·CV/√r` tem retorno decrescente: dobrar de 10 para 20 melhora de ±11%
+para ±7%; chegar a ±5% exigiria r≈36 (o dobro do tempo por um terço de melhora).
 
-**Exemplo:** se o piloto mostrar CV ≈ 4% na pior célula, e `t ≈ 2.8` (para r
-pequeno), então `r ≥ (2.8 · 0.04 / 0.05)² = (2.24)² ≈ 5.0` → **r = 5**. Se o CV for
-8%, `r ≥ (2.8·0.08/0.05)² ≈ 20`, acima do teto → **r = 10** e registra-se que a
-precisão de 5% não é atingível nesse orçamento.
+**Decisão: r = 20.** Resolve as diferenças de ~10–15% que o piloto sugere entre
+versões (§7), cabe numa sessão de ~3 h, e a incerteza (±7% na pior célula) é
+reportada em toda figura — não escondida. Mínimo 3 (piso para ter dispersão). Se
+o tempo apertar, reduzir as repetições de **scpnre1** primeiro: ele domina o custo
+(cada run gasta os 60 s do limite) e é comparado por **gap**, que no piloto foi
+idêntico entre repetições — muito menos ruidoso que o tempo.
 
-> O cálculo é iterativo porque `t` depende de `r` (quanto maior `r`, menor `t`).
-> Na prática: chutar `r`, pegar o `t` correspondente, recalcular `r`, repetir até
-> estabilizar. O notebook faz isso; aqui importa entender que **CV grande → r
-> grande**.
+> Por que não fixar ±5%: com o ruído deste ambiente (WSL, turbo controlado só pelo
+> Windows), ±5% custaria ~6 h e mesmo assim dependeria de o CV não subir. Preferir
+> um experimento finalizável e repetível com incerteza **declarada** a um
+> "perfeito" que pode não terminar é o que a disciplina recomenda. A alta
+> variabilidade em si é um achado sobre o ambiente de medição, registrado como
+> limitação.
 
 ### D2 — Semente fixa ou variando na campanha?
 

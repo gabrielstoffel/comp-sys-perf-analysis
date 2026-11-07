@@ -10,6 +10,7 @@ import unittest
 from pipeline.pilot_stats import (
     ci95_halfwidth_fraction,
     coefficient_of_variation,
+    predicted_halfwidth,
     repetitions_for_precision,
     t95,
 )
@@ -42,34 +43,41 @@ class HalfwidthTests(unittest.TestCase):
         self.assertEqual(ci95_halfwidth_fraction([3.0]), 0.0)
 
 
+class PredictedHalfwidthTests(unittest.TestCase):
+    def test_shrinks_with_more_repetitions(self):
+        # More repetitions -> tighter interval, at the same noise.
+        self.assertGreater(predicted_halfwidth(0.15, 10), predicted_halfwidth(0.15, 20))
+
+    def test_matches_the_pilots_r20_number(self):
+        # CV 15.1% (worst scpa1 cell, varying seed) at r=20 -> ~7.1%.
+        self.assertAlmostEqual(predicted_halfwidth(0.151, 20), 0.071, places=2)
+
+    def test_zero_noise_is_zero(self):
+        self.assertEqual(predicted_halfwidth(0.0, 20), 0.0)
+
+
 class RepetitionsTests(unittest.TestCase):
+    """repetitions_for_precision is an exploration helper, not a hard rule; the
+    campaign r is chosen from resolving power + budget (r=20). target is required."""
+
     def test_low_cv_needs_the_minimum(self):
-        # ~1% noise is easily within 5% with the floor of 3 repetitions.
-        self.assertEqual(repetitions_for_precision(0.01), 3)
+        # ~1% noise is within 5% already at the floor of 3 repetitions.
+        self.assertEqual(repetitions_for_precision(0.01, target=0.05), 3)
 
-    def test_moderate_cv_lands_in_range(self):
-        # The pilot's worst scpa1 cell was ~7.4%. At 5% target this needs more
-        # than the cap of 10 repetitions, so it clamps to 10 and the 5% target
-        # is NOT reached -- exactly the D1 edge case (record the shortfall).
-        import math
-        r = repetitions_for_precision(0.074)
-        self.assertEqual(r, 10)
-        self.assertGreater(t95(r - 1) * 0.074 / math.sqrt(r), 0.05)
-
-    def test_a_cv_that_is_reachable_meets_the_target(self):
-        # ~4% noise is reachable within the cap; the chosen r must meet 5%.
-        import math
+    def test_reachable_cv_meets_the_target(self):
         cv = 0.04
-        r = repetitions_for_precision(cv)
-        self.assertGreaterEqual(r, 3)
-        self.assertLessEqual(r, 10)
-        self.assertLessEqual(t95(r - 1) * cv / math.sqrt(r), 0.05)
+        r = repetitions_for_precision(cv, target=0.05)
+        self.assertLessEqual(predicted_halfwidth(cv, r), 0.05)
 
-    def test_huge_cv_is_capped_at_maximum(self):
-        self.assertEqual(repetitions_for_precision(0.5), 10)
+    def test_high_cv_clamps_to_the_cap_and_misses_the_target(self):
+        # The pilot's 15% CV cannot reach 5% even at the cap of 20 (it gives
+        # ~7%); the helper returns the cap and the caller reports the shortfall.
+        r = repetitions_for_precision(0.151, target=0.05, maximum=20)
+        self.assertEqual(r, 20)
+        self.assertGreater(predicted_halfwidth(0.151, r), 0.05)
 
     def test_zero_cv_is_the_minimum(self):
-        self.assertEqual(repetitions_for_precision(0.0), 3)
+        self.assertEqual(repetitions_for_precision(0.0, target=0.05), 3)
 
 
 class T95Tests(unittest.TestCase):
