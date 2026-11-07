@@ -1,0 +1,115 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-07T14:26:24-03:00",
+  "commit": "0a9ee4ee83b008b377ec3349019459209f55192b",
+  "parameters": {
+    "name": "pilot2",
+    "targets_spec": "current",
+    "instances": [
+      "scpb1",
+      "scpd1"
+    ],
+    "repetitions": 3,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261107,
+    "order_seed": 20261107,
+    "time_limit_seconds": 300,
+    "time_limit_per_instance": {}
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "CBC": [
+        "2.10.13",
+        "2.10.8",
+        "2.8.13",
+        "2.9.10"
+      ],
+      "GLPK": [
+        "4.60",
+        "4.64",
+        "4.65",
+        "5.0"
+      ],
+      "HiGHS": [
+        "1.15.1",
+        "1.2.2",
+        "1.6.0",
+        "1.9.0"
+      ]
+    },
+    "instance": [
+      "scpb1",
+      "scpd1"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "cbc-2_10_8",
+      "solver": "CBC",
+      "version": "2.10.8"
+    },
+    {
+      "attr": "cbc-2_8_13",
+      "solver": "CBC",
+      "version": "2.8.13"
+    },
+    {
+      "attr": "cbc-2_9_10",
+      "solver": "CBC",
+      "version": "2.9.10"
+    },
+    {
+      "attr": "glpk-4_60",
+      "solver": "GLPK",
+      "version": "4.60"
+    },
+    {
+      "attr": "glpk-4_64",
+      "solver": "GLPK",
+      "version": "4.64"
+    },
+    {
+      "attr": "glpk-4_65",
+      "solver": "GLPK",
+      "version": "4.65"
+    },
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    },
+    {
+      "attr": "highs-1_2_2",
+      "solver": "HiGHS",
+      "version": "1.2.2"
+    },
+    {
+      "attr": "highs-1_6_0",
+      "solver": "HiGHS",
+      "version": "1.6.0"
+    },
+    {
+      "attr": "highs-1_9_0",
+      "solver": "HiGHS",
+      "version": "1.9.0"
+    }
+  ]
+}
