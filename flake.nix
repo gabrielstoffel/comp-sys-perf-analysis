@@ -207,14 +207,19 @@
         postUnpack = cbc2813Unpack;
         nativeBuildInputs = [ pkgs.pkg-config ];
         buildInputs = [ pkgs.zlib pkgs.bzip2 ];
-        # -std=gnu++11 is mandatory: the CoinUtils 2.9.19 headers use `register`
-        # (removed in C++17; GCC 16 defaults to C++20). ADD_* appends to the
-        # COIN-OR -O3 -DNDEBUG defaults, keeping optimisation identical.
-        configureFlags = [
-          "ADD_CXXFLAGS=-std=gnu++11"
-          "ADD_CFLAGS=-std=gnu17"
-          "--disable-dependency-tracking"
-        ];
+        # The real failure was NOT the C++ dialect. COIN-OR's configure probe
+        # rejects its own flag set under -pedantic-errors and falls back to bare
+        # -O, so the code compiles as GCC 16's default C++17. Under C++17 the
+        # `register` keyword is only a warning (not fatal), so no -std override
+        # is needed. The one fatal error is that the 2.9.19 sources (e.g.
+        # CoinFinite.cpp) use DBL_MAX/int types that older libstdc++ pulled in
+        # transitively and modern libstdc++ no longer does. We force-include the
+        # C headers (valid in both C and C++, so safe for the stack's .c files
+        # too) via the Nix gcc wrapper, which appends NIX_CFLAGS_COMPILE to every
+        # real compile and so cannot be discarded by configure's probe. No source
+        # is patched (rule 007). See specs/fixes/009.
+        env.NIX_CFLAGS_COMPILE = "-include float.h -include stdint.h";
+        configureFlags = [ "--disable-dependency-tracking" ];
         hardeningDisable = [ "format" ];
         enableParallelBuilding = true;
         meta.mainProgram = "cbc";
