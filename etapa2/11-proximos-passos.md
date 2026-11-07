@@ -1,0 +1,81 @@
+# Etapa 2 — próximos passos
+
+**Atualizado em:** 2026-11-06 · Plano detalhado e critérios: [`09-plano-detalhado.md`](09-plano-detalhado.md) · Piloto e estatística: [`10-piloto.md`](10-piloto.md)
+
+Estado: o **instrumento** (instâncias, solvers, harness, gerador de projeto,
+parser de resultados) está pronto e validado; o **piloto** rodou no i5 e a análise
+fechou os parâmetros da campanha (D1–D4, D6). Falta registrar as decisões, rodar a
+campanha e escrever os entregáveis.
+
+Quem faz o quê: as medições rodam no **i5**; código, testes e documentos na
+máquina de desenvolvimento. Nenhum resultado entra no estudo sem revisão humana
+(§5.3).
+
+## Feito
+
+- Instâncias OR-Library → MPS reprodutível; 9 solvers construídos, conferidos
+  (probe-solve + compilador) nas duas máquinas.
+- Harness: executa um projeto (`--design`), watchdog externo + GNU time, retomada,
+  registro bruto imutável, eventos estruturados.
+- Gerador de projeto (`.#make-design`), parser de resultados (`.#collect-results`),
+  ambiente de análise fixado (`.#analysis`).
+- Smoke test e **piloto** (3 campanhas, 207 execuções) no i5; notebook de análise
+  executado e revisado.
+
+## A fazer, em ordem
+
+### 1. Registrar as decisões do piloto (D1–D4, D6) — FEITO
+
+[`../specs/decisions/009-parametros-da-campanha.md`](../specs/decisions/009-parametros-da-campanha.md):
+r = 20, sementes variando, scpnre1 a 60 s comparado por gap, folga de watchdog
+10 s, scp41 só para correção. Cada uma com o número do piloto que a sustenta.
+
+### 2. Decidir o conjunto de instâncias da campanha (precisa de decisão humana)
+
+O piloto mostrou: scp41 rápido demais para tempo (só correção, D6); scpa1 é a
+única instância limpa para tempo; scpnre1 domina o custo e é comparada por gap.
+**Pergunta aberta:** a campanha fica com {scp41, scpa1, scpnre1}, ou acrescenta
+uma instância intermediária (p. ex. scpb1/scpc1) para o tempo não depender só de
+scpa1? Fechar antes de gerar o projeto. (Candidatas já no repositório:
+`scpb1`, `scpc1`.)
+
+### 3. Gerar o projeto da campanha
+
+```
+nix run .#make-design -- --name campaign --targets current \
+  --instances <conjunto> --repetitions 20 --seed-mode varying \
+  --master-seed <s> --order-seed <s> --time-limit 60
+```
+Revisar e commitar `designs/campaign.csv` + `.json` **antes** de medir.
+
+### 4. Rodar a campanha no i5
+
+Controles de energia aplicados (turbo off — [`10-piloto.md`](10-piloto.md) §7),
+árvore limpa, máquina sem uso. `nix run .#harness -- --design designs/campaign.csv
+--watchdog-grace 10`. Commitar os registros brutos sem edição; se o tempo apertar,
+reduzir repetições de scpnre1 primeiro.
+
+### 5. Analisar a campanha
+
+`nix run .#collect-results` → `data/processed/campaign/results.csv`; estender o
+notebook (`analysis/`) com as figuras T1/F1–F7 do plano: taxa de prova de ótimo,
+tempo até ótimo com IC por bootstrap, razão nova/antiga, gap no limite, RSS.
+`nix run .#analysis` regenera o HTML.
+
+## Entregáveis da Etapa 2 (podem começar em paralelo)
+
+- **DESC** — `etapa2/06-ambiente.md`: i5, WSL, Nix, os 9 builds, controles e
+  limitações (consolidar o que já está em `specs/`).
+- **DIFF** — `etapa2/07-dificuldades.md`: correções 001–008 em tabela curta.
+- **OPIN** — `etapa2/08-validacao-das-escolhas.md`: escolhas da Etapa 1 mantidas /
+  ajustadas / trocadas (Docker→Nix; status do log→arquivo de solução; meta de 5%→
+  reportar IC; papel das instâncias).
+- **Caderno de laboratório** — `etapa2/caderno.md`: entradas datadas.
+- **Declaração de uso de IA** — README, os seis itens do §5.3.
+- **Slides** (F6) e empacotamento `.tgz` (F7).
+
+## Ordem mínima se faltar tempo
+
+1 (feito) → 2 → 3 → 4 (só scpa1 + scpnre1) → 5 com T1/F1/F2 → DIFF/OPIN → slides.
+O DOE completo e a campanha de 15 versões podem ficar para a Etapa 3, desde que o
+projeto esteja gerado e documentado.
