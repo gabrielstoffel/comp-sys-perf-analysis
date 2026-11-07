@@ -11,16 +11,19 @@
 #     "solvable-but-slow" instance where evolution in solve TIME can appear;
 #   - keeps scpb1 as a second mid-density point.
 #
-# Timeout choice (research-optimal, fits an ~8h evening budget):
-#   - easy/timing instances (scp41, scpa1, scpb1, scpc1): 300 s guardrail, r=20.
-#     They finish in seconds, so the limit never bites; r=20 keeps the tight
-#     confidence intervals that let GLPK's ~14% change be resolved.
-#   - scpd1 (the new sweet-spot instance): 300 s, r=5. This is where the
-#     evolution signal lives; 300 s lets a version finish where it might
-#     otherwise time out, without the ~4h/instance that 600 s would cost.
-#   - scpnre1 (nobody solves it): 60 s, r=5 — kept identical to campaign 1 so
-#     it is directly comparable; it is a gap instance, so a longer limit buys
-#     nothing. (Estimated total ~5-7 h; see the duration note in the chat.)
+# Timeout + repetition choice — SET FROM PILOT 2 (run-pilot-2.sh,
+# analysis/etapa2-pilot2.ipynb, decision 009 D7). The pilot measured both new
+# instances across all 12 versions:
+#   - scpb1 solves fast (1-13 s/run) and cheap  -> timing instance, r=20.
+#   - scpd1 solves but slow (GLPK ~200 s, max 232 s < 300 s) and CARRIES the
+#     evolution signal (GLPK 4.64->4.65 halves from ~204 s to ~108 s, invisible
+#     on the easy scpa1). Timing instance; r=10 (the 2x GLPK signal dwarfs its
+#     ~8% CV, so r=10 resolves it in ~2 h; r=20 would be ~4 h for little gain).
+#   - Both hit the published optima (scpb1=69, scpd1=60); neither times out, so
+#     neither is a gap instance.
+#   - scpnre1 unchanged: 60 s, r=5 (gap instance, comparable to campaign 1).
+# Easy/timing instances (scp41, scpa1, scpb1, scpc1): 300 s guardrail, r=20.
+# Estimated total ~4.2 h (pilot-measured per-run times x the r below).
 #
 # This runs the real pipeline unmodified: same .#make-design and .#harness.
 #
@@ -51,7 +54,7 @@ CORES=${CORES:-2}
 # Campaign parameters. 12 versions, 4 per solver (--targets current; CBC 2.8.13, GLPK 4.64, HiGHS 1.6.0 added).
 INSTANCES=scp41,scpa1,scpb1,scpc1,scpd1,scpnre1
 REPS=20                                  # default: the easy/timing instances
-REPS_FOR=scpd1=5,scpnre1=5               # hard instances: fewer repetitions
+REPS_FOR=scpd1=10,scpnre1=5              # scpd1 slow+carries signal: r=10; scpnre1 gap: r=5
 TIME_LIMIT=300                           # default guardrail (easy + scpd1)
 TIME_LIMIT_FOR=scpnre1=60                # scpnre1 kept at 60 s (comparable to campaign 1)
 SEED_MODE=varying

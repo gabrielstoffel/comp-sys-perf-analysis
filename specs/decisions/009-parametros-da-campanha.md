@@ -138,6 +138,42 @@ solver.
 para comparar tempos. A falta de uma instância intermediária entre scp41 e scpa1
 fica como limitação; candidatas para a campanha/Etapa 3: `scpb1`, `scpc1`.
 
+## D7 — 2ª campanha: instâncias novas e parâmetros, fixados pelo piloto 2
+
+**Contexto.** A 1ª campanha achou evolução de tempo só no GLPK; por isso
+acrescentaram-se versões (4 por solver, decisão 008) e instâncias mais difíceis.
+O **piloto 2** ([`run-pilot-2.sh`], `data/processed/pilot2/results.csv`, notebook
+`analysis/etapa2-pilot2.ipynb`) mediu as duas instâncias novas em 12 versões,
+r=3, 300 s, sementes variando (72 execuções, 0 erros).
+
+**Evidência.**
+
+| instância | status | ótimo (publicado) | tempo/execução | pior CV |
+|---|---|---|---|---|
+| scpb1 | 36/36 `optimal` | 69 ✓ | 1–13 s | 19,8 % (uma célula HiGHS) |
+| scpd1 | 36/36 `optimal` | 60 ✓ | GLPK ~200 s (máx 232 s < 300 s); demais < 11 s | 17,8 % |
+
+Achado central: em **scpd1**, o GLPK cai de ~204 s (4.60/4.64) para ~108 s
+(4.65) — ~2× — com CV de 1–8 %. O mesmo passo em scpa1 (fácil) era 9,4→8,1 s,
+quase dentro do ruído. **A instância mais difícil faz a evolução aparecer**, que
+era a hipótese do redesenho. Confirma também que scpd1/scpb1 **resolvem** (não
+são instâncias de gap).
+
+**Decisão (parâmetros da 2ª campanha, em `run-campaign-2.sh`):**
+
+- **scpb1**: instância de tempo, **r=20** (barata, ~1–13 s).
+- **scpd1**: instância de tempo, **r=10** a 300 s. É a cara (~200 s no GLPK) e a
+  que carrega o sinal; o salto de 2× domina o CV de ~8 %, então r=10 (~2 h,
+  meia-largura IC ~±7–10 % na pior célula) resolve as diferenças grandes sem o
+  custo de ~4 h do r=20. As células ruidosas são do HiGHS, onde as diferenças
+  são pequenas de qualquer modo.
+- **scpnre1**: **60 s, r=5**, inalterada (instância de gap, comparável à 1ª
+  campanha).
+- Instâncias fáceis (scp41, scpa1, scpb1, scpc1): 300 s de guarda, **r=20**.
+- **Custo total estimado ~4,2 h** (tempos/execução medidos no piloto × r).
+
+Nenhum parâmetro é estimado a dedo: cada um sai dos números do piloto 2.
+
 ## Consequências
 
 - Gerar o projeto da campanha com `r=20`, sementes variando, limite 60 s,
