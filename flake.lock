@@ -143,6 +143,19 @@
         "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz"
       }
     },
+    "glpk-4_64-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1512204601,
+        "narHash": "sha256-kkp0qd8tGprcT+ucY3b+gvG7sk6OJVFGynBt21MSRjA=",
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.64.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.64.tar.gz"
+      }
+    },
     "glpk-4_65-src": {
       "flake": false,
       "locked": {
@@ -180,6 +193,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz"
+      }
+    },
+    "highs-1_6_0-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1695913144,
+        "narHash": "sha256-Wa5ivUJk0t58FhZD0zy0zxHHj4/p8e9WcxXwu5zenxI=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.6.0.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.6.0.tar.gz"
       }
     },
     "highs-1_9_0-src": {
@@ -318,9 +344,11 @@
         "coinutils-2_10_15-src": "coinutils-2_10_15-src",
         "coinutils-2_9_19-src": "coinutils-2_9_19-src",
         "glpk-4_60-src": "glpk-4_60-src",
+        "glpk-4_64-src": "glpk-4_64-src",
         "glpk-4_65-src": "glpk-4_65-src",
         "highs-1_15_1-src": "highs-1_15_1-src",
         "highs-1_2_2-src": "highs-1_2_2-src",
+        "highs-1_6_0-src": "highs-1_6_0-src",
         "highs-1_9_0-src": "highs-1_9_0-src",
         "nixpkgs": "nixpkgs",
         "nixpkgs-16_03": "nixpkgs-16_03",

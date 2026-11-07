@@ -48,7 +48,7 @@ NIX=${NIX:-nix}
 FEATURES=(--extra-experimental-features "nix-command flakes")
 CORES=${CORES:-2}
 
-# Campaign parameters. 10 versions (--targets current now includes CBC 2.8.13).
+# Campaign parameters. 12 versions, 4 per solver (--targets current; CBC 2.8.13, GLPK 4.64, HiGHS 1.6.0 added).
 INSTANCES=scp41,scpa1,scpb1,scpc1,scpd1,scpnre1
 REPS=20                                  # default: the easy/timing instances
 REPS_FOR=scpd1=5,scpnre1=5               # hard instances: fewer repetitions
@@ -61,7 +61,7 @@ WATCHDOG_GRACE=10
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
-say "1/3  prepare-solvers current (build + probe + compiler check of all 10 versions)"
+say "1/3  prepare-solvers current (build + probe + compiler check of all 12 versions)"
 $NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets current --cores "$CORES"
 
 say "2/3  generate designs/campaign2.csv from the fixed parameters"

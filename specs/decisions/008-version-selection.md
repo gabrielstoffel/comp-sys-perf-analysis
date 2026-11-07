@@ -89,12 +89,15 @@ Isso mantém o desenho honesto (a pergunta "evolução do código" é respondida
 
 ## Etapa 2 (parcial): subconjunto de 3 por solver
 
-A lista completa (15 versões) é o alvo da campanha da Etapa 3. Para a **parcial**,
-mede-se um subconjunto de **3 versões por solver**, escolhido por uma regra
-derivada da regra anual acima: **baseline (release in-scope mais antigo) +
-release mais recente + um ponto interior próximo ao meio do intervalo.** Três
-pontos já distinguem "tendência contínua" de "salto em um único release" — o que
-dois endpoints não fazem — mantendo a campanha executável com repetições no i5.
+A lista completa (15 versões) é o alvo da campanha da Etapa 3. A **parcial**
+começou com 3 por solver e, após a 1ª campanha, passou a **4 por solver** (ver
+"Revisão após a 1ª campanha" abaixo).
+
+### Subconjunto inicial de 3 por solver (1ª campanha — histórico)
+
+Regra derivada da anual: **baseline (release in-scope mais antigo) + release mais
+recente + um ponto interior próximo ao meio.** Três pontos já distinguem
+"tendência contínua" de "salto em um único release".
 
 | Solver | Subconjunto (ano) | Nº |
 |---|---|---:|
@@ -102,17 +105,45 @@ dois endpoints não fazem — mantendo a campanha executável com repetições n
 | CBC | 2.9.10 (2019), 2.10.8 (2022), 2.10.13 (2026) | 3 |
 | HiGHS | 1.2.2 (2022), 1.9.0 (2024), 1.15.1 (2026) | 3 |
 
-**9 builds** no total (vs. 6 hoje). O ponto interior do GLPK é 4.65 (último da
-série 4.x, fronteira mais significativa que um ponto no meio da série) e não
-4.64. Os 9 são um **subconjunto** dos 15: nada construído ou medido na parcial é
-descartado na Etapa 3, que só acrescenta as versões restantes.
+**9 builds.** O ponto interior do GLPK é 4.65 (último da série 4.x, fronteira
+mais significativa que um ponto no meio da série).
 
-Limitação: três pontos localizam uma mudança apenas como "antes ou depois do
-meio", não mais fino que isso. Adequado para a parcial; declarado como limitação
-para não inferir tendência fina de três pontos.
+### Revisão após a 1ª campanha: 4 por solver (2ª campanha)
 
-Como 6 das 9 já existem no `flake.nix`, a parcial acrescenta **3 builds**:
-GLPK 4.65, CBC 2.10.8, HiGHS 1.9.0.
+A 1ª campanha ([`../../etapa2/09-resultados.md`](../../etapa2/09-resultados.md))
+achou evolução de tempo **só no GLPK**; CBC e HiGHS ficaram planos e, no caso do
+HiGHS, ruidosos. Diagnóstico: a janela de versões era curta demais onde não
+havia evolução visível — CBC amostrava só a linha de manutenção 2.9→2.10, e o
+HiGHS tinha um buraco de ~2 anos entre os pontos. Correção (evidência, não
+cosmética): **estender a janela dos dois solvers planos e igualar em 4 versões
+por solver**, para dar a cada um a mesma chance de mostrar evolução.
+
+| Solver | 4 versões (ano) | O que mudou |
+|---|---|---|
+| GLPK | 4.60 (2016), **4.64 (2017)**, 4.65 (2018), 5.0 (2020) | +4.64 = **toda** a história in-scope do GLPK; resolve onde no ramo 4.x ocorreu o ganho de ~14% |
+| CBC | **2.8.13 (2015)**, 2.9.10 (2019), 2.10.8 (2022), 2.10.13 (2026) | +2.8.13 estende para antes da linha 2.9/2.10 (correção [`../fixes/009`](../fixes/009-cbc-2.8.13-coin-stack.md)) |
+| HiGHS | 1.2.2 (2022), **1.6.0 (2023)**, 1.9.0 (2024), 1.15.1 (2026) | +1.6.0 preenche o buraco 2022→2024; 4 pontos anuais nos anos de desenvolvimento ativo |
+
+**12 builds** no total. Critério de escolha do 4º ponto, por solver:
+
+- **GLPK: 4.64.** O GLPK tem só 4 releases in-scope (4.60/4.64/4.65/5.0), então
+  "4 versões" usa **toda** a história — sem decisão de amostragem a fazer.
+- **CBC: 2.8.13** (já em 009): o único release genuinamente mais antigo, para
+  cruzar mudança algorítmica real.
+- **HiGHS: 1.6.0** (último de 2023) em vez de 1.4.0 (perto demais do baseline
+  de 2022) ou 1.12.0 (entre dois pontos já existentes): dá quatro pontos anuais
+  bem espaçados (2022/2023/2024/2026) justamente nos anos de maior atividade do
+  HiGHS, onde uma tendência apareceria.
+
+Simetria (4 por solver) não é estética: garante que a afirmação "não houve
+evolução" valha sob a mesma densidade de amostragem para os três, fechando a
+objeção "o teste foi fraco demais para esse solver". GLPK segue como controle
+positivo (resolveu um ganho real de ~14%), provando que o instrumento enxerga
+evolução quando ela existe.
+
+Os 12 são subconjunto dos 15 da Etapa 3; nada medido aqui é descartado depois.
+Limitação: quatro pontos ainda localizam a mudança de forma grosseira; a Etapa 3
+adensa para a trajetória completa.
 
 ## Alternativas consideradas
 
