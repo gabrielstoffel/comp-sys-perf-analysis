@@ -17,6 +17,16 @@ Especificação do trabalho (requisitos, critérios e regras): [`ENUNCIADO.md`](
 
 O plano detalhado da entrega, com o porquê de cada passo e o critério que ele atende, está em [`etapa2/09-plano-detalhado.md`](etapa2/09-plano-detalhado.md). O roteiro de trabalho e o detalhamento inicial de pergunta/escopo estão em [`etapa2/plano.md`](etapa2/plano.md) e [`etapa2/01-escopo.md`](etapa2/01-escopo.md). A escolha de usar Nix sem Docker no caminho de medição está registrada em [`etapa2/05-decisao-ambiente.md`](etapa2/05-decisao-ambiente.md).
 
+### Documentos da Etapa 2
+
+Entregáveis e documentos de apoio desta etapa:
+
+- **DESC** — ambiente de teste: [`etapa2/06-ambiente.md`](etapa2/06-ambiente.md)
+- **DIFF** — dificuldades e soluções: [`etapa2/07-dificuldades.md`](etapa2/07-dificuldades.md)
+- **OPIN** (autoavaliação) — validação das escolhas da proposta: [`etapa2/08-validacao-das-escolhas.md`](etapa2/08-validacao-das-escolhas.md)
+- **Caderno de laboratório** — [`etapa2/caderno.md`](etapa2/caderno.md)
+- Piloto e estatística: [`etapa2/10-piloto.md`](etapa2/10-piloto.md) · Próximos passos: [`etapa2/11-proximos-passos.md`](etapa2/11-proximos-passos.md)
+
 ### Estado do código
 
 O pipeline está sendo reconstruído em [`etapa2/src/`](etapa2/src/), uma funcionalidade por vez, cada uma com desenho revisado antes da implementação: [`etapa2/features/`](etapa2/features/README.md). O harness anterior (`scripts/`, `tests/`, smoke test, `prepare-solvers`) foi removido no commit `818cc7f` e pode ser consultado no histórico; o processo e as correções daquela fase estão em [`specs/`](specs/README.md).
@@ -41,9 +51,9 @@ revista; a justificativa está em [`etapa2/05-decisao-ambiente.md`](etapa2/05-de
 
 | Critério | Peso | O que precisa existir neste projeto | Feito |
 |----------|------|-------------------------------------|-------|
-| DESC | 1.0 | Descrição do ambiente de teste: host (CPU, frequência, HT, *pinning*), Nix/`flake.lock`, revisões do `nixpkgs`, outputs e builds; explicar que não há imagem Docker no desenho revisto | [ ] |
+| DESC | 1.0 | Descrição do ambiente de teste: host (CPU, frequência, HT, *pinning*), Nix/`flake.lock`, revisões do `nixpkgs`, outputs e builds; explicar que não há imagem Docker no desenho revisto | [x] [`etapa2/06-ambiente.md`](etapa2/06-ambiente.md) |
 | RESULTS | 2.0 | Gráficos e tabelas preliminares das métricas principais (tempo até ótimo, taxa de resolvidas, *gap*, nós, memória), com tendências e comparações entre versões | [ ] |
-| DIFF | 1.0 | Lista de dificuldades encontradas e soluções adotadas | [ ] |
+| DIFF | 1.0 | Lista de dificuldades encontradas e soluções adotadas | [x] [`etapa2/07-dificuldades.md`](etapa2/07-dificuldades.md) |
 | REPRO | 2.0 | Scripts versionados que reconstroem o ambiente e rodam os experimentos; logs brutos imutáveis | [ ] |
 | DOE | 2.0 | Código que gera o projeto experimental (fatores, níveis, repetições, ordem aleatorizada) | [ ] |
 | LITERAL | 2.0 | Caderno de programação literal (Org-mode, R Markdown, Quarto ou Jupyter) com análise e interpretação | [ ] |
@@ -97,14 +107,44 @@ docker compose down
 
 ## Uso de ferramentas de IA (requisito §5.3)
 
-Declaramos, de forma transparente, o uso de uma ferramenta de IA (assistente de
-código baseado em modelo de linguagem) no apoio a este trabalho:
+Declaração transparente do uso de IA neste trabalho, cobrindo os seis itens
+exigidos pelo §5.3. Atualizada a cada etapa.
 
-- **Onde foi usada:**
-  1. **Scripts de geração do PDF** (`slides/build-pdf.sh`, `docker-compose.yml`)
-     — automação da conversão HTML→PDF via Gotenberg.
-  2. **Análise dos requisitos da especificação do trabalho** — leitura da
-     especificação e do barema para organizar a proposta em torno dos critérios
-     (DESC, CHOI, METR).
-- **Condições de uso:** interação **passo a passo**, com validação humana a cada
-  etapa (não autonomia plena).
+1. **Agente/ferramenta.** Assistente de código baseado em modelo de linguagem
+   (agente de linha de comando, com acesso a leitura/escrita de arquivos e
+   execução de comandos no repositório), usado como par de programação.
+
+2. **Condições de uso.** Interação **passo a passo**, com validação humana a cada
+   passo (não autonomia plena). O autor dirige as decisões; o agente propõe,
+   implementa e verifica, e o autor revisa antes de aceitar. Regras de trabalho
+   do agente fixadas em `AGENTS.md` (revisão pelos princípios da disciplina a
+   cada tarefa) e `.kiro/steering/code-style.md` (estilo de código).
+
+3. **Dados fornecidos ao agente.** Apenas o conteúdo deste repositório:
+   enunciado, notas de aula (`aulas/`), instâncias públicas da OR-Library,
+   código do pipeline, registros de decisão/correção (`specs/`) e os dados brutos
+   das execuções (`data/`). Nenhum dado sensível ou de terceiros. Buscas na web
+   foram usadas pontualmente para confirmar datas de release e documentação
+   upstream, com as fontes citadas nos registros.
+
+4. **Metodologia.** Para cada mudança não trivial: desenho/decisão registrada
+   antes da implementação (`specs/features`, `specs/decisions`), implementação
+   com testes, e um registro de correção (`specs/fixes`) quando algo falhou. As
+   decisões metodológicas (seleção de versões, parâmetros da campanha, métricas)
+   são lastreadas em evidência — piloto, literatura ou os próprios dados —, não
+   geradas pelo agente sem conferência.
+
+5. **Validação humana.** O autor revisa cada diff antes de commitar; executa (ou
+   acompanha a execução de) os testes e as medições no i5; confere os números
+   reportados contra os dados brutos. Resultados de medição só entram no estudo
+   após revisão humana. Nenhuma conclusão foi aceita só porque o agente a
+   produziu.
+
+6. **Partes produzidas com apoio de IA.** Scripts de geração do PDF dos slides da
+   Etapa 1; organização da proposta em torno do barema; o pipeline em
+   `etapa2/src/` e seus testes; os geradores/analisadores (`make-design`,
+   `collect-results`, notebook de análise); os scripts `run-*.sh`; e os
+   documentos de apoio desta etapa (DESC `etapa2/06-ambiente.md`, DIFF
+   `etapa2/07-dificuldades.md`, OPIN `etapa2/08-validacao-das-escolhas.md`,
+   caderno `etapa2/caderno.md`) e os registros em `specs/`. Todos revisados e
+   validados pelo autor.
