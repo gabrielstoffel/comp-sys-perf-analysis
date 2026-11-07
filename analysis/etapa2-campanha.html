@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf04f0d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0df450a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7821,7 +7821,7 @@ se afirma diferença menor que o intervalo medido (aula 01).</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78b6609c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2a60592">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7848,7 +7848,51 @@ correções 004/005).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff50aaa6">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4b1907a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Conceitos-usados-aqui-(para-estudar)">Conceitos usados aqui (para estudar)<a class="anchor-link" href="#Conceitos-usados-aqui-(para-estudar)">¶</a></h3><p>Um glossário curto dos termos que aparecem nas figuras, para ler o caderno sem
+pular etapas. Detalhe do zero em <code>etapa2/10-piloto.md</code>.</p>
+<ul>
+<li><strong>Célula.</strong> Uma combinação <em>solver × versão × instância</em>. Cada célula foi
+medida r = 20 vezes (repetições). Ex.: <code>GLPK 5.0 em scpa1</code> é uma célula com 20
+tempos.</li>
+<li><strong>Tempo de parede (wall time).</strong> Tempo de relógio do início ao fim do processo
+do solver. É a resposta à pergunta "quanto o usuário espera". Inclui qualquer
+tempo que o Windows tome (invisível no WSL) — por isso é ruidoso.</li>
+<li><strong>Provar ótimo vs. achar.</strong> Um solver pode <strong>achar</strong> a melhor solução cedo e
+gastar o resto do tempo <strong>provando</strong> que nada é melhor. <code>status = optimal</code> só
+quando ele prova. Em scpnre1 ninguém prova em 60 s: todos têm uma boa solução
+(<code>feasible_limit</code>) sem o certificado.</li>
+<li><strong>Mediana.</strong> O valor do meio quando os 20 tempos são ordenados. Usamos mediana
+em vez de média porque é <strong>robusta</strong>: uma única repetição lenta (o SO roubou a
+CPU por um instante) desloca a média, não a mediana.</li>
+<li><strong>CV (coeficiente de variação).</strong> Desvio-padrão ÷ média, em %. É o <strong>ruído
+relativo</strong> da célula. CV 2 % = medição estável; CV 20 % = muito ruidosa. Não
+depende da unidade, então compara solvers rápidos e lentos na mesma escala.</li>
+<li><strong>IC 95 % (intervalo de confiança).</strong> A faixa onde a verdadeira mediana
+provavelmente está. Se os ICs de duas versões <strong>se sobrepõem</strong>, a diferença
+entre elas pode ser só ruído — não afirmamos que uma é mais rápida (aula 01).
+Calculamos por <strong>bootstrap</strong> (próximo item).</li>
+<li><strong>Bootstrap.</strong> Como a mediana não tem uma fórmula de IC simples, simulamos:
+reamostramos os 20 tempos com reposição milhares de vezes, pegamos a mediana
+de cada reamostra, e a faixa do meio (2,5 %–97,5 %) dessas medianas é o IC. É
+"deixar os dados estimarem a própria incerteza".</li>
+<li><strong>Gap (no limite).</strong> Para quem não provou ótimo: a distância relativa entre a
+melhor solução achada (incumbent) e o melhor limite inferior (dual bound),
+<code>(incumbent − dual) / incumbent</code>. Menor = parou mais perto do ótimo.</li>
+<li><strong>Observação censurada.</strong> Um tempo que não vemos porque bateu no limite de
+60 s. Não é "60 s de tempo de solução" — é "≥ 60 s, não sabemos quanto". Por
+isso scpnre1 é comparada por gap, nunca por tempo (aula 09/regras-comparação).</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f51376c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7954,7 @@ figures -&gt; analysis/figures/campaign
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4666e293">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a717029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8053,7 +8097,7 @@ figures -&gt; analysis/figures/campaign
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30f99c20">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d5409b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8066,7 +8110,7 @@ filtrados em silêncio), que nenhum watchdog disparou, e que as instâncias com
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3f6f35b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c284bcc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8116,7 +8160,7 @@ scpa1: optimal objectives seen = [np.float64(253.0)] (published 253)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0057418a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e040f383">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8130,7 +8174,7 @@ figura.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26335d07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb1ff6f5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8142,7 +8186,7 @@ existe para quem provou.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e7fa406">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db2377e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8185,7 +8229,7 @@ HiGHS  1.15.1   100.0  100.0  100.0      0.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98534979">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd248196">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8200,7 +8244,7 @@ sozinha, não separa as versões aqui; é o tempo que carrega a análise.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83422864">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=417fc48e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8216,7 +8260,7 @@ tempo entre solvers não são o foco (defaults e builds diferentes).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7592ba95">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f269096">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8294,7 +8338,7 @@ solver version  n  median_s  ci_low  ci_high  cv_pct
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2dcb842f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9b6b5f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8365,33 +8409,47 @@ solver version  n  median_s  ci_low  ci_high  cv_pct
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd6763e7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d758e5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Interpreta%C3%A7%C3%A3o-(preliminar)">Interpretação (preliminar)<a class="anchor-link" href="#Interpreta%C3%A7%C3%A3o-(preliminar)">¶</a></h3><p>Lendo as duas instâncias juntas, cada solver tem um padrão próprio:</p>
+<h3 id="Interpreta%C3%A7%C3%A3o-(preliminar)">Interpretação (preliminar)<a class="anchor-link" href="#Interpreta%C3%A7%C3%A3o-(preliminar)">¶</a></h3><p>Como <strong>ler</strong> esta figura: em cada painel, o eixo x são as três versões de um
+solver em ordem de release; o ponto é a mediana dos 20 tempos; a barra vertical
+é o IC 95 %. Olhe primeiro a <strong>altura</strong> (quão rápido) e depois a <strong>inclinação</strong>
+entre versões (evoluiu?). Se as barras de duas versões se sobrepõem, não há
+evidência de diferença.</p>
+<p>Lendo scpa1 e scpc1 juntas, cada solver tem um padrão próprio:</p>
 <ul>
-<li><strong>GLPK</strong> é o mais lento (~8 s em scpa1, ~5,5 s em scpc1) mas de longe o mais
-<strong>estável</strong> (CV 1–3 %, ICs estreitos). Mostra a <strong>única evolução clara</strong> do
-estudo: 4.60 → 4.65 melhora ~12–14 %, e 5.0 fica igual a 4.65. Ou seja, o ganho
-está na série 4.x, não entre 4.65 e 5.0 — exatamente o tipo de "quando mudou"
-que três pontos revelam e dois endpoints esconderiam.</li>
-<li><strong>CBC</strong> é o mais rápido (~1,1 s) e <strong>plano</strong> entre versões: os ICs se
-sobrepõem, então não há evidência de mudança de tempo de 2.9.10 a 2.10.13 nessas
-instâncias.</li>
-<li><strong>HiGHS</strong> é <strong>ruidoso</strong> (CV 17–22 %, ICs largos) e sem tendência monótona; as
-diferenças entre suas versões caem <strong>dentro</strong> do IC — não afirmamos evolução que
-o intervalo não sustenta (aula 01).</li>
+<li><strong>GLPK</strong> é o mais lento (mediana ~9,4 → 8,1 s em scpa1; ~6,2 → 5,5 s em scpc1)
+mas de longe o mais <strong>estável</strong> (CV 1–3 %, barras minúsculas). Mostra a <strong>única
+evolução de tempo clara</strong> do estudo: de 4.60 para 4.65 cai ~14 % (razão 0,86×),
+e de 4.65 para 5.0 <strong>não muda</strong> (8,09 vs 8,08 s; os ICs se tocam). Interpretação:
+o ganho de desempenho do GLPK aconteceu <strong>dentro da série 4.x</strong>, não na virada
+para o 5.0. Dois endpoints (4.60 vs 5.0) veriam só "14 % mais rápido" e
+esconderiam <em>quando</em> — é o argumento da decisão 008 (três pontos) confirmado
+com dado.</li>
+<li><strong>CBC</strong> é o mais <strong>rápido</strong> (~1,1–1,2 s) e <strong>plano</strong>: as três versões ficam
+dentro das barras umas das outras (razões 0,98–1,02×). Não há evidência de
+mudança de tempo de 2.9.10 (2019) a 2.10.13 (2026) nessas instâncias. Note que
+o CV do baseline 2.9.10 é alto em scpa1 (23 %): a versão antiga é tão rápida que
+o tempo começa a se misturar ao ruído de medição.</li>
+<li><strong>HiGHS</strong> é o mais <strong>ruidoso</strong> (CV 17–22 %, barras largas) e <strong>sem tendência</strong>:
+as medianas sobem e descem poucos % entre versões, mas os ICs se sobrepõem
+todos. Não afirmamos evolução que o intervalo não sustenta. O ruído em si é um
+achado — o HiGHS é sensível à semente/ao ambiente mais que os outros (coerente
+com D2, onde variar a semente dominou a variância).</li>
 </ul>
-<p>As conclusões coincidem em scpa1 e scpc1, o que dá alguma robustez: o segundo
-ponto de tempo (scpc1, decisão D5) confirma o padrão em vez de contradizê-lo.</p>
+<p><strong>Robustez.</strong> As conclusões coincidem em scpa1 e scpc1 — duas instâncias de
+tamanhos diferentes à mesma densidade. O segundo ponto de tempo (scpc1, decisão
+D5) <strong>confirmou</strong> o padrão em vez de contradizê-lo, o que aumenta a confiança de
+que não é um artefato de uma instância só.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3443762">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72801616">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8404,7 +8462,7 @@ comparação dentro do solver.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4bd5af66">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a99db2f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8470,7 +8528,7 @@ solver version  ratio_vs_baseline
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92fa37ae">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1b989c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8484,7 +8542,7 @@ ruído das suas medições e não devem ser lidos como evolução.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=190b84c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=622a7922">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8498,7 +8556,7 @@ mais perto do ótimo ao parar.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83e98acb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02467f68">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,23 +8634,32 @@ solver version  objective  dual_bound  gap_pct
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1bc92729">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cad6b9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Leitura.</strong> Na instância difícil, a ordem reproduz o piloto: HiGHS chega mais
-perto do ótimo em 60 s, depois CBC, depois GLPK. Esta é uma métrica <strong>censurada</strong>
-(ninguém terminou): mede quão longe cada versão chegou no mesmo orçamento, não
-quanto tempo levaria para provar. Dentro de cada solver, ver se o gap do release
-mais novo é menor que o do baseline (evolução na capacidade de aproximar o ótimo
-sob limite).</p>
+<p><strong>Leitura.</strong> Na instância difícil, a ordem reproduz o piloto: <strong>HiGHS</strong> chega
+mais perto (gap ~17 %), depois <strong>CBC</strong> (~26 %), depois <strong>GLPK</strong> (~35 %). Mas o
+achado mais forte é o que <strong>não</strong> varia: dentro de cada solver, as três versões
+dão o <strong>mesmo</strong> gap, o mesmo incumbent e o mesmo dual (GLPK 35,3 % nas três; CBC
+26,3 % nas três; HiGHS 17,2 % nas três). Em 60 s, numa instância que ninguém
+resolve, a versão <strong>não muda</strong> onde o solver chega. A evolução entre versões, se
+existe, está em <em>resolver mais rápido o que já resolvem</em> (seção 4), não em
+<em>chegar mais longe no que não resolvem</em>.</p>
+<p>Por que os incumbents diferem entre solvers (CBC/HiGHS acham 29, GLPK para em
+34) e os duais também (CBC 21,38 — a relaxação LP crua; HiGHS 24; GLPK 22): são
+estratégias diferentes de busca e de limite, e é exatamente por isso que o gap é
+<strong>recomputado por uma fórmula única</strong> antes de comparar — o gap que cada solver
+imprime não é a mesma conta. Esta métrica é <strong>censurada</strong> (ninguém terminou):
+mede quão longe cada um chegou no mesmo orçamento, não quanto tempo levaria para
+provar.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03528892">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1561d75d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8603,7 +8670,7 @@ por instância, sem misturar ao critério de tempo.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c20cc48c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0259cd9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8647,7 +8714,25 @@ HiGHS  1.15.1    11.5  161.7   83.1    235.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21624576">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52e16c33">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Leitura.</strong> A memória separa os três solvers por ordem de grandeza e é bem mais
+<strong>estável</strong> que o tempo: GLPK ~9 MiB, CBC ~31 MiB, HiGHS ~120–165 MiB em scpa1.
+O HiGHS, que troca memória por velocidade, é o que mais gasta — coerente com ser
+o mais rápido entre os de porte médio. Curiosamente, a memória mostra no HiGHS um
+sinal que o tempo esconde no ruído: 1.9.0 usa ~123 MiB contra ~165/162 MiB de
+1.2.2/1.15.1. É secundário e diagnóstico (não é o objetivo do estudo), mas
+ilustra por que se registra mais de uma métrica: a resposta de serviço (tempo)
+pode ser ruidosa enquanto um recurso interno (memória) é limpo.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=104a43df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
