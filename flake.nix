@@ -219,7 +219,16 @@
         #     HAVE_CMATH / HAVE_MATH_H is set; Clp's configure set neither. This
         #     routes it to <cmath> (a define, harmless to any .c files, which do
         #     not include that C++-only header).
-        env.NIX_CFLAGS_COMPILE = "-include float.h -include stdint.h -DHAVE_CMATH=1";
+        #   -DCOIN_HAS_CLP / -DCOIN_HAS_OSICLP : Cbc's sources guard the whole
+        #     CbcSubProblem class and the clpSolver code behind COIN_HAS_CLP;
+        #     Cbc's configure failed to define it, so those classes vanished
+        #     ("incomplete type CbcSubProblem"). Cbc 2.8.13 DOES have Clp and
+        #     OsiClp in this bundled stack, so defining them is correct, not a
+        #     hack. OSICLP added together because the OsiClp glue uses the same
+        #     guard and would fail next otherwise.
+        env.NIX_CFLAGS_COMPILE =
+          "-include float.h -include stdint.h -DHAVE_CMATH=1"
+          + " -DCOIN_HAS_CLP=1 -DCOIN_HAS_OSICLP=1";
         configureFlags = [ "--disable-dependency-tracking" ];
         hardeningDisable = [ "format" ];
         enableParallelBuilding = true;
