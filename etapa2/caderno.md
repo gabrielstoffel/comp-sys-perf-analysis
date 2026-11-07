@@ -128,10 +128,51 @@ Registradas em [009](../specs/decisions/009-parametros-da-campanha.md):
 
 ---
 
+## 2026-11-07
+
+### 1ª campanha, análise, e decisão de iterar
+
+- 1ª campanha (9 versões × {scp41, scpa1, scpc1, scpnre1}, 720 execuções, 0 erros)
+  rodou no i5 e foi analisada (`analysis/etapa2-campanha.ipynb`,
+  [`09-resultados.md`](09-resultados.md)). Achado: evolução de tempo **só no GLPK**
+  (~14 % na série 4.x); CBC plano, HiGHS ruidoso sem tendência; scpnre1 por gap.
+- Diagnóstico da fraqueza: janela de versões curta (CBC só 2.9→2.10; HiGHS com
+  buraco) e instâncias fáceis (1–9 s escondem diferenças). Decisão de **iterar**,
+  não de aceitar o resultado fraco.
+
+### Instrumentação da 2ª campanha
+
+- **CBC 2.8.13** (2015) acrescentado — porte da pilha COIN-OR de 2015 para GCC 16,
+  4 iterações de build no i5 (float.h/stdint.h, HAVE_CMATH, COIN_HAS_CLP);
+  correção [009](../specs/fixes/009-cbc-2.8.13-coin-stack.md). READY: objetivo 1,
+  banner 2.8.13, GCC 16.2.0.
+- **4 versões por solver** (simétrico): +GLPK 4.64, +HiGHS 1.6.0 (build baixo
+  risco, READY de primeira). 12 versões no total — decisão 008 "Revisão após a 1ª
+  campanha".
+- **scpd1** (400×4000, 5 %) acrescentada ao pipeline de instâncias (+scpe1, scpnrf1
+  para o piloto 3). Overrides por instância no `make-design`
+  (`--repetitions-for`, `--time-limit-for`).
+
+### Piloto 2 e parâmetros da 2ª campanha (D7)
+
+- `run-pilot-2.sh`: scpb1/scpd1 × 12 versões, r=3, 300 s (72 execuções, 0 erros).
+  Ambas resolvem e batem os ótimos (69, 60). **scpd1 revela evolução**: GLPK
+  ~204 s (4.60/4.64) → ~108 s (4.65), CV 1–8 % — o redesenho funciona.
+- Parâmetros da 2ª campanha fixados pelo piloto (D7): scpb1 r=20; scpd1 r=10 a
+  300 s; scpnre1 60 s r=5; fáceis r=20. ~4,2 h estimadas. `run-campaign-2.sh`.
+
+### 2ª campanha e contingência
+
+- **2ª campanha em curso no i5.** Árvore de decisão pré-registrada em
+  [`12-iteracao-campanha-2.md`](12-iteracao-campanha-2.md): se o resultado for bom,
+  encerrar e escrever; se ruim (CBC/HiGHS inconclusivos por instância fácil),
+  rodar piloto 3 (scpe1/scpnrf1, já pronto) e eventual campanha 3.
+- Limitação já conhecida: scpd1 é difícil para GLPK mas CBC/HiGHS o resolvem em
+  < 10 s — nenhuma instância atual estressa o tempo desses dois.
+
 ## Pendências (próximas entradas)
 
-- Rodar a campanha no i5 (controles de energia aplicados; anotar aqui data,
-  diretório `data/runs/harness-*`, contagens e qualquer estouro).
-- `collect-results` da campanha → `data/processed/campaign/`; estender o notebook
-  com as figuras T1/F1–F7.
-- Redigir RESULTS e os slides.
+- Analisar a 2ª campanha (anotar diretório `data/runs/harness-*`, contagens,
+  evolução por solver, comparação 1ª × 2ª).
+- Seguir a árvore de decisão (12): bom → entregáveis; ruim → piloto 3 / campanha 3.
+- Redigir RESULTS (atualizar `09-resultados.md`) e os slides.

@@ -2,6 +2,13 @@
 
 **Atualizado em:** 2026-11-06 · Plano detalhado e critérios: [`09-plano-detalhado.md`](09-plano-detalhado.md) · Piloto e estatística: [`10-piloto.md`](10-piloto.md)
 
+> **Nota (2026-11-07):** a 1ª campanha rodou e foi analisada
+> ([`09-resultados.md`](09-resultados.md)); achou evolução só no GLPK. Está em
+> curso uma **2ª campanha** (12 versões, instância scpd1 mais difícil) com uma
+> **árvore de decisão pré-registrada** — ver
+> [`12-iteracao-campanha-2.md`](12-iteracao-campanha-2.md). As seções 1–5 abaixo
+> descrevem a 1ª campanha e continuam válidas como histórico.
+
 Estado: o **instrumento** (instâncias, solvers, harness, gerador de projeto,
 parser de resultados) está pronto e validado; o **piloto** rodou no i5 e a análise
 fechou os parâmetros da campanha (D1–D4, D6). Falta registrar as decisões, rodar a
