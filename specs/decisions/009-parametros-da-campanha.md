@@ -83,6 +83,51 @@ watchdog em todo o piloto.
 receio do CBC estourar muito com turbo desligado (correção/feature 008) **não** se
 materializou neste piloto. O estouro continua registrado como dado, não escondido.
 
+## D5 — conjunto de instâncias: **{scp41, scpa1, scpc1, scpnre1}**
+
+**Contexto.** O piloto deixou o tempo medido apoiado em uma única instância limpa
+(scpa1): scp41 é piso de correção (D6) e scpnre1 nunca prova ótimo em 60 s (D3).
+Uma conclusão sobre evolução de versões baseada num só ponto de tempo é frágil.
+
+**Evidência — dimensões e densidade (conferidas dos arquivos brutos, não de
+memória; nº de não-zeros = inteiros no arquivo − cabeçalho − custos − linhas de
+contagem):**
+
+| instância | linhas × colunas | não-zeros | densidade | papel |
+|---|---|---:|---:|---|
+| scp41 | 200 × 1000 | 4009 | 2,0 % | piso de correção (D6) |
+| scpa1 | 300 × 3000 | 18091 | 2,0 % | tempo (único ponto limpo no piloto) |
+| scpb1 | 300 × 3000 | 44921 | 5,0 % | candidata — mais densa |
+| scpc1 | 400 × 4000 | 32043 | 2,0 % | **adicionada** — segundo ponto de tempo |
+| scpnre1 | 500 × 5000 | 249448 | 10,0 % | gap no limite (D3) |
+
+As densidades batem com os parâmetros publicados da OR-Library (conjuntos 4/A/B/C/
+NRE: 2/2/5/2/10 %). A densidade, mais que o tamanho bruto, governa a dificuldade
+em cobertura de conjuntos.
+
+**Decisão.** Acrescentar **scpc1**, fechando o conjunto em **{scp41, scpa1, scpc1,
+scpnre1}**. scpc1 tem a **mesma densidade** de scpa1 (2 %) e é ~33 % maior — é um
+segundo nível controlado de *tamanho* a densidade fixa. Isso faz o tempo-até-ótimo
+por versão apoiar-se em dois pontos limpos (3000 e 4000 colunas) e testa se a
+tendência de evolução dos solvers se mantém ao escalar a instância.
+
+**Por que não scpb1.** scpb1 é 2,5× mais densa que scpa1; é provável que fique
+*na fronteira* dos 60 s (células misturando `optimal` e `feasible_limit` entre
+repetições), o que suja a métrica de tempo e duplica em parte o papel de scpnre1
+(comparação por gap). scpc1, à mesma densidade de scpa1, deve resolver no mesmo
+regime de segundos.
+
+**Custo.** scpc1 ~33 % maior que scpa1 à mesma densidade ⇒ tempo de solve da mesma
+ordem (segundos). A r=20, 9 versões, acrescenta grosso modo a fatia de scpa1 —
+ordem de **+1 h**, dentro do orçamento de ~4 h (D1). Se alguma versão estourar os
+60 s em scpc1, essas células ficam limitadas a 60 s × 20 × nº-versões e são
+reportadas por gap como scpnre1 — custo ainda limitado.
+
+**Limitação registrada.** O tempo de solve de scpc1 **não** foi medido no piloto;
+a decisão apoia-se no perfil tamanho/densidade. Se for preciso certeza antes de
+gastar ~1 h, o movimento limpo é incluir scpc1 num piloto curto primeiro; dado o
+folga de orçamento, incluí-la direto na campanha é aceitável e está declarado.
+
 ## D6 — papel de scp41: **só verificação de correção**
 
 **Evidência.** scp41 resolve em ~0,039 s (próximo ao custo de iniciar o processo);
@@ -95,9 +140,9 @@ fica como limitação; candidatas para a campanha/Etapa 3: `scpb1`, `scpc1`.
 
 ## Consequências
 
-- Gerar o projeto da campanha com `r=20`, sementes variando, limite 60 s
+- Gerar o projeto da campanha com `r=20`, sementes variando, limite 60 s,
+  instâncias `scp41,scpa1,scpc1,scpnre1` (D5) —
   ([`../../etapa2/11-proximos-passos.md`](../../etapa2/11-proximos-passos.md) §3).
-- Decisão humana ainda aberta: o **conjunto de instâncias** da campanha (manter as
-  três ou acrescentar uma intermediária) — §2 dos próximos passos.
+  Automatizado em `run-campaign.sh`.
 - Toda figura da análise reporta o IC; nenhuma conclusão afirma diferença menor
   que a incerteza medida.

@@ -30,23 +30,26 @@ máquina de desenvolvimento. Nenhum resultado entra no estudo sem revisão human
 r = 20, sementes variando, scpnre1 a 60 s comparado por gap, folga de watchdog
 10 s, scp41 só para correção. Cada uma com o número do piloto que a sustenta.
 
-### 2. Decidir o conjunto de instâncias da campanha (precisa de decisão humana)
+### 2. Decidir o conjunto de instâncias da campanha — FEITO
 
-O piloto mostrou: scp41 rápido demais para tempo (só correção, D6); scpa1 é a
+O piloto mostrou: scp41 rápido demais para tempo (só correção, D6); scpa1 era a
 única instância limpa para tempo; scpnre1 domina o custo e é comparada por gap.
-**Pergunta aberta:** a campanha fica com {scp41, scpa1, scpnre1}, ou acrescenta
-uma instância intermediária (p. ex. scpb1/scpc1) para o tempo não depender só de
-scpa1? Fechar antes de gerar o projeto. (Candidatas já no repositório:
-`scpb1`, `scpc1`.)
+**Decisão (D5):** conjunto = **{scp41, scpa1, scpc1, scpnre1}** — acrescentada
+scpc1 (400×4000, densidade 2 %, mesma de scpa1) como segundo ponto de tempo limpo,
+para que o tempo-até-ótimo por versão não dependa só de scpa1. Preferida a scpb1
+(mais densa, risco de ficar na fronteira dos 60 s). Justificativa em
+[`../specs/decisions/009-parametros-da-campanha.md`](../specs/decisions/009-parametros-da-campanha.md) §D5.
 
-### 3. Gerar o projeto da campanha
+### 3. Gerar o projeto da campanha — automatizado em `run-campaign.sh`
 
 ```
 nix run .#make-design -- --name campaign --targets current \
-  --instances <conjunto> --repetitions 20 --seed-mode varying \
+  --instances scp41,scpa1,scpc1,scpnre1 --repetitions 20 --seed-mode varying \
   --master-seed <s> --order-seed <s> --time-limit 60
 ```
-Revisar e commitar `designs/campaign.csv` + `.json` **antes** de medir.
+`run-campaign.sh` faz isso e dispara o harness. Revisar e commitar
+`designs/campaign.csv` + `.json` **antes** de medir (a gerar o projeto não exige
+energia controlada; medir exige — §4).
 
 ### 4. Rodar a campanha no i5
 
@@ -76,6 +79,7 @@ tempo até ótimo com IC por bootstrap, razão nova/antiga, gap no limite, RSS.
 
 ## Ordem mínima se faltar tempo
 
-1 (feito) → 2 → 3 → 4 (só scpa1 + scpnre1) → 5 com T1/F1/F2 → DIFF/OPIN → slides.
+1 (feito) → 2 (feito) → 3 → 4 (se apertar, só scpa1 + scpnre1) → 5 com T1/F1/F2 →
+DIFF/OPIN → slides.
 O DOE completo e a campanha de 15 versões podem ficar para a Etapa 3, desde que o
 projeto esteja gerado e documentado.
