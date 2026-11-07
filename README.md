@@ -23,6 +23,7 @@ Entregáveis e documentos de apoio desta etapa:
 
 - **DESC** — ambiente de teste: [`etapa2/06-ambiente.md`](etapa2/06-ambiente.md)
 - **DIFF** — dificuldades e soluções: [`etapa2/07-dificuldades.md`](etapa2/07-dificuldades.md)
+- **RESULTS** — resultados preliminares com figuras: [`etapa2/09-resultados.md`](etapa2/09-resultados.md)
 - **OPIN** (autoavaliação) — validação das escolhas da proposta: [`etapa2/08-validacao-das-escolhas.md`](etapa2/08-validacao-das-escolhas.md)
 - **Caderno de laboratório** — [`etapa2/caderno.md`](etapa2/caderno.md)
 - Piloto e estatística: [`etapa2/10-piloto.md`](etapa2/10-piloto.md) · Próximos passos: [`etapa2/11-proximos-passos.md`](etapa2/11-proximos-passos.md)
@@ -52,7 +53,7 @@ revista; a justificativa está em [`etapa2/05-decisao-ambiente.md`](etapa2/05-de
 | Critério | Peso | O que precisa existir neste projeto | Feito |
 |----------|------|-------------------------------------|-------|
 | DESC | 1.0 | Descrição do ambiente de teste: host (CPU, frequência, HT, *pinning*), Nix/`flake.lock`, revisões do `nixpkgs`, outputs e builds; explicar que não há imagem Docker no desenho revisto | [x] [`etapa2/06-ambiente.md`](etapa2/06-ambiente.md) |
-| RESULTS | 2.0 | Gráficos e tabelas preliminares das métricas principais (tempo até ótimo, taxa de resolvidas, *gap*, nós, memória), com tendências e comparações entre versões | [ ] |
+| RESULTS | 2.0 | Gráficos e tabelas preliminares das métricas principais (tempo até ótimo, taxa de resolvidas, *gap*, nós, memória), com tendências e comparações entre versões | [x] [`etapa2/09-resultados.md`](etapa2/09-resultados.md) |
 | DIFF | 1.0 | Lista de dificuldades encontradas e soluções adotadas | [x] [`etapa2/07-dificuldades.md`](etapa2/07-dificuldades.md) |
 | REPRO | 2.0 | Scripts versionados que reconstroem o ambiente e rodam os experimentos; logs brutos imutáveis | [ ] |
 | DOE | 2.0 | Código que gera o projeto experimental (fatores, níveis, repetições, ordem aleatorizada) | [ ] |
