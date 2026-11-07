@@ -26,6 +26,19 @@
         "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz"
       }
     },
+    "cbc-2_8_13-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1421579570,
+        "narHash": "sha256-IsQfLVePMvTkvUBl1z0Ajct5us6ychLqOHhH2vhbOUw=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.8.13.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.8.13.tar.gz"
+      }
+    },
     "cbc-2_9_10-src": {
       "flake": false,
       "locked": {
@@ -39,6 +52,19 @@
         "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.9.10.tar.gz"
       }
     },
+    "cgl-0_58_11-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1421577584,
+        "narHash": "sha256-P8O0xueA2bAPX6b5KTwJazZ9oHk0Ceo9mKk7hxFApo4=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.58.11.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.58.11.tar.gz"
+      }
+    },
     "cgl-0_59_11-src": {
       "flake": false,
       "locked": {
@@ -50,6 +76,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.59.11.tar.gz"
+      }
+    },
+    "clp-1_15_12-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1421577010,
+        "narHash": "sha256-y655ZMk05TRPpOk6TriI2OLHjQB9SQ3YHfwhUkjEnmI=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.15.12.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.15.12.tar.gz"
       }
     },
     "clp-1_16_12-src": {
@@ -76,6 +115,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.10.15.tar.gz"
+      }
+    },
+    "coinutils-2_9_19-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1421574396,
+        "narHash": "sha256-oxdBzvjTpzLd0MdD8DYvMhbkT3wbo6BlfFH9n2H3eNg=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.9.19.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.9.19.tar.gz"
       }
     },
     "glpk-4_60-src": {
@@ -227,6 +279,19 @@
         "type": "github"
       }
     },
+    "osi-0_106_10-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1414729318,
+        "narHash": "sha256-Eszp3bC2Fum6Dx8eO3XFI4Ue3w2f/sL8+IE5LaA7pUA=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.106.10.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.106.10.tar.gz"
+      }
+    },
     "osi-0_107_10-src": {
       "flake": false,
       "locked": {
@@ -244,10 +309,14 @@
       "inputs": {
         "cbc-2_10_13-src": "cbc-2_10_13-src",
         "cbc-2_10_8-src": "cbc-2_10_8-src",
+        "cbc-2_8_13-src": "cbc-2_8_13-src",
         "cbc-2_9_10-src": "cbc-2_9_10-src",
+        "cgl-0_58_11-src": "cgl-0_58_11-src",
         "cgl-0_59_11-src": "cgl-0_59_11-src",
+        "clp-1_15_12-src": "clp-1_15_12-src",
         "clp-1_16_12-src": "clp-1_16_12-src",
         "coinutils-2_10_15-src": "coinutils-2_10_15-src",
+        "coinutils-2_9_19-src": "coinutils-2_9_19-src",
         "glpk-4_60-src": "glpk-4_60-src",
         "glpk-4_65-src": "glpk-4_65-src",
         "highs-1_15_1-src": "highs-1_15_1-src",
@@ -258,6 +327,7 @@
         "nixpkgs-18_09": "nixpkgs-18_09",
         "nixpkgs-20_09": "nixpkgs-20_09",
         "nixpkgs-21_11": "nixpkgs-21_11",
+        "osi-0_106_10-src": "osi-0_106_10-src",
         "osi-0_107_10-src": "osi-0_107_10-src"
       }
     }

@@ -32,6 +32,15 @@
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz";
     flake = false;
   };
+  # CBC 2.8.13 (2015-01-18): last of the 2.8 line, added to lengthen the CBC
+  # evolution timeline (the 2.9/2.10 subset spanned only the minor-release line
+  # and showed no evolution; specs/decisions/008-version-selection.md §2.8).
+  # Like 2.9.10 it needs the COIN-OR stack of its own era, pinned below.
+  # See specs/fixes/009-cbc-2.8.13-coin-stack.md.
+  inputs.cbc-2_8_13-src = {
+    url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.8.13.tar.gz";
+    flake = false;
+  };
   # COIN-OR libraries released together with Cbc 2.9.10 (2019-02-22/23); the
   # stable branches match Cbc 2.9.10's own `Dependencies` file. See
   # specs/fixes/002-cbc-2.9.10-coin-stack.md.
@@ -49,6 +58,25 @@
   };
   inputs.cgl-0_59_11-src = {
     url = "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.59.11.tar.gz";
+    flake = false;
+  };
+  # COIN-OR libraries released together with Cbc 2.8.13 (2015-01-18); the stable
+  # branches match Cbc 2.8.13's own `Dependencies` file (CoinUtils 2.9 / Osi
+  # 0.106 / Clp 1.15 / Cgl 0.58). See specs/fixes/009-cbc-2.8.13-coin-stack.md.
+  inputs.coinutils-2_9_19-src = {
+    url = "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.9.19.tar.gz";
+    flake = false;
+  };
+  inputs.osi-0_106_10-src = {
+    url = "https://github.com/coin-or/Osi/archive/refs/tags/releases/0.106.10.tar.gz";
+    flake = false;
+  };
+  inputs.clp-1_15_12-src = {
+    url = "https://github.com/coin-or/Clp/archive/refs/tags/releases/1.15.12.tar.gz";
+    flake = false;
+  };
+  inputs.cgl-0_58_11-src = {
+    url = "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.58.11.tar.gz";
     flake = false;
   };
   inputs.highs-1_2_2-src = {
@@ -91,8 +119,9 @@
   };
 
   outputs = { self, nixpkgs, glpk-4_60-src, glpk-4_65-src, cbc-2_9_10-src
-    , cbc-2_10_13-src, cbc-2_10_8-src
+    , cbc-2_10_13-src, cbc-2_10_8-src, cbc-2_8_13-src
     , coinutils-2_10_15-src, osi-0_107_10-src, clp-1_16_12-src, cgl-0_59_11-src
+    , coinutils-2_9_19-src, osi-0_106_10-src, clp-1_15_12-src, cgl-0_58_11-src
     , highs-1_2_2-src, highs-1_9_0-src, highs-1_15_1-src
     , nixpkgs-16_03, nixpkgs-18_09, nixpkgs-20_09, nixpkgs-21_11, ... }:
     let
@@ -149,6 +178,38 @@
         buildInputs = [ pkgs.zlib pkgs.bzip2 ];
         # Era-appropriate C++ dialect (GCC 16 defaults to C++20); ADD_CXXFLAGS
         # appends to COIN-OR's default -O3 -DNDEBUG flags instead of replacing them.
+        configureFlags = [
+          "ADD_CXXFLAGS=-std=gnu++11"
+          "ADD_CFLAGS=-std=gnu17"
+          "--disable-dependency-tracking"
+        ];
+        hardeningDisable = [ "format" ];
+        enableParallelBuilding = true;
+        meta.mainProgram = "cbc";
+      };
+      # Cbc 2.8.13 (2015): same approach as 2.9.10 but with the 2015 COIN-OR
+      # stack its own `Dependencies` pins (CoinUtils 2.9.19 / Osi 0.106.10 /
+      # Clp 1.15.12 / Cgl 0.58.11). The 2.9.x CoinUtils headers use the
+      # `register` keyword, which C++17 removed, so -std=gnu++11 is REQUIRED
+      # here (not merely era-appropriate). See specs/fixes/009-cbc-2.8.13-coin-stack.md.
+      cbc2813Unpack = ''
+          chmod -R u+w "$sourceRoot"
+          cp -r ${coinutils-2_9_19-src}/CoinUtils "$sourceRoot/CoinUtils"
+          cp -r ${osi-0_106_10-src}/Osi "$sourceRoot/Osi"
+          cp -r ${clp-1_15_12-src}/Clp "$sourceRoot/Clp"
+          cp -r ${cgl-0_58_11-src}/Cgl "$sourceRoot/Cgl"
+          chmod -R u+w "$sourceRoot"
+        '';
+      cbc2813 = pkgs.stdenv.mkDerivation {
+        pname = "cbc";
+        version = "2.8.13";
+        src = cbc-2_8_13-src;
+        postUnpack = cbc2813Unpack;
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        buildInputs = [ pkgs.zlib pkgs.bzip2 ];
+        # -std=gnu++11 is mandatory: the CoinUtils 2.9.19 headers use `register`
+        # (removed in C++17; GCC 16 defaults to C++20). ADD_* appends to the
+        # COIN-OR -O3 -DNDEBUG defaults, keeping optimisation identical.
         configureFlags = [
           "ADD_CXXFLAGS=-std=gnu++11"
           "ADD_CFLAGS=-std=gnu17"
@@ -245,6 +306,7 @@
         glpk-4_60 = requireVersion "GLPK" "4.60" glpk460;
         glpk-4_65 = requireVersion "GLPK" "4.65" glpk465;
         glpk-5_0 = requireVersion "GLPK" "5.0" glpk50;
+        cbc-2_8_13 = requireVersion "CBC" "2.8.13" cbc2813;
         cbc-2_9_10 = requireVersion "CBC" "2.9.10" cbc2910;
         cbc-2_10_8 = requireVersion "CBC" "2.10.8" cbc2108;
         cbc-2_10_13 = requireVersion "CBC" "2.10.13" cbc21013;
@@ -293,6 +355,9 @@
         glpk-5_0 = mkTarget { solver = "GLPK"; version = "5.0"; attr = "glpk-5_0";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.glpk-5_0; releaseDate = "2020-12-16"; };
+        cbc-2_8_13 = mkTarget { solver = "CBC"; version = "2.8.13"; attr = "cbc-2_8_13";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_8_13; releaseDate = "2015-01-18"; };
         cbc-2_9_10 = mkTarget { solver = "CBC"; version = "2.9.10"; attr = "cbc-2_9_10";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.cbc-2_9_10; releaseDate = "2019-02-23"; };
