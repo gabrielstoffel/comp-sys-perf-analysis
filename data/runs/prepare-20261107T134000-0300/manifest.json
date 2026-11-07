@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "purpose": "prepare and verify solver binaries; no benchmark measurements",
+  "status": "completed",
+  "started": "20261107T134000-0300",
+  "updated": "20261107T134447-0300",
+  "selection": "cbc-2_8_13",
+  "options": {
+    "allow_toolchain_build": false,
+    "cores": 2,
+    "offline": false,
+    "rebuild": false
+  },
+  "provenance": {
+    "commit": "09d6d0622e517a5ea438f884103d4ca0194b8f35",
+    "instrument_clean": true,
+    "changed_instrument_files": [],
+    "flake_nix_sha256": "6742cc7eb205c21d3d8ca64acc491a7d315741054cf319751bc2a581e8768922",
+    "flake_lock_sha256": "6b8a2f7d983365e8ffe6d955debbfefbef65527bb3d12b16c6591035dd29670d",
+    "nix_version": "nix (Nix) 2.34.9",
+    "nix_command": [
+      "nix",
+      "--extra-experimental-features",
+      "nix-command flakes"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "cbc-2_8_13",
+      "solver": "CBC",
+      "version": "2.8.13",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/ay10kkrr30687mvz1dcc73gppnsgbdz5-cbc-2.8.13",
+      "status": "failed",
+      "gc_root": ".nix-roots/cbc-2_8_13",
+      "build_exit_code": 1,
+      "store_path": "",
+      "probe": null,
+      "compiler": null,
+      "logs": {
+        "dry_run": "cbc-2_8_13.dry-run.log",
+        "build": "cbc-2_8_13.build.log",
+        "probe": "cbc-2_8_13.probe.txt"
+      }
+    }
+  ]
+}
