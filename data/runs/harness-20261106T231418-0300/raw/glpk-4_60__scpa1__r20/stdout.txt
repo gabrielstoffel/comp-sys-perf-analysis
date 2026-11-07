@@ -1,0 +1,45 @@
+GLPSOL: GLPK LP/MIP Solver, v4.60
+Parameter(s) specified in the command line:
+ --freemps /nix/store/a7clwqy03qkd6lka5k35g5yv323g3y6y-orlib-scp-instances/scpa1.mps
+ --tmlim 60 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261106T231418-0300/raw/glpk-4_60__scpa1__r20/solution
+Reading problem data from '/nix/store/a7clwqy03qkd6lka5k35g5yv323g3y6y-orlib-scp-instances/scpa1.mps'...
+Problem: SCPA1
+Objective: OBJ
+301 rows, 3000 columns, 21091 non-zeros
+3000 integer variables, all of which are binary
+14874 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.60
+300 rows, 3000 columns, 18091 non-zeros
+3000 integer variables, all of which are binary
+Preprocessing...
+300 rows, 3000 columns, 18091 non-zeros
+3000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 300
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.60
+300 rows, 3000 columns, 18091 non-zeros
+      0: obj =   0.000000000e+00 inf =   3.000e+02 (300)
+     42: obj =   1.444000000e+03 inf =   0.000e+00 (0)
+*   500: obj =   3.037103296e+02 inf =   7.760e-15 (423) 3
+*   769: obj =   2.468368421e+02 inf =   4.441e-16 (0) 3
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++   769: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 268
++  1359: >>>>>   2.610000000e+02 >=   2.470000000e+02   5.4% (43; 0)
++  2274: >>>>>   2.570000000e+02 >=   2.480000000e+02   3.5% (82; 6)
++  3358: >>>>>   2.550000000e+02 >=   2.490000000e+02   2.4% (103; 63)
++ 11514: mip =   2.550000000e+02 >=   2.520000000e+02   1.2% (228; 187)
+Solution found by heuristic: 254
++ 15532: >>>>>   2.530000000e+02 >=   2.530000000e+02   0.0% (92; 537)
++ 15532: mip =   2.530000000e+02 >=     tree is empty   0.0% (0; 825)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   9.5 secs
+Memory used: 6.1 Mb (6422354 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261106T231418-0300/raw/glpk-4_60__scpa1__r20/solution'...
+3309 lines were written

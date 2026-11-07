@@ -1,0 +1,58 @@
+Running HiGHS 1.2.1 [date: 1980-01-01, git hash: n/a]
+Copyright (c) 2022 ERGO-Code under MIT licence terms
+Number of BV entries in BOUNDS section is 5000
+MIP  scpnre1 has 500 rows; 5000 cols; 249448 nonzeros; 5000 integer variables
+Presolving model
+500 rows, 5000 cols, 249448 nonzeros
+500 rows, 5000 cols, 249448 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   500 rows
+   5000 cols (5000 binary, 0 integer, 0 implied int., 0 continuous)
+   249448 nonzeros
+
+( 0.6s) Starting symmetry detection
+( 0.6s) No symmetry present
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.6s
+ S       0       0         0   0.00%   0               145              100.00%        0      0      0         0     1.0s
+ R       0       0         0   0.00%   21.37941621     144               85.15%        0      0      0       324     1.3s
+ L       0       0         0   0.00%   21.40499511     29                26.19%        1      1      6       334     8.9s
+
+92.0% inactive integer columns, restarting
+Model after restart has 500 rows, 398 cols (398 bin., 0 int., 0 impl., 0 cont.), and 19912 nonzeros
+
+         0       0         0   0.00%   21.44673413     29                26.05%        1      0      0      8446    11.9s
+         0       0         0   0.00%   21.44673413     29                26.05%        1      1      8      8477    12.0s
+        18       0         4   1.59%   21.4896778      29                25.90%      149      4    519     35903    17.4s
+        67       3        29   6.30%   21.4896778      29                25.90%      379      4   1994     74026    22.6s
+       284      22       127  14.70%   21.99439284     29                24.16%      857     10   4609    101209    27.6s
+       688      64       309  22.07%   22.3794847      29                22.83%     1606     14   9832    126625    32.6s
+      1119     110       502  26.74%   22.3794847      29                22.83%     2174      9   9669    151784    37.6s
+      1624     148       736  32.12%   23.23068329     29                19.89%     3022      7   8781    176406    42.6s
+      2086     167       957  38.49%   23.24190338     29                19.86%     3438      7   8891    203571    47.7s
+      2579     200      1188  41.75%   23.58275086     29                18.68%     4644      7   8921    226111    52.7s
+      3086     230      1426  47.62%   23.71611703     29                18.22%     6288      8   9281    249286    57.7s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      29
+  Dual bound        24
+  Gap               17.24% (tolerance: 0.01%)
+  Solution status   feasible
+                    29 (objective)
+                    0 (bound viol.)
+                    3.41171535467e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            60.00 (total)
+                    0.45 (presolve)
+                    0.00 (postsolve)
+  Nodes             3308
+  LP iterations     260067 (total)
+                    111504 (strong br.)
+                    4512 (separation)
+                    12427 (heuristics)

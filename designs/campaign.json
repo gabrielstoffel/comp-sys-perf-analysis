@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-06T23:14:14-03:00",
+  "commit": "c4218fab5d711a595f4a86f70ee6bd2f6b8724d3",
+  "parameters": {
+    "name": "campaign",
+    "targets_spec": "current",
+    "instances": [
+      "scp41",
+      "scpa1",
+      "scpc1",
+      "scpnre1"
+    ],
+    "repetitions": 20,
+    "seed_mode": "varying",
+    "master_seed": 20261106,
+    "order_seed": 20261106,
+    "time_limit_seconds": 60
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "CBC": [
+        "2.10.13",
+        "2.10.8",
+        "2.9.10"
+      ],
+      "GLPK": [
+        "4.60",
+        "4.65",
+        "5.0"
+      ],
+      "HiGHS": [
+        "1.15.1",
+        "1.2.2",
+        "1.9.0"
+      ]
+    },
+    "instance": [
+      "scp41",
+      "scpa1",
+      "scpc1",
+      "scpnre1"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "cbc-2_10_8",
+      "solver": "CBC",
+      "version": "2.10.8"
+    },
+    {
+      "attr": "cbc-2_9_10",
+      "solver": "CBC",
+      "version": "2.9.10"
+    },
+    {
+      "attr": "glpk-4_60",
+      "solver": "GLPK",
+      "version": "4.60"
+    },
+    {
+      "attr": "glpk-4_65",
+      "solver": "GLPK",
+      "version": "4.65"
+    },
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    },
+    {
+      "attr": "highs-1_2_2",
+      "solver": "HiGHS",
+      "version": "1.2.2"
+    },
+    {
+      "attr": "highs-1_9_0",
+      "solver": "HiGHS",
+      "version": "1.9.0"
+    }
+  ]
+}
