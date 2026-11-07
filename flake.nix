@@ -207,18 +207,19 @@
         postUnpack = cbc2813Unpack;
         nativeBuildInputs = [ pkgs.pkg-config ];
         buildInputs = [ pkgs.zlib pkgs.bzip2 ];
-        # The real failure was NOT the C++ dialect. COIN-OR's configure probe
-        # rejects its own flag set under -pedantic-errors and falls back to bare
-        # -O, so the code compiles as GCC 16's default C++17. Under C++17 the
-        # `register` keyword is only a warning (not fatal), so no -std override
-        # is needed. The one fatal error is that the 2.9.19 sources (e.g.
-        # CoinFinite.cpp) use DBL_MAX/int types that older libstdc++ pulled in
-        # transitively and modern libstdc++ no longer does. We force-include the
-        # C headers (valid in both C and C++, so safe for the stack's .c files
-        # too) via the Nix gcc wrapper, which appends NIX_CFLAGS_COMPILE to every
-        # real compile and so cannot be discarded by configure's probe. No source
-        # is patched (rule 007). See specs/fixes/009.
-        env.NIX_CFLAGS_COMPILE = "-include float.h -include stdint.h";
+        # Modern libstdc++ no longer pulls these in transitively, and the 2015
+        # configure probes fail to set some HAVE_* macros, so several headers go
+        # missing. All injected via the Nix gcc wrapper (NIX_CFLAGS_COMPILE),
+        # which appends to every real compile and so cannot be discarded by
+        # COIN-OR's configure flag-probe (which here falls back to bare -O).
+        # Using C header names (float.h/stdint.h), valid in C and C++, keeps the
+        # stack's .c files safe. No source is patched (rule 007). See fixes/009.
+        #   -include float.h / stdint.h : DBL_MAX, int types (CoinUtils 2.9.19).
+        #   -DHAVE_CMATH=1 : Clp's ClpHelperFunctions.hpp #errors unless one of
+        #     HAVE_CMATH / HAVE_MATH_H is set; Clp's configure set neither. This
+        #     routes it to <cmath> (a define, harmless to any .c files, which do
+        #     not include that C++-only header).
+        env.NIX_CFLAGS_COMPILE = "-include float.h -include stdint.h -DHAVE_CMATH=1";
         configureFlags = [ "--disable-dependency-tracking" ];
         hardeningDisable = [ "format" ];
         enableParallelBuilding = true;
