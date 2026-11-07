@@ -138,5 +138,48 @@ class RoundTripTests(unittest.TestCase):
                 self.assertIsInstance(row.solver_seed, int)
 
 
+class PerInstanceOverrideTests(unittest.TestCase):
+    """A hard instance can have its own repetition count and time limit; the
+    other instances keep the defaults (research-optimal campaign: scpd1 fewer
+    reps / longer limit, easy instances r=20 at the default limit)."""
+
+    def test_repetitions_override_affects_only_that_instance(self):
+        # scpa1 keeps the default r=3, scpd1 runs r=5.
+        params = _params(instances=("scpa1", "scpd1"), repetitions=3,
+                         repetitions_per_instance=(("scpd1", 5),))
+        rows = build_design(TARGETS, params)
+        counts = {}
+        for row in rows:
+            key = (row["build_attr"], row["instance"])
+            counts[key] = counts.get(key, 0) + 1
+        for (attr, instance), n in counts.items():
+            if instance == "scpd1":
+                self.assertEqual(n, 5)
+            else:
+                self.assertEqual(n, 3)
+
+    def test_time_limit_override_affects_only_that_instance(self):
+        params = _params(instances=("scpa1", "scpd1"), time_limit_seconds=60,
+                         time_limit_per_instance=(("scpd1", 300),))
+        rows = build_design(TARGETS, params)
+        for row in rows:
+            if row["instance"] == "scpd1":
+                self.assertEqual(row["time_limit_seconds"], 300)
+            else:
+                self.assertEqual(row["time_limit_seconds"], 60)
+
+    def test_no_override_uses_the_defaults(self):
+        params = _params(instances=("scpa1", "scpd1"))
+        self.assertEqual(params.repetitions_for("scpd1"), params.repetitions)
+        self.assertEqual(params.time_limit_for("scpa1"), params.time_limit_seconds)
+
+    def test_row_count_sums_per_instance_repetitions(self):
+        # 3 targets x [scpa1 r=3 + scpd1 r=5] = 3*(3+5) = 24 rows.
+        params = _params(instances=("scpa1", "scpd1"), repetitions=3,
+                         repetitions_per_instance=(("scpd1", 5),))
+        rows = build_design(TARGETS, params)
+        self.assertEqual(len(rows), 3 * (3 + 5))
+
+
 if __name__ == "__main__":
     unittest.main()

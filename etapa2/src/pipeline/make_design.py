@@ -83,6 +83,25 @@ class DesignParams:
     master_seed: int
     order_seed: int
     time_limit_seconds: int
+    # Per-instance overrides of the two defaults above. An instance absent from
+    # a map uses the global default. Lets a hard instance run with its own
+    # (longer) time limit and fewer repetitions without changing the easy ones.
+    repetitions_per_instance: tuple[tuple[str, int], ...] = ()
+    time_limit_per_instance: tuple[tuple[str, int], ...] = ()
+
+    def repetitions_for(self, instance: str) -> int:
+        """The repetition count for one instance: its override, else the default."""
+        overrides = dict(self.repetitions_per_instance)
+        if instance in overrides:
+            return overrides[instance]
+        return self.repetitions
+
+    def time_limit_for(self, instance: str) -> int:
+        """The time limit for one instance: its override, else the default."""
+        overrides = dict(self.time_limit_per_instance)
+        if instance in overrides:
+            return overrides[instance]
+        return self.time_limit_seconds
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -100,6 +119,11 @@ def main(argv: list[str] | None = None) -> int:
     # The instances the design measures, checked against the known set.
     instances = _instances(args.instances)
 
+    # Per-instance overrides (empty by default). Validated against the chosen
+    # instances, so a typo fails loudly instead of being silently ignored.
+    repetitions_per_instance = _per_instance(args.repetitions_for, instances, "repetitions-for")
+    time_limit_per_instance = _per_instance(args.time_limit_for, instances, "time-limit-for")
+
     params = DesignParams(
         name=args.name,
         targets_spec=args.targets,
@@ -109,6 +133,8 @@ def main(argv: list[str] | None = None) -> int:
         master_seed=args.master_seed,
         order_seed=args.order_seed,
         time_limit_seconds=args.time_limit,
+        repetitions_per_instance=repetitions_per_instance,
+        time_limit_per_instance=time_limit_per_instance,
     )
 
     rows = build_design(targets, params, log=log)
@@ -140,10 +166,13 @@ def build_design(targets: list[SolverTarget], params: DesignParams,
     assigned 1..N in the shuffled order. Logging is optional.
     """
     # Full factorial x replication: one entry per (target, instance, repetition).
+    # Each instance may have its own repetition count (a hard instance can run
+    # fewer times); an instance with no override uses the default.
     cells = []
     for target in targets:
         for instance in params.instances:
-            for repetition in range(1, params.repetitions + 1):
+            repetitions = params.repetitions_for(instance)
+            for repetition in range(1, repetitions + 1):
                 cells.append((target, instance, repetition))
 
     # Shuffle the whole campaign with the recorded seed, so repetitions of one
@@ -165,6 +194,7 @@ def build_design(targets: list[SolverTarget], params: DesignParams,
 def _row(target: SolverTarget, instance: str, repetition: int, order: int,
          params: DesignParams) -> dict[str, object]:
     seed = _seed_for(target.solver, repetition, params)
+    time_limit = params.time_limit_for(instance)
     return {
         "run_id": f"{target.attr}__{instance}__r{repetition}",
         "order": order,
@@ -174,7 +204,7 @@ def _row(target: SolverTarget, instance: str, repetition: int, order: int,
         "instance": instance,
         "repetition": repetition,
         "solver_seed": "" if seed is None else seed,
-        "time_limit_seconds": params.time_limit_seconds,
+        "time_limit_seconds": time_limit,
     }
 
 
@@ -219,10 +249,12 @@ def _sidecar(params: DesignParams, targets: list[SolverTarget], nix: list[str]) 
             "targets_spec": params.targets_spec,
             "instances": list(params.instances),
             "repetitions": params.repetitions,
+            "repetitions_per_instance": dict(params.repetitions_per_instance),
             "seed_mode": params.seed_mode,
             "master_seed": params.master_seed,
             "order_seed": params.order_seed,
             "time_limit_seconds": params.time_limit_seconds,
+            "time_limit_per_instance": dict(params.time_limit_per_instance),
         },
         "factors": {
             "solver": sorted({t.solver for t in targets}),
@@ -267,6 +299,36 @@ def _instances(spec: str) -> list[str]:
     return wanted
 
 
+def _per_instance(spec: str, allowed: list[str], what: str) -> tuple[tuple[str, int], ...]:
+    """Parse a per-instance override list like ``scpd1=300,scpnre1=60``.
+
+    Returns a tuple of (instance, value) pairs. An empty spec gives no overrides.
+    Every named instance must be one the design actually measures, and every
+    value a positive integer; otherwise raises ValueError.
+    """
+    if not spec.strip():
+        return ()
+    pairs = []
+    for item in spec.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        if "=" not in item:
+            raise ValueError(f"--{what} entry {item!r} is not instance=value")
+        name, raw_value = item.split("=", 1)
+        name = name.strip()
+        if name not in allowed:
+            raise ValueError(f"--{what}: instance {name!r} is not in --instances {allowed}")
+        try:
+            value = int(raw_value.strip())
+        except ValueError:
+            raise ValueError(f"--{what}: value for {name!r} is not an integer: {raw_value!r}")
+        if value < 1:
+            raise ValueError(f"--{what}: value for {name!r} must be >= 1, got {value}")
+        pairs.append((name, value))
+    return tuple(pairs)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -278,6 +340,8 @@ def _build_parser() -> argparse.ArgumentParser:
                         help="comma-separated instance names, e.g. scp41,scpa1")
     parser.add_argument("--repetitions", type=int, default=5,
                         help="runs per cell (default 5)")
+    parser.add_argument("--repetitions-for", default="",
+                        help="per-instance repetition overrides, e.g. scpd1=5,scpnre1=5")
     parser.add_argument("--seed-mode", choices=("fixed", "varying"), default="varying",
                         help="fixed: same seed each repetition; varying: master_seed + repetition")
     parser.add_argument("--master-seed", type=int, default=20261106,
@@ -286,6 +350,8 @@ def _build_parser() -> argparse.ArgumentParser:
                         help="seed of the campaign-wide order shuffle")
     parser.add_argument("--time-limit", type=int, default=60,
                         help="native time limit in seconds passed to each solver (default 60)")
+    parser.add_argument("--time-limit-for", default="",
+                        help="per-instance time-limit overrides, e.g. scpd1=300,scpnre1=60")
     parser.add_argument("--out-dir", type=Path, default=None,
                         help="where to write (default: designs/)")
     return parser

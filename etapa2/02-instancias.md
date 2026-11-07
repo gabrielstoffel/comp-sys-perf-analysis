@@ -10,6 +10,7 @@ O piloto usará cinco instâncias públicas da coleção de Set Covering da OR-L
 | [`scpa1`](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpa1.txt) | A (1987) | 300 × 3.000 | 2,0 % | 18.091 | escala intermediária |
 | [`scpb1`](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpb1.txt) | B (1987) | 300 × 3.000 | 5,0 % | 44.921 | mesma dimensão de `scpa1`, densidade maior |
 | [`scpc1`](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpc1.txt) | C (1987) | 400 × 4.000 | 2,0 % | 32.041 | mesma densidade de `scpa1`, dimensão maior |
+| [`scpd1`](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpd1.txt) | D (1987) | 400 × 4.000 | 5,0 % | 80.143 | mesma dimensão de `scpc1`, densidade maior; instância "resolúvel porém lenta" (2ª campanha) |
 | [`scpnre1`](https://people.brunel.ac.uk/~mastjjb/jeb/orlib/files/scpnre1.txt) | NRE (1990) | 500 × 5.000 | 10,0 % | 249.448 | maior escala deste recorte |
 
 Usar exatamente os mesmos arquivos e a mesma formulação matemática para HiGHS, CBC e GLPK. O piloto deve validar a interpretação da entrada, o objetivo, as restrições, o estado de término e a comparação dos valores objetivo. Se for necessária conversão de formato, preservar os arquivos de origem, automatizar a conversão e validar que ela não altera a instância.
@@ -23,6 +24,7 @@ Os arquivos estão armazenados sem alteração em [`../data/raw/orlib/`](../data
 | `scp41`, `scpa1`, `scpnre1` | 2026-11-04 | ver `SHA256SUMS` | baixadas de novo em 2026-11-05: hashes iguais |
 | `scpb1` | 2026-11-05 23:11 (-03:00) | `301b3235b29af5e20f4f4478d5e0f8a472ade9139495fb74d8a9c70811c91fc1` | duas descargas com o mesmo hash; 225.212 bytes |
 | `scpc1` | 2026-11-05 23:11 (-03:00) | `2edb7c60a7b237184d2d1bd2e0548626e7cb68274fb5ed8729ff3c96274f30b4` | duas descargas com o mesmo hash; 170.051 bytes |
+| `scpd1` | 2026-11-07 (-03:00) | `df385a06892e9c72f70555a08187407d38322a7b2a4a0ef8c7f8c5b0cf72a9f5` | 404.191 bytes; acrescentada para a 2ª campanha (instância intermediária de tempo) |
 
 A OR-Library não publica hashes; os valores acima foram calculados na obtenção. Dimensões, não nulos e densidade foram contados pelo leitor do pipeline (`read_orlib`).
 

@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# run-campaign-2.sh — the second (improved) measurement campaign, on the i5.
+#
+# Why a second campaign: the first one found almost no version evolution, and
+# we diagnosed two reasons (see the review in specs/decisions/008 and etapa2/
+# 09-resultados.md): (1) the CBC version window was too short (only the 2.9->2.10
+# minor line), and (2) the instances were too easy (solve in seconds, so version
+# differences never show). This campaign fixes both:
+#   - adds CBC 2.8.13 (2015) -> CBC now spans ~2015..2026 (specs/fixes/009);
+#   - adds scpd1 (400x4000, 5% density, published optimum 60), a harder
+#     "solvable-but-slow" instance where evolution in solve TIME can appear;
+#   - keeps scpb1 as a second mid-density point.
+#
+# Timeout choice (research-optimal, fits an ~8h evening budget):
+#   - easy/timing instances (scp41, scpa1, scpb1, scpc1): 300 s guardrail, r=20.
+#     They finish in seconds, so the limit never bites; r=20 keeps the tight
+#     confidence intervals that let GLPK's ~14% change be resolved.
+#   - scpd1 (the new sweet-spot instance): 300 s, r=5. This is where the
+#     evolution signal lives; 300 s lets a version finish where it might
+#     otherwise time out, without the ~4h/instance that 600 s would cost.
+#   - scpnre1 (nobody solves it): 60 s, r=5 — kept identical to campaign 1 so
+#     it is directly comparable; it is a gap instance, so a longer limit buys
+#     nothing. (Estimated total ~5-7 h; see the duration note in the chat.)
+#
+# This runs the real pipeline unmodified: same .#make-design and .#harness.
+#
+# Before running (energy controls, as every campaign, etapa2/10-piloto.md Sec.7):
+#   - Turbo Boost OFF in Windows (processor max state 99%, min 100%);
+#   - laptop on AC power, other programs closed, machine idle;
+#   - clean git tree so the exact code that ran is recorded.
+#
+# Usage:
+#   ./run-campaign-2.sh                 # the whole campaign
+#   CORES=4 ./run-campaign-2.sh         # compile parallelism (default 2)
+#
+# NIX may hold a wrapper for rootless setups, e.g.
+#   NIX="scripts/nix-userns.sh nix" ./run-campaign-2.sh
+#
+# Resuming: the harness skips runs already recorded in the same run dir, so an
+# interrupted run can be continued by re-running only the .#harness line against
+# the generated design.
+
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel 2>/dev/null || dirname "$0")"
+
+NIX=${NIX:-nix}
+FEATURES=(--extra-experimental-features "nix-command flakes")
+CORES=${CORES:-2}
+
+# Campaign parameters. 10 versions (--targets current now includes CBC 2.8.13).
+INSTANCES=scp41,scpa1,scpb1,scpc1,scpd1,scpnre1
+REPS=20                                  # default: the easy/timing instances
+REPS_FOR=scpd1=5,scpnre1=5               # hard instances: fewer repetitions
+TIME_LIMIT=300                           # default guardrail (easy + scpd1)
+TIME_LIMIT_FOR=scpnre1=60                # scpnre1 kept at 60 s (comparable to campaign 1)
+SEED_MODE=varying
+MASTER_SEED=20261107
+ORDER_SEED=20261107
+WATCHDOG_GRACE=10
+
+say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
+
+say "1/3  prepare-solvers current (build + probe + compiler check of all 10 versions)"
+$NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets current --cores "$CORES"
+
+say "2/3  generate designs/campaign2.csv from the fixed parameters"
+$NIX "${FEATURES[@]}" run .#make-design -- --name campaign2 \
+  --targets current --instances "$INSTANCES" \
+  --repetitions "$REPS" --repetitions-for "$REPS_FOR" \
+  --time-limit "$TIME_LIMIT" --time-limit-for "$TIME_LIMIT_FOR" \
+  --seed-mode "$SEED_MODE" --master-seed "$MASTER_SEED" --order-seed "$ORDER_SEED"
+
+# Stop point: review and commit the generated design BEFORE measuring (the design
+# is a study artefact and belongs in version control before it drives a run).
+say "    designs/campaign2.csv generated. Review it, then the harness step records the runs."
+
+say "3/3  run the campaign under the harness (GNU time + external watchdog)"
+$NIX "${FEATURES[@]}" run .#harness -- --design "designs/campaign2.csv" \
+  --watchdog-grace "$WATCHDOG_GRACE"
+
+say "campaign 2 done. Records under data/runs/harness-*/ (runs.csv, raw/, manifest.json)."
+echo "    Commit the design (designs/campaign2.*) and the campaign record, unedited."
+echo "    scpnre1 (and maybe scpd1) feasible_limit is expected data, not a failure."
+echo "    Next: nix run .#collect-results -- --runs data/runs/harness-<stamp> \\"
+echo "          --out data/processed/campaign2/results.csv  (then extend the notebook)."
