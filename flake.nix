@@ -427,6 +427,13 @@
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.make_design "$@"
         '';
+        # Read each run's raw solver output into one tidy table (status, objective,
+        # gap) for analysis (etapa2/features/004-results-parser.md). Reads only
+        # local files, so it needs no `nix`.
+        collect-results = mkApp "collect-results" [ pkgs.python3 pkgs.git ] ''
+          export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
+          exec python3 -m pipeline.results "$@"
+        '';
         # Run an experimental design and keep the raw output we analyse
         # (etapa2/features/003-harness.md). `nix` is a runtime input because the
         # runner builds .#gnu-time, .#instances and each solver through Nix as it
