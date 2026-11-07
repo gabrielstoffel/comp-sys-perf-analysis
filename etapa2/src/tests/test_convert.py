@@ -20,7 +20,7 @@ from pipeline.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, ma
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data" / "raw" / "orlib"
 EXPECTED_MPS = REPO / "data" / "expected" / "orlib-mps.sha256"
-STUDY = ["scp41", "scpa1", "scpb1", "scpc1", "scpd1", "scpnre1"]
+STUDY = ["scp41", "scpa1", "scpb1", "scpc1", "scpd1", "scpe1", "scpnre1", "scpnrf1"]
 
 
 def expected_hashes() -> dict[str, str]:
