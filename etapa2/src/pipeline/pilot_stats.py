@@ -16,6 +16,7 @@ one cell — one solver version solving one instance.
 from __future__ import annotations
 
 import math
+import random
 import statistics
 
 # Student's t for a 95% two-sided confidence interval, by degrees of freedom
@@ -103,3 +104,48 @@ def repetitions_for_precision(cv: float, target: float,
         if predicted_halfwidth(cv, r) <= target:
             return r
     return maximum
+
+
+def bootstrap_ci_median(times: list[float], confidence: float = 0.95,
+                        resamples: int = 2000, seed: int = 0) -> tuple[float, float, float]:
+    """The median wall time and a bootstrap confidence interval around it.
+
+    For the campaign's time-to-optimum figures (F1/F2) we summarise each cell by
+    its median, not its mean: a few repetitions can be skewed, and the median is
+    robust to a stray slow run. A parametric half-width (ci95_halfwidth_fraction)
+    assumes a roughly normal mean; the median has no such tidy formula, so we use
+    the **bootstrap** — resample the measured times with replacement many times,
+    take the median of each resample, and read the interval off the spread of
+    those medians (aula 01: report the uncertainty, not just the point).
+
+    Returns ``(median, low, high)`` in seconds. The seed is fixed so the figure
+    is reproducible; ``resamples`` trades compute for a smoother interval.
+    Raises on an empty list; a single value gives a zero-width interval.
+    """
+    if not times:
+        raise ValueError("no times given")
+
+    point = statistics.median(times)
+    if len(times) == 1:
+        return point, point, point
+
+    # Resample with replacement, keeping the median of each resample. A fixed
+    # local RNG keeps the figure reproducible without touching global state.
+    rng = random.Random(seed)
+    n = len(times)
+    medians = []
+    for _ in range(resamples):
+        sample = [times[rng.randrange(n)] for _ in range(n)]
+        medians.append(statistics.median(sample))
+    medians.sort()
+
+    # The two-sided interval: drop the bottom and top tails. For 95% we keep the
+    # 2.5th to the 97.5th percentile of the bootstrap medians.
+    tail = (1.0 - confidence) / 2.0
+    low_index = int(tail * resamples)
+    high_index = int((1.0 - tail) * resamples) - 1
+    if high_index < low_index:
+        high_index = low_index
+    low = medians[low_index]
+    high = medians[high_index]
+    return point, low, high

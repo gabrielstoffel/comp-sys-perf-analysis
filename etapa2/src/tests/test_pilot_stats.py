@@ -8,6 +8,7 @@ from __future__ import annotations
 import unittest
 
 from pipeline.pilot_stats import (
+    bootstrap_ci_median,
     ci95_halfwidth_fraction,
     coefficient_of_variation,
     predicted_halfwidth,
@@ -86,6 +87,37 @@ class T95Tests(unittest.TestCase):
 
     def test_large_df_approaches_normal(self):
         self.assertAlmostEqual(t95(100), 2.0, places=2)
+
+
+class BootstrapMedianTests(unittest.TestCase):
+    def test_point_is_the_median(self):
+        times = [10.0, 11.0, 12.0, 13.0, 14.0]
+        point, low, high = bootstrap_ci_median(times)
+        self.assertEqual(point, 12.0)
+        self.assertLessEqual(low, point)
+        self.assertGreaterEqual(high, point)
+
+    def test_single_value_is_zero_width(self):
+        self.assertEqual(bootstrap_ci_median([7.0]), (7.0, 7.0, 7.0))
+
+    def test_identical_values_give_zero_width(self):
+        point, low, high = bootstrap_ci_median([3.0, 3.0, 3.0, 3.0])
+        self.assertEqual((point, low, high), (3.0, 3.0, 3.0))
+
+    def test_reproducible_with_same_seed(self):
+        times = [1.0, 2.0, 2.5, 9.0, 3.0, 2.2]
+        self.assertEqual(bootstrap_ci_median(times, seed=1),
+                         bootstrap_ci_median(times, seed=1))
+
+    def test_interval_brackets_the_median(self):
+        times = [5.0, 5.2, 4.8, 5.1, 20.0, 4.9, 5.3, 5.0]
+        point, low, high = bootstrap_ci_median(times, resamples=3000, seed=0)
+        self.assertLessEqual(low, point)
+        self.assertLessEqual(point, high)
+
+    def test_empty_raises(self):
+        with self.assertRaises(ValueError):
+            bootstrap_ci_median([])
 
 
 if __name__ == "__main__":
