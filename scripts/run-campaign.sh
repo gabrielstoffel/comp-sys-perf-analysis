@@ -3,20 +3,19 @@
 #
 # This is the real experiment. It measures how the current versions of GLPK, CBC
 # and HiGHS solve the chosen OR-Library Set Covering instances, repeated enough
-# times to report a 95% confidence interval. The parameters were fixed from the
-# pilot (decisions D1-D6 in specs/decisions/009-parametros-da-campanha.md) —
-# READ THAT FILE FIRST to understand why each number is what it is.
+# times to report a 95% confidence interval. The parameters below were fixed from
+# the pilot, not guessed; each one is explained where it is defined.
 #
 # Like run-pilot.sh, this runs the real pipeline unmodified: the same
 # .#make-design generator and .#harness runner. Only the inputs differ (one full
 # design instead of three small pilot designs).
 #
-# Before running (same controls as the pilot, see etapa2/10-piloto.md §7):
+# Before running (same energy controls as the pilot):
 #   - turn Turbo Boost OFF in Windows (processor max state = 99%, min = 100%);
 #   - laptop on AC power, other programs closed, do not use the machine;
 #   - clean git tree, so the exact code that ran is recorded.
 # The harness does NOT enforce the Windows control; it is manual and must be
-# noted in the lab notebook (etapa2/caderno.md).
+# noted in the lab notebook.
 #
 # Steps:
 #   1. prepare the 9 solver builds (build + probe-solve + compiler check)
@@ -32,7 +31,7 @@
 #
 # Resuming: the harness skips runs already recorded in the same run directory, so
 # if a run is interrupted you can re-run the harness step on the same design to
-# continue (see etapa2/11-proximos-passos.md). This script always starts a fresh
+# continue. This script always starts a fresh
 # campaign; to resume, re-run only the .#harness line against the existing design.
 
 set -euo pipefail
@@ -43,14 +42,13 @@ NIX=${NIX:-nix}
 FEATURES=(--extra-experimental-features "nix-command flakes")
 CORES=${CORES:-2}
 
-# Campaign parameters — fixed by the pilot, not guessed here. Each one maps to a
-# decision in specs/decisions/009-parametros-da-campanha.md:
-#   INSTANCES  -> D5: correctness floor (scp41), two clean timing points
+# Campaign parameters — fixed by the pilot, not guessed here:
+#   INSTANCES  -> correctness floor (scp41), two clean timing points
 #                 (scpa1, scpc1, same 2% density), one gap instance (scpnre1).
-#   REPS       -> D1: r = 20 gives ~+/-7% half-width on the worst cell in ~3.3h.
-#   SEED_MODE  -> D2: varying seeds, to measure real algorithmic variability.
-#   TIME_LIMIT -> D3: 60 s; scpnre1 is compared by gap, not by time-to-optimum.
-#   WATCHDOG_GRACE -> D4: 10 s slack above the solver's own time limit.
+#   REPS       -> r = 20 gives ~+/-7% half-width on the worst cell in ~3.3h.
+#   SEED_MODE  -> varying seeds, to measure real algorithmic variability.
+#   TIME_LIMIT -> 60 s; scpnre1 is compared by gap, not by time-to-optimum.
+#   WATCHDOG_GRACE -> 10 s slack above the solver's own time limit.
 INSTANCES=scp41,scpa1,scpc1,scpnre1
 REPS=20
 SEED_MODE=varying
@@ -82,6 +80,5 @@ $NIX "${FEATURES[@]}" run .#harness -- --design "designs/campaign.csv" \
 
 say "campaign done. Records under data/runs/harness-*/ (runs.csv, raw/, manifest.json, events.jsonl)."
 echo "    Commit the design (designs/campaign.*) and the campaign record, unedited."
-echo "    A feasible_limit on scpnre1 (and possibly scpc1) is expected data, not a failure (D3)."
-echo "    Next: nix run .#collect-results, then extend analysis/ with the T1/F1-F7 figures"
-echo "    (etapa2/11-proximos-passos.md Sec. 5)."
+echo "    A feasible_limit on scpnre1 (and possibly scpc1) is expected data, not a failure."
+echo "    Next: nix run .#collect-results, then extend analysis/ with the figures."

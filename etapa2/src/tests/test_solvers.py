@@ -1,4 +1,4 @@
-"""Tests for pipeline.solvers (feature 002): catalogue, probe model, banners,
+"""Tests for pipeline.solvers: catalogue, probe model, banners,
 objectives, and the ELF .comment compiler reader.
 
 These run without Nix or any solver binary. The end-to-end build/probe/compiler
@@ -375,7 +375,7 @@ class LoggingTests(unittest.TestCase):
 
 
 class ResolveTests(unittest.TestCase):
-    """resolve() verifies a built binary and returns its identity (T1).
+    """resolve() verifies a built binary and returns its identity.
 
     nix build, probe and check_compiler are stubbed (each has its own tests);
     these exercise resolve's orchestration: path match, failure propagation,

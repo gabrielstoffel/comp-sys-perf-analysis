@@ -27,8 +27,6 @@ Commands (run from etapa2/src):
 ``build`` checks every file listed in ``DIR/SHA256SUMS`` against its hash, then
 converts each one and writes ``OUT/<name>.mps``, ``OUT/SHA256SUMS`` and
 ``OUT/instances.json``. Log lines (pipeline.logger) go to stderr.
-
-Design: etapa2/features/001-instances-pipeline.md, sections 7.2 and 7.3.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Tests for pipeline.run_harness (feature 003 T5): the campaign runner.
+"""Tests for pipeline.run_harness: the campaign runner.
 
 main() drives real Nix builds (catalogue, instances, gnu-time, resolve), which
 need the campaign machine's binary cache, so it is not unit-tested here — the

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run a whole experimental design: measure every cell, in order, with resume.
 
-This is the campaign runner (feature 003, R9–R12). It reads a design CSV — the
+This is the campaign runner. It reads a design CSV — the
 DOE directive, one row per planned run (pipeline.design.design) — and runs the rows in
 the file's order. It does not choose factors, levels, order or seeds; it obeys
 the design and records each run against the row that produced it.
@@ -16,12 +16,12 @@ For each row, in order:
 5. write the raw record of the run, intact, under ``raw/<run_id>/``.
 
 What the runner does NOT do: read status, objective, gap or nodes. Those are
-derived at analysis time from the raw output this runner preserves (decision
-D7). ``runs.csv`` holds the design columns and the objective measurements
+derived at analysis time from the raw output this runner preserves.
+``runs.csv`` holds the design columns and the objective measurements
 (time, CPU, RSS, exit, watchdog), not a normalised result.
 
 Resume (``--resume <dir>``) continues an interrupted campaign: run_ids whose
-raw record is already complete are skipped and never rewritten (R10). The
+raw record is already complete are skipped and never rewritten. The
 manifest records provenance (commit, clean instrument tree, Nix, host) and the
 campaign's state (running / completed / interrupted).
 
@@ -59,7 +59,7 @@ from pipeline.solvers.solvers import NIX_FEATURES, SolverBuild, SolverTarget, lo
 ROOT = Path(__file__).resolve().parents[4]
 
 # The columns of runs.csv: the design row, then the objective measurements, then
-# where the raw record lives. No status or objective — that is analysis (D7).
+# where the raw record lives. No status or objective — that is analysis.
 RESULT_COLUMNS = (
     "run_id", "order", "solver", "version", "build_attr", "instance",
     "repetition", "solver_seed", "time_limit_seconds",
@@ -152,7 +152,7 @@ def _run_campaign(campaign: Campaign, design: Design, manifest: dict,
 
     An interrupted campaign leaves status ``interrupted`` and a complete
     runs.csv/raw for every cell that finished, so --resume can continue. One
-    bad cell is logged and counted, not fatal (P6).
+    bad cell is logged and counted, not fatal.
     """
     log = campaign.log
 
@@ -179,7 +179,7 @@ def _run_campaign(campaign: Campaign, design: Design, manifest: dict,
                     continue
 
                 # Run the one cell. A failure here is recorded and counted, but
-                # it does not stop the campaign (P6): the next row still runs.
+                # it does not stop the campaign: the next row still runs.
                 try:
                     build = _resolve_once(builds, campaign, row)
                     result = _run_one(campaign, build, row)
@@ -223,7 +223,7 @@ def _prepare(args: argparse.Namespace, nix: list[str], run_dir: Path,
     """Load everything the campaign needs: catalogue, instances, design, GNU time.
 
     Each sub-step logs its own progress and failure; a problem here raises before
-    any cell is measured, so an inconsistent design never runs (R9b, P6).
+    any cell is measured, so an inconsistent design never runs.
     """
     catalog = load_catalog(nix=nix, log=log)
 
@@ -263,7 +263,7 @@ def _run_one(campaign: Campaign, build: SolverBuild, row: DesignRow) -> Measurem
 
     The cell runs in raw/<run_id>/, so the solver's stdout, stderr, GNU time
     output and solution land there; this writes command.txt and run.json beside
-    them. The solver's log is read only to catch a silently ignored option (R2).
+    them. The solver's log is read only to catch a silently ignored option.
     """
     log = campaign.log
 
@@ -285,7 +285,7 @@ def _run_one(campaign: Campaign, build: SolverBuild, row: DesignRow) -> Measurem
     result = run_cell(build, command, raw, row.time_limit_seconds, campaign.watchdog_grace,
                       campaign.gnu_time, row.run_id, log=log)
 
-    # Check the solver did not silently drop an option (R2). Different HiGHS
+    # Check the solver did not silently drop an option. Different HiGHS
     # versions write to stdout, stderr or HiGHS.log, so read all of them.
     solver_output = _solver_output(raw)
     rejected_options(row.solver, solver_output, log=log)

@@ -3,12 +3,12 @@
 Given a resolved binary, an instance's MPS file and a design row (seed, time
 limit), this builds the exact argv to run one solver on one instance. The three
 solvers differ in how they take a seed, a time limit, a single thread and a
-solution file, and two past bugs live here (feature 003, R2):
+solution file, and two past bugs live here:
 
 * CBC's ``-threads`` is silently ignored unless the build enables parallelism,
-  so we never pass it; one thread comes from the build (fix 005).
+  so we never pass it; one thread comes from the build.
 * HiGHS takes its seed, thread count and time limit through an options file,
-  not command-line flags (fix 005).
+  not command-line flags.
 
 A solver that does not understand an option often keeps going and ignores it, so
 after the run the log is checked: CBC echoes ``... was changed from ... to ...``
@@ -107,7 +107,7 @@ def _glpk(binary, model, solution, time_limit, seed) -> SolverCommand:
 
 def _cbc(binary, model, solution, time_limit, seed) -> SolverCommand:
     # No -threads: CBC ignores it unless the build enables parallelism, and ours
-    # does not, so it is sequential (fix 005). Model first, then options, -solve.
+    # does not, so it is sequential. Model first, then options, -solve.
     if seed is None:
         raise CommandError("CBC needs a seed")
 
@@ -148,8 +148,8 @@ def _highs(binary, model, solution, workdir, time_limit, seed) -> SolverCommand:
 # it, so we read its log for the proof. Both CBC and HiGHS NAME an option they
 # rejected, so we look for that explicit rejection — not for a confirmation of
 # acceptance, which older HiGHS does not print:
-#   CBC  : "No match for threads"                             (fix 005)
-#   HiGHS: "Error parsing options: Option 'x' does not exist"  (fix 003)
+#   CBC  : "No match for threads"
+#   HiGHS: "Error parsing options: Option 'x' does not exist"
 # Treating "no confirmation" as rejection was wrong: HiGHS 1.2.2 and 1.9.0
 # accept threads/random_seed/time_limit silently and only 1.15.1 echoes
 # "Set option ... to ...", so the older versions looked rejected when they were

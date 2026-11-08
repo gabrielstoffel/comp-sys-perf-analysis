@@ -1,4 +1,4 @@
-"""Tests for pipeline.results (feature 004): raw solver output -> tidy table.
+"""Tests for pipeline.results: raw solver output -> tidy table.
 
 The per-solver readers are pure (text in, SolverResult out) and tested with
 small fixtures in each solver's real format. The table assembly (collect) is

@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Generate an experimental design (DOE) that the harness then runs.
 
-This is the "code that produces the project" the course asks for (ENUNCIADO
-Etapa 2, criterion DOE): instead of writing a design CSV by hand, we generate it
-from explicit parameters, so the whole plan is reproducible and auditable. The
-harness (pipeline.harness.run_harness) only consumes the file; it never decides factors,
-levels, order or seeds.
+This is the code that produces the experimental design: instead of writing a
+design CSV by hand, we generate it from explicit parameters, so the whole plan
+is reproducible and auditable. The harness (pipeline.harness.run_harness) only
+consumes the file; it never decides factors, levels, order or seeds.
 
-The design follows the design-of-experiments principles from the course
-(aulas/09-projeto-de-experimentos.md):
+The design follows standard design-of-experiments principles:
 
 * **Full factorial, not one-factor-at-a-time.** Every selected solver version is
   crossed with every instance, so the version x instance interaction can be seen
@@ -25,9 +23,8 @@ The design follows the design-of-experiments principles from the course
   version, so the design is regenerable and traceable.
 
 The factor `version` is nested in `solver` and the counts are unequal (GLPK 3,
-CBC 3, HiGHS 3 in the Etapa 2 subset): that is the honest reflection of each
-project's real release history (specs/decisions/008-version-selection.md), not
-an imbalance to hide.
+CBC 3, HiGHS 3 in the current subset): that is the honest reflection of each
+project's real release history, not an imbalance to hide.
 
 Seeds (CBC and HiGHS take one; GLPK has none in its branch-and-cut):
 
@@ -242,7 +239,7 @@ def rows_to_csv(rows: list[dict[str, object]]) -> str:
 
 def _sidecar(params: DesignParams, targets: list[SolverTarget], nix: list[str]) -> str:
     """The design's parameters and provenance, so it can be regenerated and
-    audited (REPRO). Written next to the CSV as <name>.json."""
+    audited. Written next to the CSV as <name>.json."""
     record = {
         "format_version": 1,
         # Logical identity of the generator, recorded as provenance in every

@@ -9,8 +9,6 @@ The models come from the Nix package ``.#instances``. Two things pin them:
 Runs are comparable only when they solved byte-identical models
 (``require_same_models``). The store path is recorded for provenance but is not
 the comparison key: it also changes when only a comment in the converter changes.
-
-Design: etapa2/features/001-instances-pipeline.md, sections 7.6 and 7.7.
 """
 
 from __future__ import annotations

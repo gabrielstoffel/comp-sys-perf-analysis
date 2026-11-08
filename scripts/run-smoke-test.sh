@@ -5,12 +5,12 @@
 # campaign uses, on the same code paths, and writes the same artefacts. The only
 # thing that is smaller is the input — designs/smoke.csv measures one instance
 # across every solver version, so the whole instrument is exercised quickly and
-# locally (etapa2/features/003-harness.md §8.1).
+# locally.
 #
-# designs/smoke.csv: the 9 solver versions of the Etapa 2 subset, each on scp41
+# designs/smoke.csv: the 9 solver versions of the current subset, each on scp41
 # (the smallest OR-Library instance), repetition 1:
 #   GLPK 4.60, 4.65, 5.0 / CBC 2.9.10, 2.10.8, 2.10.13 / HiGHS 1.2.2, 1.9.0, 1.15.1.
-# A CBC external_timeout is acceptable: it is data, not a failure (plan D4).
+# A CBC external_timeout is acceptable: it is data, not a failure.
 #
 # Steps:
 #   1. nix run .#prepare-solvers  — build + probe-solve + compiler-check the 9
@@ -50,4 +50,4 @@ $NIX "${FEATURES[@]}" run .#harness -- --design "$DESIGN" --watchdog-grace "$WAT
 
 say "smoke done. Campaign: data/runs/harness-*/ — runs.csv, raw/<run_id>/, manifest.json, events.jsonl."
 echo "    Every cell should have measurements and preserved raw output."
-echo "    A CBC external_timeout is acceptable: it is data, not a failure (plan D4)."
+echo "    A CBC external_timeout is acceptable: it is data, not a failure."

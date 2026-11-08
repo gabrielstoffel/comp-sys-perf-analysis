@@ -1,4 +1,4 @@
-"""Tests for pipeline.instances (feature 001, task T5).
+"""Tests for pipeline.instances.
 
 Run from etapa2/src:  python3 -m unittest discover -s tests -v
 """

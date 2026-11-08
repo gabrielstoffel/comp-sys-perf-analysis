@@ -2,18 +2,16 @@
 # run-campaign-2.sh — the second (improved) measurement campaign, on the i5.
 #
 # Why a second campaign: the first one found almost no version evolution, and
-# we diagnosed two reasons (see the review in specs/decisions/008 and etapa2/
-# 09-resultados.md): (1) the CBC version window was too short (only the 2.9->2.10
-# minor line), and (2) the instances were too easy (solve in seconds, so version
-# differences never show). This campaign fixes both:
-#   - adds CBC 2.8.13 (2015) -> CBC now spans ~2015..2026 (specs/fixes/009);
+# we diagnosed two reasons: (1) the CBC version window was too short (only the
+# 2.9->2.10 minor line), and (2) the instances were too easy (solve in seconds,
+# so version differences never show). This campaign fixes both:
+#   - adds CBC 2.8.13 (2015) -> CBC now spans ~2015..2026;
 #   - adds scpd1 (400x4000, 5% density, published optimum 60), a harder
 #     "solvable-but-slow" instance where evolution in solve TIME can appear;
 #   - keeps scpb1 as a second mid-density point.
 #
-# Timeout + repetition choice — SET FROM PILOT 2 (run-pilot-2.sh,
-# analysis/etapa2-pilot2.ipynb, decision 009 D7). The pilot measured both new
-# instances across all 12 versions:
+# Timeout + repetition choice — SET FROM PILOT 2 (run-pilot-2.sh). The pilot
+# measured both new instances across all 12 versions:
 #   - scpb1 solves fast (1-13 s/run) and cheap  -> timing instance, r=20.
 #   - scpd1 solves but slow (GLPK ~200 s, max 232 s < 300 s) and CARRIES the
 #     evolution signal (GLPK 4.64->4.65 halves from ~204 s to ~108 s, invisible
@@ -27,7 +25,7 @@
 #
 # This runs the real pipeline unmodified: same .#make-design and .#harness.
 #
-# Before running (energy controls, as every campaign, etapa2/10-piloto.md Sec.7):
+# Before running (energy controls, as every campaign):
 #   - Turbo Boost OFF in Windows (processor max state 99%, min 100%);
 #   - laptop on AC power, other programs closed, machine idle;
 #   - clean git tree so the exact code that ran is recorded.

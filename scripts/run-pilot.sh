@@ -4,13 +4,12 @@
 # The pilot measures how much a time measurement varies when we repeat it, so we
 # can choose the real experiment's parameters (how many repetitions, which time
 # limit, which seed mode, how much watchdog slack) from evidence instead of
-# guessing. Full explanation, and the statistics behind it, in
-# etapa2/10-piloto.md — READ THAT FIRST.
+# guessing.
 #
 # This runs the real pipeline, unmodified: the same .#make-design generator and
 # .#harness runner the full campaign uses. Only the inputs are small.
 #
-# Before running (see etapa2/10-piloto.md §7):
+# Before running:
 #   - turn Turbo Boost OFF in Windows (processor max state = 99%, min = 100%);
 #   - laptop on AC power, other programs closed, do not use the machine;
 #   - commit the generated designs before measuring (clean git tree).
@@ -38,7 +37,7 @@ FEATURES=(--extra-experimental-features "nix-command flakes")
 CORES=${CORES:-2}
 
 # Pilot parameters. These are the pilot's own settings (r=5 to estimate noise);
-# the campaign's r is computed FROM the pilot, it is not set here (decision D1).
+# the campaign's r is computed FROM the pilot, it is not set here.
 INSTANCES_SMALL=scp41,scpa1     # the two cheaper instances, for the time-noise designs
 INSTANCE_BIG=scpnre1            # the hard instance, for the gap / overrun design
 REPS=5                          # repetitions per cell in the small-instance designs
@@ -65,7 +64,7 @@ $NIX "${FEATURES[@]}" run .#make-design -- --name pilot-varying \
   --targets current --instances "$INSTANCES_SMALL" --repetitions "$REPS" \
   --seed-mode varying --master-seed "$MASTER_SEED" --order-seed "$ORDER_SEED" \
   --time-limit "$TIME_LIMIT"
-# pilot-scpnre1: the hard instance, to see gap-at-limit and the CBC overrun (D3, D4).
+# pilot-scpnre1: the hard instance, to see gap-at-limit and the CBC overrun.
 $NIX "${FEATURES[@]}" run .#make-design -- --name pilot-scpnre1 \
   --targets current --instances "$INSTANCE_BIG" --repetitions "$REPS_BIG" \
   --seed-mode varying --master-seed "$MASTER_SEED" --order-seed "$ORDER_SEED" \
@@ -80,5 +79,5 @@ done
 
 say "pilot done. Three campaigns under data/runs/harness-*/ (runs.csv, raw/, manifest.json, events.jsonl)."
 echo "    Commit the three designs (designs/pilot-*) and the three campaign records."
-echo "    A CBC external_timeout on scpnre1 is expected data, not a failure (decision D4)."
-echo "    Next: analyse the pilot to fix the campaign parameters (etapa2/10-piloto.md §9)."
+echo "    A CBC external_timeout on scpnre1 is expected data, not a failure."
+echo "    Next: analyse the pilot to fix the campaign parameters."

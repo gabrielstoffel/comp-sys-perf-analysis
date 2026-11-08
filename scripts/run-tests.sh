@@ -10,8 +10,7 @@
 # its ELF .comment. So "do the new versions compile and work?" is answered by the
 # harness code itself, not by a generic build.
 #
-# Harness subset: the 9 current-toolchain builds of the Etapa 2 pilot
-# (specs/decisions/008-version-selection.md), 3 versions per solver:
+# Harness subset: the 9 current-toolchain builds, 3 versions per solver:
 #   GLPK  4.60, 4.65, 5.0
 #   CBC   2.9.10, 2.10.8, 2.10.13
 #   HiGHS 1.2.2, 1.9.0, 1.15.1
@@ -24,8 +23,8 @@
 #
 # Build/verify only; no benchmark measurement. To measure, run the smoke harness
 # with scripts/run-smoke-test.sh (it builds what it needs and writes the logs we
-# analyse). Era builds are out of scope here (secondary toolchain study, decision
-# 004); check them by hand with `nix run .#prepare-solvers -- --targets era`. The
+# analyse). Era builds are out of scope here (secondary toolchain study);
+# check them by hand with `nix run .#prepare-solvers -- --targets era`. The
 # catalogue/instance checks live in `nix flake check`; run FLAKE_CHECK=1
 # scripts/run-tests.sh to include them.
 #

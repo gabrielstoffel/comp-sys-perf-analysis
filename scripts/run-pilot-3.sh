@@ -8,8 +8,8 @@
 # lands in the "CBC/HiGHS take tens of seconds but still SOLVE" sweet spot (a
 # timing instance for them), or whether they only tip into "unsolvable in time"
 # (a gap instance, like scpnre1). The answer decides whether the campaign can
-# test CBC/HiGHS evolution now, or whether that must be stated as an Etapa-3
-# limitation. Either outcome is a documented, evidence-based finding.
+# test CBC/HiGHS evolution now, or whether that must be stated as a limitation
+# for future work. Either outcome is a documented, evidence-based finding.
 #
 # Candidates (dimensions/density confirmed from the raw files):
 #   scpe1   50 x 500,  ~20% density  (Beasley 1987 set E; PUBLISHED optimum) —
@@ -24,7 +24,7 @@
 # time out it is at most ~72 x 300 s ~ 6 h (bounded by r=3). A feasible_limit is
 # DATA (that instance is gap, not timing), not a failure.
 #
-# Before running (energy controls, etapa2/10-piloto.md Sec.7): Turbo off in
+# Before running (energy controls): Turbo off in
 # Windows, AC power, machine idle, clean git tree.
 #
 # Usage:
@@ -67,4 +67,4 @@ say "pilot 3 done. Commit designs/pilot3.* and the run record, then git pull on 
 echo "    I will read off, PER SOLVER: does scpe1 / scpnrf1 solve in 300 s, and in"
 echo "    how long? If one makes CBC/HiGHS work ~30-120 s AND solve, it joins the"
 echo "    campaign as their timing instance. If both only time out for them, we"
-echo "    document 'no in-reach instance stresses CBC/HiGHS; deferred to Etapa 3'."
+echo "    document 'no in-reach instance stresses CBC/HiGHS; deferred to future work'."

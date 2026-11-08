@@ -5,7 +5,7 @@
 # see evolution" problem is addressed for all three, not just CBC:
 #   GLPK  4.60 / 4.64 / 4.65 / 5.0      (4.64 = its full in-scope history now)
 #   HiGHS 1.2.2 / 1.6.0 / 1.9.0 / 1.15.1 (1.6.0 fills the 2022->2024 gap)
-# (CBC already reached 4 with 2.8.13; specs/decisions/008-version-selection.md.)
+# (CBC already reached 4 with 2.8.13.)
 #
 # Both are LOW build risk, unlike CBC 2.8.13: GLPK 4.64 uses the same
 # glpkUpstream path as 4.60/4.65 (which build fine), and HiGHS 1.6.0 uses the
@@ -25,10 +25,10 @@
 # NIX may hold a wrapper for rootless setups, e.g.
 #   NIX="scripts/nix-userns.sh nix" scripts/build-new-versions.sh
 #
-# If both are READY: commit flake.lock + the prepare-* run dir and tell me — the
+# If both are READY: commit flake.lock + the prepare-* run dir; the
 # pilot (run-pilot-2.sh) and campaign (run-campaign-2.sh) then use all 12 via
-# `--targets current` automatically. If either FAILS: send the build log; the
-# fix is the same shape as the CBC saga (specs/fixes/009), probably a one-liner.
+# `--targets current` automatically. If either FAILS: check the build log; the
+# fix is the same shape as the CBC saga, probably a one-liner.
 
 set -euo pipefail
 

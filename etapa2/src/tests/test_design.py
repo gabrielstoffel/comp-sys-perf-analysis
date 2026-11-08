@@ -1,4 +1,4 @@
-"""Tests for pipeline.design (feature 003 T2): read and validate the DOE directive.
+"""Tests for pipeline.design: read and validate the DOE directive.
 
 Run from etapa2/src:  python3 -m unittest discover -s tests -v
 """

@@ -1,4 +1,4 @@
-"""Tests for MPS writing and the convert/build commands (feature 001, task T3).
+"""Tests for MPS writing and the convert/build commands.
 
 Run from etapa2/src:  python3 -m unittest discover -s tests -v
 """

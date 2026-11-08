@@ -1,6 +1,6 @@
 """Read and validate the experimental design the harness runs.
 
-The design is a CSV, one row per planned run (feature 003, section 7.10). It is
+The design is a CSV, one row per planned run. It is
 the authority on what and how to measure: the factors (solver, version,
 instance), repetitions, seeds, time limits, and the already-randomised order.
 The harness does not choose any of these; it reads this file and runs the rows

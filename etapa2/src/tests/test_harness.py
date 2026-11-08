@@ -1,4 +1,4 @@
-"""Tests for pipeline.harness (feature 003 T4): the one-cell executor.
+"""Tests for pipeline.harness: the one-cell executor.
 
 These run without a real solver or the real GNU time. A puppet script stands in
 for the solver (it can sleep past the limit, print, and choose its exit code),

@@ -3,15 +3,14 @@
 A cell is one resolved solver build, one MPS model and one design row. The
 executor here runs the solver, holds it to a time limit the solver cannot
 silently overrun, and keeps every artefact of the run intact for the analysis
-step to read later (feature 003, R3/R4; specs/features/001-harness-metrics.md).
+step to read later.
 
 Two things make the measurement trustworthy:
 
 * **GNU time measures the solver, not us.** The solver runs as a child of GNU
   time (the ``.#gnu-time`` package), which writes the peak RSS and the CPU time
   of its own child. Measuring from Python with ``wait4`` would report the RSS
-  the harness copied into the solver at ``fork``, not the solver's own
-  (specs/features/001-harness-metrics.md).
+  the harness copied into the solver at ``fork``, not the solver's own.
 * **An external watchdog, not the solver's own limit.** The native time limit is
   passed to the solver as well, but it is not a hard stop — the GLPK pilot ran
   past ``--tmlim 60``. So the harness kills the run at ``time_limit + grace``:
@@ -23,7 +22,7 @@ Nothing is logged during the timed solve, so logging never perturbs a
 measurement: the executor logs ``run_cell.started`` before the process and
 ``run_cell.finished`` (or ``watchdog.fired``) after it, and emits nothing in
 between. Status and objective are not read here; the executor only runs and
-measures, and leaves the raw output for the analysis step (D7).
+measures, and leaves the raw output for the analysis step.
 """
 
 from __future__ import annotations

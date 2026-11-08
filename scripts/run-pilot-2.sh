@@ -10,12 +10,12 @@
 #   - do the solutions match the published optima (scpb1 = 69, scpd1 = 60)?
 # The campaign's scpd1/scpb1 parameters (reps, time limit) are then chosen FROM
 # these numbers, so every choice in the campaign is justified by data — not by
-# estimate. This is the pilot-before-campaign order the course asks for.
+# estimate. This is the pilot-before-campaign order: measure first, then decide.
 #
 # It runs the real pipeline unmodified: the same .#make-design and .#harness the
 # campaign uses. Only the inputs are small (2 instances, few repetitions).
 #
-# Before running (energy controls, etapa2/10-piloto.md Sec.7):
+# Before running (energy controls):
 #   - Turbo Boost OFF in Windows (processor max state 99%, min 100%);
 #   - laptop on AC power, other programs closed, machine idle;
 #   - clean git tree so the exact code that ran is recorded.

@@ -2,7 +2,7 @@
 
 The catalogue is read from the flake (`nix eval --json .#solverTargets`), the
 single source of every target's attributes; the Python side keeps no parallel
-list, so Nix and Python cannot drift (etapa2/features/002-solver-targets.md).
+list, so Nix and Python cannot drift.
 
 Two checks the earlier code did not do (see that feature doc, E4 and E6):
 
@@ -15,8 +15,8 @@ Two checks the earlier code did not do (see that feature doc, E4 and E6):
 * **Compiler verified in the binary.** The expected GCC per target is the
   ``compiler`` field of the catalogue, which the flake EVALUATES from the
   toolchain that builds the target (``stdenv.cc.cc.version``): current builds
-  report 16.2.0, era builds 5.3.0 / 7.3.0 / 9.3.0 / 10.3.0
-  (specs/decisions/004-toolchain.md). The check reads ``GCC: (GNU) x.y.z`` from
+  report 16.2.0, era builds 5.3.0 / 7.3.0 / 9.3.0 / 10.3.0.
+  The check reads ``GCC: (GNU) x.y.z`` from
   the ELF ``.comment`` section of the binary and the solver's own shared
   libraries and requires the expected version to be present.
 """
@@ -253,7 +253,7 @@ def probe_model_text() -> str:
 #         "Continuous objective value" / "changed objective from" lines)
 #   HiGHS (1.2.2/1.9.0/1.15.1): the "Primal bound <obj>" line of Solving report
 # The full study objective is read from the solution file at analysis time, not
-# from the log (feature 003 §2.3); this is only the build-verification probe.
+# from the log; this is only the build-verification probe.
 _OBJECTIVE = {
     "GLPK": re.compile(r"mip =\s*([-\d.eE+]+)\s*>=\s*tree is empty"),
     "CBC": re.compile(r"Objective value:\s*([-\d.eE+]+)"),
@@ -400,7 +400,7 @@ def check_compiler(target: SolverTarget, store_path: Path,
     return CompilerResult(expected=target.compiler, found=found, ok=ok)
 
 
-# --- resolve: a verified binary and its identity for the harness (R1) --------
+# --- resolve: a verified binary and its identity for the harness -------------
 
 
 @dataclass(frozen=True)
@@ -441,7 +441,7 @@ def resolve(attr: str, catalog: dict[str, SolverTarget],
     The binary is built (reusing the cache from prepare-solvers), then its store
     path, the version and objective it prints on the probe model, and the GCC in
     its ELF ``.comment`` are all checked against the catalogue. Anything that
-    disagrees raises SolverBuildError and the harness will not measure it (P6).
+    disagrees raises SolverBuildError and the harness will not measure it.
     """
     log = log or NullLogger()
     log.info("resolve_build.started", attr=attr)

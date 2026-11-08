@@ -1,4 +1,4 @@
-"""Tests for pipeline.command (feature 003 T3): per-solver command building.
+"""Tests for pipeline.command: per-solver command building.
 
 Run from etapa2/src:  python3 -m unittest discover -s tests -v
 """

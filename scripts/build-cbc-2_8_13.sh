@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # build-cbc-2_8_13.sh — build and verify the new CBC 2.8.13 target, on the i5.
 #
-# Step B of the "better results" plan (see specs/decisions/008 and the
-# instance/version review): add one genuinely older CBC (2015) so the CBC
-# evolution timeline spans real algorithmic change, not just the 2.9->2.10
-# minor line that showed no evolution in the first campaign.
+# Adds one genuinely older CBC (2015) so the CBC evolution timeline spans real
+# algorithmic change, not just the 2.9->2.10 minor line that showed no evolution
+# in the first campaign.
 #
 # CBC 2.8.13 is the RISKY part of the plan: it compiles a 2015 COIN-OR stack
 # (CoinUtils 2.9.19, Osi 0.106.10, Clp 1.15.12, Cgl 0.58.11) with a modern GCC.
@@ -29,10 +28,10 @@
 # NIX may hold a wrapper command for rootless setups, e.g.
 #   NIX="scripts/nix-userns.sh nix" scripts/build-cbc-2_8_13.sh
 #
-# If it SUCCEEDS: commit flake.lock and tell me — I wire 2.8.13 into the
-# campaign, instances and pilot (step B part 2).
-# If it FAILS: send me the build log (the command prints how to get it) — the
-# likely culprit is the C++ dialect; the fix is a new specs/fixes/ entry.
+# If it SUCCEEDS: commit flake.lock; 2.8.13 can then be wired into the campaign,
+# instances and pilot.
+# If it FAILS: check the build log (the command prints how to get it) — the
+# likely culprit is the C++ dialect.
 
 set -euo pipefail
 
@@ -65,6 +64,6 @@ say "3/3  build + probe-solve + compiler/banner check of cbc-2_8_13 only"
 # only CBC+libs compile, so no --allow-toolchain-build is needed.
 $NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets cbc-2_8_13 --cores "$CORES"
 
-say "done. If READY above: commit flake.lock and the prepare-* run dir, then ping me."
+say "done. If READY above: commit flake.lock and the prepare-* run dir."
 echo "    To see the build log on failure:  $NIX ${FEATURES[*]} log .#cbc-2_8_13"
 echo "    (or: $NIX ${FEATURES[*]} build --rebuild --print-build-logs .#cbc-2_8_13)"

@@ -1,4 +1,4 @@
-"""Tests for reading OR-Library Set Covering files (feature 001, task T2).
+"""Tests for reading OR-Library Set Covering files.
 
 Run from etapa2/src:  python3 -m unittest discover -s tests -v
 """
@@ -49,7 +49,7 @@ class ReadOrlibTests(unittest.TestCase):
         self.assertEqual(one_line, read_orlib(self.write(TINY, "tiny.txt")))
 
     def test_study_instances(self):
-        # Dimensions from the files' headers; nonzeros counted on 2026-11-05 (etapa2/02-instancias.md).
+        # Dimensions from the files' headers; nonzeros counted on 2026-11-05.
         expected = {"scp41": (200, 1000, 4009), "scpa1": (300, 3000, 18091), "scpb1": (300, 3000, 44921),
                     "scpc1": (400, 4000, 32041), "scpnre1": (500, 5000, 249448)}
         for name, (rows, columns, nonzeros) in expected.items():

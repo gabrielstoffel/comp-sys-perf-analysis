@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Read each solver's raw output into one tidy analysis table.
 
-The harness keeps the raw output of every run and does not interpret it (decision
-D7): runs.csv has only the objective measurements (time, CPU, RSS, exit). To
+The harness keeps the raw output of every run and does not interpret it:
+runs.csv has only the objective measurements (time, CPU, RSS, exit). To
 answer the study's question — which version proves the optimum, and when — we
 have to read, from each run, what the solver answered: did it prove optimal? what
 objective? what dual bound / gap at the time limit?
@@ -11,11 +11,12 @@ That answer lives in the solver's solution file (and, for the dual bound and gap
 in its log), and each solver writes it differently. This module reads the raw
 artefacts (never editing them) and produces a new tidy table, one row per run,
 with the status, objective and gap added. Doing this in code — not by reading
-files and typing numbers — is what the course asks for (aulas/02: use Python to
-process data, avoid manual manipulation; always link back to the raw data).
+files and typing numbers — keeps the result reproducible: it processes the data
+programmatically, avoids manual manipulation, and always links back to the raw
+data.
 
 Formats, all confirmed against the pilot of 2026-11-06 and stable across the
-studied versions (feature 004):
+studied versions:
 
 * GLPK (--write): a machine-readable ``s mip <rows> <cols> <o|f|n> <obj>`` line,
   where o = proved optimal, f = feasible without proof, n = no solution.
@@ -51,7 +52,7 @@ PARSED_COLUMNS = (
 )
 TIDY_COLUMNS = RUNS_COLUMNS + PARSED_COLUMNS + ("source_run",)
 
-# One normalised status per run (etapa2/03-regras-comparacao.md).
+# One normalised status per run.
 STATUS_OPTIMAL = "optimal"                      # solver proved optimality
 STATUS_FEASIBLE_LIMIT = "feasible_limit"        # incumbent, stopped at a limit, no proof
 STATUS_TIMEOUT_NO_SOLUTION = "timeout_no_solution"
@@ -86,7 +87,7 @@ def read_result(solver: str, solution_text: str, log_text: str,
 
     Dispatches to the solver's reader. An unknown solver, or output with no
     recognisable status, becomes STATUS_ERROR with the evidence recorded — a bad
-    run is never dropped silently (P6).
+    run is never dropped silently.
     """
     log = log or NullLogger()
 
@@ -237,7 +238,7 @@ def recomputed_gap(objective: float | None, dual_bound: float | None) -> float |
     The costs are integers, but we do NOT round the dual here: each solver's raw
     dual is kept and the same formula is applied. A rounding rule (ceil(dual) for
     integer costs), if used, belongs in the analysis and is documented there, not
-    hidden in the parser (etapa2/03-regras-comparacao.md).
+    hidden in the parser.
     """
     if objective is None or dual_bound is None or objective == 0:
         return None
@@ -276,7 +277,7 @@ def collect(run_dir: Path, log: Logger | None = None) -> list[dict[str, object]]
     parse the result into one tidy row.
 
     Does not change anything under run_dir; it only reads. A run whose raw output
-    is missing or unreadable becomes STATUS_ERROR, never dropped silently (P6).
+    is missing or unreadable becomes STATUS_ERROR, never dropped silently.
     """
     log = log or NullLogger()
     campaign = run_dir.name
