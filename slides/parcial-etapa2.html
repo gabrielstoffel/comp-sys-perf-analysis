@@ -293,11 +293,10 @@
           diferentes).
         </li>
         <li>
-          Métrica principal: <strong>tempo de parede até provar o ótimo</strong>
-          — tempo de relógio até o <em>solver</em> não só achar a solução ótima,
-          mas <strong>certificá-la</strong> (<code>status = optimal</code>).
-          Execuções que estouram o limite têm tempo <em>censurado</em> e entram
-          pela via do <em>gap</em>, não do tempo.
+          Métrica principal: <strong>tempo até provar o ótimo</strong> — o tempo
+          de relógio até o <em>solver</em> encontrar a melhor solução e confirmar
+          que é a ótima. Quem estoura o limite sem confirmar é comparado pelo
+          <em>gap</em>, não pelo tempo.
         </li>
       </ul>
 
