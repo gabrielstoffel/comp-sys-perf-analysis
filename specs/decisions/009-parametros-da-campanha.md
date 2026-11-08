@@ -1,6 +1,6 @@
 # Decisão 009 — parâmetros da campanha, fixados pelo piloto (D1–D4, D6)
 
-**Data:** 2026-11-06 · **Estado:** decidido com base no piloto · **Fonte dos números:** notebook `analysis/etapa2-pilot.ipynb` sobre `data/processed/pilot/results.csv` (campanhas `harness-20261106T175217/175635/180102`)
+**Data:** 2026-11-06 · **Estado:** decidido com base no piloto · **Fonte dos números:** notebook `analysis/01-pilot-exploratory/analysis.ipynb` sobre `data/processed/pilot/results.csv` (campanhas `harness-20261106T175217/175635/180102`)
 
 ## Contexto
 
@@ -143,7 +143,7 @@ fica como limitação; candidatas para a campanha/Etapa 3: `scpb1`, `scpc1`.
 **Contexto.** A 1ª campanha achou evolução de tempo só no GLPK; por isso
 acrescentaram-se versões (4 por solver, decisão 008) e instâncias mais difíceis.
 O **piloto 2** ([`run-pilot-2.sh`], `data/processed/pilot2/results.csv`, notebook
-`analysis/etapa2-pilot2.ipynb`) mediu as duas instâncias novas em 12 versões,
+`analysis/03-pilot-expanded/analysis.ipynb`) mediu as duas instâncias novas em 12 versões,
 r=3, 300 s, sementes variando (72 execuções, 0 erros).
 
 **Evidência.**

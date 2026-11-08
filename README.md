@@ -114,7 +114,7 @@ CSS do `slides/proposta-etapa1.html` (fonte Linux Libertine nos títulos, slides
 `.slide`/`.slide-title`/`.slide-content` de 1280×720, rodapé numerado,
 `@page { size: 1280px 720px }`). O PDF é gerado a partir do HTML pelo mesmo
 caminho — Gotenberg via `build-pdf.sh`. As figuras vêm de
-`analysis/figures/final/` (produzidas por `nix run .#analysis`).
+`analysis/05-final/figures/` (produzidas por `nix run .#analysis`).
 
 ```bash
 cd slides

@@ -101,7 +101,7 @@ WSL2). Tempos só são comparáveis dentro do i5.
   `data/processed/pilot/results.csv` (207 linhas: 180 optimal, 27
   feasible_limit, 0 error).
 - `pilot_stats.py` (CV, meia-largura do IC 95 %, `predicted_halfwidth`,
-  `repetitions_for_precision`) + notebook `analysis/etapa2-pilot.ipynb`.
+  `repetitions_for_precision`) + notebook `analysis/01-pilot-exploratory/analysis.ipynb`.
   Notebook executado no i5; resultados conferidos. HTML exportado (commit
   `04ec465`).
 
@@ -133,7 +133,7 @@ Registradas em [009](../specs/decisions/009-parametros-da-campanha.md):
 ### 1ª campanha, análise, e decisão de iterar
 
 - 1ª campanha (9 versões × {scp41, scpa1, scpc1, scpnre1}, 720 execuções, 0 erros)
-  rodou no i5 e foi analisada (`analysis/etapa2-campanha.ipynb`,
+  rodou no i5 e foi analisada (`analysis/02-campaign-exploratory/analysis.ipynb`,
   [`09-resultados.md`](09-resultados.md)). Achado: evolução de tempo **só no GLPK**
   (~14 % na série 4.x); CBC plano, HiGHS ruidoso sem tendência; scpnre1 por gap.
 - Diagnóstico da fraqueza: janela de versões curta (CBC só 2.9→2.10; HiGHS com

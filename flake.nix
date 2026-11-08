@@ -551,12 +551,12 @@
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.run_harness "$@"
         '';
-        # Execute every notebook under analysis/ and write HTML next to it.
+        # Execute every notebook under analysis/<run>/ and write HTML next to it.
         analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''
           shopt -s nullglob
-          notebooks=(analysis/*.ipynb)
+          notebooks=(analysis/*/analysis.ipynb)
           if [ ''${#notebooks[@]} -eq 0 ]; then
-            echo "analysis: no notebooks in analysis/ yet" >&2
+            echo "analysis: no notebooks under analysis/*/ yet" >&2
             exit 1
           fi
           exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"

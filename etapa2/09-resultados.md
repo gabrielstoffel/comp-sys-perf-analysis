@@ -2,9 +2,9 @@
 
 Documento de estudo dos resultados: as figuras com a explicação ao lado, para
 ler sem abrir o notebook. Critério RESULTS do barème. A análise reproduzível está
-em [`../analysis/etapa2-campanha.ipynb`](../analysis/etapa2-campanha.ipynb)
-(HTML em `../analysis/etapa2-campanha.html`); as figuras aqui são os arquivos que
-o notebook grava em `../analysis/figures/campaign/`.
+em [`../analysis/02-campaign-exploratory/analysis.ipynb`](../analysis/02-campaign-exploratory/analysis.ipynb)
+(HTML em `../analysis/02-campaign-exploratory/analysis.html`); as figuras aqui são os arquivos que
+o notebook grava em `../analysis/02-campaign-exploratory/figures/`.
 
 **Como os números chegaram aqui.** Registros brutos imutáveis em
 `data/runs/harness-20261106T231418-0300/` → `pipeline.results` →
@@ -63,11 +63,11 @@ de cada solver (as escalas entre solvers diferem).
 
 ### scpa1 (300×3000)
 
-![Tempo até o ótimo em scpa1, por versão, com IC 95%](../analysis/figures/campaign/f1-time-to-optimal-scpa1.png)
+![Tempo até o ótimo em scpa1, por versão, com IC 95%](../analysis/02-campaign-exploratory/figures/f1-time-to-optimal-scpa1.png)
 
 ### scpc1 (400×4000)
 
-![Tempo até o ótimo em scpc1, por versão, com IC 95%](../analysis/figures/campaign/f1-time-to-optimal-scpc1.png)
+![Tempo até o ótimo em scpc1, por versão, com IC 95%](../analysis/02-campaign-exploratory/figures/f1-time-to-optimal-scpc1.png)
 
 **Como ler:** altura = quão rápido; inclinação entre versões = evoluiu? Barras que
 se sobrepõem = sem evidência de diferença.
@@ -129,7 +129,7 @@ lidos como evolução.
 
 ## 6. Instância difícil: gap no limite (F3)
 
-![scpnre1: gap recomputado aos 60 s, por versão](../analysis/figures/campaign/f3-scpnre1-gap-at-limit.png)
+![scpnre1: gap recomputado aos 60 s, por versão](../analysis/02-campaign-exploratory/figures/f3-scpnre1-gap-at-limit.png)
 
 Em scpnre1 ninguém prova ótimo em 60 s, então comparamos por **gap recomputado**
 (fórmula única, preservando o dual cru de cada solver).

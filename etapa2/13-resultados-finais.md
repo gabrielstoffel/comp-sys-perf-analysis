@@ -10,9 +10,9 @@ fáceis demais. O diagnóstico e o redesenho estão em
 [`12-iteracao-campanha-2.md`](12-iteracao-campanha-2.md), que também registra o
 **piloto 3** e o fechamento da árvore de decisão (sem 3ª campanha). A análise
 reproduzível está em
-[`../analysis/etapa2-campanha2.ipynb`](../analysis/etapa2-campanha2.ipynb); as
+[`../analysis/04-campaign-expanded/analysis.ipynb`](../analysis/04-campaign-expanded/analysis.ipynb); as
 figuras aqui são os arquivos que o notebook grava em
-`../analysis/figures/campaign2/`.
+`../analysis/04-campaign-expanded/figures/`.
 
 **Como os números chegaram aqui.** Registros brutos imutáveis em
 `data/runs/harness-20261107T190905-0300/` → `pipeline.results` → tabela arrumada
@@ -83,7 +83,7 @@ difícil o bastante para o GLPK trabalhar ~200 s. Mediana por célula com IC 95 
 por bootstrap, só execuções que provaram ótimo. Um painel por solver; comparação
 **dentro** de cada solver.
 
-![Tempo até o ótimo em scpd1, por versão, com IC 95%](../analysis/figures/campaign2/c2-f1-time-scpd1.png)
+![Tempo até o ótimo em scpd1, por versão, com IC 95%](../analysis/04-campaign-expanded/figures/c2-f1-time-scpd1.png)
 
 | Solver | Versão | mediana (s) | CV | razão vs baseline |
 |---|---|---:|---:|---:|
@@ -122,7 +122,7 @@ por bootstrap, só execuções que provaram ótimo. Um painel por solver; compar
 As mesmas razões vs baseline, por instância, para ver se o padrão de scpd1 se
 sustenta em tamanhos/densidades diferentes.
 
-![Evolução por solver, razão vs baseline, entre instâncias](../analysis/figures/campaign2/c2-f2-ratio-across-instances.png)
+![Evolução por solver, razão vs baseline, entre instâncias](../analysis/04-campaign-expanded/figures/c2-f2-ratio-across-instances.png)
 
 | Solver | Versão | scpa1 (2 %) | scpb1 (5 %) | scpc1 (2 %) | scpd1 (5 %) |
 |---|---|---:|---:|---:|---:|

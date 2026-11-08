@@ -45,7 +45,7 @@ Script: [`../run-campaign-2.sh`](../run-campaign-2.sh). 12 versões × 6 instân
 
 Custo estimado ~4,2 h (tempos/execução medidos no piloto 2 × r). Cada parâmetro
 sai do piloto, não de estimativa. Pilotos: [`../run-pilot-2.sh`](../run-pilot-2.sh),
-notebook [`../analysis/etapa2-pilot2.ipynb`](../analysis/etapa2-pilot2.ipynb).
+notebook [`../analysis/03-pilot-expanded/analysis.ipynb`](../analysis/03-pilot-expanded/analysis.ipynb).
 
 ## Limitação conhecida, a confirmar na análise
 
