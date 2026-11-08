@@ -144,6 +144,17 @@
         gap: 20px;
       }
 
+      ul.spec {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      ul.spec li {
+        margin: 0;
+      }
+
       figure {
         text-align: center;
         margin: 15px 0;
@@ -296,9 +307,8 @@
       <h2>O que mudou desde a proposta (Etapa 1)</h2>
 
       <p class="lead">
-        A Etapa 1 previa <strong>Docker + Nix</strong>, <em>timeout</em> de 1 h e
-        comparação entre <em>solvers</em>. A validação durante a parcial ajustou
-        três escolhas, por evidência.
+        A Etapa 1 previa <strong>Docker + Nix</strong> e <em>timeout</em> de 1 h.
+        A validação durante a parcial ajustou duas escolhas, por evidência.
       </p>
 
       <ul>
@@ -310,21 +320,14 @@
           imagem.
         </li>
         <li>
-          <strong>Métricas ajustadas ao WSL2.</strong> Frequência, turbo,
-          temperatura e <em>pinning</em> não são expostos pelo kernel convidado —
-          registramos o que dá (tempo, CPU, RSS, <em>gap</em>, nós) e declaramos
-          o resto como limitação.
-        </li>
-        <li>
-          <strong>Comparação dentro do <em>solver</em></strong>, não um
-          <em>ranking</em> entre <em>solvers</em>.
+          <strong>Métricas medidas no WSL2.</strong> Registramos tempo de parede,
+          tempo de CPU, <em>RSS</em> de pico, <em>gap</em> e nós — o conjunto que
+          sustenta a comparação entre versões. O <strong>turbo boost foi desligado
+          no host Windows</strong> para estabilizar a frequência durante a medição.
+          Frequência, temperatura e <em>pinning</em> não são expostos pelo kernel
+          convidado, o que fica declarado como limitação.
         </li>
       </ul>
-
-      <div class="note">
-        Autoavaliação completa (OPIN) em
-        <code>etapa2/08-validacao-das-escolhas.md</code>.
-      </div>
 
       <div class="footer">
         <span>Gabriel Stoffel — UFRGS</span><span>3 / 18</span>
@@ -337,46 +340,36 @@
 
       <p class="lead">
         Duas camadas, descritas em separado porque só uma é fixada por
-        ferramenta.
+        ferramenta: o software é reconstruível; o host é documentado.
       </p>
 
-      <ul>
-        <li>
-          <strong>Software (fixado, reconstruível):</strong> versões,
-          dependências e <em>toolchain</em> em <code>flake.nix</code>, travadas
-          por <em>hash</em> em <code>flake.lock</code> (<code>nixpkgs</code>
-          <code>13e53762</code>, GCC 16). Reconstruível de um <em>checkout</em>
-          limpo.
-        </li>
-        <li>
-          <strong>Host (registrado, não fixado):</strong> i5-1135G7 @ 2.40 GHz,
-          ~3,9 GiB, kernel <code>5.15…WSL2</code>, Ubuntu sobre Windows. Gravado
-          em <code>manifest.json</code> por execução.
-        </li>
-      </ul>
-
-      <table>
-        <tr>
-          <th>Fixado por Nix</th>
-          <th>Registrado por execução</th>
-        </tr>
-        <tr>
-          <td>versões dos 12 <em>builds</em>, deps, <em>flags</em></td>
-          <td>commit, <em>hashes</em> de <code>flake.nix</code>/<code>.lock</code></td>
-        </tr>
-        <tr>
-          <td>regra única de <em>build</em> (fonte <em>upstream</em>)</td>
-          <td>versão do Nix, host (CPU, kernel, RAM)</td>
-        </tr>
-        <tr>
-          <td>1 <em>thread</em> por execução</td>
-          <td>tempo, CPU, RSS, status, objetivo, <em>gap</em>, nós</td>
-        </tr>
-      </table>
+      <div class="two-columns">
+        <div>
+          <h3 class="small">Host (registrado)</h3>
+          <ul class="spec">
+            <li><strong>OS:</strong> Ubuntu (WSL2) sobre Windows</li>
+            <li><strong>Host:</strong> <em>laptop</em>, Intel i5-1135G7 (4C/8T) @ 2.40 GHz</li>
+            <li><strong>RAM:</strong> ~3,9 GiB (visível ao WSL2)</li>
+            <li><strong>Kernel:</strong> 5.15…WSL2</li>
+            <li><strong>Turbo:</strong> desligado no host Windows durante a medição</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="small">Fixado por Nix (reconstruível)</h3>
+          <ul class="spec">
+            <li><code>nixpkgs 13e53762</code> · GCC 16</li>
+            <li>12 <em>builds</em> de <em>solver</em> + deps travados por <em>hash</em> em <code>flake.lock</code></li>
+            <li>regra única de <em>build</em> (fonte <em>upstream</em>)</li>
+            <li>1 <em>thread</em> por execução</li>
+          </ul>
+        </div>
+      </div>
 
       <p class="small">
-        Medição só no <strong>i5</strong>; o <em>dev box</em> (i7) não alcança o
-        cache e não compila os <em>builds</em>.
+        Por execução gravamos commit, <em>hashes</em> de <code>flake</code>,
+        versão do Nix e host — além de tempo, CPU, RSS, status, objetivo,
+        <em>gap</em> e nós. Medição só no <strong>i5</strong>; o <em>dev box</em>
+        (i7) não alcança o cache e não compila os <em>builds</em>.
       </p>
 
       <div class="footer">
@@ -589,19 +582,23 @@
       <p>
         Razão do tempo de cada versão vs. a <strong>versão mais antiga</strong> do
         mesmo <em>solver</em>, em pequenos múltiplos: linhas = <em>solvers</em>,
-        colunas = instâncias. Barra <strong>abaixo de 1</strong> = mais rápida que
-        a baseline. O padrão se confirma — e salta a <strong>interação versão ×
+        colunas = instâncias. A <strong>cor carrega significado</strong>:
+        <strong style="color:#1a56b0">azul</strong> = mais rápida que a
+        <em>baseline</em> (barra abaixo de 1),
+        <strong style="color:#c0392b">vermelho</strong> = mais lenta (acima de 1).
+        O padrão se confirma — e salta a <strong>interação versão ×
         instância</strong>.
       </p>
 
       <figure class="large">
         <img
           src="../analysis/05-final/figures/c2-f2-ratio-grid.png"
-          alt="Grade 3x4 de barras: razão vs. baseline por versão; linhas = solvers, colunas = instâncias"
+          alt="Grade 3x4 de barras: razão vs. baseline por versão; linhas = solvers, colunas = instâncias; azul abaixo de 1, vermelho acima"
         />
         <figcaption>
-          Campanha 2 · razão mediana / <em>baseline</em> (barra &lt; 1 = mais
-          rápido que a versão mais antiga), IC 95 %. Dentro de cada <em>solver</em>.
+          Campanha 2 · razão mediana / <em>baseline</em> com IC 95 %, linha de
+          referência em 1,0. Azul &lt; 1 (mais rápido que a versão mais antiga),
+          vermelho &gt; 1. Dentro de cada <em>solver</em>.
         </figcaption>
       </figure>
 
@@ -622,14 +619,21 @@
         </li>
         <li>
           <strong>Exceção reveladora:</strong> em <strong>scpb1</strong> (5 %,
-          pequena) o 4.65 fica <strong>mais lento</strong> (1,27×, CV ~1 %) — a
-          mudança ajuda esparsas e atrapalha numa densa pequena. É um achado de
+          pequena) o 4.65 fica <strong>mais lento</strong> (1,27×, CV ~1 %) — o
+          único painel <strong style="color:#c0392b">vermelho</strong> do GLPK,
+          enquanto suas outras três colunas são <strong style="color:#1a56b0">azuis</strong>.
+          A mudança ajuda esparsas e atrapalha numa densa pequena: um achado de
           <strong>interação</strong>, não ruído.
         </li>
         <li>
           <strong>CBC:</strong> ganho de 2.8.13→2.9.10 em todas as instâncias.
         </li>
-        <li><strong>HiGHS:</strong> ~1,0× em tudo, consistente.</li>
+        <li>
+          <strong>HiGHS:</strong> perto de 1,0× em tudo; os poucos
+          <strong style="color:#c0392b">vermelhos</strong> (scpb1, scpd1) ficam
+          logo acima de 1, com IC 95 % cruzando a linha — sem evolução
+          distinguível, não uma piora.
+        </li>
       </ul>
 
       <div class="note">
