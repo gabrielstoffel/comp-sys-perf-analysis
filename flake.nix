@@ -574,7 +574,10 @@
             echo "slides: deck '$source' not found" >&2
             exit 1
           fi
-          exec bash slides/build-pdf.sh "$source"
+          # build-pdf.sh cd's into slides/ and resolves its argument from there,
+          # so pass the path relative to slides/ (strip a leading "slides/").
+          relative="''${source#slides/}"
+          exec bash slides/build-pdf.sh "$relative"
         '';
       };
 
