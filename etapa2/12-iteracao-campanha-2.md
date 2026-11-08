@@ -105,3 +105,56 @@ piloto 3 se justifica.
 desenho e a contingência (aula 09 / pesquisa reprodutível), separar achado de
 inconclusivo por critério explícito (aula 01/05), e manter a decisão rastreável.
 Nenhum número de campanha aqui ainda — só o plano, datado, antes dos resultados.*
+
+## Resultado do piloto 3 (registrado após os números)
+
+**Atualizado em:** 2026-11-08 · Dados: `data/runs/harness-20261107T234547-0300`
+(72 execuções, 0 erros, limite 300 s) · CSV: `data/processed/pilot3/results.csv`.
+
+O piloto 3 foi disparado para fechar a árvore de decisão: procurar uma instância
+que faça **CBC e HiGHS** trabalharem dezenas de segundos **e ainda resolvam** — a
+única condição que justificaria uma 3ª campanha. Rodou as duas candidatas densas
+(scpe1 50×500 20 %; scpnrf1 500×5000 20 %), 3 repetições × 12 versões cada.
+
+### scpe1 (50×500, 20 %) — fácil demais
+
+Todos os solvers, todas as versões, atingem o ótimo (obj 5) em **1–3,5 s**. Mesmo
+problema de piso das instâncias fáceis: o tempo é dominado por overhead de
+processo/parse e não separa versões de CBC/HiGHS. Não serve.
+
+### scpnrf1 (500×5000, 20 %) — difícil demais (gap, não tempo)
+
+| solver | status (todas as versões) | obj | wall mediano |
+|---|---|---:|---:|
+| GLPK 4.60/4.64/4.65/5.0 | `feasible_limit` (estoura 300 s) | 17/17/16/16 | ~302 s |
+| CBC 2.8.13/2.9.10/2.10.8/2.10.13 | `feasible_limit` (estoura 300 s) | 14 (gap ~37 %) | ~300 s |
+| HiGHS 1.2.2/1.6.0/1.9.0/1.15.1 | `optimal` (obj 14) | 14 | 211 / 225 / 235 / 225 s |
+
+Ponto central (métrica, aula 05): para **GLPK e CBC o tempo está censurado no
+timeout** — "302 s vs 302 s" mede o watchdog, não o solver. Um run que estoura o
+limite **não é uma medição de tempo de solução**, então scpnrf1 não responde à
+pergunta de evolução para 2 dos 3 solvers. Só o HiGHS resolve, mas perto do teto
+de 300 s e com tendência levemente *invertida* (1.2.2 a 211 s é o mais rápido),
+ou seja, nenhum ganho a extrair.
+
+### Decisão: ramo "só instâncias de gap" → registrar como limitação
+
+Conforme pré-registrado, o piloto 3 **não** achou uma instância no ponto certo
+para CBC/HiGHS: scpe1 é piso, scpnrf1 é gap. Portanto:
+
+- **Nenhuma 3ª campanha.** A 2ª campanha já é o resultado bom (GLPK com evolução
+  forte; CBC/HiGHS planos com IC estreito = achado honesto, não inconclusivo).
+- **Limitação registrada:** nenhuma instância ao nosso alcance (OR-Library Set
+  Covering, orçamento de 300 s no i5) estressa CBC e HiGHS a dezenas de segundos
+  *e ainda* resolve ao ótimo. O teste de evolução de tempo desses dois fica
+  **adiado para a Etapa 3**, com a evidência do piloto 3 anexada (este run).
+
+Isso fecha a árvore de decisão pelo ramo previsto, sem decisão *post-hoc*.
+
+---
+
+*Revisão (AGENTS.md): princípios aplicados — validade da métrica (tempo só vale
+em estado terminal comparável; run censurado no timeout não é medição de tempo,
+aula 05), carga representativa que de fato responde à pergunta (aula 10), e
+encerramento da contingência pré-registrada sem ajuste post-hoc (aula 09 /
+pesquisa reprodutível). Dados brutos e CSV referenciados para reprodutibilidade.*
