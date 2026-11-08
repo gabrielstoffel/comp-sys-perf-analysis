@@ -561,6 +561,26 @@
           fi
           exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"
         '';
+        # Render a Marp deck: slides.md -> HTML -> PDF, next to the source.
+        # Marp bundles its own Chromium for the PDF step; the input is the
+        # content file, so the whole chain is md -> html -> pdf (feature:
+        # slides, decision to reuse the Etapa 1 Marp setup). Default source is
+        # the Etapa 2 deck; pass a path to render another.
+        slides = mkApp "slides" [ pkgs.marp-cli pkgs.git ] ''
+          source="''${1:-slides/parcial-etapa2.slides.md}"
+          if [ ! -f "$source" ]; then
+            echo "slides: deck '$source' not found" >&2
+            exit 1
+          fi
+          # Strip the Marp extension so both outputs sit next to the source.
+          base="''${source%.slides.md}"
+          base="''${base%.md}"
+          echo ">> rendering $source -> $base.html"
+          marp --html --allow-local-files "$source" -o "$base.html"
+          echo ">> rendering $source -> $base.pdf"
+          marp --html --allow-local-files --pdf "$source" -o "$base.pdf"
+          echo ">> done: $base.html and $base.pdf"
+        '';
       };
 
       # `nix flake check`: the six current solver builds and the pipeline checks.

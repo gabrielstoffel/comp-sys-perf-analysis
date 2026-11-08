@@ -60,7 +60,7 @@ revista; a justificativa está em [`etapa2/05-decisao-ambiente.md`](etapa2/05-de
 | LITERAL | 2.0 | Caderno de programação literal (Org-mode, R Markdown, Quarto ou Jupyter) com análise e interpretação | [ ] |
 | BOAS | 2.0 | Controle experimental: aleatorização da ordem, ≥ 3 repetições, registro de *seeds*, *timeout*, controle de ruído | [ ] |
 | DSBOX | 2.0 | Ferramentas modernas de ciência de dados (p. ex. tidyverse/ggplot2 ou pandas/polars) | [ ] |
-| PRES | 2.0 | Slides da Etapa 2 | [ ] |
+| PRES | 2.0 | Slides da Etapa 2 | [x] [`slides/parcial-etapa2.slides.md`](slides/parcial-etapa2.slides.md) |
 | OPIN | 4.0 | Avaliação do professor sobre progresso e validação | — |
 
 Requisitos transversais que valem desde já (ver `ENUNCIADO.md` §5–6):
@@ -85,7 +85,7 @@ Requisitos transversais que valem desde já (ver `ENUNCIADO.md` §5–6):
 
 ## Geração do PDF (Gotenberg)
 
-O PDF dos slides é gerado a partir do HTML usando o
+O PDF dos slides **da Etapa 1** é gerado a partir do HTML usando o
 [Gotenberg](https://gotenberg.dev/docs/convert-with-chromium/convert-html-to-pdf),
 um serviço que roda o **Chromium headless** em container para converter HTML em
 PDF (uma página por slide, no tamanho 1280×720).
@@ -104,6 +104,30 @@ cd slides
 docker compose up -d       # sobe o Gotenberg
 ./build-pdf.sh
 docker compose down
+```
+
+## Slides da Etapa 2 (Marp)
+
+Os slides da parcial seguem o mesmo princípio da Etapa 1 — **arquivo de conteúdo
+(Markdown) → HTML → PDF** —, agora com [Marp](https://marp.app/): o fonte é
+`slides/parcial-etapa2.slides.md` e o Marp gera o HTML e o PDF a partir dele.
+
+Caminho reprodutível (Marp vindo do `nixpkgs` travado, sem rede):
+
+```bash
+nix run .#slides                      # renderiza slides/parcial-etapa2.slides.md
+nix run .#slides -- slides/outro.slides.md   # renderiza outro deck
+```
+
+Gera `slides/parcial-etapa2.html` e `slides/parcial-etapa2.pdf` ao lado do fonte.
+As figuras vêm de `analysis/figures/final/` (produzidas por `nix run .#analysis`),
+então regenere a análise antes se os números mudarem.
+
+Alternativa local, sem Nix, via Marp CLI (`npx`):
+
+```bash
+cd slides
+./build.sh                # usa marp no PATH, ou npx @marp-team/marp-cli
 ```
 
 ## Uso de ferramentas de IA (requisito §5.3)
