@@ -562,11 +562,15 @@
           exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"
         '';
         # Render a Marp deck: slides.md -> HTML -> PDF, next to the source.
-        # Marp bundles its own Chromium for the PDF step; the input is the
-        # content file, so the whole chain is md -> html -> pdf (feature:
-        # slides, decision to reuse the Etapa 1 Marp setup). Default source is
-        # the Etapa 2 deck; pass a path to render another.
-        slides = mkApp "slides" [ pkgs.marp-cli pkgs.git ] ''
+        # The input is the content file, so the whole chain is md -> html ->
+        # pdf (feature: slides, reusing the Etapa 1 Marp setup). Default source
+        # is the Etapa 2 deck; pass a path to render another.
+        #
+        # Marp drives a headless Chromium to print the PDF. WSL/minimal Linux
+        # ships no browser, so we provide one from the pinned nixpkgs and point
+        # Marp at it with CHROME_PATH. --no-sandbox is needed because Chromium's
+        # user-namespace sandbox is often unavailable under WSL.
+        slides = mkApp "slides" [ pkgs.marp-cli pkgs.chromium pkgs.git ] ''
           source="''${1:-slides/parcial-etapa2.slides.md}"
           if [ ! -f "$source" ]; then
             echo "slides: deck '$source' not found" >&2
@@ -575,6 +579,13 @@
           # Strip the Marp extension so both outputs sit next to the source.
           base="''${source%.slides.md}"
           base="''${base%.md}"
+          # Marp drives a headless Chromium to print the PDF. WSL/minimal Linux
+          # ships no browser, so we provide one from the pinned nixpkgs and
+          # point Marp at it with CHROME_PATH. CHROME_NO_SANDBOX is Marp's
+          # official switch for environments (WSL, CI, containers) where
+          # Chromium's user-namespace sandbox is unavailable.
+          export CHROME_PATH="${pkgs.chromium}/bin/chromium"
+          export CHROME_NO_SANDBOX="true"
           echo ">> rendering $source -> $base.html"
           marp --html --allow-local-files "$source" -o "$base.html"
           echo ">> rendering $source -> $base.pdf"

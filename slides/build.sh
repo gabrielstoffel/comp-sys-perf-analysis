@@ -41,6 +41,11 @@ echo ">> HTML: $IN -> $BASE.html"
 "${MARP[@]}" --html --allow-local-files "$IN" -o "$BASE.html"
 
 # 2) Markdown -> PDF (uma página por slide).
+# Marp usa um Chromium headless para o PDF. Em WSL/Linux mínimo o sandbox de
+# namespace do Chromium costuma não estar disponível; CHROME_NO_SANDBOX é a
+# chave oficial do Marp para esse caso. Defina CHROME_PATH se o navegador não
+# for encontrado automaticamente.
+export CHROME_NO_SANDBOX="true"
 echo ">> PDF:  $IN -> $BASE.pdf"
 "${MARP[@]}" --html --allow-local-files --pdf "$IN" -o "$BASE.pdf"
 
