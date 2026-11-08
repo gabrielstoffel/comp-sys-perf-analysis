@@ -293,7 +293,11 @@
           diferentes).
         </li>
         <li>
-          Métrica principal: <strong>tempo de parede até provar o ótimo</strong>.
+          Métrica principal: <strong>tempo de parede até provar o ótimo</strong>
+          — tempo de relógio até o <em>solver</em> não só achar a solução ótima,
+          mas <strong>certificá-la</strong> (<code>status = optimal</code>).
+          Execuções que estouram o limite têm tempo <em>censurado</em> e entram
+          pela via do <em>gap</em>, não do tempo.
         </li>
       </ul>
 
@@ -324,8 +328,6 @@
           tempo de CPU, <em>RSS</em> de pico, <em>gap</em> e nós — o conjunto que
           sustenta a comparação entre versões. O <strong>turbo boost foi desligado
           no host Windows</strong> para estabilizar a frequência durante a medição.
-          Frequência, temperatura e <em>pinning</em> não são expostos pelo kernel
-          convidado, o que fica declarado como limitação.
         </li>
       </ul>
 
