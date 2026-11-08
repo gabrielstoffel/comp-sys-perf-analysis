@@ -1,0 +1,36 @@
+{
+  "run_id": "cbc-2_10_13__scpnrf1__r1",
+  "order": 37,
+  "design": {
+    "solver": "CBC",
+    "version": "2.10.13",
+    "build_attr": "cbc-2_10_13",
+    "instance": "scpnrf1",
+    "repetition": 1,
+    "solver_seed": 20261108,
+    "time_limit_seconds": 300
+  },
+  "identity": {
+    "attr": "cbc-2_10_13",
+    "solver": "CBC",
+    "version": "2.10.13",
+    "toolchain": "current",
+    "nixpkgs": "13e53762c5af",
+    "compiler": "16.2.0",
+    "store_path": "/nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13",
+    "executable": "/nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13/bin/cbc",
+    "banner_version": "2.10.13"
+  },
+  "mps_sha256": "46cf6b396107f77fafcbd968606953d91f0bdd0254dde892731930b02048244c",
+  "measurements": {
+    "wall_seconds": 300.03395323100267,
+    "cpu_user_seconds": 300.17,
+    "cpu_sys_seconds": 0.24,
+    "max_rss_kib": 291780,
+    "time_limit_seconds": 300,
+    "watchdog_limit_seconds": 310.0,
+    "watchdog_fired": false,
+    "termination": "process_exit",
+    "exit_code": 0
+  }
+}

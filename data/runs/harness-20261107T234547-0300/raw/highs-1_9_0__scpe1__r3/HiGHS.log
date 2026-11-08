@@ -1,0 +1,62 @@
+Running HiGHS 1.9.0 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 500
+MIP  scpe1 has 50 rows; 500 cols; 4914 nonzeros; 500 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+00]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+50 rows, 500 cols, 4914 nonzeros  0s
+50 rows, 492 cols, 4881 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   50 rows
+   492 cols (492 binary, 0 integer, 0 implied int., 0 continuous)
+   4881 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            492                Large        0    -50      0         0     0.0s
+ S       0       0         0   0.00%   0               50               100.00%        0      0      0         0     0.0s
+ R       0       0         0   0.00%   3.47949159      49                92.90%        0      0      0       141     0.0s
+ C       0       0         0   0.00%   3.47949159      48                92.75%        0      0      0       141     0.0s
+ L       0       0         0   0.00%   3.47949159      5                 30.41%        0      0      0       141     0.5s
+
+15.7% inactive integer columns, restarting
+Model after restart has 50 rows, 415 cols (415 bin., 0 int., 0 impl., 0 cont.), and 4350 nonzeros
+
+         0       0         0   0.00%   3.47949159      5                 30.41%        0      0      0      2402     0.7s
+         0       0         0   0.00%   3.47949159      5                 30.41%        0      0      2      2402     0.7s
+         1       0         1 100.00%   5               5                  0.00%       67      0    503      9670     1.9s
+
+Solving report
+  Model             scpe1
+  Status            Optimal
+  Primal bound      5
+  Dual bound        5
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.879959100652
+  Solution status   feasible
+                    5 (objective)
+                    0 (bound viol.)
+                    7.69513087004e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            1.93 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 5
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     9670 (total)
+                    4330 (strong br.)
+                    0 (separation)
+                    4592 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T234547-0300/raw/highs-1_9_0__scpe1__r3/solution
