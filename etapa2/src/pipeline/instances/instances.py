@@ -21,9 +21,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pipeline.logger import Logger
-from pipeline.orlib_scp_to_mps import read_checksums, sha256_hex
+from pipeline.instances.orlib_scp_to_mps import read_checksums, sha256_hex
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[4]
 EXPECTED_MPS_SHA256 = REPO / "data" / "expected" / "orlib-mps.sha256"
 
 

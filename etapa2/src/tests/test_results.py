@@ -13,7 +13,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from pipeline.results import (
+from pipeline.analysis.results import (
     STATUS_ERROR,
     STATUS_FEASIBLE_LIMIT,
     STATUS_INFEASIBLE,

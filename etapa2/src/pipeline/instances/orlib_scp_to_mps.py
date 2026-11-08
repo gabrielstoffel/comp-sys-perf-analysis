@@ -21,8 +21,8 @@ file's name and content, so the same input always gives the same bytes.
 
 Commands (run from etapa2/src):
 
-    python3 -m pipeline.orlib_scp_to_mps convert SOURCE.txt DEST.mps
-    python3 -m pipeline.orlib_scp_to_mps build --raw-dir DIR --out OUT
+    python3 -m pipeline.instances.orlib_scp_to_mps convert SOURCE.txt DEST.mps
+    python3 -m pipeline.instances.orlib_scp_to_mps build --raw-dir DIR --out OUT
 
 ``build`` checks every file listed in ``DIR/SHA256SUMS`` against its hash, then
 converts each one and writes ``OUT/<name>.mps``, ``OUT/SHA256SUMS`` and
@@ -296,7 +296,7 @@ def build(raw_dir: Path, out_dir: Path, log: Logger) -> list[dict[str, object]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python3 -m pipeline.orlib_scp_to_mps",
+    parser = argparse.ArgumentParser(prog="python3 -m pipeline.instances.orlib_scp_to_mps",
                                      description="Convert OR-Library Set Covering files to MPS.")
     parser.add_argument("--no-timestamps", action="store_true", help="omit data.timestamp from log lines")
     commands = parser.add_subparsers(dest="command", required=True)

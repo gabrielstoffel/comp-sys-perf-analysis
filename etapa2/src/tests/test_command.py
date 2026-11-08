@@ -10,7 +10,7 @@ import json
 import unittest
 from pathlib import Path
 
-from pipeline.command import (
+from pipeline.solvers.command import (
     CommandError,
     build_command,
     rejected_options,

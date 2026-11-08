@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.orlib_scp_to_mps import InstanceFormatError, SetCoverInstance, read_orlib
+from pipeline.instances.orlib_scp_to_mps import InstanceFormatError, SetCoverInstance, read_orlib
 
 RAW = Path(__file__).resolve().parents[3] / "data" / "raw" / "orlib"
 

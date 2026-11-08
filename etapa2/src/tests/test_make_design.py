@@ -12,9 +12,9 @@ from __future__ import annotations
 import unittest
 from datetime import date
 
-from pipeline.design import parse_design, validate
-from pipeline.make_design import DesignParams, build_design, rows_to_csv
-from pipeline.solvers import SolverTarget
+from pipeline.design.design import parse_design, validate
+from pipeline.design.make_design import DesignParams, build_design, rows_to_csv
+from pipeline.solvers.solvers import SolverTarget
 
 
 def _target(attr, solver, version) -> SolverTarget:

@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.logger import Logger
-from pipeline.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, main, read_checksums,
+from pipeline.instances.orlib_scp_to_mps import (RawDataError, SetCoverInstance, build, main, read_checksums,
                                        read_orlib, to_mps)
 
 REPO = Path(__file__).resolve().parents[3]

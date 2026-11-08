@@ -4,7 +4,7 @@
 This is the "code that produces the project" the course asks for (ENUNCIADO
 Etapa 2, criterion DOE): instead of writing a design CSV by hand, we generate it
 from explicit parameters, so the whole plan is reproducible and auditable. The
-harness (pipeline.run_harness) only consumes the file; it never decides factors,
+harness (pipeline.harness.run_harness) only consumes the file; it never decides factors,
 levels, order or seeds.
 
 The design follows the design-of-experiments principles from the course
@@ -37,7 +37,7 @@ Seeds (CBC and HiGHS take one; GLPK has none in its branch-and-cut):
   the algorithm's own variability too. The same repetition number gives the same
   seed across solvers, so a repetition is comparable between them.
 
-    python3 -m pipeline.make_design --name pilot --targets current \\
+    python3 -m pipeline.design.make_design --name pilot --targets current \\
         --instances scp41,scpa1 --repetitions 5 --seed-mode varying \\
         --master-seed 20261106 --order-seed 20261106 --time-limit 60
 
@@ -59,12 +59,12 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .design import COLUMNS, SOLVERS_WITHOUT_SEED
-from .instances import read_expected
-from .logger import Logger
-from .solvers import NIX_FEATURES, SolverTarget, load_catalog, select_targets
+from pipeline.design.design import COLUMNS, SOLVERS_WITHOUT_SEED
+from pipeline.instances.instances import read_expected
+from pipeline.logger import Logger
+from pipeline.solvers.solvers import NIX_FEATURES, SolverTarget, load_catalog, select_targets
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 # Bump when the generated file's meaning changes, so a design records which
 # generator produced it.
@@ -240,6 +240,9 @@ def _sidecar(params: DesignParams, targets: list[SolverTarget], nix: list[str]) 
     audited (REPRO). Written next to the CSV as <name>.json."""
     record = {
         "format_version": 1,
+        # Logical identity of the generator, recorded as provenance in every
+        # design JSON. Kept as the flat name (not the import path) so designs
+        # generated before and after the package reorg compare equal.
         "generator": "pipeline.make_design",
         "generator_version": GENERATOR_VERSION,
         "created": _stamp(),

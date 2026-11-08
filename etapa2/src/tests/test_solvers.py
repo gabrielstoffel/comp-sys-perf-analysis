@@ -16,7 +16,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from pipeline.solvers import (
+from pipeline.solvers.solvers import (
     CatalogError,
     SolverBuild,
     SolverBuildError,
@@ -394,7 +394,7 @@ class ResolveTests(unittest.TestCase):
                probe_banner="4.60", compiler_ok=True):
         """Context managers patching nix build, probe, check_compiler, and path checks."""
         from contextlib import ExitStack
-        from pipeline import solvers
+        from pipeline.solvers import solvers
         build_path = self.STORE if build_path is None else build_path
         run = self.mock.Mock(returncode=build_rc, stdout=build_path + "\n", stderr="err")
         probe_result = solvers.ProbeResult(ok=probe_ok, banner_version=probe_banner,

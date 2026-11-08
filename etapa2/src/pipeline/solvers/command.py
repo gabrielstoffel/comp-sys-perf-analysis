@@ -29,7 +29,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .logger import Logger, NullLogger
+from pipeline.logger import Logger, NullLogger
 
 
 class CommandError(RuntimeError):

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import unittest
 
-from pipeline.pilot_stats import (
+from pipeline.analysis.pilot_stats import (
     bootstrap_ci_median,
     ci95_halfwidth_fraction,
     coefficient_of_variation,

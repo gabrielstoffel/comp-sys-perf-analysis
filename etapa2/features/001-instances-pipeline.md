@@ -161,8 +161,8 @@ def build(raw_dir, out_dir, events) -> list[dict]  # confere SHA256SUMS, convert
 
 ```sh
 cd etapa2/src
-python3 -m pipeline.orlib_scp_to_mps convert ../../data/raw/orlib/scp41.txt /tmp/scp41.mps
-python3 -m pipeline.orlib_scp_to_mps build --raw-dir ../../data/raw/orlib --out /tmp/instances
+python3 -m pipeline.instances.orlib_scp_to_mps convert ../../data/raw/orlib/scp41.txt /tmp/scp41.mps
+python3 -m pipeline.instances.orlib_scp_to_mps build --raw-dir ../../data/raw/orlib --out /tmp/instances
 ```
 
 **Determinismo:** a saída depende só do conteúdo e do nome do arquivo; ordem fixa, sem data nem caminho, ASCII, `\n` no fim.

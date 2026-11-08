@@ -19,10 +19,10 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from pipeline.command import SolverCommand, build_command
-from pipeline.harness import run_cell, _read_gnu_time
+from pipeline.solvers.command import SolverCommand, build_command
+from pipeline.harness.harness import run_cell, _read_gnu_time
 from pipeline.logger import Logger
-from pipeline.solvers import SolverBuild, SolverTarget
+from pipeline.solvers.solvers import SolverBuild, SolverTarget
 
 
 def _build(solver="GLPK") -> SolverBuild:

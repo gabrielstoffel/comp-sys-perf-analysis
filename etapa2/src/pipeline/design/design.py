@@ -26,8 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-from .logger import Logger, NullLogger
-from .solvers import SolverTarget
+from pipeline.logger import Logger, NullLogger
+from pipeline.solvers.solvers import SolverTarget
 
 # The CSV header, in order. The file must match it exactly.
 COLUMNS = (

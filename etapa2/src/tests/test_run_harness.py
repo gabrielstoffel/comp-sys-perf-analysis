@@ -18,17 +18,17 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from pipeline.design import DesignRow
-from pipeline.instances import InstanceSet
+from pipeline.design.design import DesignRow
+from pipeline.instances.instances import InstanceSet
 from pipeline.logger import NullLogger
-from pipeline.run_harness import (
+from pipeline.harness.run_harness import (
     Campaign,
     _completed_run_ids,
     _result_record,
     _run_one,
     _sha256,
 )
-from pipeline.solvers import SolverBuild, SolverTarget
+from pipeline.solvers.solvers import SolverBuild, SolverTarget
 
 # A puppet that ignores every argument (so it stands in for any solver's real
 # argv), prints a line, and exits 0. It has a Python shebang so it runs directly

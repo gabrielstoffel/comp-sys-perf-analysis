@@ -457,7 +457,7 @@
         PYTHONDONTWRITEBYTECODE = "1";
       } ''
         cd ${instanceInputs}/etapa2/src
-        python3 -m pipeline.orlib_scp_to_mps build \
+        python3 -m pipeline.instances.orlib_scp_to_mps build \
           --raw-dir ${instanceInputs}/data/raw/orlib --out "$out"
       '';
 
@@ -526,7 +526,7 @@
         # per-target manifest (etapa2/features/002-solver-targets.md).
         prepare-solvers = mkApp "prepare-solvers" [ pkgs.python3 pkgs.git pkgs.nix ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
-          exec python3 -m pipeline.prepare_solvers "$@"
+          exec python3 -m pipeline.solvers.prepare_solvers "$@"
         '';
         # Generate an experimental design (DOE) the harness runs: full factorial
         # of solver versions x instances, replicated and randomised with recorded
@@ -534,14 +534,14 @@
         # because it reads the solver catalogue through `nix eval`.
         make-design = mkApp "make-design" [ pkgs.python3 pkgs.git pkgs.nix ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
-          exec python3 -m pipeline.make_design "$@"
+          exec python3 -m pipeline.design.make_design "$@"
         '';
         # Read each run's raw solver output into one tidy table (status, objective,
         # gap) for analysis (etapa2/features/004-results-parser.md). Reads only
         # local files, so it needs no `nix`.
         collect-results = mkApp "collect-results" [ pkgs.python3 pkgs.git ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
-          exec python3 -m pipeline.results "$@"
+          exec python3 -m pipeline.analysis.results "$@"
         '';
         # Run an experimental design and keep the raw output we analyse
         # (etapa2/features/003-harness.md). `nix` is a runtime input because the
@@ -549,7 +549,7 @@
         # measures; GNU time is reached by its store path, not from PATH.
         harness = mkApp "harness" [ pkgs.python3 pkgs.git pkgs.nix ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
-          exec python3 -m pipeline.run_harness "$@"
+          exec python3 -m pipeline.harness.run_harness "$@"
         '';
         # Execute every notebook under analysis/<run>/ and write HTML next to it.
         analysis = mkApp "analysis" [ analysisPython pkgs.git ] ''

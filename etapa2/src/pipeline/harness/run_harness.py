@@ -2,17 +2,17 @@
 """Run a whole experimental design: measure every cell, in order, with resume.
 
 This is the campaign runner (feature 003, R9–R12). It reads a design CSV — the
-DOE directive, one row per planned run (pipeline.design) — and runs the rows in
+DOE directive, one row per planned run (pipeline.design.design) — and runs the rows in
 the file's order. It does not choose factors, levels, order or seeds; it obeys
 the design and records each run against the row that produced it.
 
 For each row, in order:
 
 1. resolve the build once per target and reuse it across repetitions
-   (pipeline.solvers.resolve: build, probe-solve, compiler check);
-2. look up the instance's MPS and its committed hash (pipeline.instances);
-3. build the solver's command (pipeline.command);
-4. run the cell under GNU time and the external watchdog (pipeline.harness);
+   (pipeline.solvers.solvers.resolve: build, probe-solve, compiler check);
+2. look up the instance's MPS and its committed hash (pipeline.instances.instances);
+3. build the solver's command (pipeline.solvers.command);
+4. run the cell under GNU time and the external watchdog (pipeline.harness.harness);
 5. write the raw record of the run, intact, under ``raw/<run_id>/``.
 
 What the runner does NOT do: read status, objective, gap or nodes. Those are
@@ -28,7 +28,7 @@ campaign's state (running / completed / interrupted).
 Every code path logs a structured event (pipeline.logger): the campaign's
 start, resume and finish, each Nix build, each cell started/recorded/skipped/
 failed, and every manifest write. The only silence is inside the timed solve,
-which pipeline.harness keeps logging-free so it cannot perturb the measurement.
+which pipeline.harness.harness keeps logging-free so it cannot perturb the measurement.
 
 Run from the checkout. ``NIX`` may hold a wrapper command (rootless Nix); it is
 split and used as the prefix of every Nix call, as in prepare_solvers.
@@ -49,14 +49,14 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .command import build_command, rejected_options
-from .design import Design, DesignRow, load_design
-from .harness import Measurement, run_cell
-from .instances import InstanceSet, load_instance_set, read_expected
-from .logger import Logger
-from .solvers import NIX_FEATURES, SolverBuild, SolverTarget, load_catalog, resolve
+from pipeline.solvers.command import build_command, rejected_options
+from pipeline.design.design import Design, DesignRow, load_design
+from pipeline.harness.harness import Measurement, run_cell
+from pipeline.instances.instances import InstanceSet, load_instance_set, read_expected
+from pipeline.logger import Logger
+from pipeline.solvers.solvers import NIX_FEATURES, SolverBuild, SolverTarget, load_catalog, resolve
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 # The columns of runs.csv: the design row, then the objective measurements, then
 # where the raw record lives. No status or objective — that is analysis (D7).
@@ -448,7 +448,7 @@ def _nix_base() -> list[str]:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--design", type=Path, required=True,
-                        help="the design CSV to run (pipeline.design schema)")
+                        help="the design CSV to run (pipeline.design.design schema)")
     parser.add_argument("--resume", type=Path, default=None, metavar="DIR",
                         help="continue the campaign in DIR, skipping completed run_ids")
     parser.add_argument("--watchdog-grace", type=float, default=15.0,

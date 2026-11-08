@@ -7,7 +7,7 @@ em [`../analysis/02-campaign-exploratory/analysis.ipynb`](../analysis/02-campaig
 o notebook grava em `../analysis/02-campaign-exploratory/figures/`.
 
 **Como os números chegaram aqui.** Registros brutos imutáveis em
-`data/runs/harness-20261106T231418-0300/` → `pipeline.results` →
+`data/runs/harness-20261106T231418-0300/` → `pipeline.analysis.results` →
 tabela arrumada `data/processed/campaign/results.csv` → notebook → estas figuras.
 Nada foi editado à mão.
 

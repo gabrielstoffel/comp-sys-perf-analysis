@@ -9,7 +9,7 @@ Two checks the earlier code did not do (see that feature doc, E4 and E6):
 * **Probe that actually solves.** The old probe used a malformed MPS with
   ``MARKER INTORG`` lines no solver could parse, so it only scraped the version
   banner out of a parse-error message. Here the probe model is written by the
-  project's own MPS writer (:func:`pipeline.orlib_scp_to_mps.to_mps`), the exact
+  project's own MPS writer (:func:`pipeline.instances.orlib_scp_to_mps.to_mps`), the exact
   format the real instances use, and the probe requires the optimal objective.
 
 * **Compiler verified in the binary.** The expected GCC per target is the
@@ -32,8 +32,8 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from .logger import Logger, NullLogger
-from .orlib_scp_to_mps import SetCoverInstance, to_mps
+from pipeline.logger import Logger, NullLogger
+from pipeline.instances.orlib_scp_to_mps import SetCoverInstance, to_mps
 
 NIX_FEATURES = ["nix-command", "flakes"]
 KNOWN_SOLVERS = ("GLPK", "CBC", "HiGHS")

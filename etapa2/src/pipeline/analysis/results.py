@@ -38,10 +38,10 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .logger import Logger, NullLogger
-from .run_harness import RESULT_COLUMNS as RUNS_COLUMNS
+from pipeline.logger import Logger, NullLogger
+from pipeline.harness.run_harness import RESULT_COLUMNS as RUNS_COLUMNS
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 # The tidy table's columns: every runs.csv column, then the parsed result, then
 # the campaign each row came from (so a row traces back to its raw/<run_id>/).

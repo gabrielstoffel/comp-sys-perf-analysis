@@ -35,9 +35,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from .command import SolverCommand
-from .logger import Logger, NullLogger
-from .solvers import SolverBuild
+from pipeline.solvers.command import SolverCommand
+from pipeline.logger import Logger, NullLogger
+from pipeline.solvers.solvers import SolverBuild
 
 # GNU time writes these five fields, in this order, to its output file:
 # peak RSS (KiB), elapsed wall (s), user CPU (s), system CPU (s), exit status.

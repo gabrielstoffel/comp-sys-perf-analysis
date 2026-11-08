@@ -9,9 +9,9 @@ For every selected target, in order:
    unless ``--allow-toolchain-build``;
 3. build with a GC root under ``.nix-roots/<attr>``;
 4. **probe**: solve the minimal model and require the banner version and the
-   optimal objective (pipeline.solvers.probe);
+   optimal objective (pipeline.solvers.solvers.probe);
 5. **compiler**: require the catalogue's expected GCC in the binary's ELF
-   ``.comment`` (pipeline.solvers.check_compiler);
+   ``.comment`` (pipeline.solvers.solvers.check_compiler);
 6. rewrite ``manifest.json`` atomically after each target, so an interrupted run
    still records what was done.
 
@@ -31,12 +31,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .logger import Logger
-from .solvers import (
+from pipeline.logger import Logger
+from pipeline.solvers.solvers import (
     NIX_FEATURES, SolverTarget, check_compiler, load_catalog, probe, select_targets,
 )
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 
 def _sha256(path: Path) -> str:

@@ -13,9 +13,9 @@ import unittest
 from pathlib import Path
 
 from pipeline.logger import Logger
-from pipeline.instances import (EXPECTED_MPS_SHA256, InstanceIntegrityError, load_instance_set,
+from pipeline.instances.instances import (EXPECTED_MPS_SHA256, InstanceIntegrityError, load_instance_set,
                                 read_expected, require_same_models)
-from pipeline.orlib_scp_to_mps import build
+from pipeline.instances.orlib_scp_to_mps import build
 
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data" / "raw" / "orlib"

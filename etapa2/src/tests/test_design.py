@@ -10,7 +10,7 @@ import json
 import unittest
 from pathlib import Path
 
-from pipeline.design import (
+from pipeline.design.design import (
     COLUMNS,
     Design,
     DesignError,
@@ -19,7 +19,7 @@ from pipeline.design import (
     validate,
 )
 from pipeline.logger import Logger
-from pipeline.solvers import parse_catalog
+from pipeline.solvers.solvers import parse_catalog
 
 HEADER = ",".join(COLUMNS)
 

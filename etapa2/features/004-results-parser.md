@@ -30,7 +30,7 @@ registra bruto → **processa** → analisa a tabela):
 
 ```
 raw/<run_id>/* , runs.csv      (imutável, versionado)
-   │  pipeline.results (ESTE parser) — código, testado
+   │  pipeline.analysis.results (ESTE parser) — código, testado
    ▼
 data/processed/<conjunto>/results.csv   (uma linha por execução: + status, objetivo, gap)
    │  notebook de análise (F4)

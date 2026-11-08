@@ -58,8 +58,8 @@ O smoke test já confirmou que o instrumento está correto (os 9 solvers resolve
 
 ## 2. O que o piloto mede (o desenho)
 
-O piloto é gerado por código (`pipeline.make_design`, o mesmo gerador da
-campanha) e executado pelo harness (`pipeline.run_harness`). São três projetos
+O piloto é gerado por código (`pipeline.design.make_design`, o mesmo gerador da
+campanha) e executado pelo harness (`pipeline.harness.run_harness`). São três projetos
 (*designs*), cada um um arquivo CSV versionado em `designs/`:
 
 | Projeto | Instâncias × versões | Repetições (r) | Semente | Para medir |

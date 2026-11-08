@@ -15,7 +15,7 @@ figuras aqui são os arquivos que o notebook grava em
 `../analysis/04-campaign-expanded/figures/`.
 
 **Como os números chegaram aqui.** Registros brutos imutáveis em
-`data/runs/harness-20261107T190905-0300/` → `pipeline.results` → tabela arrumada
+`data/runs/harness-20261107T190905-0300/` → `pipeline.analysis.results` → tabela arrumada
 `data/processed/campaign2/results.csv` → notebook → estas figuras. Nada foi
 editado à mão.
 
