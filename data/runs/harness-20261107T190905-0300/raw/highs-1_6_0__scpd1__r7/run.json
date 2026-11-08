@@ -1,0 +1,36 @@
+{
+  "run_id": "highs-1_6_0__scpd1__r7",
+  "order": 833,
+  "design": {
+    "solver": "HiGHS",
+    "version": "1.6.0",
+    "build_attr": "highs-1_6_0",
+    "instance": "scpd1",
+    "repetition": 7,
+    "solver_seed": 20261114,
+    "time_limit_seconds": 300
+  },
+  "identity": {
+    "attr": "highs-1_6_0",
+    "solver": "HiGHS",
+    "version": "1.6.0",
+    "toolchain": "current",
+    "nixpkgs": "13e53762c5af",
+    "compiler": "16.2.0",
+    "store_path": "/nix/store/a8yxy9qjkp6n6wrah384vjidlv75y6i4-highs-1.6.0",
+    "executable": "/nix/store/a8yxy9qjkp6n6wrah384vjidlv75y6i4-highs-1.6.0/bin/highs",
+    "banner_version": "1.6.0"
+  },
+  "mps_sha256": "8a5dcd79444e9968af4a63262fcd68c7c034f1e19e76cdfe45f5af7cbff2f33c",
+  "measurements": {
+    "wall_seconds": 9.606114449998131,
+    "cpu_user_seconds": 9.52,
+    "cpu_sys_seconds": 0.07,
+    "max_rss_kib": 110304,
+    "time_limit_seconds": 300,
+    "watchdog_limit_seconds": 310.0,
+    "watchdog_fired": false,
+    "termination": "process_exit",
+    "exit_code": 0
+  }
+}

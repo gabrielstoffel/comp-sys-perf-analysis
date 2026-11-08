@@ -1,0 +1,70 @@
+Running HiGHS 1.9.0 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 5000
+MIP  scpnre1 has 500 rows; 5000 cols; 249448 nonzeros; 5000 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+500 rows, 5000 cols, 249448 nonzeros  0s
+500 rows, 5000 cols, 249448 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   500 rows
+   5000 cols (5000 binary, 0 integer, 0 implied int., 0 continuous)
+   249448 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            255616             Large        0   -500      0         0     0.3s
+ S       0       0         0   0.00%   0               145              100.00%        0      0      0         0     0.6s
+ R       0       0         0   0.00%   21.37941621     144               85.15%        0      0      0       312     0.8s
+ L       0       0         0   0.00%   21.40499511     29                26.19%        1      1      6       322     9.1s
+
+92.0% inactive integer columns, restarting
+Model after restart has 500 rows, 398 cols (398 bin., 0 int., 0 impl., 0 cont.), and 19912 nonzeros
+
+         0       0         0   0.00%   21.44673413     29                26.05%        1      0      0      7894    12.3s
+         0       0         0   0.00%   21.44673413     29                26.05%        1      1      8      7925    12.3s
+        18       0         4   1.59%   21.4896778      29                25.90%      149      4    519     35370    18.1s
+        72       4        31   6.79%   21.4896778      29                25.90%      387      4   2074     74577    23.2s
+       278      23       125  18.72%   21.99439284     29                24.16%      835     10   5276    102165    28.3s
+       613      65       272  24.31%   22.3794847      29                22.83%     1627      9   9838    125643    33.6s
+      1067     109       476  33.67%   22.94826189     29                20.87%     1895      8   8554    148607    38.6s
+      1531     146       690  43.20%   23.26913616     29                19.76%     3974      8   7619    170395    43.8s
+      2046     176       933  45.25%   23.53234411     29                18.85%     5455      7   8702    197406    48.8s
+      2535     213      1160  49.13%   23.61849881     29                18.56%     6846      7   9719    219107    53.8s
+      3040     246      1395  56.47%   23.94711929     29                17.42%     7590     10   9844    239585    58.8s
+      3136     250      1444  56.81%   24.05835469     29                17.04%     7681      5   9202    243420    60.0s
+
+Solving report
+  Model             scpnre1
+  Status            Time limit reached
+  Primal bound      29
+  Dual bound        25
+  Gap               13.79% (tolerance: 0.01%)
+  P-D integral      18.7191157261
+  Solution status   feasible
+                    29 (objective)
+                    0 (bound viol.)
+                    8.90509888052e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            60.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 6
+  Nodes             3136
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     243420 (total)
+                    106302 (strong br.)
+                    3730 (separation)
+                    12381 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/highs-1_9_0__scpnre1__r1/solution

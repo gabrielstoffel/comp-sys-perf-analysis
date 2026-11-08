@@ -1,0 +1,85 @@
+GLPSOL: GLPK LP/MIP Solver, v4.64
+Parameter(s) specified in the command line:
+ --freemps /nix/store/35pv530ph8mma82pf4fd7kxb7viscv9j-orlib-scp-instances/scpd1.mps
+ --tmlim 300 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/glpk-4_64__scpd1__r8/solution
+Reading problem data from '/nix/store/35pv530ph8mma82pf4fd7kxb7viscv9j-orlib-scp-instances/scpd1.mps'...
+Problem: SCPD1
+Objective: OBJ
+401 rows, 4000 columns, 84143 non-zeros
+4000 integer variables, all of which are binary
+47906 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.64
+400 rows, 4000 columns, 80143 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 80143 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.64
+400 rows, 4000 columns, 80143 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     27: obj =   1.268000000e+03 inf =   0.000e+00 (0)
+*   986: obj =   5.530883156e+01 inf =   0.000e+00 (0) 9
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++   986: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 70
++  1943: >>>>>   6.900000000e+01 >=   5.600000000e+01  18.8% (43; 0)
++  3445: mip =   6.900000000e+01 >=   5.700000000e+01  17.4% (107; 8)
++  4309: >>>>>   6.400000000e+01 >=   5.700000000e+01  10.9% (157; 9)
++  6298: mip =   6.400000000e+01 >=   5.700000000e+01  10.9% (171; 114)
++  6914: >>>>>   6.200000000e+01 >=   5.700000000e+01   8.1% (200; 115)
++  9238: mip =   6.200000000e+01 >=   5.700000000e+01   8.1% (180; 251)
++ 11300: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (239; 256)
++ 12983: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (294; 261)
++ 15580: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (341; 273)
++ 18132: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (394; 283)
++ 20449: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (446; 291)
++ 22892: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (500; 300)
++ 25062: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (557; 308)
+Time used: 60.0 secs.  Memory used: 14.0 Mb.
++ 27392: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (622; 317)
++ 29460: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (681; 325)
++ 31422: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (731; 332)
++ 33495: mip =   6.200000000e+01 >=   5.800000000e+01   6.5% (786; 340)
++ 35981: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (843; 351)
++ 38919: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (891; 368)
++ 40887: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (950; 378)
++ 43736: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1005; 397)
++ 46095: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1070; 409)
++ 48860: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1124; 424)
++ 51288: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1185; 437)
++ 53983: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1240; 451)
+Time used: 120.0 secs.  Memory used: 15.5 Mb.
++ 56493: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1305; 465)
++ 59560: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1352; 486)
++ 61810: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1407; 497)
++ 64681: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1459; 511)
++ 67387: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1498; 528)
++ 70118: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1553; 544)
++ 72344: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1620; 554)
++ 74999: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1667; 570)
++ 77482: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1727; 584)
++ 80095: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1780; 597)
++ 83109: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1829; 617)
++ 85517: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1882; 630)
+Time used: 180.1 secs.  Memory used: 17.7 Mb.
++ 88243: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1931; 644)
++ 90339: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (1990; 653)
++ 92680: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (2045; 666)
++ 94742: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (2109; 675)
++ 97483: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (2160; 689)
++100210: mip =   6.200000000e+01 >=   5.900000000e+01   4.8% (2208; 705)
++101490: >>>>>   6.000000000e+01 >=   6.000000000e+01 < 0.1% (2239; 710)
++101490: mip =   6.000000000e+01 >=     tree is empty   0.0% (0; 5665)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   212.3 secs
+Memory used: 18.5 Mb (19440752 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/glpk-4_64__scpd1__r8/solution'...
+4409 lines were written

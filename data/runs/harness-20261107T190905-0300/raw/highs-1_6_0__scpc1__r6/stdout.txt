@@ -1,0 +1,52 @@
+Running HiGHS 1.6.0: Copyright (c) 2023 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  scpc1 has 400 rows; 4000 cols; 32041 nonzeros; 4000 integer variables
+Presolving model
+400 rows, 4000 cols, 32041 nonzeros
+400 rows, 3972 cols, 31993 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   3972 cols (3972 binary, 0 integer, 0 implied int., 0 continuous)
+   31993 nonzeros
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+ S       0       0         0   0.00%   0               462              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   223.800995      461               51.45%        0      0      0       371     0.1s
+ L       0       0         0   0.00%   224.0754352     227                1.29%        5      2      8       429     2.9s
+
+94.7% inactive integer columns, restarting
+Model after restart has 346 rows, 209 cols (209 bin., 0 int., 0 impl., 0 cont.), and 1637 nonzeros
+
+         0       0         0   0.00%   224.0754352     227                1.29%        2      0      0      1752     3.2s
+         0       0         0   0.00%   224.0754352     227                1.29%        2      2      2      1781     3.2s
+
+5.7% inactive integer columns, restarting
+Model after restart has 334 rows, 197 cols (197 bin., 0 int., 0 impl., 0 cont.), and 1526 nonzeros
+
+         0       0         0   0.00%   224.7650448     227                0.98%        5      0      0      2846     3.7s
+         0       0         0   0.00%   224.7650448     227                0.98%        5      5      3      2914     3.7s
+
+Solving report
+  Status            Optimal
+  Primal bound      227
+  Dual bound        227
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    227 (objective)
+                    0 (bound viol.)
+                    7.08196007129e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            4.96 (total)
+                    0.06 (presolve)
+                    0.00 (postsolve)
+  Nodes             1
+  LP iterations     6574 (total)
+                    1049 (strong br.)
+                    329 (separation)
+                    4576 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/highs-1_6_0__scpc1__r6/solution

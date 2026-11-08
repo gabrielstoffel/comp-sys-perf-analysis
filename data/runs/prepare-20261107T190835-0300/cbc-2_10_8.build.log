@@ -1,0 +1,5 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --option cores 2 --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/cbc-2_10_8 '.#cbc-2_10_8'
+
+/nix/store/vd8ca5rsv17jfvyfdncvwdm76760bain-cbc-2.10.8
+
+EXIT_CODE: 0

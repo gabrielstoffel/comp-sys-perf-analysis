@@ -1,0 +1,61 @@
+Running HiGHS 1.2.1 [date: 1980-01-01, git hash: n/a]
+Copyright (c) 2022 ERGO-Code under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  scpc1 has 400 rows; 4000 cols; 32041 nonzeros; 4000 integer variables
+Presolving model
+400 rows, 4000 cols, 32041 nonzeros
+400 rows, 3972 cols, 31993 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   3972 cols (3972 binary, 0 integer, 0 implied int., 0 continuous)
+   31993 nonzeros
+
+( 0.2s) Starting symmetry detection
+( 0.2s) No symmetry present
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.2s
+ S       0       0         0   0.00%   0               452              100.00%        0      0      0         0     0.3s
+ R       0       0         0   0.00%   223.800995      451               50.38%        0      0      0       357     0.3s
+ L       0       0         0   0.00%   223.9834996     227                1.33%        1      1      6       378     4.4s
+
+94.5% inactive integer columns, restarting
+Model after restart has 357 rows, 216 cols (216 bin., 0 int., 0 impl., 0 cont.), and 1751 nonzeros
+
+         0       0         0   0.00%   224.0288462     227                1.31%        2      0      0      2243     4.7s
+         0       0         0   0.00%   224.0288462     227                1.31%        2      2      4      2342     4.7s
+
+6.9% inactive integer columns, restarting
+Model after restart has 340 rows, 201 cols (201 bin., 0 int., 0 impl., 0 cont.), and 1583 nonzeros
+
+         0       0         0   0.00%   224.5256544     227                1.09%        4      0      0      2842     5.0s
+         0       0         0   0.00%   224.5256544     227                1.09%        4      4      5      2885     5.0s
+
+3.5% inactive integer columns, restarting
+Model after restart has 328 rows, 194 cols (194 bin., 0 int., 0 impl., 0 cont.), and 1484 nonzeros
+
+         0       0         0   0.00%   224.7752745     227                0.98%        3      0      0      3864     5.4s
+         0       0         0   0.00%   224.7752745     227                0.98%        3      3      3      3905     5.4s
+
+Solving report
+  Status            Optimal
+  Primal bound      227
+  Dual bound        227
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    227 (objective)
+                    0 (bound viol.)
+                    6.12176975778e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            6.51 (total)
+                    0.06 (presolve)
+                    0.00 (postsolve)
+  Nodes             1
+  LP iterations     7387 (total)
+                    1466 (strong br.)
+                    273 (separation)
+                    4965 (heuristics)

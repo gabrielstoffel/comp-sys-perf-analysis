@@ -1,0 +1,42 @@
+GLPSOL: GLPK LP/MIP Solver, v4.65
+Parameter(s) specified in the command line:
+ --freemps /nix/store/35pv530ph8mma82pf4fd7kxb7viscv9j-orlib-scp-instances/scpa1.mps
+ --tmlim 300 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/glpk-4_65__scpa1__r8/solution
+Reading problem data from '/nix/store/35pv530ph8mma82pf4fd7kxb7viscv9j-orlib-scp-instances/scpa1.mps'...
+Problem: SCPA1
+Objective: OBJ
+301 rows, 3000 columns, 21091 non-zeros
+3000 integer variables, all of which are binary
+14874 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.65
+300 rows, 3000 columns, 18091 non-zeros
+3000 integer variables, all of which are binary
+Preprocessing...
+300 rows, 3000 columns, 18091 non-zeros
+3000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 300
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.65
+300 rows, 3000 columns, 18091 non-zeros
+      0: obj =   0.000000000e+00 inf =   3.000e+02 (300)
+     42: obj =   1.444000000e+03 inf =   0.000e+00 (0)
+*   769: obj =   2.468368421e+02 inf =   4.441e-16 (0) 6
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
+Long-step dual simplex will be used
++   769: mip =     not found yet >=              -inf        (1; 0)
++  1198: >>>>>   2.560000000e+02 >=   2.470000000e+02   3.5% (20; 0)
++  7765: >>>>>   2.550000000e+02 >=   2.510000000e+02   1.6% (215; 34)
++ 10187: >>>>>   2.540000000e+02 >=   2.520000000e+02   0.8% (208; 176)
++ 12232: >>>>>   2.530000000e+02 >=   2.530000000e+02 < 0.1% (107; 424)
++ 12232: mip =   2.530000000e+02 >=     tree is empty   0.0% (0; 743)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   8.0 secs
+Memory used: 6.4 Mb (6666896 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261107T190905-0300/raw/glpk-4_65__scpa1__r8/solution'...
+3309 lines were written

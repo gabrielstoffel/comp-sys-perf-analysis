@@ -1,0 +1,3 @@
+threads = 1
+random_seed = 20261111
+time_limit = 300
