@@ -122,7 +122,7 @@ por bootstrap, só execuções que provaram ótimo. Um painel por solver; compar
 As mesmas razões vs baseline, por instância, para ver se o padrão de scpd1 se
 sustenta em tamanhos/densidades diferentes.
 
-![Evolução por solver, razão vs baseline, entre instâncias](../analysis/04-campaign-expanded/figures/c2-f2-ratio-across-instances.png)
+![Evolução por solver, razão vs baseline, por instância (small multiples)](../analysis/04-campaign-expanded/figures/c2-f2-ratio-grid.png)
 
 | Solver | Versão | scpa1 (2 %) | scpb1 (5 %) | scpc1 (2 %) | scpd1 (5 %) |
 |---|---|---:|---:|---:|---:|

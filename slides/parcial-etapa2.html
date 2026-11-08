@@ -587,19 +587,21 @@
       <h2>RESULTS — robustez entre instâncias</h2>
 
       <p>
-        A razão vs. <em>baseline</em> por versão, uma linha por instância. O
-        padrão se confirma — e aparece uma <strong>interação versão ×
+        Razão do tempo de cada versão vs. a <strong>versão mais antiga</strong> do
+        mesmo <em>solver</em>, em pequenos múltiplos: linhas = <em>solvers</em>,
+        colunas = instâncias. Barra <strong>abaixo de 1</strong> = mais rápida que
+        a baseline. O padrão se confirma — e salta a <strong>interação versão ×
         instância</strong>.
       </p>
 
       <figure class="large">
         <img
-          src="../analysis/05-final/figures/c2-f2-ratio-across-instances.png"
-          alt="Razão vs. baseline por versão, uma linha por instância, por solver"
+          src="../analysis/05-final/figures/c2-f2-ratio-grid.png"
+          alt="Grade 3x4 de barras: razão vs. baseline por versão; linhas = solvers, colunas = instâncias"
         />
         <figcaption>
-          Campanha 2 · razão mediana / <em>baseline</em> (menor = mais rápido que
-          a versão mais antiga).
+          Campanha 2 · razão mediana / <em>baseline</em> (barra &lt; 1 = mais
+          rápido que a versão mais antiga), IC 95 %. Dentro de cada <em>solver</em>.
         </figcaption>
       </figure>
 
