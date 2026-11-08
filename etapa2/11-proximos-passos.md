@@ -2,10 +2,14 @@
 
 **Atualizado em:** 2026-11-06 · Plano detalhado e critérios: [`09-plano-detalhado.md`](09-plano-detalhado.md) · Piloto e estatística: [`10-piloto.md`](10-piloto.md)
 
-> **Nota (2026-11-07):** a 1ª campanha rodou e foi analisada
-> ([`09-resultados.md`](09-resultados.md)); achou evolução só no GLPK. Está em
-> curso uma **2ª campanha** (12 versões, instância scpd1 mais difícil) com uma
-> **árvore de decisão pré-registrada** — ver
+> **Nota (2026-11-08):** a **2ª campanha é a final**. A 1ª campanha rodou e foi
+> analisada ([`09-resultados.md`](09-resultados.md)); achou evolução só no GLPK. A
+> **2ª campanha** (12 versões, instância scpd1 mais difícil) rodou, foi analisada
+> ([`13-resultados-finais.md`](13-resultados-finais.md)) e **revela a evolução que
+> a 1ª não via** (GLPK forte, CBC real no início da linha, HiGHS plano com IC
+> estreito). O **piloto 3** (scpe1/scpnrf1) fechou a árvore de decisão
+> pré-registrada pelo ramo "só instâncias de gap → limitação": **não há 3ª
+> campanha**, e o teste de evolução de tempo de CBC/HiGHS fica para a Etapa 3 — ver
 > [`12-iteracao-campanha-2.md`](12-iteracao-campanha-2.md). As seções 1–5 abaixo
 > descrevem a 1ª campanha e continuam válidas como histórico.
 
