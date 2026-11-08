@@ -191,8 +191,12 @@ _HIGHS_NODES = re.compile(r"^\s*Nodes\s+(\d+)", re.MULTILINE)
 
 
 def _read_highs(solution_text: str, log_text: str) -> SolverResult:
+    # HiGHS writes its status in the solution file; normalise it for comparison.
     status_match = _HIGHS_STATUS.search(solution_text)
-    model_status = status_match.group(1).strip().lower() if status_match else ""
+    if status_match is None:
+        model_status = ""
+    else:
+        model_status = status_match.group(1).strip().lower()
     objective = _float_or_none(_HIGHS_OBJECTIVE, solution_text)
 
     if model_status == "optimal":
@@ -317,16 +321,28 @@ def write_processed(run_dirs: list[Path], out_path: Path,
     return len(all_rows)
 
 
+def _cell(value: object) -> object:
+    """A value for a CSV cell, writing a missing value (None) as an empty cell."""
+    if value is None:
+        return ""
+    return value
+
+
 def _merge(base: dict[str, str], result: SolverResult, campaign: str) -> dict[str, object]:
     """One tidy row: the runs.csv columns, the parsed result, the source campaign."""
+    gap = recomputed_gap(result.objective, result.dual_bound)
+    if gap is None:
+        gap_cell = ""
+    else:
+        gap_cell = round(gap, 6)
+
     row = dict(base)
     row["status"] = result.status
-    row["objective"] = "" if result.objective is None else result.objective
-    row["dual_bound"] = "" if result.dual_bound is None else result.dual_bound
-    gap = recomputed_gap(result.objective, result.dual_bound)
-    row["gap_recomputed"] = "" if gap is None else round(gap, 6)
-    row["solver_gap_raw"] = result.solver_gap_raw or ""
-    row["nodes"] = "" if result.nodes is None else result.nodes
+    row["objective"] = _cell(result.objective)
+    row["dual_bound"] = _cell(result.dual_bound)
+    row["gap_recomputed"] = gap_cell
+    row["solver_gap_raw"] = _cell(result.solver_gap_raw)
+    row["nodes"] = _cell(result.nodes)
     row["result_evidence"] = result.evidence
     row["source_run"] = campaign
     return row

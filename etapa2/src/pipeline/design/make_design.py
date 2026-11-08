@@ -195,6 +195,11 @@ def _row(target: SolverTarget, instance: str, repetition: int, order: int,
          params: DesignParams) -> dict[str, object]:
     seed = _seed_for(target.solver, repetition, params)
     time_limit = params.time_limit_for(instance)
+    # GLPK has no seed, written as an empty cell; CBC/HiGHS write their integer.
+    if seed is None:
+        seed_cell = ""
+    else:
+        seed_cell = seed
     return {
         "run_id": f"{target.attr}__{instance}__r{repetition}",
         "order": order,
@@ -203,7 +208,7 @@ def _row(target: SolverTarget, instance: str, repetition: int, order: int,
         "build_attr": target.attr,
         "instance": instance,
         "repetition": repetition,
-        "solver_seed": "" if seed is None else seed,
+        "solver_seed": seed_cell,
         "time_limit_seconds": time_limit,
     }
 

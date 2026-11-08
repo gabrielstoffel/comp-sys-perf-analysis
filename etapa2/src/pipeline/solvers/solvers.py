@@ -294,9 +294,16 @@ def probe(target: SolverTarget, binary: Path, log: Logger | None = None,
                 cwd=workdir, text=True, stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, timeout=timeout, check=False,
             )
-            output, exit_code = run.stdout, run.returncode
+            output = run.stdout
+            exit_code = run.returncode
         except subprocess.TimeoutExpired as error:
-            output, exit_code = (error.output or ""), -1
+            # A timed-out probe still carries whatever the solver printed before
+            # it was killed; keep that for the logs and mark the exit as -1.
+            if error.output is None:
+                output = ""
+            else:
+                output = error.output
+            exit_code = -1
     found = banner_version(target.solver, output)
     objective = objective_value(target.solver, output)
     ok = (found == target.reported_version and objective is not None
@@ -457,7 +464,14 @@ def resolve(attr: str, catalog: dict[str, SolverTarget],
     if build.returncode != 0:
         raise fail(f"the build failed ({build.returncode}): {build.stderr.strip()}")
 
-    store_path = Path(build.stdout.strip().splitlines()[-1]) if build.stdout.strip() else None
+    # `nix build` prints the store path on its last line. Read that line, or
+    # treat empty output as "no store path".
+    output = build.stdout.strip()
+    if output:
+        last_line = output.splitlines()[-1]
+        store_path = Path(last_line)
+    else:
+        store_path = None
     if store_path is None or not store_path.exists():
         raise fail("the build produced no store path")
     if str(store_path) != str(target.out_path):
