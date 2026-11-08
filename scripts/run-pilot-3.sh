@@ -28,9 +28,9 @@
 # Windows, AC power, machine idle, clean git tree.
 #
 # Usage:
-#   ./run-pilot-3.sh
-#   CORES=4 ./run-pilot-3.sh
-# NIX wrapper for rootless setups: NIX="scripts/nix-userns.sh nix" ./run-pilot-3.sh
+#   scripts/run-pilot-3.sh
+#   CORES=4 scripts/run-pilot-3.sh
+# NIX wrapper for rootless setups: NIX="scripts/nix-userns.sh nix" scripts/run-pilot-3.sh
 
 set -euo pipefail
 

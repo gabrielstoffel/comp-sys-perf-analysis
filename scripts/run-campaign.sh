@@ -24,11 +24,11 @@
 #   3. run it under the harness, writing data/runs/harness-<stamp>/
 #
 # Usage:
-#   ./run-campaign.sh                 # the whole campaign
-#   CORES=4 ./run-campaign.sh         # compile parallelism (default 2, to spare memory)
+#   scripts/run-campaign.sh                 # the whole campaign
+#   CORES=4 scripts/run-campaign.sh         # compile parallelism (default 2, to spare memory)
 #
 # NIX may hold a wrapper command for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-campaign.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-campaign.sh
 #
 # Resuming: the harness skips runs already recorded in the same run directory, so
 # if a run is interrupted you can re-run the harness step on the same design to

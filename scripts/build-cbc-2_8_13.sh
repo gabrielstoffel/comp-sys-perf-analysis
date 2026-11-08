@@ -23,11 +23,11 @@
 #   3. print the store path and the probe result.
 #
 # Usage:
-#   ./build-cbc-2_8_13.sh                 # build and verify
-#   CORES=4 ./build-cbc-2_8_13.sh         # limit compile parallelism (default 2)
+#   scripts/build-cbc-2_8_13.sh                 # build and verify
+#   CORES=4 scripts/build-cbc-2_8_13.sh         # limit compile parallelism (default 2)
 #
 # NIX may hold a wrapper command for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./build-cbc-2_8_13.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/build-cbc-2_8_13.sh
 #
 # If it SUCCEEDS: commit flake.lock and tell me — I wire 2.8.13 into the
 # campaign, instances and pilot (step B part 2).

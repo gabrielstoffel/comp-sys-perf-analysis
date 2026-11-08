@@ -20,11 +20,11 @@
 #                                   manifest.json, events.jsonl)
 #
 # Usage:
-#   ./run-smoke-test.sh                 # the whole smoke test
-#   CORES=4 ./run-smoke-test.sh         # compile parallelism (default 2, to spare memory)
+#   scripts/run-smoke-test.sh                 # the whole smoke test
+#   CORES=4 scripts/run-smoke-test.sh         # compile parallelism (default 2, to spare memory)
 #
 # NIX may hold a wrapper command for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-smoke-test.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-smoke-test.sh
 
 set -euo pipefail
 

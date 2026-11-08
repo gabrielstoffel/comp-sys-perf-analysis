@@ -73,7 +73,7 @@ WSL2). Tempos só são comparáveis dentro do i5.
 ### Gerador de projeto (DOE) e smoke test
 
 - `.#make-design`: fatorial completo versão × instância, repetição, ordem
-  aleatorizada, modos de semente, sidecar JSON. `run-smoke-test.sh` roda o
+  aleatorizada, modos de semente, sidecar JSON. `scripts/run-smoke-test.sh` roda o
   pipeline real com 1 instância × 9 versões.
 - Smoke test no i5 acusou avisos falsos de "opção rejeitada" em HiGHS 1.2.2/1.9.0
   → correção [008](../specs/fixes/008-highs-option-check-false-warning.md)
@@ -85,7 +85,7 @@ WSL2). Tempos só são comparáveis dentro do i5.
 - **Controles aplicados no i5 (manual):** Turbo Boost OFF no Windows (processor
   max state 99 %, min 100 %), notebook na tomada, outras aplicações fechadas,
   máquina sem uso durante a medição. Árvore git limpa.
-- `run-pilot.sh`: `prepare-solvers` + 3 projetos (pilot-fixed, pilot-varying,
+- `scripts/run-pilot.sh`: `prepare-solvers` + 3 projetos (pilot-fixed, pilot-varying,
   pilot-scpnre1) + harness. Iniciado ~18:00.
 - **Resultado:** 3 campanhas, **207 execuções, 0 erros, 0 watchdogs disparados**.
   Diretórios `data/runs/harness-20261106T175217 / 175635 / 180102`. Host
@@ -122,7 +122,7 @@ Registradas em [009](../specs/decisions/009-parametros-da-campanha.md):
 
 ### Scripts de campanha
 
-- `run-campaign.sh`: prepara os 9 builds, gera `designs/campaign.csv` com os
+- `scripts/run-campaign.sh`: prepara os 9 builds, gera `designs/campaign.csv` com os
   parâmetros fixados e dispara o harness (`--watchdog-grace 10`). Commit
   `c4218fa`.
 
@@ -155,11 +155,11 @@ Registradas em [009](../specs/decisions/009-parametros-da-campanha.md):
 
 ### Piloto 2 e parâmetros da 2ª campanha (D7)
 
-- `run-pilot-2.sh`: scpb1/scpd1 × 12 versões, r=3, 300 s (72 execuções, 0 erros).
+- `scripts/run-pilot-2.sh`: scpb1/scpd1 × 12 versões, r=3, 300 s (72 execuções, 0 erros).
   Ambas resolvem e batem os ótimos (69, 60). **scpd1 revela evolução**: GLPK
   ~204 s (4.60/4.64) → ~108 s (4.65), CV 1–8 % — o redesenho funciona.
 - Parâmetros da 2ª campanha fixados pelo piloto (D7): scpb1 r=20; scpd1 r=10 a
-  300 s; scpnre1 60 s r=5; fáceis r=20. ~4,2 h estimadas. `run-campaign-2.sh`.
+  300 s; scpnre1 60 s r=5; fáceis r=20. ~4,2 h estimadas. `scripts/run-campaign-2.sh`.
 
 ### 2ª campanha e contingência
 

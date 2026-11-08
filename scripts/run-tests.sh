@@ -23,20 +23,20 @@
 #                                      targets; writes data/runs/prepare-<stamp>/
 #
 # Build/verify only; no benchmark measurement. To measure, run the smoke harness
-# with ./run-smoke-test.sh (it builds what it needs and writes the logs we
+# with scripts/run-smoke-test.sh (it builds what it needs and writes the logs we
 # analyse). Era builds are out of scope here (secondary toolchain study, decision
 # 004); check them by hand with `nix run .#prepare-solvers -- --targets era`. The
 # catalogue/instance checks live in `nix flake check`; run FLAKE_CHECK=1
-# ./run-tests.sh to include them.
+# scripts/run-tests.sh to include them.
 #
 # Usage:
-#   ./run-tests.sh                 # 9 current builds
-#   ./run-tests.sh --targets glpk-4_65,cbc-2_10_8,highs-1_9_0   # just the new ones
-#   CORES=4 ./run-tests.sh         # compile parallelism (default 2, to spare memory)
-#   FLAKE_CHECK=1 ./run-tests.sh   # also run nix flake check (catalogue + instance checks)
+#   scripts/run-tests.sh                 # 9 current builds
+#   scripts/run-tests.sh --targets glpk-4_65,cbc-2_10_8,highs-1_9_0   # just the new ones
+#   CORES=4 scripts/run-tests.sh         # compile parallelism (default 2, to spare memory)
+#   FLAKE_CHECK=1 scripts/run-tests.sh   # also run nix flake check (catalogue + instance checks)
 #
 # NIX may hold a wrapper command for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-tests.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-tests.sh
 
 set -euo pipefail
 

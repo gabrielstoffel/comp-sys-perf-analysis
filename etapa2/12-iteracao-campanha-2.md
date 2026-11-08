@@ -32,7 +32,7 @@ quando ela existe (resolveu um ganho de ~2× com CV de 1–8 %).
 
 ## Parâmetros da 2ª campanha (fixados pelo piloto 2, D7)
 
-Script: [`../run-campaign-2.sh`](../run-campaign-2.sh). 12 versões × 6 instâncias.
+Script: [`../scripts/run-campaign-2.sh`](../scripts/run-campaign-2.sh). 12 versões × 6 instâncias.
 
 | Instância | tam. / densidade | repetições | limite | papel |
 |---|---|---:|---:|---|
@@ -44,7 +44,7 @@ Script: [`../run-campaign-2.sh`](../run-campaign-2.sh). 12 versões × 6 instân
 | scpnre1 | 500×5000, 10 % | 5 | 60 s | gap |
 
 Custo estimado ~4,2 h (tempos/execução medidos no piloto 2 × r). Cada parâmetro
-sai do piloto, não de estimativa. Pilotos: [`../run-pilot-2.sh`](../run-pilot-2.sh),
+sai do piloto, não de estimativa. Pilotos: [`../scripts/run-pilot-2.sh`](../scripts/run-pilot-2.sh),
 notebook [`../analysis/03-pilot-expanded/analysis.ipynb`](../analysis/03-pilot-expanded/analysis.ipynb).
 
 ## Limitação conhecida, a confirmar na análise
@@ -60,7 +60,7 @@ A 2ª campanha deve, então, produzir um resultado forte para o GLPK e um result
 Definido **agora**, enquanto a 2ª campanha roda, para não decidir depois de olhar
 os números:
 
-1. **Rodar a 2ª campanha** ([`../run-campaign-2.sh`](../run-campaign-2.sh)) — em
+1. **Rodar a 2ª campanha** ([`../scripts/run-campaign-2.sh`](../scripts/run-campaign-2.sh)) — em
    andamento no i5.
 2. **Analisar** com o notebook (`collect-results` → `data/processed/campaign2/`;
    estender `analysis/` com as figuras T1/F1–F7, comparando 1ª × 2ª campanha).
@@ -72,7 +72,7 @@ os números:
      sustentam, é um **achado**, não uma falha.
    - **Se ruim** — CBC/HiGHS continuam indistinguíveis do ruído *e* há suspeita de
      que a instância é a causa (eles resolvem rápido demais): executar
-     **[`../run-pilot-3.sh`](../run-pilot-3.sh)** (instâncias mais densas scpe1 /
+     **[`../scripts/run-pilot-3.sh`](../scripts/run-pilot-3.sh)** (instâncias mais densas scpe1 /
      scpnrf1) para achar uma que os faça trabalhar dezenas de segundos **e** ainda
      resolva. Conforme o piloto 3:
        - achou instância no ponto certo → **campanha 3** acrescentando-a (mesmos
@@ -83,7 +83,7 @@ os números:
          evidência do piloto 3 anexada.
 
 O piloto 3 e a campanha 3 **já estão preparados** (scpe1/scpnrf1 no pipeline,
-`run-pilot-3.sh` pronto), então o caminho "se ruim" é imediato — não exige
+`scripts/run-pilot-3.sh` pronto), então o caminho "se ruim" é imediato — não exige
 reconstrução.
 
 ## Critério de "bom" vs "ruim" (para não ser subjetivo depois)

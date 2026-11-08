@@ -33,11 +33,11 @@
 #   - clean git tree so the exact code that ran is recorded.
 #
 # Usage:
-#   ./run-campaign-2.sh                 # the whole campaign
-#   CORES=4 ./run-campaign-2.sh         # compile parallelism (default 2)
+#   scripts/run-campaign-2.sh                 # the whole campaign
+#   CORES=4 scripts/run-campaign-2.sh         # compile parallelism (default 2)
 #
 # NIX may hold a wrapper for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-campaign-2.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-campaign-2.sh
 #
 # Resuming: the harness skips runs already recorded in the same run dir, so an
 # interrupted run can be continued by re-running only the .#harness line against

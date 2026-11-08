@@ -23,11 +23,11 @@
 #   3. run each design with the harness, writing data/runs/harness-<stamp>/
 #
 # Usage:
-#   ./run-pilot.sh                 # the whole pilot
-#   CORES=4 ./run-pilot.sh         # compile parallelism (default 2, to spare memory)
+#   scripts/run-pilot.sh                 # the whole pilot
+#   CORES=4 scripts/run-pilot.sh         # compile parallelism (default 2, to spare memory)
 #
 # NIX may hold a wrapper command for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-pilot.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-pilot.sh
 
 set -euo pipefail
 

@@ -28,11 +28,11 @@
 # the full limit — that is exactly what the pilot confirms.
 #
 # Usage:
-#   ./run-pilot-2.sh                 # the pilot
-#   CORES=4 ./run-pilot-2.sh         # compile parallelism (default 2)
+#   scripts/run-pilot-2.sh                 # the pilot
+#   CORES=4 scripts/run-pilot-2.sh         # compile parallelism (default 2)
 #
 # NIX may hold a wrapper for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./run-pilot-2.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/run-pilot-2.sh
 
 set -euo pipefail
 

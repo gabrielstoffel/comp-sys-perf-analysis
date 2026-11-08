@@ -51,14 +51,14 @@ para que o tempo-até-ótimo por versão não dependa só de scpa1. Preferida a 
 (mais densa, risco de ficar na fronteira dos 60 s). Justificativa em
 [`../specs/decisions/009-parametros-da-campanha.md`](../specs/decisions/009-parametros-da-campanha.md) §D5.
 
-### 3. Gerar o projeto da campanha — automatizado em `run-campaign.sh`
+### 3. Gerar o projeto da campanha — automatizado em `scripts/run-campaign.sh`
 
 ```
 nix run .#make-design -- --name campaign --targets current \
   --instances scp41,scpa1,scpc1,scpnre1 --repetitions 20 --seed-mode varying \
   --master-seed <s> --order-seed <s> --time-limit 60
 ```
-`run-campaign.sh` faz isso e dispara o harness. Revisar e commitar
+`scripts/run-campaign.sh` faz isso e dispara o harness. Revisar e commitar
 `designs/campaign.csv` + `.json` **antes** de medir (a gerar o projeto não exige
 energia controlada; medir exige — §4).
 

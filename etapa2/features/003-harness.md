@@ -393,7 +393,7 @@ Executar o projeto gerado pelo gerador de projeto (feature DOE a seguir), com os
 2. Leitura e validação do projeto (R9/R9b, §7.10) + testes: projeto bom executa na ordem; projeto inconsistente é recusado.
 3. `harness.py`: montagem de comando (R2) e executor com watchdog/medição (R3/R4), testados com um processo-fantoche e, quando houver binário, com o smoke de 9 células.
 4. Runner a partir do CSV + retomada (R9/R10) e registro bruto (R11/R12), guardando a saída bruta sem normalizar.
-5. App `.#harness` e atualização do `run-tests.sh`/plano.
+5. App `.#harness` e atualização do `scripts/run-tests.sh`/plano.
 
 > A implementação só começa depois da revisão deste documento. O parsing de
 > resultado e a conferência contra o ótimo (D7/D8) ficam para o passo de análise.

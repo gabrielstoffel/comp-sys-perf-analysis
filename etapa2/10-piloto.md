@@ -1,6 +1,6 @@
 # Etapa 2 — Piloto de variabilidade
 
-**Data:** 2026-11-06 · **Estado:** a executar no i5 · **Executa:** `./run-pilot.sh` (na máquina i5)
+**Data:** 2026-11-06 · **Estado:** a executar no i5 · **Executa:** `scripts/run-pilot.sh` (na máquina i5)
 
 > Este documento é para ser **lido e estudado antes de rodar o piloto e ao
 > analisar os dados**. Ele explica (1) o que é o piloto e por que ele existe,
@@ -340,7 +340,7 @@ e entram como ameaças à validade no relatório.
 Tudo num comando, a partir da raiz do checkout:
 
 ```sh
-./run-pilot.sh
+scripts/run-pilot.sh
 ```
 
 O que ele faz, em ordem (detalhes no próprio script):

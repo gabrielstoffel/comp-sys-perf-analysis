@@ -19,11 +19,11 @@
 # targets only. (The other 10 are already built/cached.)
 #
 # Usage:
-#   ./build-new-versions.sh                 # build and verify both
-#   CORES=4 ./build-new-versions.sh         # compile parallelism (default 2)
+#   scripts/build-new-versions.sh                 # build and verify both
+#   CORES=4 scripts/build-new-versions.sh         # compile parallelism (default 2)
 #
 # NIX may hold a wrapper for rootless setups, e.g.
-#   NIX="scripts/nix-userns.sh nix" ./build-new-versions.sh
+#   NIX="scripts/nix-userns.sh nix" scripts/build-new-versions.sh
 #
 # If both are READY: commit flake.lock + the prepare-* run dir and tell me — the
 # pilot (run-pilot-2.sh) and campaign (run-campaign-2.sh) then use all 12 via
@@ -48,5 +48,5 @@ say "2/2  build + probe-solve + compiler/banner check of the two new targets"
 $NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets glpk-4_64,highs-1_6_0 --cores "$CORES"
 
 say "done. If both READY above: commit flake.lock and the prepare-* run dir, then"
-echo "    run the pilot:  ./run-pilot-2.sh   (now measures across all 12 versions)."
+echo "    run the pilot:  scripts/run-pilot-2.sh   (now measures across all 12 versions)."
 echo "    On failure:  $NIX ${FEATURES[*]} log .#glpk-4_64   (or .#highs-1_6_0)"
