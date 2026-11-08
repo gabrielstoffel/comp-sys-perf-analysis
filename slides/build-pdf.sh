@@ -60,11 +60,46 @@ EOF
   exit 1
 fi
 
-# 2) Converte. O arquivo é enviado como 'index.html' (exigência do Gotenberg).
-#    preferCssPageSize honra o @page { size: 1280px 720px } do nosso CSS.
+# 2) Monta um HTML autocontido: cada imagem local referenciada por src="..."
+#    é embutida como data URI base64. Gotenberg recebe só o index.html, então
+#    caminhos relativos (../analysis/.../figuras.png) não seriam resolvidos; a
+#    inlining evita isso e mantém o HTML original intacto para leitura local.
+BUNDLE="$(mktemp --suffix=.html)"
+trap 'rm -f "$BUNDLE"; cleanup' EXIT
+python3 - "$IN" "$BUNDLE" <<'PY'
+import base64, mimetypes, re, sys
+from pathlib import Path
+
+src_path = Path(sys.argv[1])
+out_path = Path(sys.argv[2])
+base_dir = src_path.parent
+html = src_path.read_text(encoding="utf-8")
+
+def inline(match):
+    attr = match.group(1)          # src=" or href="
+    url = match.group(2)
+    # Only touch local files; leave http(s), data:, and absolute URLs alone.
+    if url.startswith(("http://", "https://", "data:", "//", "#")):
+        return match.group(0)
+    asset = (base_dir / url).resolve()
+    if not asset.is_file():
+        print(f"   aviso: imagem nao encontrada, mantida como esta: {url}", file=sys.stderr)
+        return match.group(0)
+    mime = mimetypes.guess_type(str(asset))[0] or "application/octet-stream"
+    data = base64.b64encode(asset.read_bytes()).decode("ascii")
+    print(f"   embutida: {url} ({mime}, {len(data)} b64 chars)", file=sys.stderr)
+    return f'{attr}data:{mime};base64,{data}"'
+
+# Inline <img src="..."> references (the deck's figures).
+html = re.sub(r'(src=")([^"]+)"', inline, html)
+out_path.write_text(html, encoding="utf-8")
+PY
+
+# 3) Converte o HTML autocontido. É enviado como 'index.html' (exigência do
+#    Gotenberg). preferCssPageSize honra o @page { size: 1280px 720px } do CSS.
 echo ">> Convertendo '$IN' -> '$OUT' via Gotenberg (${GOTENBERG_URL})"
 curl -sf --request POST "${GOTENBERG_URL}/forms/chromium/convert/html" \
-  --form "files=@${IN};filename=index.html" \
+  --form "files=@${BUNDLE};filename=index.html" \
   --form "preferCssPageSize=true" \
   --form "printBackground=true" \
   --form "marginTop=0" --form "marginBottom=0" \
