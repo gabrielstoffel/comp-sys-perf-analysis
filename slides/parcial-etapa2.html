@@ -218,6 +218,47 @@
         margin: 5px 0;
       }
 
+      /* Literate-programming block: a code pane next to its plain-language
+         explanation, so the design reads as documented code. */
+      .lit {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .lit pre {
+        margin: 0;
+        padding: 16px 18px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        font-family: "Courier New", monospace;
+        font-size: 0.74em;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+
+      .lit .why {
+        font-size: 0.9em;
+        line-height: 1.5;
+      }
+
+      .lit .why dt {
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      .lit .why dt:first-child {
+        margin-top: 0;
+      }
+
+      .lit .why dd {
+        margin: 2px 0 0 0;
+        color: #333;
+      }
+
       .note {
         margin-top: 18px;
         padding: 15px;
@@ -301,7 +342,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 19</span>
       </div>
     </div>
 
@@ -331,7 +372,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 19</span>
       </div>
     </div>
 
@@ -369,7 +410,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 19</span>
       </div>
     </div>
 
@@ -394,22 +435,60 @@
         <tr><td>HiGHS</td><td>1.2.2 · 1.6.0 · 1.9.0 · 1.15.1</td></tr>
       </table>
 
-      <ul>
-        <li>
-          <strong>Código gera o projeto</strong> (<code>make-design</code>):
-          fatores, níveis, repetições, ordem <strong>aleatorizada</strong>,
-          <em>seeds</em> registradas → <code>designs/*.csv</code> + <code>.json</code>.
-        </li>
-        <li>
-          <strong>Controle experimental (BOAS):</strong> ≥ 5–20 repetições por
-          célula, <em>timeout</em>, turbo desligado pelo Windows, ruído medido
-          (CV por célula).
-        </li>
-        <li>Parâmetros <strong>fixados por piloto</strong>, não estimados.</li>
-      </ul>
+      <p>
+        Seis instâncias com papéis distintos: correção (scp41), tempo-até-ótimo
+        (scpa1, scpb1, scpc1, scpd1) e <em>gap</em> no limite (scpnre1).
+      </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 19</span>
+      </div>
+    </div>
+
+    <!-- Slide 6: DOE gerado por código (programação literária) -->
+    <div class="slide slide-content">
+      <h2>O projeto é gerado por código, não escrito à mão</h2>
+
+      <p class="lead">
+        <strong>Programação literária:</strong> um comando descreve o
+        experimento inteiro; cada parâmetro é uma escolha de desenho, fixada pelo
+        piloto e registrada junto com o resultado.
+      </p>
+
+      <div class="lit">
+        <pre>nix run .#make-design -- \
+  --name campaign2 \
+  --targets current \
+  --instances scp41,scpa1,scpb1,scpc1,scpd1,scpnre1 \
+  --repetitions 20 \
+  --repetitions-for scpd1=10,scpnre1=5 \
+  --time-limit 300 \
+  --time-limit-for scpnre1=60 \
+  --seed-mode varying \
+  --master-seed 20261107 \
+  --order-seed 20261107
+
+# → designs/campaign2.csv  (uma linha por execução planejada)
+# → designs/campaign2.json (parâmetros + proveniência)</pre>
+        <dl class="why">
+          <dt>fatorial completo</dt>
+          <dd>versão × instância, não um-fator-por-vez.</dd>
+          <dt>repetições por célula</dt>
+          <dd>20 nas fáceis; 10 em scpd1 (cara) e 5 em scpnre1 (gap) — fixadas pelo piloto.</dd>
+          <dt>ordem aleatorizada, <em>seeds</em> registradas</dt>
+          <dd>o <code>order-seed</code> embaralha a execução contra deriva temporal; as <em>seeds</em> ficam no CSV, então o desenho é regenerável.</dd>
+          <dt>limites por instância</dt>
+          <dd>300 s de guarda; scpnre1 a 60 s, comparável à 1ª campanha.</dd>
+        </dl>
+      </div>
+
+      <div class="note">
+        Nenhum número é estimado a dedo: cada um sai dos dados do piloto, e o CSV
+        gerado é versionado <strong>antes</strong> de medir.
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 19</span>
       </div>
     </div>
 
@@ -418,35 +497,43 @@
       <h2>O ciclo reprodutível (REPRO · DSBOX · LITERAL)</h2>
 
       <p class="lead">
-        Registros brutos imutáveis → tabela arrumada → caderno → figuras. Nada
-        editado à mão; toda figura traça de volta aos dados brutos.
+        <strong>Programação literária:</strong> cada etapa é um comando, com uma
+        entrada e uma saída versionadas. Nada é editado à mão; toda figura traça
+        de volta aos registros brutos.
       </p>
 
-      <div class="algo-box">
-        <p><code>make-design</code> → <code>designs/*.csv</code> &nbsp; (projeto experimental, versionado)</p>
-        <p><code>harness</code> → <code>data/runs/harness-*</code> &nbsp; (saída bruta imutável + manifest + eventos)</p>
-        <p><code>collect-results</code> → <code>data/processed/*/results.csv</code> &nbsp; (uma linha por execução)</p>
-        <p><code>notebook</code> → <code>analysis/*.ipynb</code> → HTML + figuras &nbsp; (pandas + matplotlib)</p>
+      <div class="lit">
+        <pre>nix run .#make-design …
+  → designs/campaign2.csv
+
+nix run .#harness -- --design designs/campaign2.csv
+  → data/runs/harness-20261107T190905/
+
+nix run .#collect-results -- --runs …
+  → data/processed/campaign2/results.csv
+
+nix run .#analysis
+  → analysis/05-final/analysis.html + figures/*.png</pre>
+        <dl class="why">
+          <dt>make-design</dt>
+          <dd>o projeto experimental, versionado antes de medir.</dd>
+          <dt>harness</dt>
+          <dd>mede cada célula e grava a <strong>saída bruta imutável</strong> + <em>manifest</em> (commit, host, Nix) + eventos.</dd>
+          <dt>collect-results</dt>
+          <dd><em>parser</em> versionado lê a saída bruta → uma linha por execução. Os números nunca são digitados à mão.</dd>
+          <dt>analysis</dt>
+          <dd>o caderno (pandas + matplotlib) regenera HTML e figuras do zero.</dd>
+        </dl>
       </div>
 
-      <ul>
-        <li>
-          O <em>harness</em> <strong>recusa medir com a árvore do instrumento
-          suja</strong> (<code>instrument_clean</code>): garante que o código
-          medido é o committado.
-        </li>
-        <li>
-          Análise re-executável: <code>nix run .#analysis</code> regenera o HTML
-          do zero.
-        </li>
-        <li>
-          <strong>1140 execuções, 0 erros, nenhum <em>watchdog</em></strong> na
-          campanha final.
-        </li>
-      </ul>
+      <div class="note">
+        O <em>harness</em> <strong>recusa medir com a árvore do instrumento suja</strong>
+        — o código medido é o committado. <code>nix run .#analysis</code> reexecuta
+        tudo. Campanha final: <strong>1140 execuções, 0 erros, 0 <em>watchdog</em></strong>.
+      </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 19</span>
       </div>
     </div>
 
@@ -490,7 +577,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 19</span>
       </div>
     </div>
 
@@ -515,7 +602,7 @@
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 19</span>
       </div>
     </div>
 
@@ -568,7 +655,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 19</span>
       </div>
     </div>
 
@@ -600,7 +687,7 @@
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 19</span>
       </div>
     </div>
 
@@ -639,7 +726,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 19</span>
       </div>
     </div>
 
@@ -668,7 +755,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 19</span>
       </div>
     </div>
 
@@ -717,7 +804,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 19</span>
       </div>
     </div>
 
@@ -750,7 +837,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 19</span>
       </div>
     </div>
 
@@ -785,7 +872,7 @@
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 19</span>
       </div>
     </div>
 
@@ -814,7 +901,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 19</span>
       </div>
     </div>
 
@@ -843,7 +930,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 19</span>
       </div>
     </div>
 
@@ -856,7 +943,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 18</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 19</span>
       </div>
     </div>
   </body>
