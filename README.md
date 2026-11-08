@@ -60,7 +60,7 @@ revista; a justificativa está em [`etapa2/05-decisao-ambiente.md`](etapa2/05-de
 | LITERAL | 2.0 | Caderno de programação literal (Org-mode, R Markdown, Quarto ou Jupyter) com análise e interpretação | [ ] |
 | BOAS | 2.0 | Controle experimental: aleatorização da ordem, ≥ 3 repetições, registro de *seeds*, *timeout*, controle de ruído | [ ] |
 | DSBOX | 2.0 | Ferramentas modernas de ciência de dados (p. ex. tidyverse/ggplot2 ou pandas/polars) | [ ] |
-| PRES | 2.0 | Slides da Etapa 2 | [x] [`slides/parcial-etapa2.slides.md`](slides/parcial-etapa2.slides.md) |
+| PRES | 2.0 | Slides da Etapa 2 | [x] [`slides/parcial-etapa2.html`](slides/parcial-etapa2.html) |
 | OPIN | 4.0 | Avaliação do professor sobre progresso e validação | — |
 
 Requisitos transversais que valem desde já (ver `ENUNCIADO.md` §5–6):
@@ -106,28 +106,26 @@ docker compose up -d       # sobe o Gotenberg
 docker compose down
 ```
 
-## Slides da Etapa 2 (Marp)
+## Slides da Etapa 2
 
-Os slides da parcial seguem o mesmo princípio da Etapa 1 — **arquivo de conteúdo
-(Markdown) → HTML → PDF** —, agora com [Marp](https://marp.app/): o fonte é
-`slides/parcial-etapa2.slides.md` e o Marp gera o HTML e o PDF a partir dele.
-
-Caminho reprodutível (Marp vindo do `nixpkgs` travado, sem rede):
-
-```bash
-nix run .#slides                      # renderiza slides/parcial-etapa2.slides.md
-nix run .#slides -- slides/outro.slides.md   # renderiza outro deck
-```
-
-Gera `slides/parcial-etapa2.html` e `slides/parcial-etapa2.pdf` ao lado do fonte.
-As figuras vêm de `analysis/figures/final/` (produzidas por `nix run .#analysis`),
-então regenere a análise antes se os números mudarem.
-
-Alternativa local, sem Nix, via Marp CLI (`npx`):
+Os slides da parcial usam **o mesmo modelo dos slides da Etapa 1**: um arquivo
+HTML autocontido (`slides/parcial-etapa2.html`) com a mesma estrutura e o mesmo
+CSS do `slides/proposta-etapa1.html` (fonte Linux Libertine nos títulos, slides
+`.slide`/`.slide-title`/`.slide-content` de 1280×720, rodapé numerado,
+`@page { size: 1280px 720px }`). O PDF é gerado a partir do HTML pelo mesmo
+caminho — Gotenberg via `build-pdf.sh`. As figuras vêm de
+`analysis/figures/final/` (produzidas por `nix run .#analysis`).
 
 ```bash
 cd slides
-./build.sh                # usa marp no PATH, ou npx @marp-team/marp-cli
+./build-pdf.sh parcial-etapa2.html      # gera parcial-etapa2.pdf
+```
+
+Ou pelo flake, que delega ao mesmo `build-pdf.sh`:
+
+```bash
+nix run .#slides                        # renderiza slides/parcial-etapa2.html
+nix run .#slides -- slides/outro.html   # renderiza outro deck HTML
 ```
 
 ## Uso de ferramentas de IA (requisito §5.3)

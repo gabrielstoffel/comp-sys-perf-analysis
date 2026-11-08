@@ -561,36 +561,20 @@
           fi
           exec jupyter nbconvert --execute --to html "''${notebooks[@]}" "$@"
         '';
-        # Render a Marp deck: slides.md -> HTML -> PDF, next to the source.
-        # The input is the content file, so the whole chain is md -> html ->
-        # pdf (feature: slides, reusing the Etapa 1 Marp setup). Default source
-        # is the Etapa 2 deck; pass a path to render another.
-        #
-        # Marp drives a headless Chromium to print the PDF. WSL/minimal Linux
-        # ships no browser, so we provide one from the pinned nixpkgs and point
-        # Marp at it with CHROME_PATH. --no-sandbox is needed because Chromium's
-        # user-namespace sandbox is often unavailable under WSL.
-        slides = mkApp "slides" [ pkgs.marp-cli pkgs.chromium pkgs.git ] ''
-          source="''${1:-slides/parcial-etapa2.slides.md}"
+        # Render the HTML slide deck to PDF via slides/build-pdf.sh (Gotenberg /
+        # Chromium), the same tool and model as the Etapa 1 deck: a
+        # self-contained HTML file using the shared template/CSS
+        # (@page { size: 1280px 720px }, honored by Gotenberg's
+        # preferCssPageSize). Chain: content(HTML) -> PDF. Default source is the
+        # Etapa 2 deck; pass a path to render another. Needs Docker for the
+        # ephemeral Gotenberg, or a Gotenberg already at $GOTENBERG_URL.
+        slides = mkApp "slides" [ pkgs.bash pkgs.curl pkgs.git ] ''
+          source="''${1:-slides/parcial-etapa2.html}"
           if [ ! -f "$source" ]; then
             echo "slides: deck '$source' not found" >&2
             exit 1
           fi
-          # Strip the Marp extension so both outputs sit next to the source.
-          base="''${source%.slides.md}"
-          base="''${base%.md}"
-          # Marp drives a headless Chromium to print the PDF. WSL/minimal Linux
-          # ships no browser, so we provide one from the pinned nixpkgs and
-          # point Marp at it with CHROME_PATH. CHROME_NO_SANDBOX is Marp's
-          # official switch for environments (WSL, CI, containers) where
-          # Chromium's user-namespace sandbox is unavailable.
-          export CHROME_PATH="${pkgs.chromium}/bin/chromium"
-          export CHROME_NO_SANDBOX="true"
-          echo ">> rendering $source -> $base.html"
-          marp --html --allow-local-files "$source" -o "$base.html"
-          echo ">> rendering $source -> $base.pdf"
-          marp --html --allow-local-files --pdf "$source" -o "$base.pdf"
-          echo ">> done: $base.html and $base.pdf"
+          exec bash slides/build-pdf.sh "$source"
         '';
       };
 
