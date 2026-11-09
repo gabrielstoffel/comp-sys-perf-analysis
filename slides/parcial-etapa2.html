@@ -355,7 +355,7 @@
           <em>gap</em>, não pelo tempo.
           <ul>
             <li>
-              <strong>O que é o <em>gap</em>:</strong> a distância relativa entre
+              <strong><em>gap</em>:</strong> a distância relativa entre
               a melhor solução achada e o melhor limite inferior provado,
               <code>(incumbente − limite) / incumbente</code>. Mede
               <em>quão perto do ótimo</em> o <em>solver</em> parou. Menor é
@@ -384,11 +384,10 @@
           <strong>Docker removido do caminho de medição.</strong> O Nix já fixa
           versões e dependências por <em>hash</em>; o container não tinha
           requisito próprio para a medição local. A identidade do ambiente vem do
-          <code>flake.lock</code> e da derivação Nix, não de um <em>digest</em> de
-          imagem.
+          <code>flake.lock</code> e da derivação Nix
         </li>
         <li>
-          <strong>WSL.</strong> Registramos tempo de parede,
+          <strong>WSL:</strong> Registramos tempo de parede,
           tempo de CPU, <em>RSS</em> de pico, <em>gap</em> e nós — o conjunto que
           sustenta a comparação entre versões. O <strong>turbo boost foi desligado
           no host Windows</strong> para estabilizar a frequência durante a medição.
@@ -402,25 +401,25 @@
 
     <!-- Slide 4: DESC -->
     <div class="slide slide-content">
-      <h2>DESC — ambiente de medição</h2>
+      <h2>Ambiente de medição</h2>
 
       <div class="two-columns">
         <div>
-          <h3 class="small">Host (registrado)</h3>
+          <h3 class="small">Host</h3>
           <ul class="spec">
             <li><strong>OS:</strong> Ubuntu (WSL2) sobre Windows</li>
             <li><strong>Host:</strong> <em>laptop</em>, Intel i5-1135G7 (4C/8T) @ 2.40 GHz</li>
-            <li><strong>RAM:</strong> ~3,9 GiB (visível ao WSL2)</li>
+            <li><strong>RAM:</strong> 4 GB</li>
             <li><strong>Kernel:</strong> 5.15…WSL2</li>
             <li><strong>Turbo:</strong> desligado no host Windows durante a medição</li>
           </ul>
         </div>
         <div>
-          <h3 class="small">Fixado por Nix (reconstruível)</h3>
+          <h3 class="small">Fixado por Nix</h3>
           <ul class="spec">
             <li><code>nixpkgs 13e53762</code> · GCC 16</li>
             <li>12 <em>builds</em> de <em>solver</em> + deps travados por <em>hash</em> em <code>flake.lock</code></li>
-            <li>regra única de <em>build</em> (fonte <em>upstream</em>)</li>
+            <li>regra única de <em>build</em></li>
             <li>1 <em>thread</em> por execução</li>
           </ul>
         </div>
@@ -429,8 +428,7 @@
       <p class="small">
         Por execução gravamos commit, <em>hashes</em> de <code>flake</code>,
         versão do Nix e host — além de tempo, CPU, RSS, status, objetivo,
-        <em>gap</em> e nós. Medição só no <strong>i5</strong>; o <em>dev box</em>
-        (i7) não alcança o cache e não compila os <em>builds</em>.
+        <em>gap</em> e nós.
       </p>
 
       <div class="footer">
@@ -440,13 +438,12 @@
 
     <!-- Slide 5: DOE -->
     <div class="slide slide-content">
-      <h2>O desenho do experimento (DOE)</h2>
+      <h2>O desenho do experimento</h2>
 
       <p class="lead">
         <strong>Fatores:</strong> <em>solver</em> × versão × instância.
-        <strong>12 versões, 4 por <em>solver</em></strong> (janela mais larga que
-        a 1ª campanha, de 3 por <em>solver</em>), e seis instâncias com papéis
-        distintos.
+        <strong>12 versões, 4 por <em>solver</em></strong>, e seis instâncias com
+        papéis distintos.
       </p>
 
       <table>
@@ -459,10 +456,24 @@
         <tr><td>HiGHS</td><td>1.2.2 · 1.6.0 · 1.9.0 · 1.15.1</td></tr>
       </table>
 
-      <p>
-        Seis instâncias com papéis distintos: correção (scp41), tempo-até-ótimo
-        (scpa1, scpb1, scpc1, scpd1) e <em>gap</em> no limite (scpnre1).
-      </p>
+      <p class="small"><strong>Instâncias</strong> (<em>Set Covering</em>, OR-Library), cada uma com um papel:</p>
+      <ul class="small">
+        <li>
+          <strong>scp41 — correção.</strong> Pequena e resolvida num instante;
+          serve para confirmar que cada versão acha o ótimo conhecido, não para
+          medir tempo.
+        </li>
+        <li>
+          <strong>scpa1, scpb1, scpc1, scpd1 — tempo até o ótimo.</strong> Todas
+          resolvem, em tamanhos e densidades crescentes; é onde a evolução de
+          velocidade entre versões aparece. scpd1 é a mais difícil e carrega o
+          sinal mais forte.
+        </li>
+        <li>
+          <strong>scpnre1 — <em>gap</em> no limite.</strong> Nenhuma versão prova
+          o ótimo no tempo dado; mede-se quão perto cada uma chega, não o tempo.
+        </li>
+      </ul>
 
       <div class="footer">
         <span>Gabriel Stoffel — UFRGS</span><span>5 / 21</span>
