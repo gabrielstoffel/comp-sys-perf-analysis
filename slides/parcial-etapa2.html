@@ -290,6 +290,24 @@
         overflow-wrap: anywhere;
       }
 
+      /* Compact data table (e.g. sample CSV rows): smaller monospace cells with
+         tight padding so many narrow columns fit one slide. */
+      table.csv {
+        font-family: "Courier New", monospace;
+        font-size: 0.62em;
+        margin: 12px 0;
+      }
+
+      table.csv th,
+      table.csv td {
+        padding: 6px 7px;
+        word-break: break-all;
+      }
+
+      table.csv th {
+        font-family: "Source Sans Pro", sans-serif;
+      }
+
       .note {
         margin-top: 18px;
         padding: 15px;
@@ -553,13 +571,25 @@
 
       <pre class="code-block">nix run .#make-design -- --name campaign2 ...  →  designs/campaign2.csv</pre>
 
-      <pre class="code-block">run_id,order,solver,version,build_attr,instance,repetition,solver_seed,time_limit_seconds
-glpk-4_60__scpc1__r4,1,GLPK,4.60,glpk-4_60,scpc1,4,,300
-cbc-2_10_13__scpb1__r20,2,CBC,2.10.13,cbc-2_10_13,scpb1,20,20261127,300</pre>
+      <table class="csv">
+        <tr>
+          <th>run_id</th><th>order</th><th>solver</th><th>version</th>
+          <th>build_attr</th><th>instance</th><th>repetition</th>
+          <th>solver_seed</th><th>time_limit_seconds</th>
+        </tr>
+        <tr>
+          <td>glpk-4_60__scpc1__r4</td><td>1</td><td>GLPK</td><td>4.60</td>
+          <td>glpk-4_60</td><td>scpc1</td><td>4</td><td>—</td><td>300</td>
+        </tr>
+        <tr>
+          <td>cbc-2_10_13__scpb1__r20</td><td>2</td><td>CBC</td><td>2.10.13</td>
+          <td>cbc-2_10_13</td><td>scpb1</td><td>20</td><td>20261127</td><td>300</td>
+        </tr>
+      </table>
 
       <ul class="small">
         <li><code>order</code> — a ordem (aleatorizada) em que o <em>harness</em> executa.</li>
-        <li><code>solver_seed</code> — a <em>seed</em> daquela repetição; vazia para o GLPK, que não tem <em>seed</em>.</li>
+        <li><code>solver_seed</code> — a <em>seed</em> daquela repetição.</li>
         <li><code>repetition</code>, <code>time_limit_seconds</code> — a repetição e o limite daquela célula.</li>
       </ul>
 
@@ -570,10 +600,10 @@ cbc-2_10_13__scpb1__r20,2,CBC,2.10.13,cbc-2_10_13,scpb1,20,20261127,300</pre>
 
     <!-- Slide 6: Ciclo reprodutível -->
     <div class="slide slide-content">
-      <h2>O ciclo reprodutível (REPRO · DSBOX · LITERAL)</h2>
+      <h2>O ciclo reprodutível</h2>
 
       <p class="lead">
-        <strong>Programação literária:</strong> cada etapa é um comando, com uma
+        Cada etapa é um comando, com uma
         entrada e uma saída versionadas. Nada é editado à mão; toda figura traça
         de volta aos registros brutos.
       </p>
