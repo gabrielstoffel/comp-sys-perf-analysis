@@ -810,17 +810,15 @@ nix run .#analysis
 
       <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-GLPK.png"
-             alt="GLPK: razão vs. versão mais antiga, por instância" />
+             alt="GLPK: tempo até o ótimo por versão, por instância" />
       </figure>
 
       <p class="small">
-        Cada versão vs. a mais antiga do GLPK, nas quatro instâncias.
-        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
-        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
-        Melhora na maioria das instâncias (barras azuis), e o ganho
-        <strong>cresce com a dificuldade</strong>. A exceção é <strong>scpb1</strong>
-        (vermelho): ali a mesma mudança deixa o GLPK mais lento — um efeito que
-        depende da instância.
+        Tempo até o ótimo (s) de cada versão do GLPK, por instância; IC 95 %.
+        Cada painel tem a sua escala. O tempo <strong>cai</strong> na maioria das
+        instâncias, e o ganho <strong>cresce com a dificuldade</strong>. A exceção
+        é <strong>scpb1</strong>: ali a mesma mudança deixa o GLPK mais lento — um
+        efeito que depende da instância.
       </p>
       <p class="small">
         Temos confiança nesse resultado: em scpb1 o tempo sobe de ~8,3 s para
@@ -847,16 +845,14 @@ nix run .#analysis
 
       <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-CBC.png"
-             alt="CBC: razão vs. versão mais antiga, por instância" />
+             alt="CBC: tempo até o ótimo por versão, por instância" />
       </figure>
 
       <p class="small">
-        Cada versão vs. a mais antiga do CBC.
-        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
-        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
-        <strong>Tudo azul</strong>: cada versão mais nova é mais rápida que a mais
-        antiga, em todas as instâncias. A queda aparece cedo na linha e depois
-        estabiliza — evolução consistente.
+        Tempo até o ótimo (s) de cada versão do CBC, por instância; IC 95 %.
+        O tempo <strong>cai em todas as instâncias</strong>: cada versão mais nova
+        resolve mais rápido que a mais antiga. A queda aparece cedo na linha e
+        depois estabiliza — evolução consistente.
       </p>
 
       <div class="footer">
@@ -870,16 +866,16 @@ nix run .#analysis
 
       <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-HiGHS.png"
-             alt="HiGHS: razão vs. versão mais antiga, por instância" />
+             alt="HiGHS: tempo até o ótimo por versão, por instância" />
       </figure>
 
       <p class="small">
-        Cada versão vs. a mais antiga do HiGHS.
-        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
-        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
-        Barras <strong>perto de 1</strong> e com IC cruzando a linha: sem ganho
-        nem perda de tempo que o intervalo sustente. É estabilidade medida — não
-        um resultado inconclusivo.
+        Tempo até o ótimo (s) de cada versão do HiGHS, por instância; IC 95 %.
+        As versões ficam <strong>muito próximas</strong>, e os IC 95 % se
+        <strong>sobrepõem</strong>: o intervalo é largo demais para afirmar que uma
+        versão é mais rápida ou mais lenta que a outra. Ou seja, <strong>não
+        conseguimos verificar um resultado real</strong> de evolução aqui — nem de
+        ganho, nem de perda.
       </p>
 
       <div class="footer">
@@ -892,23 +888,20 @@ nix run .#analysis
       <h2>RESULTS — robustez: visão consolidada</h2>
 
       <p>
-        As mesmas razões numa <strong>grade 3×4</strong> (linhas = <em>solvers</em>,
-        colunas = instâncias), para ver o conjunto de uma vez. A <strong>cor
-        carrega significado</strong>: <strong style="color:#1a56b0">azul</strong>
-        = mais rápida que a <em>baseline</em> (abaixo de 1),
-        <strong style="color:#c0392b">vermelho</strong> = mais lenta. Salta a
-        <strong>interação versão × instância</strong>.
+        O conjunto numa <strong>grade 3×4</strong> (linhas = <em>solvers</em>,
+        colunas = instâncias), para ver tudo de uma vez: tempo até o ótimo (s) por
+        versão, cada painel na sua própria escala. A leitura é por painel — a
+        tendência das barras dentro de cada <em>solver</em> × instância.
       </p>
 
       <figure class="large">
         <img
           src="../analysis/05-final/figures/c2-f2-ratio-grid.png"
-          alt="Grade 3x4 de barras: razão vs. baseline por versão; linhas = solvers, colunas = instâncias; azul abaixo de 1, vermelho acima"
+          alt="Grade 3x4 de barras: tempo até o ótimo por versão; linhas = solvers, colunas = instâncias"
         />
         <figcaption>
-          Campanha 2 · razão mediana / <em>baseline</em> com IC 95 %, linha de
-          referência em 1,0. Azul &lt; 1 (mais rápido que a versão mais antiga),
-          vermelho &gt; 1. Dentro de cada <em>solver</em>.
+          Campanha 2 · mediana do tempo até o ótimo (s) por versão, IC 95 %.
+          Cada painel na sua escala. Comparação dentro de cada <em>solver</em>.
         </figcaption>
       </figure>
 
@@ -923,32 +916,29 @@ nix run .#analysis
 
       <ul>
         <li>
-          <strong>GLPK</strong> melhora em 4.65 em <strong>todas</strong> as
-          instâncias de 2 % de densidade, e o ganho <strong>cresce com a
-          dificuldade</strong> (0,86× em scpa1 → 0,53× em scpd1).
+          <strong>GLPK</strong> fica mais rápido nas instâncias de 2 % de
+          densidade, e o ganho <strong>cresce com a dificuldade</strong> (maior em
+          scpd1).
         </li>
         <li>
           <strong>Exceção reveladora:</strong> em <strong>scpb1</strong> (5 %,
-          pequena) o 4.65 fica <strong>mais lento</strong> (1,27×, CV ~1 %) — o
-          único painel <strong style="color:#c0392b">vermelho</strong> do GLPK,
-          enquanto suas outras três colunas são <strong style="color:#1a56b0">azuis</strong>.
-          A mudança ajuda esparsas e atrapalha numa densa pequena: um achado de
-          <strong>interação</strong>, não ruído.
+          pequena) o GLPK fica <strong>mais lento</strong> a partir do 4.65 — a
+          mesma mudança ajuda as esparsas e atrapalha numa densa pequena. Um
+          achado de <strong>interação</strong> versão × instância, não ruído.
         </li>
         <li>
-          <strong>CBC:</strong> ganho de 2.8.13→2.9.10 em todas as instâncias.
+          <strong>CBC:</strong> fica mais rápido em todas as instâncias ao longo
+          das versões.
         </li>
         <li>
-          <strong>HiGHS:</strong> perto de 1,0× em tudo; os poucos
-          <strong style="color:#c0392b">vermelhos</strong> (scpb1, scpd1) ficam
-          logo acima de 1, com IC 95 % cruzando a linha — sem evolução
-          distinguível, não uma piora.
+          <strong>HiGHS:</strong> versões muito próximas, com IC 95 % que se
+          sobrepõem — não dá para afirmar evolução, em nenhuma direção.
         </li>
       </ul>
 
       <div class="note">
-        Só emerge porque medimos <strong>várias instâncias e versões</strong> —
-        não dois <em>endpoints</em>.
+        Só conseguimos ver isso porque medimos <strong>várias instâncias e
+        versões</strong> — não dois <em>endpoints</em>.
       </div>
 
       <div class="footer">
@@ -1016,11 +1006,6 @@ nix run .#analysis
     <div class="slide slide-content">
       <h2>Conclusões preliminares</h2>
 
-      <p class="lead">
-        O redesenho <strong>funcionou</strong>: a campanha final vê evolução que
-        a 1ª não via.
-      </p>
-
       <ol>
         <li>
           <strong>GLPK</strong> — evolução <strong>forte e localizada</strong>
@@ -1032,13 +1017,9 @@ nix run .#analysis
           (~25 %), revelada por alongar a janela de versões (2.8.13).
         </li>
         <li>
-          <strong>HiGHS</strong> — <strong>sem evolução de tempo</strong>
-          distinguível (2022–2026), IC estreito: um <em>null</em> publicável de
-          estabilidade.
-        </li>
-        <li>
-          <strong>Interação versão × instância</strong> (GLPK 4.65) — achado que
-          exige múltiplas instâncias e versões.
+          <strong>HiGHS</strong> — não dá para afirmar evolução de tempo
+          (2022–2026): as versões ficam próximas e os IC 95 % se sobrepõem, então
+          o intervalo não permite verificar um resultado real, de ganho ou de perda.
         </li>
       </ol>
 
