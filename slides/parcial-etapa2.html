@@ -170,6 +170,22 @@
         max-height: 480px;
       }
 
+      /* Three stacked wide panels (per-solver robustness), sized so all three
+         fit one 720px slide. */
+      .stack3 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .stack3 img {
+        max-width: 100%;
+        max-height: 165px;
+        border: 1px solid #ddd;
+      }
+
       figcaption {
         font-size: 0.85em;
         color: #555;
@@ -342,7 +358,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 21</span>
       </div>
     </div>
 
@@ -372,7 +388,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 21</span>
       </div>
     </div>
 
@@ -410,7 +426,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 21</span>
       </div>
     </div>
 
@@ -441,7 +457,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 21</span>
       </div>
     </div>
 
@@ -488,7 +504,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 21</span>
       </div>
     </div>
 
@@ -533,7 +549,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 21</span>
       </div>
     </div>
 
@@ -577,7 +593,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 21</span>
       </div>
     </div>
 
@@ -602,7 +618,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 21</span>
       </div>
     </div>
 
@@ -655,23 +671,47 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 21</span>
       </div>
     </div>
 
     <!-- Slide 10: RESULTS - robustez figura -->
+    <!-- RESULTS - robustez: um painel por solver (within-solver, primario) -->
     <div class="slide slide-content">
-      <h2>RESULTS — robustez entre instâncias</h2>
+      <h2>RESULTS — robustez: dentro de cada <em>solver</em></h2>
+
+      <p class="small">
+        A comparação primária, um <em>solver</em> por vez: cada versão vs. a mais
+        antiga do mesmo <em>solver</em>, nas quatro instâncias de tempo.
+        <strong style="color:#1a56b0">Azul</strong> = mais rápido que a mais
+        antiga; <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
+      </p>
+
+      <div class="stack3">
+        <img src="../analysis/05-final/figures/c2-f2-ratio-GLPK.png"
+             alt="GLPK: razão vs. versão mais antiga, por instância" />
+        <img src="../analysis/05-final/figures/c2-f2-ratio-CBC.png"
+             alt="CBC: razão vs. versão mais antiga, por instância" />
+        <img src="../analysis/05-final/figures/c2-f2-ratio-HiGHS.png"
+             alt="HiGHS: razão vs. versão mais antiga, por instância" />
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 21</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - robustez: visao consolidada (grade 3x4) -->
+    <div class="slide slide-content">
+      <h2>RESULTS — robustez: visão consolidada</h2>
 
       <p>
-        Razão do tempo de cada versão vs. a <strong>versão mais antiga</strong> do
-        mesmo <em>solver</em>, em pequenos múltiplos: linhas = <em>solvers</em>,
-        colunas = instâncias. A <strong>cor carrega significado</strong>:
-        <strong style="color:#1a56b0">azul</strong> = mais rápida que a
-        <em>baseline</em> (barra abaixo de 1),
-        <strong style="color:#c0392b">vermelho</strong> = mais lenta (acima de 1).
-        O padrão se confirma — e salta a <strong>interação versão ×
-        instância</strong>.
+        As mesmas razões numa <strong>grade 3×4</strong> (linhas = <em>solvers</em>,
+        colunas = instâncias), para ver o conjunto de uma vez. A <strong>cor
+        carrega significado</strong>: <strong style="color:#1a56b0">azul</strong>
+        = mais rápida que a <em>baseline</em> (abaixo de 1),
+        <strong style="color:#c0392b">vermelho</strong> = mais lenta. Salta a
+        <strong>interação versão × instância</strong>.
       </p>
 
       <figure class="large">
@@ -687,7 +727,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 21</span>
       </div>
     </div>
 
@@ -726,7 +766,34 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 21</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - entre solvers (secundario, por curiosidade) -->
+    <div class="slide slide-content">
+      <h2>RESULTS — entre <em>solvers</em> (secundário)</h2>
+
+      <p class="small">
+        Por curiosidade, e com ressalva: tempo absoluto até o ótimo, um
+        <em>solver</em>-versão por barra, eixo <em>log</em> (as escalas diferem
+        por ordens de grandeza). É <strong>descritivo, não um <em>ranking</em></strong>
+        — <em>builds</em> e <em>defaults</em> diferentes impedem uma comparação justa.
+      </p>
+
+      <figure class="large">
+        <img
+          src="../analysis/05-final/figures/c2-f2b-between-solvers.png"
+          alt="Tempo absoluto até o ótimo por solver-versão, um painel por instância, eixo log"
+        />
+        <figcaption>
+          Campanha 2 · mediana do tempo-até-ótimo (s, escala log), por instância.
+          CBC &lt; HiGHS ≲ GLPK; em scpd1 o GLPK é ~20× o CBC. Descritivo.
+        </figcaption>
+      </figure>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 21</span>
       </div>
     </div>
 
@@ -755,7 +822,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 21</span>
       </div>
     </div>
 
@@ -804,7 +871,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 21</span>
       </div>
     </div>
 
@@ -837,7 +904,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 21</span>
       </div>
     </div>
 
@@ -872,7 +939,7 @@ nix run .#analysis
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 21</span>
       </div>
     </div>
 
@@ -901,7 +968,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 21</span>
       </div>
     </div>
 
@@ -930,7 +997,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 21</span>
       </div>
     </div>
 
@@ -943,7 +1010,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 19</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 21</span>
       </div>
     </div>
   </body>
