@@ -604,8 +604,7 @@
 
       <p class="lead">
         Cada etapa é um comando, com uma
-        entrada e uma saída versionadas. Nada é editado à mão; toda figura traça
-        de volta aos registros brutos.
+        entrada e uma saída versionadas.
       </p>
 
       <div class="lit">
@@ -626,16 +625,14 @@ nix run .#analysis
           <dt>harness</dt>
           <dd>mede cada célula e grava a <strong>saída bruta imutável</strong> + <em>manifest</em> (commit, host, Nix) + eventos.</dd>
           <dt>collect-results</dt>
-          <dd><em>parser</em> versionado lê a saída bruta → uma linha por execução. Os números nunca são digitados à mão.</dd>
+          <dd><em>parser</em> versionado lê a saída bruta → uma linha por execução.</dd>
           <dt>analysis</dt>
           <dd>o caderno (pandas + matplotlib) regenera HTML e figuras do zero.</dd>
         </dl>
       </div>
 
       <div class="note">
-        O <em>harness</em> <strong>recusa medir com a árvore do instrumento suja</strong>
-        — o código medido é o committado. <code>nix run .#analysis</code> reexecuta
-        tudo. Campanha final: <strong>1140 execuções, 0 erros, 0 <em>watchdog</em></strong>.
+        Campanha final: <strong>1140 execuções, 0 erros, 0 <em>watchdog</em></strong>.
       </div>
 
       <div class="footer">
@@ -645,7 +642,7 @@ nix run .#analysis
 
     <!-- Slide 7: Iteração honesta -->
     <div class="slide slide-content">
-      <h2>Como chegamos aqui: iteração honesta</h2>
+      <h2>Pilot and campaign</h2>
 
       <p class="lead">
         A <strong>1ª campanha</strong> (9 versões, instâncias fáceis, 60 s) viu
