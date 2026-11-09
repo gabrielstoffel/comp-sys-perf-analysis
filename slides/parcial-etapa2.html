@@ -397,7 +397,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 26</span>
       </div>
     </div>
 
@@ -425,7 +425,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 26</span>
       </div>
     </div>
 
@@ -460,7 +460,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 26</span>
       </div>
     </div>
 
@@ -503,7 +503,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 26</span>
       </div>
     </div>
 
@@ -549,7 +549,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 26</span>
       </div>
     </div>
 
@@ -586,7 +586,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 26</span>
       </div>
     </div>
 
@@ -627,7 +627,46 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 26</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Como o harness mede</h2>
+
+      <p class="lead">
+        O <em>harness</em> <strong>obedece ao desenho</strong>: percorre o CSV
+        linha a linha, na ordem aleatorizada, e não escolhe nada — fatores,
+        níveis, ordem e <em>seeds</em> vêm do desenho.
+      </p>
+
+      <div class="lit">
+        <pre>para cada linha do design (em ordem):
+    resolve o build do solver (1x por versão, reusado)
+    monta o comando: solver + .mps + limite + seed
+
+    # trecho medido — sem log, para não perturbar
+    GNU time  ->  solver  (filho)         # RSS de pico, CPU
+    relógio monotônico em volta           # tempo de parede
+    watchdog externo em limite + folga:   # SIGTERM -> SIGKILL
+        mata o grupo e registra external_timeout
+
+    grava raw/&lt;run_id&gt;/: command.txt, stdout,
+      stderr, gnu-time.txt, solution, run.json</pre>
+        <dl class="why">
+          <dt>mede por fora</dt>
+          <dd>o solver roda como <strong>filho do GNU time</strong> (RSS/CPU do próprio solver); o tempo de parede vem do relógio do harness.</dd>
+          <dt>watchdog, não o limite do solver</dt>
+          <dd>o limite nativo não é confiável (o GLPK estourou <code>--tmlim</code>); o estouro vira <strong>dado</strong> (<code>external_timeout</code>), não erro.</dd>
+          <dt>saída bruta intacta</dt>
+          <dd>status, objetivo, <em>gap</em> e nós <strong>não</strong> são lidos aqui — são derivados na análise a partir do que ficou gravado.</dd>
+          <dt>proveniência por execução</dt>
+          <dd><em>manifest</em>: commit, <em>hashes</em> de <code>flake</code>, versão do Nix e host (CPU/kernel/RAM).</dd>
+        </dl>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 26</span>
       </div>
     </div>
 
@@ -673,7 +712,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 26</span>
       </div>
     </div>
 
@@ -711,7 +750,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 26</span>
       </div>
     </div>
 
@@ -735,7 +774,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 26</span>
       </div>
     </div>
 
@@ -788,7 +827,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 26</span>
       </div>
     </div>
 
@@ -805,7 +844,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 26</span>
       </div>
     </div>
 
@@ -834,7 +873,7 @@ nix run .#analysis
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 26</span>
       </div>
     </div>
 
@@ -851,7 +890,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 26</span>
       </div>
     </div>
 
@@ -872,7 +911,7 @@ nix run .#analysis
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 26</span>
       </div>
     </div>
 
@@ -889,7 +928,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 26</span>
       </div>
     </div>
 
@@ -908,7 +947,7 @@ nix run .#analysis
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 26</span>
       </div>
     </div>
 
@@ -938,7 +977,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 26</span>
       </div>
     </div>
 
@@ -964,7 +1003,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>20 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 26</span>
       </div>
     </div>
 
@@ -992,7 +1031,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>21 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>22 / 26</span>
       </div>
     </div>
 
@@ -1017,7 +1056,7 @@ nix run .#analysis
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>22 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>23 / 26</span>
       </div>
     </div>
 
@@ -1036,13 +1075,13 @@ nix run .#analysis
           regenera tudo.
         </li>
         <li>
-          <strong>IA:</strong> foi usado IA para auxiliar na escrita e design do
-          código.
+          <strong>IA:</strong> foi usado IA para auxiliar na escrita e no design
+          do código, e para gerar <strong>estes slides</strong>.
         </li>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>23 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>24 / 26</span>
       </div>
     </div>
 
@@ -1066,7 +1105,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>24 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>25 / 26</span>
       </div>
     </div>
 
@@ -1078,7 +1117,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>25 / 25</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>26 / 26</span>
       </div>
     </div>
   </body>
