@@ -645,7 +645,7 @@ nix run .#analysis
       <h2>Dificuldades de medição</h2>
 
       <p class="lead">
-        A 1ª campanha quase não viu evolução entre versões. Mas o problema não era
+        Nos primeiros testes realizados, quase não conseguimos visualizar diferente entre as versões. Mas o problema não era
         falta de evolução — era não conseguir <strong>medi-la</strong>.
       </p>
 
@@ -810,29 +810,73 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 10: RESULTS - robustez figura -->
-    <!-- RESULTS - robustez: um painel por solver (within-solver, primario) -->
+    <!-- RESULTS - robustez: GLPK -->
     <div class="slide slide-content">
-      <h2>RESULTS — robustez: dentro de cada <em>solver</em></h2>
+      <h2>RESULTS — robustez: GLPK</h2>
 
-      <p class="small">
-        A comparação primária, um <em>solver</em> por vez: cada versão vs. a mais
-        antiga do mesmo <em>solver</em>, nas quatro instâncias de tempo.
-        <strong style="color:#1a56b0">Azul</strong> = mais rápido que a mais
-        antiga; <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
-      </p>
-
-      <div class="stack3">
+      <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-GLPK.png"
              alt="GLPK: razão vs. versão mais antiga, por instância" />
-        <img src="../analysis/05-final/figures/c2-f2-ratio-CBC.png"
-             alt="CBC: razão vs. versão mais antiga, por instância" />
-        <img src="../analysis/05-final/figures/c2-f2-ratio-HiGHS.png"
-             alt="HiGHS: razão vs. versão mais antiga, por instância" />
-      </div>
+      </figure>
+
+      <p class="small">
+        Cada versão vs. a mais antiga do GLPK, nas quatro instâncias.
+        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
+        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
+        Melhora na maioria das instâncias (barras azuis), e o ganho
+        <strong>cresce com a dificuldade</strong>. A exceção é <strong>scpb1</strong>
+        (vermelho): ali a mesma mudança deixa o GLPK mais lento — um efeito que
+        depende da instância.
+      </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 23</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - robustez: CBC -->
+    <div class="slide slide-content">
+      <h2>RESULTS — robustez: CBC</h2>
+
+      <figure class="large">
+        <img src="../analysis/05-final/figures/c2-f2-ratio-CBC.png"
+             alt="CBC: razão vs. versão mais antiga, por instância" />
+      </figure>
+
+      <p class="small">
+        Cada versão vs. a mais antiga do CBC.
+        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
+        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
+        <strong>Tudo azul</strong>: cada versão mais nova é mais rápida que a mais
+        antiga, em todas as instâncias. A queda aparece cedo na linha e depois
+        estabiliza — evolução consistente.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 23</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - robustez: HiGHS -->
+    <div class="slide slide-content">
+      <h2>RESULTS — robustez: HiGHS</h2>
+
+      <figure class="large">
+        <img src="../analysis/05-final/figures/c2-f2-ratio-HiGHS.png"
+             alt="HiGHS: razão vs. versão mais antiga, por instância" />
+      </figure>
+
+      <p class="small">
+        Cada versão vs. a mais antiga do HiGHS.
+        <strong style="color:#1a56b0">Azul</strong> = mais rápido;
+        <strong style="color:#c0392b">vermelho</strong> = mais lento; IC 95 %.
+        Barras <strong>perto de 1</strong> e com IC cruzando a linha: sem ganho
+        nem perda de tempo que o intervalo sustente. É estabilidade medida — não
+        um resultado inconclusivo.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 23</span>
       </div>
     </div>
 
