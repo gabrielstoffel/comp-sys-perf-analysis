@@ -399,7 +399,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 25</span>
       </div>
     </div>
 
@@ -428,7 +428,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 25</span>
       </div>
     </div>
 
@@ -465,7 +465,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 25</span>
       </div>
     </div>
 
@@ -509,7 +509,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 25</span>
       </div>
     </div>
 
@@ -556,7 +556,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 25</span>
       </div>
     </div>
 
@@ -594,7 +594,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 25</span>
       </div>
     </div>
 
@@ -636,7 +636,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 25</span>
       </div>
     </div>
 
@@ -682,7 +682,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 25</span>
       </div>
     </div>
 
@@ -721,7 +721,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 25</span>
       </div>
     </div>
 
@@ -746,7 +746,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 25</span>
       </div>
     </div>
 
@@ -800,7 +800,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 25</span>
       </div>
     </div>
 
@@ -818,7 +818,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 25</span>
       </div>
     </div>
 
@@ -848,7 +848,7 @@ nix run .#analysis
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 25</span>
       </div>
     </div>
 
@@ -859,17 +859,36 @@ nix run .#analysis
       <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-CBC.png"
              alt="CBC: tempo até o ótimo por versão, por instância" />
+        <figcaption>
+          Tempo até o ótimo (s) de cada versão do CBC, por instância; IC 95 %.
+          Cada painel na sua escala.
+        </figcaption>
       </figure>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 25</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - robustez: CBC (leitura) -->
+    <div class="slide slide-content">
+      <h2>RESULTS — robustez: CBC (leitura)</h2>
 
       <p class="small">
         Tempo até o ótimo (s) de cada versão do CBC, por instância; IC 95 %.
-        O tempo <strong>cai em todas as instâncias</strong>: cada versão mais nova
-        resolve mais rápido que a mais antiga. A queda aparece cedo na linha e
-        depois estabiliza — evolução consistente.
+        Cada painel tem a sua escala. O tempo <strong>cai em todas as
+        instâncias</strong>: cada versão mais nova resolve mais rápido que a mais
+        antiga. A queda aparece cedo na linha e depois estabiliza — evolução
+        consistente.
+      </p>
+      <p class="small">
+        Temos confiança no resultado: os IC 95 % das versões rápidas e lentas
+        <strong>não se sobrepõem</strong>, então a melhora é maior que o ruído da
+        medição — é evolução real, não acaso.
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 25</span>
       </div>
     </div>
 
@@ -880,19 +899,34 @@ nix run .#analysis
       <figure class="large">
         <img src="../analysis/05-final/figures/c2-f2-ratio-HiGHS.png"
              alt="HiGHS: tempo até o ótimo por versão, por instância" />
+        <figcaption>
+          Tempo até o ótimo (s) de cada versão do HiGHS, por instância; IC 95 %.
+          Cada painel na sua escala.
+        </figcaption>
       </figure>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 25</span>
+      </div>
+    </div>
+
+    <!-- RESULTS - robustez: HiGHS (leitura) -->
+    <div class="slide slide-content">
+      <h2>RESULTS — robustez: HiGHS (leitura)</h2>
 
       <p class="small">
         Tempo até o ótimo (s) de cada versão do HiGHS, por instância; IC 95 %.
-        As versões ficam <strong>muito próximas</strong>, e os IC 95 % se
-        <strong>sobrepõem</strong>: o intervalo é largo demais para afirmar que uma
-        versão é mais rápida ou mais lenta que a outra. Ou seja, <strong>não
-        conseguimos verificar um resultado real</strong> de evolução aqui — nem de
-        ganho, nem de perda.
+        Cada painel tem a sua escala. As versões ficam <strong>muito
+        próximas</strong>, e os IC 95 % se <strong>sobrepõem</strong>.
+      </p>
+      <p class="small">
+        O intervalo é largo demais para afirmar que uma versão é mais rápida ou
+        mais lenta que a outra. Ou seja, <strong>não conseguimos verificar um
+        resultado real</strong> de evolução aqui — nem de ganho, nem de perda.
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 25</span>
       </div>
     </div>
 
@@ -923,7 +957,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 25</span>
       </div>
     </div>
 
@@ -950,7 +984,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 25</span>
       </div>
     </div>
 
@@ -979,7 +1013,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 25</span>
       </div>
     </div>
 
@@ -1005,7 +1039,7 @@ nix run .#analysis
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>20 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>22 / 25</span>
       </div>
     </div>
 
@@ -1031,7 +1065,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>21 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>23 / 25</span>
       </div>
     </div>
 
@@ -1056,7 +1090,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>22 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>24 / 25</span>
       </div>
     </div>
 
@@ -1069,7 +1103,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>23 / 23</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>25 / 25</span>
       </div>
     </div>
   </body>
