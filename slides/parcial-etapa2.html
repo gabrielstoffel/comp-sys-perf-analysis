@@ -340,7 +340,6 @@
     </style>
   </head>
   <body>
-    <!-- Slide 1: Título -->
     <div class="slide slide-title">
       <h1>
         Evolução de <em>Solvers</em> Open-Source de<br />
@@ -357,7 +356,6 @@
       </div>
     </div>
 
-    <!-- Slide 2: A pergunta -->
     <div class="slide slide-content">
       <h2>A pergunta, relembrando</h2>
 
@@ -403,7 +401,6 @@
       </div>
     </div>
 
-    <!-- Slide 3: O que mudou desde a proposta -->
     <div class="slide slide-content">
       <h2>O que mudou desde a proposta</h2>
 
@@ -432,7 +429,6 @@
       </div>
     </div>
 
-    <!-- Slide 4: DESC -->
     <div class="slide slide-content">
       <h2>Ambiente de medição</h2>
 
@@ -442,15 +438,14 @@
           <ul class="spec">
             <li><strong>OS:</strong> Ubuntu (WSL2) sobre Windows</li>
             <li><strong>Host:</strong> <em>laptop</em>, Intel i5-1135G7 (4C/8T) @ 2.40 GHz</li>
-            <li><strong>RAM:</strong> 4 GB</li>
-            <li><strong>Kernel:</strong> 5.15…WSL2</li>
+            <li><strong>RAM:</strong> 8 GB</li>
             <li><strong>Turbo:</strong> desligado no host Windows durante a medição</li>
           </ul>
         </div>
         <div>
           <h3 class="small">Fixado por Nix</h3>
           <ul class="spec">
-            <li><code>nixpkgs 13e53762</code> · GCC 16</li>
+            <li><code>nixpkgs 13e53762</code></li>
             <li>12 <em>builds</em> de <em>solver</em> + deps travados por <em>hash</em> em <code>flake.lock</code></li>
             <li>regra única de <em>build</em></li>
             <li>1 <em>thread</em> por execução</li>
@@ -469,7 +464,6 @@
       </div>
     </div>
 
-    <!-- Slide 5: DOE -->
     <div class="slide slide-content">
       <h2>O desenho do experimento</h2>
 
@@ -513,7 +507,6 @@
       </div>
     </div>
 
-    <!-- Slide 6: DOE gerado por código (programação literária) -->
     <div class="slide slide-content">
       <h2>Projeto gerado por código</h2>
 
@@ -560,7 +553,6 @@
       </div>
     </div>
 
-    <!-- Slide 7: do comando ao CSV gerado -->
     <div class="slide slide-content">
       <h2>Do comando ao CSV gerado</h2>
 
@@ -598,7 +590,6 @@
       </div>
     </div>
 
-    <!-- Slide 6: Ciclo reprodutível -->
     <div class="slide slide-content">
       <h2>O ciclo reprodutível</h2>
 
@@ -686,7 +677,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Piloto: resultados e parâmetros da campanha -->
     <div class="slide slide-content">
       <h2>O piloto fixou os parâmetros</h2>
 
@@ -725,7 +715,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 8: RESULTS - figura central -->
     <div class="slide slide-content">
       <h2>RESULTS — o resultado central (scpd1)</h2>
 
@@ -750,7 +739,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 9: RESULTS - leitura -->
     <div class="slide slide-content">
       <h2>RESULTS — leitura do resultado central</h2>
 
@@ -804,7 +792,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: GLPK -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: GLPK</h2>
 
@@ -822,7 +809,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: GLPK (leitura) -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: GLPK (leitura)</h2>
 
@@ -852,7 +838,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: CBC -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: CBC</h2>
 
@@ -870,7 +855,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: CBC (leitura) -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: CBC (leitura)</h2>
 
@@ -892,7 +876,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: HiGHS -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: HiGHS</h2>
 
@@ -910,7 +893,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - robustez: HiGHS (leitura) -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: HiGHS (leitura)</h2>
 
@@ -930,7 +912,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 11: RESULTS - robustez leitura -->
     <div class="slide slide-content">
       <h2>RESULTS — robustez: o que a figura mostra</h2>
 
@@ -961,7 +942,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- RESULTS - entre solvers (secundario, por curiosidade) -->
     <div class="slide slide-content">
       <h2>RESULTS — entre <em>solvers</em> (secundário)</h2>
 
@@ -988,7 +968,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 12: RESULTS - instância difícil e memória -->
     <div class="slide slide-content">
       <h2>RESULTS — instância difícil e memória</h2>
 
@@ -1017,7 +996,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 15: Conclusões -->
     <div class="slide slide-content">
       <h2>Conclusões preliminares</h2>
 
@@ -1043,7 +1021,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 16: Reprodutibilidade e IA -->
     <div class="slide slide-content">
       <h2>Reprodutibilidade e uso de IA</h2>
 
@@ -1069,7 +1046,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 17: Próximos passos -->
     <div class="slide slide-content">
       <h2>Próximos passos (Etapa 3)</h2>
 
@@ -1094,7 +1070,6 @@ nix run .#analysis
       </div>
     </div>
 
-    <!-- Slide 18: Encerramento -->
     <div class="slide slide-title">
       <h1>Obrigado!</h1>
       <div class="course">Perguntas?</div>

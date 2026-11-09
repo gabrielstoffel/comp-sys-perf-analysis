@@ -7802,16 +7802,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Campanha-2-%E2%80%94-evolu%C3%A7%C3%A3o-de-solvers-MILP,-com-janela-de-vers%C3%B5es-e-inst%C3%A2ncia-mais-dif%C3%ADceis">Campanha 2 — evolução de solvers MILP, com janela de versões e instância mais difíceis<a class="anchor-link" href="#Campanha-2-%E2%80%94-evolu%C3%A7%C3%A3o-de-solvers-MILP,-com-janela-de-vers%C3%B5es-e-inst%C3%A2ncia-mais-dif%C3%ADceis">¶</a></h1><p><strong>O que mudou da 1ª campanha.</strong> A 1ª campanha viu
-evolução de tempo só no GLPK; CBC e HiGHS ficaram planos/ruidosos. Diagnóstico:
-janela de versões curta (CBC só na linha 2.9→2.10; HiGHS com buraco) e instâncias
-fáceis demais (1–9 s). A 2ª campanha corrige os dois:</p>
-<ul>
-<li><strong>12 versões, 4 por solver:</strong> GLPK 4.60/4.64/4.65/5.0, CBC 2.8.13/2.9.10/2.10.8/
-2.10.13, HiGHS 1.2.2/1.6.0/1.9.0/1.15.1.</li>
-<li><strong>Instância mais difícil scpd1</strong> (400×4000, 5 %), que o piloto 2 mostrou revelar
-evolução no GLPK; parâmetros por instância fixados pelo piloto.</li>
-</ul>
+<h1 id="Campanha-2-%E2%80%94-evolu%C3%A7%C3%A3o-de-solvers-MILP,-com-janela-de-vers%C3%B5es-e-inst%C3%A2ncia-mais-dif%C3%ADceis">Campanha 2 — evolução de solvers MILP, com janela de versões e instância mais difíceis<a class="anchor-link" href="#Campanha-2-%E2%80%94-evolu%C3%A7%C3%A3o-de-solvers-MILP,-com-janela-de-vers%C3%B5es-e-inst%C3%A2ncia-mais-dif%C3%ADceis">¶</a></h1><p><strong>Desenho.</strong> A campanha mede <strong>12 versões, 4 por solver</strong> — GLPK 4.60/4.64/4.65/5.0,
+CBC 2.8.13/2.9.10/2.10.8/2.10.13, HiGHS 1.2.2/1.6.0/1.9.0/1.15.1 — sobre seis
+instâncias, incluindo a mais difícil <strong>scpd1</strong> (400×4000, 5 %). Os parâmetros por
+instância (repetições e limite) foram fixados pelo piloto 2.</p>
 <p>Fonte: <code>data/processed/campaign2/results.csv</code> (parser <code>pipeline.analysis.results</code> sobre
 <code>data/runs/harness-20261107T190905-0300</code>). <strong>1140 execuções, 0 erros.</strong> Máquina i5,
 turbo desligado. Comparação de evolução <strong>dentro</strong> de cada solver; entre solvers é
@@ -8346,8 +8340,7 @@ A evolução está em <em>resolver mais rápido o que já resolvem</em> (scpd1),
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Conclus%C3%B5es-(campanha-2)">5. Conclusões (campanha 2)<a class="anchor-link" href="#5.-Conclus%C3%B5es-(campanha-2)">¶</a></h2><p>O redesenho <strong>funcionou</strong>: a 2ª campanha vê evolução que a 1ª não via.</p>
-<ol>
+<h2 id="5.-Conclus%C3%B5es-(campanha-2)">5. Conclusões (campanha 2)<a class="anchor-link" href="#5.-Conclus%C3%B5es-(campanha-2)">¶</a></h2><ol>
 <li><strong>GLPK — evolução forte e localizada.</strong> O tempo cai ~47 % em 4.65 (2018) em
 scpd1 (e 12–14 % nas 2 % de densidade), com CV ~1 %. O ganho é de um release
 específico, e <strong>cresce com a dificuldade da instância</strong> — invisível nas fáceis.</li>

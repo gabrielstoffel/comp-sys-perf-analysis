@@ -7809,18 +7809,6 @@ explicação ao lado. Roda de cima a baixo.</p>
 instâncias de Set Covering da OR-Library <strong>melhora entre versões, e quando?</strong> A
 comparação é <strong>dentro</strong> de cada solver; entre solvers é secundária (builds e
 defaults diferentes).</p>
-<p><strong>Como chegamos aqui (iteração honesta).</strong> A 1ª campanha (9 versões, instâncias
-fáceis, 60 s) viu evolução só no GLPK — não porque CBC/HiGHS não evoluíram, mas
-porque a janela de versões era curta e as instâncias resolviam em 1–9 s, abaixo
-do ruído. O redesenho: <strong>4 versões por solver</strong> (janela mais larga) e uma
-<strong>instância mais difícil (scpd1)</strong>. Este caderno cobre o <strong>piloto 2</strong>, que
-validou o redesenho e fixou os parâmetros, e a <strong>campanha final (2ª)</strong>.</p>
-<p><strong>Nota de encerramento.</strong> Um piloto 3 (instâncias ainda mais densas, scpe1/
-scpnrf1) foi executado para ver se havia instância que forçasse CBC/HiGHS a
-dezenas de segundos <em>e ainda resolvesse</em>: não há ao nosso alcance (scpe1 é piso,
-scpnrf1 estoura o limite — tempo censurado). Isso fecha a árvore de decisão <strong>sem
-3ª campanha</strong>; a campanha 2 é a final. O teste de evolução de tempo de CBC/HiGHS
-fica como trabalho futuro.</p>
 <p><strong>Reprodutibilidade.</strong> Registros brutos imutáveis → <code>pipeline.analysis.results</code> → tabela
 arrumada em <code>data/processed/</code> → este caderno → figuras em <code>analysis/figures/</code>.
 Nada é editado à mão. Toda figura de tempo reporta o IC 95 % (bootstrap); não se
@@ -7925,7 +7913,7 @@ figures dir : analysis/05-final/figures
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="Parte-I-%E2%80%94-Piloto-2:-validar-o-redesenho-e-fixar-os-par%C3%A2metros">Parte I — Piloto 2: validar o redesenho e fixar os parâmetros<a class="anchor-link" href="#Parte-I-%E2%80%94-Piloto-2:-validar-o-redesenho-e-fixar-os-par%C3%A2metros">¶</a></h1><p>O piloto 2 mediu as duas instâncias mais difíceis novas — <strong>scpb1</strong> (300×3000,
+<h1 id="Parte-I-%E2%80%94-Piloto-2:-validar-o-redesenho-e-fixar-os-par%C3%A2metros">Parte I — Piloto 2: fixar os parâmetros da campanha<a class="anchor-link" href="#Parte-I-%E2%80%94-Piloto-2:-validar-o-redesenho-e-fixar-os-par%C3%A2metros">¶</a></h1><p>O piloto 2 mediu as duas instâncias mais difíceis — <strong>scpb1</strong> (300×3000,
 5 %) e <strong>scpd1</strong> (400×4000, 5 %) — nas 12 versões, r=3, 300 s, sementes variando.
 O objetivo é decidir os parâmetros da campanha <strong>a partir de dados</strong>: as
 instâncias resolvem ou estouram? Quão ruidosas são (define r)? Batem o ótimo
@@ -8982,8 +8970,7 @@ ganho de tempo. O HiGHS troca memória por velocidade.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="Conclus%C3%B5es-(estudo-final)">Conclusões (estudo final)<a class="anchor-link" href="#Conclus%C3%B5es-(estudo-final)">¶</a></h1><p>O redesenho <strong>funcionou</strong>: a 2ª campanha vê evolução que a 1ª não via.</p>
-<ol>
+<h1 id="Conclus%C3%B5es-(estudo-final)">Conclusões (estudo final)<a class="anchor-link" href="#Conclus%C3%B5es-(estudo-final)">¶</a></h1><ol>
 <li><strong>GLPK — evolução forte e localizada.</strong> Tempo cai ~47 % em 4.65 (2018) em
 scpd1 (e 12–14 % nas de 2 %), CV ~1 %. Ganho de um release específico, que
 <strong>cresce com a dificuldade</strong> da instância — invisível nas fáceis.</li>
