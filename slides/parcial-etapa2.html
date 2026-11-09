@@ -346,14 +346,22 @@
         </li>
         <li>
           A comparação é <strong>dentro</strong> de cada <em>solver</em>; entre
-          <em>solvers</em> é secundária (<em>builds</em> e <em>defaults</em>
-          diferentes).
+          <em>solvers</em> é secundária.
         </li>
         <li>
           Métrica principal: <strong>tempo até provar o ótimo</strong> — o tempo
           de relógio até o <em>solver</em> encontrar a melhor solução e confirmar
           que é a ótima. Quem estoura o limite sem confirmar é comparado pelo
           <em>gap</em>, não pelo tempo.
+          <ul>
+            <li>
+              <strong>O que é o <em>gap</em>:</strong> a distância relativa entre
+              a melhor solução achada e o melhor limite inferior provado,
+              <code>(incumbente − limite) / incumbente</code>. Mede
+              <em>quão perto do ótimo</em> o <em>solver</em> parou. Menor é
+              melhor; 0 % significaria ótimo provado.
+            </li>
+          </ul>
         </li>
       </ul>
 
