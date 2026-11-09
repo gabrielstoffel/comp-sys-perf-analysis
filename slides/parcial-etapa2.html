@@ -372,23 +372,23 @@
 
     <!-- Slide 3: O que mudou desde a proposta -->
     <div class="slide slide-content">
-      <h2>O que mudou desde a proposta (Etapa 1)</h2>
+      <h2>O que mudou desde a proposta</h2>
 
       <p class="lead">
-        A Etapa 1 previa <strong>Docker + Nix</strong> e <em>timeout</em> de 1 h.
-        A validação durante a parcial ajustou duas escolhas, por evidência.
+        Durante a implementação deste projeto, duas escolhas foram ajustadas e
+        repensadas:
       </p>
 
       <ul>
         <li>
-          <strong>Docker saiu do caminho de medição.</strong> O Nix já fixa
+          <strong>Docker removido do caminho de medição.</strong> O Nix já fixa
           versões e dependências por <em>hash</em>; o container não tinha
           requisito próprio para a medição local. A identidade do ambiente vem do
           <code>flake.lock</code> e da derivação Nix, não de um <em>digest</em> de
           imagem.
         </li>
         <li>
-          <strong>Métricas medidas no WSL2.</strong> Registramos tempo de parede,
+          <strong>WSL.</strong> Registramos tempo de parede,
           tempo de CPU, <em>RSS</em> de pico, <em>gap</em> e nós — o conjunto que
           sustenta a comparação entre versões. O <strong>turbo boost foi desligado
           no host Windows</strong> para estabilizar a frequência durante a medição.
