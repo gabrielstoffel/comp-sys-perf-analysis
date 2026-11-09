@@ -836,19 +836,19 @@ nix run .#analysis
 
       <p class="small">
         Por curiosidade, e com ressalva: tempo absoluto até o ótimo, um
-        <em>solver</em>-versão por barra, eixo <em>log</em> (as escalas diferem
-        por ordens de grandeza). É <strong>descritivo, não um <em>ranking</em></strong>
+        <em>solver</em>-versão por barra, cada painel na sua própria escala
+        linear. É <strong>descritivo, não um <em>ranking</em></strong>
         — <em>builds</em> e <em>defaults</em> diferentes impedem uma comparação justa.
       </p>
 
       <figure class="large">
         <img
           src="../analysis/05-final/figures/c2-f2b-between-solvers.png"
-          alt="Tempo absoluto até o ótimo por solver-versão, um painel por instância, eixo log"
+          alt="Tempo absoluto até o ótimo por solver-versão, um painel por instância, escala linear"
         />
         <figcaption>
-          Campanha 2 · mediana do tempo-até-ótimo (s, escala log), por instância.
-          CBC &lt; HiGHS ≲ GLPK; em scpd1 o GLPK é ~20× o CBC. Descritivo.
+          Campanha 2 · mediana do tempo-até-ótimo (s), por instância, escala
+          linear. CBC &lt; HiGHS ≲ GLPK; em scpd1 o GLPK é ~20× o CBC. Descritivo.
         </figcaption>
       </figure>
 
