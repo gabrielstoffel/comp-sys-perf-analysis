@@ -642,42 +642,41 @@ nix run .#analysis
 
     <!-- Slide 7: Iteração honesta -->
     <div class="slide slide-content">
-      <h2>Pilot and campaign</h2>
+      <h2>Dificuldades de medição</h2>
 
       <p class="lead">
-        A <strong>1ª campanha</strong> (9 versões, instâncias fáceis, 60 s) viu
-        evolução <strong>só no GLPK</strong>. Diagnóstico — não cosmético:
+        A 1ª campanha quase não viu evolução entre versões. Mas o problema não era
+        falta de evolução — era não conseguir <strong>medi-la</strong>.
       </p>
 
       <ul>
         <li>
-          <strong>Janela de versões curta</strong> (CBC só 2.9→2.10; HiGHS com
-          buraco de ~2 anos).
+          <strong>Instâncias fáceis demais.</strong> Começamos com instâncias que
+          resolviam em poucos segundos. Mesmo quando a versão nova era mais
+          rápida, a diferença ficava <strong>abaixo do ruído</strong> — tempos tão
+          curtos medem mais o custo de iniciar o processo do que o trabalho do
+          <em>solver</em>.
         </li>
         <li>
-          <strong>Instâncias fáceis demais</strong> (1–9 s): diferenças de versão
-          abaixo do ruído.
+          <strong>Nem toda instância difícil ajuda.</strong> Procuramos instâncias
+          que fizessem os <em>solvers</em> trabalhar e <strong>ainda assim
+          resolvessem</strong>: ou resolvem rápido demais, ou estouram o limite sem
+          achar o ótimo. Medir evolução de tempo nesses casos fica fora do nosso
+          alcance.
         </li>
       </ul>
 
-      <p>Correção, por evidência, validada por <strong>pilotos</strong>:</p>
+      <p>O que fizemos, checando com pilotos antes de medir:</p>
 
       <ul>
         <li>
-          <strong>4 versões por <em>solver</em></strong> (inclui CBC 2.8.13 de
-          2015; GLPK 4.64; HiGHS 1.6.0).
+          Mais versões por <em>solver</em>, para abrir a janela de comparação.
         </li>
         <li>
-          Instância mais difícil <strong>scpd1</strong> (400×4000, 5 %) — o
-          piloto mostrou que <strong>revela</strong> evolução que as fáceis
-          escondiam.
+          <strong>Instâncias mais difíceis</strong>, que fazem a diferença entre
+          versões aparecer onde as fáceis a escondiam.
         </li>
       </ul>
-
-      <div class="note">
-        O <strong>GLPK</strong> serve de <strong>controle positivo</strong>: o
-        instrumento enxerga evolução quando ela existe.
-      </div>
 
       <div class="footer">
         <span>Gabriel Stoffel — UFRGS</span><span>9 / 22</span>
