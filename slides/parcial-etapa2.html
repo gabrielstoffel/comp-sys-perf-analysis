@@ -741,18 +741,19 @@ nix run .#analysis
 
       <ul>
         <li>
-          <strong>GLPK:</strong> queda enorme e <strong>localizada no release
-          4.65</strong> (2018) — dois <em>endpoints</em> esconderiam
-          <em>quando</em> o ganho aconteceu.
+          <strong>GLPK:</strong> cai de 202 s para 106 s — quase
+          <strong>metade do tempo</strong> (0,53×). A queda está concentrada numa
+          versão (4.65); as demais ficam estáveis. CV ~1 %, então a diferença é
+          real, não ruído.
         </li>
         <li>
-          <strong>CBC:</strong> melhora real <strong>no início da linha</strong>,
-          só visível porque incluímos 2.8.13; a 1ª campanha começava em 2.9.10 e
-          por isso o via plano.
+          <strong>CBC:</strong> cai de 8,8 s para 6,6 s (0,75×, ~25 % mais rápido)
+          e estabiliza nas versões seguintes. CV ~5 %: o ganho é claro.
         </li>
         <li>
-          <strong>HiGHS:</strong> <strong>sem evolução de tempo</strong>, com IC
-          estreito — <em>estabilidade</em> honesta, não “inconclusivo”.
+          <strong>HiGHS:</strong> fica em ~10 s do começo ao fim (~1,0×) — <strong>sem
+          ganho de tempo</strong>. Com CV 5–9 %, é estabilidade medida, não um
+          resultado inconclusivo.
         </li>
       </ul>
 
