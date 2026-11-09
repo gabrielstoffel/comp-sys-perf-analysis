@@ -4,7 +4,7 @@
   # nixpkgs revision 13e53762c5af (26.11pre1108269, 2026-11-04). Until
   # 2026-11-05 this was pinned through the equivalent channel tarball on
   # releases.nixos.org; switching to the GitHub form left every package and
-  # check derivation unchanged (specs/decisions/001-nixpkgs-pin.md).
+  # check derivation unchanged.
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/13e53762c5afaf384d4614e94527a9ccfafe41d0";
 
   inputs.glpk-4_60-src = {
@@ -12,7 +12,7 @@
     flake = false;
   };
   # GLPK 4.65 (2018-02-16): last of the 4.x series; interior point of the
-  # Etapa 2 subset (specs/decisions/008-version-selection.md).
+  # studied subset.
   inputs.glpk-4_65-src = {
     url = "https://ftp.gnu.org/gnu/glpk/glpk-4.65.tar.gz";
     flake = false;
@@ -32,8 +32,8 @@
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz";
     flake = false;
   };
-  # CBC 2.10.8 (2022-05-05): interior point of the Etapa 2 subset
-  # (specs/decisions/008-version-selection.md). Built like 2.10.13, against the
+  # CBC 2.10.8 (2022-05-05): interior point of the studied subset.
+  # Built like 2.10.13, against the
   # current nixpkgs COIN-OR stack (only 2.9.10 needs the bundled 2019 libraries).
   inputs.cbc-2_10_8-src = {
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.8.tar.gz";
@@ -41,16 +41,14 @@
   };
   # CBC 2.8.13 (2015-01-18): last of the 2.8 line, added to lengthen the CBC
   # evolution timeline (the 2.9/2.10 subset spanned only the minor-release line
-  # and showed no evolution; specs/decisions/008-version-selection.md §2.8).
+  # and showed no evolution).
   # Like 2.9.10 it needs the COIN-OR stack of its own era, pinned below.
-  # See specs/fixes/009-cbc-2.8.13-coin-stack.md.
   inputs.cbc-2_8_13-src = {
     url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.8.13.tar.gz";
     flake = false;
   };
   # COIN-OR libraries released together with Cbc 2.9.10 (2019-02-22/23); the
-  # stable branches match Cbc 2.9.10's own `Dependencies` file. See
-  # specs/fixes/002-cbc-2.9.10-coin-stack.md.
+  # stable branches match Cbc 2.9.10's own `Dependencies` file.
   inputs.coinutils-2_10_15-src = {
     url = "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.10.15.tar.gz";
     flake = false;
@@ -69,7 +67,7 @@
   };
   # COIN-OR libraries released together with Cbc 2.8.13 (2015-01-18); the stable
   # branches match Cbc 2.8.13's own `Dependencies` file (CoinUtils 2.9 / Osi
-  # 0.106 / Clp 1.15 / Cgl 0.58). See specs/fixes/009-cbc-2.8.13-coin-stack.md.
+  # 0.106 / Clp 1.15 / Cgl 0.58).
   inputs.coinutils-2_9_19-src = {
     url = "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.9.19.tar.gz";
     flake = false;
@@ -90,15 +88,14 @@
     url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz";
     flake = false;
   };
-  # HiGHS 1.9.0 (2024-12-21): interior point of the Etapa 2 subset
-  # (specs/decisions/008-version-selection.md). Built like 1.15.1.
+  # HiGHS 1.9.0 (2024-12-21): interior point of the studied subset. Built like 1.15.1.
   inputs.highs-1_9_0-src = {
     url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.9.0.tar.gz";
     flake = false;
   };
   # HiGHS 1.6.0 (2023-09-28): last release of 2023; added so HiGHS has 4 versions
   # evenly spread over its active years (2022/2023/2024/2026), to resolve the
-  # evolution the 3-point set could not (specs/decisions/008-version-selection.md).
+  # evolution the 3-point set could not.
   inputs.highs-1_6_0-src = {
     url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.6.0.tar.gz";
     flake = false;
@@ -108,7 +105,7 @@
     flake = false;
   };
 
-  # Era toolchains (specs/decisions/004-toolchain.md): for each old release, the
+  # Era toolchains: for each old release, the
   # stable NixOS release that was current on the solver's release date, i.e.
   # the compiler and libraries a user had when that version came out. Pinned at
   # that release's last channel build (releases.nixos.org/nixos/<release>/
@@ -149,7 +146,7 @@
         else
           package;
 
-      # Build rule for every solver (specs/fixes/007-patch-rule.md): upstream
+      # Build rule for every solver: upstream
       # source with no source patches, built by the nixpkgs recipe; only
       # compiler options needed by this toolchain are added.
       #
@@ -159,7 +156,7 @@
       # (optimisation flags stay -g -O2). nixpkgs' GLPK 5.0 patches are removed:
       # Sage's error_recovery.patch changes behaviour on fatal errors, and
       # Debian's gcc-15.patch fixes the same `bool` problem in the source (its
-      # Debian URL is also no longer served). See specs/fixes/001 and 007.
+      # Debian URL is also no longer served).
       glpkUpstream = version: src: pkgs.glpk.overrideAttrs (_: {
         pname = "glpk";
         inherit version src;
@@ -175,7 +172,6 @@
       # Clp 1.17 / Cgl 0.60 libraries in current nixpkgs. Build it like the
       # upstream Cbc-2.9.10.tgz: one source tree with the matching COIN-OR
       # projects as subdirectories and the top-level meta-configure.
-      # See specs/fixes/002-cbc-2.9.10-coin-stack.md.
       cbc2910Unpack = ''
           chmod -R u+w "$sourceRoot"
           cp -r ${coinutils-2_10_15-src}/CoinUtils "$sourceRoot/CoinUtils"
@@ -206,7 +202,7 @@
       # stack its own `Dependencies` pins (CoinUtils 2.9.19 / Osi 0.106.10 /
       # Clp 1.15.12 / Cgl 0.58.11). The 2.9.x CoinUtils headers use the
       # `register` keyword, which C++17 removed, so -std=gnu++11 is REQUIRED
-      # here (not merely era-appropriate). See specs/fixes/009-cbc-2.8.13-coin-stack.md.
+      # here (not merely era-appropriate).
       cbc2813Unpack = ''
           chmod -R u+w "$sourceRoot"
           cp -r ${coinutils-2_9_19-src}/CoinUtils "$sourceRoot/CoinUtils"
@@ -269,7 +265,6 @@
         # nixpkgs' versionCheckHook runs `highs --version`, an option HiGHS
         # 1.2.2 does not have; the compile itself succeeds. The version is
         # checked from the solver's run banner instead.
-        # See specs/fixes/003-highs-1.2.2-version-check.md.
         doInstallCheck = false;
       });
       highs1151 = pkgs.highs.overrideAttrs (_: {
@@ -291,7 +286,7 @@
         src = highs-1_6_0-src;
       });
 
-      # Era builds (specs/decisions/004-toolchain.md). Same upstream sources and
+      # Era builds. Same upstream sources and
       # the same build options as the current builds above, with the stdenv
       # (compiler, glibc, binutils, hardening defaults) and libraries of the
       # era nixpkgs. No -std flags: each era compiler's default dialect is the
@@ -353,7 +348,7 @@
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
-      # Solver catalogue (etapa2/features/002-solver-targets.md §7.1): the single
+      # Solver catalogue: the single
       # source of every target's attributes, read by the Python pipeline with
       # `nix eval --json .#solverTargets`. The Python side keeps no list of its
       # own, so Nix and Python cannot drift apart. `compiler` and `out_path` are
@@ -364,9 +359,9 @@
       # `compiler` = stdenv.cc.cc.version of the toolchain used by the target:
       #   current builds -> pkgs (GCC 16.2.0 at the pinned nixpkgs)
       #   era builds     -> the era nixpkgs (GCC 5.3.0 / 7.3.0 / 9.3.0 / 10.3.0,
-      #                     specs/decisions/004-toolchain.md, verified 2026-11-06)
+      #                     verified 2026-11-06)
       # `reported_version` = the banner string; equal to `version` except
-      #   HiGHS 1.2.2, whose binary prints 1.2.1 (specs/fixes/003).
+      #   HiGHS 1.2.2, whose binary prints 1.2.1.
       executableOf = solver:
         if solver == "GLPK" then "glpsol"
         else if solver == "CBC" then "cbc"
@@ -420,7 +415,7 @@
         highs-1_15_1 = mkTarget { solver = "HiGHS"; version = "1.15.1"; attr = "highs-1_15_1";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.highs-1_15_1; releaseDate = "2026-07-02"; };
-        # Era toolchains (specs/decisions/004-toolchain.md): compiler evaluated
+        # Era toolchains: compiler evaluated
         # from each era nixpkgs, so it tracks the pinned old toolchain exactly.
         glpk-4_60-era = mkTarget { solver = "GLPK"; version = "4.60"; attr = "glpk-4_60-era";
           toolchain = "nixos-16.03"; nixpkgsRev = "dda40aa8d18c"; compiler = p1603.stdenv.cc.cc.version;
@@ -436,7 +431,7 @@
           package = eraSolvers.highs-1_2_2-era; releaseDate = "2022-04-08"; reportedVersion = "1.2.1"; };
       };
 
-      # Instance set (etapa2/features/001-instances-pipeline.md, sections 7.3-7.5).
+      # Instance set.
       # OR-Library files converted to MPS inside a Nix build. The only inputs are
       # the converter and its logger, the raw files with their SHA256SUMS, and
       # Python from the pinned nixpkgs, so the output and its store path change
@@ -470,7 +465,7 @@
         fileset = lib.fileset.unions [ ./etapa2/src ./data/raw/orlib ./data/expected ];
       };
 
-      # Pinned analysis environment (specs/features/006-analysis-env.md).
+      # Pinned analysis environment.
       analysisPython = pkgs.python3.withPackages (ps: [
         ps.pandas ps.polars ps.matplotlib ps.jupyterlab ps.nbconvert ps.ipykernel
       ]);
@@ -501,50 +496,50 @@
     in
     {
       # Solver catalogue as a flake output, read by the Python pipeline with
-      # `nix eval --json .#solverTargets` (etapa2/features/002-solver-targets.md).
+      # `nix eval --json .#solverTargets`.
       # Evaluating this needs only the nixpkgs sources (no build), so it works
       # without the binary cache.
       solverTargets = solverTargets;
 
       # Era builds are packages but not part of `nix flake check` yet: building
       # them needs the old toolchains from cache.nixos.org, which not every
-      # machine reaches (specs/decisions/004-toolchain.md).
+      # machine reaches.
       packages.${system} = solvers // eraSolvers // {
         inherit instances;
         # Resource measurement for the harness (max RSS, user/sys CPU). Measuring
         # from Python with wait4 would include the harness's own RSS copied at
-        # fork. See specs/features/001-harness-metrics.md.
+        # fork.
         gnu-time = pkgs.time;
         # Unmodified nixpkgs baselines from the earlier profile inventory
-        # (etapa2/05-decisao-ambiente.md). Not study targets.
+        # Not study targets.
         cbc-2_10_12 = requireVersion "CBC" "2.10.12" pkgs.cbc;
         highs-1_14_0 = requireVersion "HiGHS" "1.14.0" pkgs.highs;
       };
 
       apps.${system} = {
         # Build and verify solver binaries: probe-solves + ELF compiler check,
-        # per-target manifest (etapa2/features/002-solver-targets.md).
+        # per-target manifest.
         prepare-solvers = mkApp "prepare-solvers" [ pkgs.python3 pkgs.git pkgs.nix ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.solvers.prepare_solvers "$@"
         '';
         # Generate an experimental design (DOE) the harness runs: full factorial
         # of solver versions x instances, replicated and randomised with recorded
-        # seeds (etapa2/features/003-harness.md §2.3). `nix` is a runtime input
+        # seeds. `nix` is a runtime input
         # because it reads the solver catalogue through `nix eval`.
         make-design = mkApp "make-design" [ pkgs.python3 pkgs.git pkgs.nix ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.design.make_design "$@"
         '';
         # Read each run's raw solver output into one tidy table (status, objective,
-        # gap) for analysis (etapa2/features/004-results-parser.md). Reads only
+        # gap) for analysis. Reads only
         # local files, so it needs no `nix`.
         collect-results = mkApp "collect-results" [ pkgs.python3 pkgs.git ] ''
           export PYTHONPATH="$root/etapa2/src''${PYTHONPATH:+:$PYTHONPATH}"
           exec python3 -m pipeline.analysis.results "$@"
         '';
-        # Run an experimental design and keep the raw output we analyse
-        # (etapa2/features/003-harness.md). `nix` is a runtime input because the
+        # Run an experimental design and keep the raw output we analyse.
+        # `nix` is a runtime input because the
         # runner builds .#gnu-time, .#instances and each solver through Nix as it
         # measures; GNU time is reached by its store path, not from PATH.
         harness = mkApp "harness" [ pkgs.python3 pkgs.git pkgs.nix ] ''
@@ -583,7 +578,7 @@
 
       # `nix flake check`: the six current solver builds and the pipeline checks.
       checks.${system} = solvers // {
-        # Unit tests of etapa2/src (etapa2/features/).
+        # Unit tests of etapa2/src.
         pipeline-tests = pkgs.runCommand "pipeline-tests" {
           nativeBuildInputs = [ pkgs.python3 ];
           PYTHONDONTWRITEBYTECODE = "1";
@@ -600,7 +595,7 @@
           cmp ${expectedMps} SHA256SUMS
           touch "$out"
         '';
-        # Catalogue integrity (etapa2/features/002-solver-targets.md R3): every
+        # Catalogue integrity: every
         # current-toolchain catalogue entry has a matching package with the same
         # version and store path, and vice versa. Evaluation only; no solver is
         # built. Era entries are excluded here because their packages are not in
