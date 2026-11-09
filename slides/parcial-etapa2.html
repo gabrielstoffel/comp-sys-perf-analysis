@@ -399,7 +399,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 21</span>
       </div>
     </div>
 
@@ -428,7 +428,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 21</span>
       </div>
     </div>
 
@@ -465,7 +465,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 21</span>
       </div>
     </div>
 
@@ -509,7 +509,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 21</span>
       </div>
     </div>
 
@@ -556,7 +556,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 21</span>
       </div>
     </div>
 
@@ -594,7 +594,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 21</span>
       </div>
     </div>
 
@@ -636,7 +636,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 21</span>
       </div>
     </div>
 
@@ -664,6 +664,12 @@ nix run .#analysis
           achar o ótimo. Medir evolução de tempo nesses casos fica fora do nosso
           alcance.
         </li>
+        <li>
+          <strong>Formato de saída muda entre versões.</strong> Comparando
+          <em>releases</em> de anos diferentes, cada versão reporta o resultado de
+          um jeito. Tivemos de ler o <strong>arquivo de solução</strong>, estável
+          entre versões, em vez do texto do <em>log</em>, que mudava.
+        </li>
       </ul>
 
       <p>O que fizemos, checando com pilotos antes de medir:</p>
@@ -679,7 +685,49 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 21</span>
+      </div>
+    </div>
+
+    <!-- Piloto: resultados e parâmetros da campanha -->
+    <div class="slide slide-content">
+      <h2>O piloto fixou os parâmetros</h2>
+
+      <p class="lead">
+        Antes da campanha, um piloto rápido (poucas repetições) mediu as
+        instâncias mais difíceis — resolvem? quanto variam? — para decidir os
+        parâmetros com dados, não no chute.
+      </p>
+
+      <ul>
+        <li>
+          <strong>As novas instâncias resolvem</strong> e batem o ótimo publicado
+          (scpb1 = 69, scpd1 = 60). Nenhuma estoura o limite: são instâncias de
+          <strong>tempo</strong>, não de <em>gap</em>.
+        </li>
+        <li>
+          <strong>scpd1 revela a evolução.</strong> Já com 3 repetições, o tempo
+          cai à metade entre versões, com variação baixa (CV ~1–8 %) — o sinal é
+          grande, o IC estreito o separa do ruído.
+        </li>
+        <li>
+          <strong>Quanto repetir é um trade-off de custo.</strong> O IC encolhe
+          com mais repetições, mas o ganho por repetição diminui; escolhemos o
+          menor número que ainda separa as diferenças grandes.
+        </li>
+      </ul>
+
+      <p>Parâmetros da campanha, fixados pelo piloto:</p>
+
+      <table>
+        <tr><th>Instância</th><th>Papel</th><th>Repetições</th><th>Limite</th></tr>
+        <tr><td>fáceis (scpa1, scpb1, scpc1)</td><td>tempo</td><td>20</td><td>300 s</td></tr>
+        <tr><td>scpd1 (cara, carrega o sinal)</td><td>tempo</td><td>10</td><td>300 s</td></tr>
+        <tr><td>scpnre1 (ninguém prova)</td><td><em>gap</em></td><td>5</td><td>60 s</td></tr>
+      </table>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 21</span>
       </div>
     </div>
 
@@ -704,7 +752,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 21</span>
       </div>
     </div>
 
@@ -758,7 +806,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 21</span>
       </div>
     </div>
 
@@ -784,7 +832,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 21</span>
       </div>
     </div>
 
@@ -814,7 +862,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 21</span>
       </div>
     </div>
 
@@ -853,7 +901,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 21</span>
       </div>
     </div>
 
@@ -880,7 +928,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 21</span>
       </div>
     </div>
 
@@ -909,89 +957,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 22</span>
-      </div>
-    </div>
-
-    <!-- Slide 13: DIFF -->
-    <div class="slide slide-content">
-      <h2>DIFF — dificuldades e soluções</h2>
-
-      <p>Oito correções registradas (<code>specs/fixes/</code>), em três temas:</p>
-
-      <table>
-        <tr>
-          <th>Tema</th>
-          <th>Exemplo</th>
-          <th>Solução</th>
-        </tr>
-        <tr>
-          <td rowspan="2"><em>Toolchain</em> 2026 × código antigo</td>
-          <td>GLPK 4.60 não compila (C23 reserva <code>bool</code>)</td>
-          <td><code>-std=gnu17</code>, sem tocar a fonte</td>
-        </tr>
-        <tr>
-          <td>CBC 2.9.10 vs. pilha COIN-OR nova</td>
-          <td>montar a pilha COIN-OR de 2019/2015</td>
-        </tr>
-        <tr>
-          <td rowspan="2">Formato de log muda entre <em>releases</em></td>
-          <td>HiGHS 1.15 vira <code>unclassified</code></td>
-          <td>ler o <strong>arquivo de solução</strong>, não o log</td>
-        </tr>
-        <tr>
-          <td>“opção rejeitada” falsa no HiGHS antigo</td>
-          <td>procurar a <strong>mensagem de rejeição</strong></td>
-        </tr>
-        <tr>
-          <td>Ambiente</td>
-          <td>Nix sem <em>root</em> nem cache no <em>dev box</em></td>
-          <td>Nix estático + store via <code>bwrap</code></td>
-        </tr>
-      </table>
-
-      <div class="note">
-        <strong>Lição transversal:</strong> num estudo que compara
-        <em>releases</em> de anos diferentes, todo sinal lido do log tem de ser
-        <strong>estável entre versões</strong> — o sinal confiável é a mensagem de
-        <strong>erro</strong>, não a de sucesso.
-      </div>
-
-      <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 22</span>
-      </div>
-    </div>
-
-    <!-- Slide 14: Encerramento da iteração -->
-    <div class="slide slide-content">
-      <h2>Encerramento da iteração (sem 3ª campanha)</h2>
-
-      <p class="lead">
-        Um <strong>piloto 3</strong> testou instâncias ainda mais densas (scpe1,
-        scpnrf1) para ver se havia uma que forçasse <strong>CBC/HiGHS</strong> a
-        dezenas de segundos <strong>e ainda resolvesse</strong>:
-      </p>
-
-      <ul>
-        <li>
-          <strong>scpe1</strong> resolve em 1–3,5 s → piso (não separa versões).
-        </li>
-        <li>
-          <strong>scpnrf1</strong> estoura o limite para GLPK/CBC →
-          <strong>tempo censurado</strong> (mede o <em>watchdog</em>, não o
-          <em>solver</em>); só o HiGHS resolve, perto do teto.
-        </li>
-      </ul>
-
-      <div class="note">
-        <strong>Decisão pré-registrada:</strong> árvore de decisão fechada pelo
-        ramo “só instâncias de <em>gap</em> → limitação”. A
-        <strong>campanha 2 é a final</strong>; o teste de evolução de tempo de
-        CBC/HiGHS fica para a Etapa 3, com a evidência anexada.
-      </div>
-
-      <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 21</span>
       </div>
     </div>
 
@@ -1026,7 +992,7 @@ nix run .#analysis
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 21</span>
       </div>
     </div>
 
@@ -1055,7 +1021,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>20 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 21</span>
       </div>
     </div>
 
@@ -1084,7 +1050,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>21 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 21</span>
       </div>
     </div>
 
@@ -1097,7 +1063,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>22 / 22</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 21</span>
       </div>
     </div>
   </body>
