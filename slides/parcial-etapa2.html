@@ -275,6 +275,21 @@
         color: #333;
       }
 
+      /* Standalone code / data block (e.g. a command or CSV rows). Wraps long
+         lines so wide CSV rows stay on the slide. */
+      .code-block {
+        margin: 10px 0;
+        padding: 12px 16px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        font-family: "Courier New", monospace;
+        font-size: 0.72em;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
       .note {
         margin-top: 18px;
         padding: 15px;
@@ -366,7 +381,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 22</span>
       </div>
     </div>
 
@@ -395,7 +410,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 22</span>
       </div>
     </div>
 
@@ -432,7 +447,7 @@
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 22</span>
       </div>
     </div>
 
@@ -476,16 +491,16 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 22</span>
       </div>
     </div>
 
     <!-- Slide 6: DOE gerado por código (programação literária) -->
     <div class="slide slide-content">
-      <h2>O projeto é gerado por código, não escrito à mão</h2>
+      <h2>Projeto gerado por código</h2>
 
       <p class="lead">
-        <strong>Programação literária:</strong> um comando descreve o
+        Um comando descreve o
         experimento inteiro; cada parâmetro é uma escolha de desenho, fixada pelo
         piloto e registrada junto com o resultado.
       </p>
@@ -507,13 +522,13 @@
 # → designs/campaign2.json (parâmetros + proveniência)</pre>
         <dl class="why">
           <dt>fatorial completo</dt>
-          <dd>versão × instância, não um-fator-por-vez.</dd>
+          <dd>versão × instância.</dd>
           <dt>repetições por célula</dt>
           <dd>20 nas fáceis; 10 em scpd1 (cara) e 5 em scpnre1 (gap) — fixadas pelo piloto.</dd>
           <dt>ordem aleatorizada, <em>seeds</em> registradas</dt>
-          <dd>o <code>order-seed</code> embaralha a execução contra deriva temporal; as <em>seeds</em> ficam no CSV, então o desenho é regenerável.</dd>
+          <dd>o <code>order-seed</code> embaralha a execução, para que não dependa da ordem dos parâmetros ou das instâncias dadas no comando; as <em>seeds</em> ficam no CSV, então o desenho é regenerável.</dd>
           <dt>limites por instância</dt>
-          <dd>300 s de guarda; scpnre1 a 60 s, comparável à 1ª campanha.</dd>
+          <dd>300s, por exemplo.</dd>
         </dl>
       </div>
 
@@ -523,7 +538,33 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 22</span>
+      </div>
+    </div>
+
+    <!-- Slide 7: do comando ao CSV gerado -->
+    <div class="slide slide-content">
+      <h2>Do comando ao CSV gerado</h2>
+
+      <p class="lead">
+        O comando produz um CSV com <strong>uma linha por execução planejada</strong>
+        — a tabela que o <em>harness</em> vai percorrer, em ordem.
+      </p>
+
+      <pre class="code-block">nix run .#make-design -- --name campaign2 ...  →  designs/campaign2.csv</pre>
+
+      <pre class="code-block">run_id,order,solver,version,build_attr,instance,repetition,solver_seed,time_limit_seconds
+glpk-4_60__scpc1__r4,1,GLPK,4.60,glpk-4_60,scpc1,4,,300
+cbc-2_10_13__scpb1__r20,2,CBC,2.10.13,cbc-2_10_13,scpb1,20,20261127,300</pre>
+
+      <ul class="small">
+        <li><code>order</code> — a ordem (aleatorizada) em que o <em>harness</em> executa.</li>
+        <li><code>solver_seed</code> — a <em>seed</em> daquela repetição; vazia para o GLPK, que não tem <em>seed</em>.</li>
+        <li><code>repetition</code>, <code>time_limit_seconds</code> — a repetição e o limite daquela célula.</li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 22</span>
       </div>
     </div>
 
@@ -568,7 +609,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 22</span>
       </div>
     </div>
 
@@ -612,7 +653,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 22</span>
       </div>
     </div>
 
@@ -637,7 +678,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 22</span>
       </div>
     </div>
 
@@ -690,7 +731,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 22</span>
       </div>
     </div>
 
@@ -716,7 +757,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 22</span>
       </div>
     </div>
 
@@ -746,7 +787,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 22</span>
       </div>
     </div>
 
@@ -785,7 +826,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 22</span>
       </div>
     </div>
 
@@ -812,7 +853,7 @@ nix run .#analysis
       </figure>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 22</span>
       </div>
     </div>
 
@@ -841,7 +882,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 22</span>
       </div>
     </div>
 
@@ -890,7 +931,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 22</span>
       </div>
     </div>
 
@@ -923,7 +964,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 22</span>
       </div>
     </div>
 
@@ -958,7 +999,7 @@ nix run .#analysis
       </ol>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 22</span>
       </div>
     </div>
 
@@ -987,7 +1028,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 22</span>
       </div>
     </div>
 
@@ -1016,7 +1057,7 @@ nix run .#analysis
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>20 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 22</span>
       </div>
     </div>
 
@@ -1029,7 +1070,7 @@ nix run .#analysis
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>21 / 21</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>22 / 22</span>
       </div>
     </div>
   </body>
