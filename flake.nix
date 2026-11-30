@@ -105,6 +105,47 @@
     flake = false;
   };
 
+  # Campaign 3 additions: more versions per solver, so the timeline of each
+  # solver has 6 (GLPK), 6 (CBC) and 8 (HiGHS) points spread over its history.
+  # Built with the same rule as the versions already in the study.
+  # GLPK 4.57 (2015-11-08) and 4.62 (2017-06-14).
+  inputs.glpk-4_57-src = {
+    url = "https://ftp.gnu.org/gnu/glpk/glpk-4.57.tar.gz";
+    flake = false;
+  };
+  inputs.glpk-4_62-src = {
+    url = "https://ftp.gnu.org/gnu/glpk/glpk-4.62.tar.gz";
+    flake = false;
+  };
+  # CBC 2.10.5 (2020-03-08) and 2.10.12 (2024-08-20); both build against the
+  # current nixpkgs COIN-OR stack, like 2.10.8 and 2.10.13.
+  inputs.cbc-2_10_5-src = {
+    url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.5.tar.gz";
+    flake = false;
+  };
+  inputs.cbc-2_10_12-src = {
+    url = "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.12.tar.gz";
+    flake = false;
+  };
+  # HiGHS 1.4.2 (2023-02-01), 1.7.2 (2024-07-01), 1.11.0 (2025-06-06),
+  # 1.13.1 (2026-02-11).
+  inputs.highs-1_4_2-src = {
+    url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.4.2.tar.gz";
+    flake = false;
+  };
+  inputs.highs-1_7_2-src = {
+    url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.7.2.tar.gz";
+    flake = false;
+  };
+  inputs.highs-1_11_0-src = {
+    url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.11.0.tar.gz";
+    flake = false;
+  };
+  inputs.highs-1_13_1-src = {
+    url = "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.13.1.tar.gz";
+    flake = false;
+  };
+
   # Era toolchains: for each old release, the
   # stable NixOS release that was current on the solver's release date, i.e.
   # the compiler and libraries a user had when that version came out. Pinned at
@@ -134,6 +175,8 @@
     , coinutils-2_10_15-src, osi-0_107_10-src, clp-1_16_12-src, cgl-0_59_11-src
     , coinutils-2_9_19-src, osi-0_106_10-src, clp-1_15_12-src, cgl-0_58_11-src
     , highs-1_2_2-src, highs-1_9_0-src, highs-1_15_1-src, highs-1_6_0-src
+    , glpk-4_57-src, glpk-4_62-src, cbc-2_10_5-src, cbc-2_10_12-src
+    , highs-1_4_2-src, highs-1_7_2-src, highs-1_11_0-src, highs-1_13_1-src
     , nixpkgs-16_03, nixpkgs-18_09, nixpkgs-20_09, nixpkgs-21_11, ... }:
     let
       system = "x86_64-linux";
@@ -165,6 +208,8 @@
         env.NIX_CFLAGS_COMPILE = "-std=gnu17";
       });
       glpk460 = glpkUpstream "4.60" glpk-4_60-src;
+      glpk457 = glpkUpstream "4.57" glpk-4_57-src;
+      glpk462 = glpkUpstream "4.62" glpk-4_62-src;
       glpk464 = glpkUpstream "4.64" glpk-4_64-src;
       glpk465 = glpkUpstream "4.65" glpk-4_65-src;
       glpk50 = glpkUpstream "5.0" pkgs.glpk.src;
@@ -257,6 +302,46 @@
         name = "cbc-2.10.8";
         src = cbc-2_10_8-src;
       });
+      cbc2105 = pkgs.cbc.overrideAttrs (_: {
+        pname = "cbc";
+        version = "2.10.5";
+        name = "cbc-2.10.5";
+        src = cbc-2_10_5-src;
+      });
+      cbc21012 = pkgs.cbc.overrideAttrs (_: {
+        pname = "cbc";
+        version = "2.10.12";
+        name = "cbc-2.10.12";
+        src = cbc-2_10_12-src;
+      });
+      highs142 = pkgs.highs.overrideAttrs (_: {
+        pname = "highs";
+        version = "1.4.2";
+        name = "highs-1.4.2";
+        src = highs-1_4_2-src;
+        # Like 1.2.2: an old release may not know `highs --version`, which
+        # nixpkgs' versionCheckHook runs; the version is checked from the
+        # solver's run banner instead.
+        doInstallCheck = false;
+      });
+      highs172 = pkgs.highs.overrideAttrs (_: {
+        pname = "highs";
+        version = "1.7.2";
+        name = "highs-1.7.2";
+        src = highs-1_7_2-src;
+      });
+      highs1110 = pkgs.highs.overrideAttrs (_: {
+        pname = "highs";
+        version = "1.11.0";
+        name = "highs-1.11.0";
+        src = highs-1_11_0-src;
+      });
+      highs1131 = pkgs.highs.overrideAttrs (_: {
+        pname = "highs";
+        version = "1.13.1";
+        name = "highs-1.13.1";
+        src = highs-1_13_1-src;
+      });
       highs122 = pkgs.highs.overrideAttrs (_: {
         pname = "highs";
         version = "1.2.2";
@@ -334,17 +419,25 @@
       };
 
       solvers = {
+        glpk-4_57 = requireVersion "GLPK" "4.57" glpk457;
         glpk-4_60 = requireVersion "GLPK" "4.60" glpk460;
+        glpk-4_62 = requireVersion "GLPK" "4.62" glpk462;
         glpk-4_64 = requireVersion "GLPK" "4.64" glpk464;
         glpk-4_65 = requireVersion "GLPK" "4.65" glpk465;
         glpk-5_0 = requireVersion "GLPK" "5.0" glpk50;
         cbc-2_8_13 = requireVersion "CBC" "2.8.13" cbc2813;
         cbc-2_9_10 = requireVersion "CBC" "2.9.10" cbc2910;
+        cbc-2_10_5 = requireVersion "CBC" "2.10.5" cbc2105;
         cbc-2_10_8 = requireVersion "CBC" "2.10.8" cbc2108;
+        cbc-2_10_12 = requireVersion "CBC" "2.10.12" cbc21012;
         cbc-2_10_13 = requireVersion "CBC" "2.10.13" cbc21013;
         highs-1_2_2 = requireVersion "HiGHS" "1.2.2" highs122;
+        highs-1_4_2 = requireVersion "HiGHS" "1.4.2" highs142;
         highs-1_6_0 = requireVersion "HiGHS" "1.6.0" highs160;
+        highs-1_7_2 = requireVersion "HiGHS" "1.7.2" highs172;
         highs-1_9_0 = requireVersion "HiGHS" "1.9.0" highs190;
+        highs-1_11_0 = requireVersion "HiGHS" "1.11.0" highs1110;
+        highs-1_13_1 = requireVersion "HiGHS" "1.13.1" highs1131;
         highs-1_15_1 = requireVersion "HiGHS" "1.15.1" highs1151;
       };
 
@@ -382,6 +475,12 @@
         glpk-4_60 = mkTarget { solver = "GLPK"; version = "4.60"; attr = "glpk-4_60";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.glpk-4_60; releaseDate = "2016-04-01"; };
+        glpk-4_57 = mkTarget { solver = "GLPK"; version = "4.57"; attr = "glpk-4_57";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.glpk-4_57; releaseDate = "2015-11-08"; };
+        glpk-4_62 = mkTarget { solver = "GLPK"; version = "4.62"; attr = "glpk-4_62";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.glpk-4_62; releaseDate = "2017-06-14"; };
         glpk-4_64 = mkTarget { solver = "GLPK"; version = "4.64"; attr = "glpk-4_64";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.glpk-4_64; releaseDate = "2017-12-02"; };
@@ -397,21 +496,39 @@
         cbc-2_9_10 = mkTarget { solver = "CBC"; version = "2.9.10"; attr = "cbc-2_9_10";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.cbc-2_9_10; releaseDate = "2019-02-23"; };
+        cbc-2_10_5 = mkTarget { solver = "CBC"; version = "2.10.5"; attr = "cbc-2_10_5";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_10_5; releaseDate = "2020-03-08"; };
         cbc-2_10_8 = mkTarget { solver = "CBC"; version = "2.10.8"; attr = "cbc-2_10_8";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.cbc-2_10_8; releaseDate = "2022-05-05"; };
+        cbc-2_10_12 = mkTarget { solver = "CBC"; version = "2.10.12"; attr = "cbc-2_10_12";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.cbc-2_10_12; releaseDate = "2024-08-20"; };
         cbc-2_10_13 = mkTarget { solver = "CBC"; version = "2.10.13"; attr = "cbc-2_10_13";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.cbc-2_10_13; releaseDate = "2026-03-11"; };
         highs-1_2_2 = mkTarget { solver = "HiGHS"; version = "1.2.2"; attr = "highs-1_2_2";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.highs-1_2_2; releaseDate = "2022-04-08"; reportedVersion = "1.2.1"; };
+        highs-1_4_2 = mkTarget { solver = "HiGHS"; version = "1.4.2"; attr = "highs-1_4_2";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_4_2; releaseDate = "2023-02-01"; };
         highs-1_6_0 = mkTarget { solver = "HiGHS"; version = "1.6.0"; attr = "highs-1_6_0";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.highs-1_6_0; releaseDate = "2023-09-28"; };
+        highs-1_7_2 = mkTarget { solver = "HiGHS"; version = "1.7.2"; attr = "highs-1_7_2";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_7_2; releaseDate = "2024-07-01"; };
         highs-1_9_0 = mkTarget { solver = "HiGHS"; version = "1.9.0"; attr = "highs-1_9_0";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.highs-1_9_0; releaseDate = "2024-12-21"; };
+        highs-1_11_0 = mkTarget { solver = "HiGHS"; version = "1.11.0"; attr = "highs-1_11_0";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_11_0; releaseDate = "2025-06-06"; };
+        highs-1_13_1 = mkTarget { solver = "HiGHS"; version = "1.13.1"; attr = "highs-1_13_1";
+          toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
+          package = solvers.highs-1_13_1; releaseDate = "2026-02-11"; };
         highs-1_15_1 = mkTarget { solver = "HiGHS"; version = "1.15.1"; attr = "highs-1_15_1";
           toolchain = "current"; nixpkgsRev = "13e53762c5af"; compiler = currentGcc;
           package = solvers.highs-1_15_1; releaseDate = "2026-07-02"; };
@@ -513,7 +630,7 @@
         gnu-time = pkgs.time;
         # Unmodified nixpkgs baselines from the earlier profile inventory
         # Not study targets.
-        cbc-2_10_12 = requireVersion "CBC" "2.10.12" pkgs.cbc;
+        # (cbc-2_10_12 was a baseline here; it is now a study target in `solvers`.)
         highs-1_14_0 = requireVersion "HiGHS" "1.14.0" pkgs.highs;
       };
 

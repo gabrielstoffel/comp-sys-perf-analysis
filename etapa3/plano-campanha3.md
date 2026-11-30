@@ -44,7 +44,7 @@ linear (critério MODEL) com ICs corretos (critério STAT).
 |---|---|
 | Blocos (sessões) | 4 sessões de cerca de 15 h, em dias diferentes. Cada uma é um design completo, com ordem aleatória própria (`--order-seed` distinto) e seeds distintas. Qualquer prefixo de blocos completos continua válido. |
 | Instâncias | **Um único conjunto, o mesmo para todos os solvers e todas as versões** (fatorial completo solver x versão x instância; é o que o `make-design` gera). Necessário porque a comparação entre solvers é uma métrica auxiliar. O conjunto é escolhido pelo piloto 4d: réplicas por tipo (a, b, c, d) mais as instâncias onde o GLPK ainda termina e CBC/HiGHS levam dezenas de segundos. Verificado por `python3 -m pipeline.design.check_common designs/campaign3-b*.csv` (falha se algum solver, versão ou bloco tiver conjunto, repetições ou limite diferente). |
-| Versões | GLPK cerca de 6, CBC cerca de 6, HiGHS cerca de 8. Só entram versões que constroem e passam no probe. |
+| Versões | 20 alvos: GLPK 6 (4.57, 4.60, 4.62, 4.64, 4.65, 5.0), CBC 6 (2.8.13, 2.9.10, 2.10.5, 2.10.8, 2.10.12, 2.10.13), HiGHS 8 (1.2.2, 1.4.2, 1.6.0, 1.7.2, 1.9.0, 1.11.0, 1.13.1, 1.15.1). As 8 novas são construídas por `scripts/build-campaign3-versions.sh` (no i5, fora de medições). Só entram as que constroem e passam no probe; substitutos previstos no script. |
 | Repetições | 1 a 2 por (versão, instância) dentro do bloco; valor final pela fórmula do item 4. |
 | Limites | Por instância, iguais para os três solvers (definidos pelo piloto 4d). |
 | Análise | Modelo misto: log(tempo) ~ versão * (tamanho + densidade) + (1 | instância) + (1 | bloco). Razões pareadas por instância. ICs pela t de Student. |

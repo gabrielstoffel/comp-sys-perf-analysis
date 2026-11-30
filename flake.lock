@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "cbc-2_10_12-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1724138148,
+        "narHash": "sha256-0Sz4/7CRKrArIUy/XxGIP7WMmICqDJ0VxZo62thChYQ=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.12.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.12.tar.gz"
+      }
+    },
     "cbc-2_10_13-src": {
       "flake": false,
       "locked": {
@@ -11,6 +24,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz"
+      }
+    },
+    "cbc-2_10_5-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1583672160,
+        "narHash": "sha256-0/3JzJpD1NaPjOz3b/sVfJ8fvooOVEnW9/irYkUlPGA=",
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.5.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.5.tar.gz"
       }
     },
     "cbc-2_10_8-src": {
@@ -130,6 +156,19 @@
         "url": "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.9.19.tar.gz"
       }
     },
+    "glpk-4_57-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1446969020,
+        "narHash": "sha256-nBO+8/8KpkLEusPxN8PK+6w8ohgHel57GqEwPNIJpHk=",
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.57.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.57.tar.gz"
+      }
+    },
     "glpk-4_60-src": {
       "flake": false,
       "locked": {
@@ -141,6 +180,19 @@
       "original": {
         "type": "tarball",
         "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.60.tar.gz"
+      }
+    },
+    "glpk-4_62-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1497431723,
+        "narHash": "sha256-dEDLziTSs44U8qUylqCAPoN07FUc+QiqbKIaqoDnhgE=",
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.62.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.62.tar.gz"
       }
     },
     "glpk-4_64-src": {
@@ -169,6 +221,32 @@
         "url": "https://ftp.gnu.org/gnu/glpk/glpk-4.65.tar.gz"
       }
     },
+    "highs-1_11_0-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1749169325,
+        "narHash": "sha256-As6mLFWvt2Z59UDjlL6cdlDHuUtHHwG2MhRM05PJw8U=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.11.0.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.11.0.tar.gz"
+      }
+    },
+    "highs-1_13_1-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1770809475,
+        "narHash": "sha256-vcKDye6Uar1/5sDBIj8fi+hTYqraRs1Awp6068/FVP4=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.13.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.13.1.tar.gz"
+      }
+    },
     "highs-1_15_1-src": {
       "flake": false,
       "locked": {
@@ -195,6 +273,19 @@
         "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.2.2.tar.gz"
       }
     },
+    "highs-1_4_2-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1675251940,
+        "narHash": "sha256-+bha81LSfierlo0jkGsRGo3H0ItM8bmMLra5OLOdZtc=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.4.2.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.4.2.tar.gz"
+      }
+    },
     "highs-1_6_0-src": {
       "flake": false,
       "locked": {
@@ -206,6 +297,19 @@
       "original": {
         "type": "tarball",
         "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.6.0.tar.gz"
+      }
+    },
+    "highs-1_7_2-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1719842050,
+        "narHash": "sha256-q18TfKbZyTZzzPZ8z3U57Yt8q2PSvbkg3qqqiPMgy5Q=",
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.7.2.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ERGO-Code/HiGHS/archive/refs/tags/v1.7.2.tar.gz"
       }
     },
     "highs-1_9_0-src": {
@@ -333,7 +437,9 @@
     },
     "root": {
       "inputs": {
+        "cbc-2_10_12-src": "cbc-2_10_12-src",
         "cbc-2_10_13-src": "cbc-2_10_13-src",
+        "cbc-2_10_5-src": "cbc-2_10_5-src",
         "cbc-2_10_8-src": "cbc-2_10_8-src",
         "cbc-2_8_13-src": "cbc-2_8_13-src",
         "cbc-2_9_10-src": "cbc-2_9_10-src",
@@ -343,12 +449,18 @@
         "clp-1_16_12-src": "clp-1_16_12-src",
         "coinutils-2_10_15-src": "coinutils-2_10_15-src",
         "coinutils-2_9_19-src": "coinutils-2_9_19-src",
+        "glpk-4_57-src": "glpk-4_57-src",
         "glpk-4_60-src": "glpk-4_60-src",
+        "glpk-4_62-src": "glpk-4_62-src",
         "glpk-4_64-src": "glpk-4_64-src",
         "glpk-4_65-src": "glpk-4_65-src",
+        "highs-1_11_0-src": "highs-1_11_0-src",
+        "highs-1_13_1-src": "highs-1_13_1-src",
         "highs-1_15_1-src": "highs-1_15_1-src",
         "highs-1_2_2-src": "highs-1_2_2-src",
+        "highs-1_4_2-src": "highs-1_4_2-src",
         "highs-1_6_0-src": "highs-1_6_0-src",
+        "highs-1_7_2-src": "highs-1_7_2-src",
         "highs-1_9_0-src": "highs-1_9_0-src",
         "nixpkgs": "nixpkgs",
         "nixpkgs-16_03": "nixpkgs-16_03",
