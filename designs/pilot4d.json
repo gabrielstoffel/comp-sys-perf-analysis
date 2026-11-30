@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-30T06:22:56-03:00",
+  "commit": "22f4f3584d09e463a800c015dbdde2436bd6f94e",
+  "parameters": {
+    "name": "pilot4d",
+    "targets_spec": "glpk-5_0,cbc-2_10_13,highs-1_15_1",
+    "instances": [
+      "scpa2",
+      "scpa3",
+      "scpa4",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd3",
+      "scpd4",
+      "scpd5",
+      "syn400d07s1",
+      "syn500d05s1"
+    ],
+    "repetitions": 1,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261201,
+    "order_seed": 20261201,
+    "time_limit_seconds": 300,
+    "time_limit_per_instance": {
+      "scpd2": 1200,
+      "scpd3": 1200,
+      "scpd4": 1200,
+      "syn400d07s1": 1200,
+      "syn500d05s1": 1200
+    }
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "GLPK": [
+        "5.0"
+      ],
+      "CBC": [
+        "2.10.13"
+      ],
+      "HiGHS": [
+        "1.15.1"
+      ]
+    },
+    "instance": [
+      "scpa2",
+      "scpa3",
+      "scpa4",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd3",
+      "scpd4",
+      "scpd5",
+      "syn400d07s1",
+      "syn500d05s1"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    },
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    }
+  ]
+}

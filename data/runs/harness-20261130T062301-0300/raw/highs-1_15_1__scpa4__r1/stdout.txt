@@ -1,0 +1,95 @@
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option threads to 1
+Set option time_limit to 300
+Set option random_seed to 20261202
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T062301-0300/raw/highs-1_15_1__scpa4__r1/solution"
+Number of BV entries in BOUNDS section is 3000
+MIP scpa4 has 300 rows; 3000 cols; 18084 nonzeros; 3000 integer variables (3000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+300 rows, 2997 cols, 18081 nonzeros 0s
+300 rows, 2898 cols, 17913 nonzeros 0s
+Presolve reductions: rows 300(-0); columns 2898(-102); nonzeros 17913(-171) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   300 rows
+   2898 cols (2898 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   17913 nonzeros
+   Thread count 1 (of 8 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            146055             Large        0      0      0         0     0.0s
+ J       0       0         0   0.00%   -inf            145962             Large        0      0      0         0     0.1s
+ S       0       0         0   0.00%   0               481              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   231.3967517     479               51.69%        0      0      0       308     0.1s
+ L       0       0         0   0.00%   231.3967517     234                1.11%        0      0      6       308     0.3s
+
+94.0% inactive integer columns, restarting
+Model after restart has 267 rows, 174 cols (174 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 1097 nonzeros
+
+         0       0         0   0.00%   231.3967517     234                1.11%        0      0      0       476     0.4s
+         0       0         0   0.00%   231.3967517     234                1.11%        0      0      3       476     0.4s
+
+17.2% inactive integer columns, restarting
+Model after restart has 254 rows, 144 cols (144 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 915 nonzeros
+
+         0       0         0   0.00%   232.0344828     234                0.84%        1      0      0       545     0.5s
+         0       0         0   0.00%   232.0344828     234                0.84%        1      1      2       587     0.5s
+
+18.8% inactive integer columns, restarting
+Model after restart has 196 rows, 117 cols (117 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 639 nonzeros
+
+         0       0         0   0.00%   232.4638653     234                0.66%        2      0      0       677     0.5s
+         0       0         0   0.00%   232.4638653     234                0.66%        2      2      2       741     0.6s
+
+10.3% inactive integer columns, restarting
+Model after restart has 166 rows, 105 cols (105 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 507 nonzeros
+
+         0       0         0   0.00%   232.5559302     234                0.62%        3      0      0       798     0.6s
+         0       0         0   0.00%   232.5559302     234                0.62%        3      3      2       831     0.6s
+         1       0         1 100.00%   234             234                0.00%      394      5     47      1409     0.7s
+
+Solving report
+  Model             scpa4
+  Status            Optimal
+  Primal bound      234
+  Dual bound        234
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.145880495585
+  Solution status   feasible
+                    234 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.66
+                    0.10 (Presolve)
+                        MIP    time [calls] = 0.04 [1]
+                        subMIP time [calls] = 0.06 [8]
+                    0.56 (Solve)
+                        MIP    time [calls] = 0.32 [1]
+                        subMIP time [calls] = 0.23 [8]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [8]
+  Max sub-MIP depth 2
+  Nodes             1
+  Repair LPs        0
+  LP iterations     1409
+                    0 (strong br.)
+                    127 (separation)
+                    835 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T062301-0300/raw/highs-1_15_1__scpa4__r1/solution

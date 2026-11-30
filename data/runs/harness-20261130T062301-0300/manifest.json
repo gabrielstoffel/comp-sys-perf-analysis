@@ -1,0 +1,65 @@
+{
+  "format_version": 1,
+  "purpose": "measure the experimental design; raw output only, no normalised result",
+  "status": "completed",
+  "started": "20261130T062306-0300",
+  "updated": "20261130T074355-0300",
+  "design": "designs/pilot4d.csv",
+  "design_summary": {
+    "cells": 45,
+    "solvers": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "versions": [
+      "CBC 2.10.13",
+      "GLPK 5.0",
+      "HiGHS 1.15.1"
+    ],
+    "instances": [
+      "scpa2",
+      "scpa3",
+      "scpa4",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd3",
+      "scpd4",
+      "scpd5",
+      "syn400d07s1",
+      "syn500d05s1"
+    ],
+    "max_repetition": 1
+  },
+  "watchdog_grace": 10.0,
+  "counts": {
+    "runs": 45,
+    "errors": 0
+  },
+  "provenance": {
+    "commit": "22f4f3584d09e463a800c015dbdde2436bd6f94e",
+    "instrument_clean": true,
+    "changed_instrument_files": [],
+    "flake_nix_sha256": "69985ed15020e9e684f174e391d32e7bb990198f6dc437bb36195c29b5172f9b",
+    "flake_lock_sha256": "b896378f61feb087b3dee46c17ce655a1fb7c1be28d11473cab4417b3e7efb0b",
+    "nix_version": "nix (Nix) 2.34.9",
+    "nix_command": [
+      "nix",
+      "--extra-experimental-features",
+      "nix-command flakes"
+    ]
+  },
+  "host": {
+    "node": "Gabriel",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "kernel": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.44",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "mem_total_kib": 3899416
+  }
+}

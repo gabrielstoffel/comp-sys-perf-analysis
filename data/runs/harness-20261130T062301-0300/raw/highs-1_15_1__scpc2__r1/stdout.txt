@@ -1,0 +1,78 @@
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option threads to 1
+Set option time_limit to 300
+Set option random_seed to 20261202
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T062301-0300/raw/highs-1_15_1__scpc2__r1/solution"
+Number of BV entries in BOUNDS section is 4000
+MIP scpc2 has 400 rows; 4000 cols; 31954 nonzeros; 4000 integer variables (4000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+400 rows, 3999 cols, 31953 nonzeros 0s
+400 rows, 3968 cols, 31895 nonzeros 0s
+Presolve reductions: rows 400(-0); columns 3968(-32); nonzeros 31895(-59) 
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   3968 cols (3968 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   31895 nonzeros
+   Thread count 1 (of 8 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            197378             Large        0      0      0         0     0.1s
+ J       0       0         0   0.00%   -inf            197288             Large        0      0      0         0     0.1s
+ S       0       0         0   0.00%   0               505              100.00%        0      0      0         0     0.2s
+ R       0       0         0   0.00%   212.8474771     503               57.68%        0      0      0       411     0.2s
+ S       0       0         0   0.00%   213.2457731     500               57.35%        4      3      0       455     0.3s
+ L       0       0         0   0.00%   213.2983962     219                2.60%        5      5      4       511     4.2s
+
+91.1% inactive integer columns, restarting
+Model after restart has 386 rows, 352 cols (352 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 2883 nonzeros
+
+         0       0         0   0.00%   213.2983962     219                2.60%        4      0      0      4812     5.1s
+         0       0         0   0.00%   213.2983962     219                2.60%        4      4      3      4833     5.2s
+         7       0         4 100.00%   219             219                0.00%     1746      8    479     33314     9.7s
+
+Solving report
+  Model             scpc2
+  Status            Optimal
+  Primal bound      219
+  Dual bound        219
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      2.4937213972
+  Solution status   feasible
+                    219 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            9.72
+                    0.32 (Presolve)
+                        MIP    time [calls] = 0.07 [1]
+                        subMIP time [calls] = 0.24 [27]
+                    9.40 (Solve)
+                        MIP    time [calls] = 3.25 [1]
+                        subMIP time [calls] = 6.15 [27]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [27]
+  Max sub-MIP depth 10
+  Nodes             7
+  Repair LPs        0
+  LP iterations     33314
+                    23797 (strong br.)
+                    313 (separation)
+                    7887 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T062301-0300/raw/highs-1_15_1__scpc2__r1/solution
