@@ -1,0 +1,89 @@
+# Plano da Etapa 3 (campanha 3)
+
+Entrega: sábado 12/12/2026. Máquina: o mesmo laptop (i5-1135G7, WSL2, turbo off).
+Orçamento de medição: cerca de 72 h (4 sessões de cerca de 15 h) mais piloto e folga.
+
+## Objetivo
+
+Intra-solver (GLPK, CBC, HiGHS): mais versões e mais instâncias. A campanha 2
+mostrou GLPK -47 % (4.65), CBC -25 %, HiGHS sem diferença detectada. A etapa 3
+precisa (a) localizar as mudanças com mais versões, (b) separar efeito de
+tamanho, densidade e "essa instância" com réplicas de instância, (c) medir CBC e
+HiGHS em instâncias que não resolvem em segundos, e (d) ajustar um modelo
+linear (critério MODEL) com ICs corretos (critério STAT).
+
+## Problema da campanha 2 que o plano corrige
+
+- CBC e HiGHS resolvem as instâncias em 1 a 10 s: perto do ruído.
+- As 20 repetições de uma célula rodaram seguidas na mesma máquina: são
+  pseudo-réplicas (aula "Comparando Alternativas com ICs"). O bootstrap sobre as
+  execuções gera ICs estreitos demais.
+- Uma só instância por célula tamanho x densidade: não separa efeito do tipo da
+  instância do efeito da instância (caso GLPK em scpb1).
+
+## Princípios (aula do professor)
+
+1. Réplica de verdade varia o que deveria ser irrelevante: outros dias, outras
+   instâncias, outras ordens. Repetição seguida só reduz ruído e é resumida
+   pela média.
+2. A instância é o bloco. Comparar versão antiga (A) e nova (B) na mesma
+   instância e analisar a diferença. O efeito é multiplicativo, então usar
+   log(B) - log(A) (ou a razão B/A), não a subtração.
+3. Poucas réplicas: IC pela t de Student (n=3: 4,30; n=4: 3,18; n=10: 2,26).
+4. Número de réplicas por fórmula: n > (z * s_D / d)^2, com s_D estimado no
+   piloto e d a menor diferença que queremos detectar (ex.: 10 % em log-tempo).
+5. ICs sobrepostos significam "não sei", não "são iguais". Linguagem
+   padronizada: "não detectamos diferença maior que x % com este IC".
+6. Randomizar a ordem, registrar a ordem e verificar o efeito de ser o primeiro.
+7. Olhar os dados: sequência no tempo, defasagem lag-1, histograma e QQ-plot.
+
+## Desenho
+
+| Nível | Decisão |
+|---|---|
+| Blocos (sessões) | 4 sessões de cerca de 15 h, em dias diferentes. Cada uma é um design completo, com ordem aleatória própria (`--order-seed` distinto) e seeds distintas. Qualquer prefixo de blocos completos continua válido. |
+| Instâncias | Réplicas por tipo (a, b, c, d: 300x3000 e 400x4000, 2 % e 5 %). CBC e HiGHS recebem também um nível difícil calibrado pelo piloto. O GLPK usa a, b, c e d. Cada solver pode ter o seu conjunto (a comparação é intra-solver). |
+| Versões | GLPK cerca de 6, CBC cerca de 6, HiGHS cerca de 8. Só entram versões que constroem e passam no probe. |
+| Repetições | 1 a 2 por (versão, instância) dentro do bloco; valor final pela fórmula do item 4. |
+| Limites | GLPK 300 s em a..d. CBC/HiGHS no nível difícil: 600 a 900 s (a calibrar). |
+| Análise | Modelo misto: log(tempo) ~ versão * (tamanho + densidade) + (1 | instância) + (1 | bloco). Razões pareadas por instância. ICs pela t de Student. |
+
+Cada bloco é um `designs/campaign3-bN.csv`. A coluna `source_run` dos resultados
+identifica o bloco; não precisa de mudança no harness.
+
+## Estimativa de custo (a refinar com o piloto)
+
+- Tempo medido na campanha 2: cerca de 4,0 h; real cerca de 8 h (fator 2x).
+- GLPK em scpd1: 154 s em média por execução; é o maior custo (3 a 4 h por bloco
+  com 3 a 4 instâncias d e 6 versões).
+- Nível difícil de CBC/HiGHS: cerca de 250 s por execução.
+- Meta: cerca de 15 h reais por bloco; 4 blocos = 60 h; folga de 12 h.
+
+## Piloto 4 (o que ele decide)
+
+1. Dificuldade: quais instâncias candidatas (scpnre2..5, scpnrf2..5, scpd2..5,
+   sintéticas) ficam na janela de 60 a 600 s para CBC e HiGHS.
+2. Censura: se scpd2..5 estouram 300 s no GLPK.
+3. Variância: s_D (log-razão entre versões e entre sessões) para fixar
+   repetições e blocos pela fórmula.
+4. Overhead real (fator 2x) para dimensionar os blocos.
+
+## Cronograma
+
+| Quando | O quê |
+|---|---|
+| 29-30/11 | Registrar instâncias, escrever script do piloto 4, escolher e construir versões novas. |
+| 01/12 | Rodar o piloto 4 (cerca de 3 h) e analisar. |
+| 02/12 | Fixar o desenho, gerar e commitar `designs/campaign3-b1..b4`. |
+| 02/12 a 07/12 | Rodar as 4 sessões. Em paralelo: notebook 06 (modelo linear e gráficos de verificação) testado nos dados da campanha 2. |
+| 07 a 10/12 | Análise final, relatório (ACM) e slides. |
+| 11/12 | Folga. |
+
+Corte se atrasar: menos versões ou menos instâncias, nunca menos blocos
+(replicação) nem a análise.
+
+## Limitações a declarar
+
+- Uma única máquina (laptop, WSL2): a conclusão vale para ela.
+- Blocos em dias diferentes mitigam deriva, mas não substituem outras máquinas.
+- OR-Library: instâncias de uma classe (Set Covering).
