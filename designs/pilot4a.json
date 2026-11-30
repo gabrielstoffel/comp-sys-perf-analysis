@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-30T00:15:54-03:00",
+  "commit": "4dc6caca0f2f134e4f592e5e79c8eb950afc30b2",
+  "parameters": {
+    "name": "pilot4a",
+    "targets_spec": "cbc-2_10_13,highs-1_15_1",
+    "instances": [
+      "scpnre1",
+      "scpnre2",
+      "scpnre3",
+      "scpnre4",
+      "scpnre5",
+      "syn400d07s1",
+      "syn400d09s1",
+      "syn500d05s1",
+      "syn500d07s1"
+    ],
+    "repetitions": 1,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261130,
+    "order_seed": 20261130,
+    "time_limit_seconds": 600,
+    "time_limit_per_instance": {}
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "CBC": [
+        "2.10.13"
+      ],
+      "HiGHS": [
+        "1.15.1"
+      ]
+    },
+    "instance": [
+      "scpnre1",
+      "scpnre2",
+      "scpnre3",
+      "scpnre4",
+      "scpnre5",
+      "syn400d07s1",
+      "syn400d09s1",
+      "syn500d05s1",
+      "syn500d07s1"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.13 
+Build Date: Jan  1 1980 
+
+command line - /nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13/bin/cbc /nix/store/3k43biw4lzrv8jhcvky52m1fqdam479g-orlib-scp-instances/syn400d09s1.mps -seconds 600 -randomSeed 20261131 -solve -solution /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T010850-0300/raw/cbc-2_10_13__syn400d09s1__r1/solution (default strategy 1)
+At line 1 NAME          SYN400D09S1
+At line 2 ROWS
+At line 404 COLUMNS
+At line 75553 RHS
+At line 75954 BOUNDS
+At line 79955 ENDATA
+Problem SYN400D09S1 has 400 rows, 4000 columns and 144253 elements
+Coin0008I SYN400D09S1 read with 0 errors
+seconds was changed from 1e+100 to 600
+randomSeed was changed from 1234567 to 20261131
+Continuous objective value is 28.4757 - 0.14 seconds
+Cgl0004I processed model has 400 rows, 4000 columns (4000 integer (4000 of which binary)) and 144253 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0038I Initial state - 89 integers unsatisfied sum - 16.5909
+Cbc0038I Pass   1: suminf.    8.04150 (233) obj. 382.297 iterations 1484
+Cbc0038I Pass   2: suminf.    3.45330 (26) obj. 805.308 iterations 1193
+Cbc0038I Solution found of 1774
+Cbc0038I Rounding solution of 808 is better than previous of 1774
+
+Cbc0038I Before mini branch and bound, 3666 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 334 columns
+Cbc0038I Mini branch and bound improved solution from 808 to 39 (3.95 seconds)
+Cbc0038I Round again with cutoff of 37.0477
+Cbc0038I Reduced cost fixing fixed 3591 variables on major pass 2
+Cbc0038I Pass   3: suminf.   11.46138 (128) obj. 37.0477 iterations 911
+Cbc0038I Pass   4: suminf.    8.26867 (38) obj. 37.0477 iterations 320
+Cbc0038I Pass   5: suminf.    7.90293 (41) obj. 37.0477 iterations 18
+Cbc0038I Pass   6: suminf.    8.62894 (39) obj. 37.0477 iterations 89
+Cbc0038I Pass   7: suminf.    6.08380 (30) obj. 37.0477 iterations 41
+Cbc0038I Pass   8: suminf.    5.61901 (35) obj. 37.0477 iterations 41
+Cbc0038I Pass   9: suminf.    5.45234 (19) obj. 37.0477 iterations 14
+Cbc0038I Pass  10: suminf.    3.95234 (16) obj. 37.0477 iterations 40
+Cbc0038I Pass  11: suminf.    0.11915 (5) obj. 37.0477 iterations 56
+Cbc0038I Solution found of 37
+Cbc0038I Before mini branch and bound, 3842 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 158 columns
+Cbc0038I Mini branch and bound did not improve solution (5.61 seconds)
+Cbc0038I Round again with cutoff of 34.4952
+Cbc0038I Reduced cost fixing fixed 3675 variables on major pass 3
+Cbc0038I Pass  12: suminf.   11.91137 (116) obj. 34.4952 iterations 79
+Cbc0038I Pass  13: suminf.    9.86061 (53) obj. 34.4952 iterations 226
+Cbc0038I Pass  14: suminf.    9.53134 (52) obj. 34.4952 iterations 26
+Cbc0038I Pass  15: suminf.    9.29024 (53) obj. 34.4952 iterations 34
+Cbc0038I Pass  16: suminf.    8.22213 (39) obj. 34.4952 iterations 77
+Cbc0038I Pass  17: suminf.    6.17097 (51) obj. 34.4952 iterations 71
+Cbc0038I Pass  18: suminf.    6.05292 (52) obj. 34.4952 iterations 28
+Cbc0038I Pass  19: suminf.    9.52046 (54) obj. 34.4952 iterations 116
+Cbc0038I Pass  20: suminf.    8.74778 (50) obj. 34.4952 iterations 38
+Cbc0038I Pass  21: suminf.    9.13788 (53) obj. 34.4952 iterations 113
+Cbc0038I Pass  22: suminf.    7.28112 (56) obj. 34.4952 iterations 52
+Cbc0038I Pass  23: suminf.    5.04641 (54) obj. 34.4952 iterations 48
+Cbc0038I Pass  24: suminf.    4.67834 (58) obj. 34.4952 iterations 31
+Cbc0038I Pass  25: suminf.   10.10061 (58) obj. 34.4952 iterations 127
+Cbc0038I Pass  26: suminf.    7.06430 (48) obj. 34.4952 iterations 50
+Cbc0038I Pass  27: suminf.    8.44099 (47) obj. 34.4952 iterations 66
+Cbc0038I Pass  28: suminf.    5.73370 (43) obj. 34.4952 iterations 57
+Cbc0038I Pass  29: suminf.    5.36708 (50) obj. 34.4952 iterations 16
+Cbc0038I Pass  30: suminf.    4.91155 (54) obj. 34.4952 iterations 17
+Cbc0038I Pass  31: suminf.    4.67834 (58) obj. 34.4952 iterations 28
+Cbc0038I Pass  32: suminf.    9.86330 (48) obj. 34.4952 iterations 65
+Cbc0038I Pass  33: suminf.    7.35618 (42) obj. 34.4952 iterations 47
+Cbc0038I Pass  34: suminf.    6.90161 (45) obj. 34.4952 iterations 32
+Cbc0038I Pass  35: suminf.    6.55796 (58) obj. 34.4952 iterations 30
+Cbc0038I Pass  36: suminf.    6.27192 (57) obj. 34.4952 iterations 29
+Cbc0038I Pass  37: suminf.   11.47122 (61) obj. 34.4952 iterations 102
+Cbc0038I Pass  38: suminf.    8.49834 (48) obj. 34.4952 iterations 87
+Cbc0038I Pass  39: suminf.    6.52839 (52) obj. 34.4952 iterations 41
+Cbc0038I Pass  40: suminf.    6.23954 (55) obj. 34.4952 iterations 26
+Cbc0038I Pass  41: suminf.    9.78662 (59) obj. 34.4952 iterations 80
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 3846 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 154 columns
+Cbc0038I Mini branch and bound improved solution from 37 to 36 (7.61 seconds)
+Cbc0038I Round again with cutoff of 32.6894
+Cbc0038I Reduced cost fixing fixed 3742 variables on major pass 4
+Cbc0038I Pass  41: suminf.   12.35864 (108) obj. 32.6894 iterations 99
+Cbc0038I Pass  42: suminf.   11.13070 (68) obj. 32.6894 iterations 195
+Cbc0038I Pass  43: suminf.   10.98355 (68) obj. 32.6894 iterations 28
+Cbc0038I Pass  44: suminf.   10.85930 (62) obj. 32.6894 iterations 81
+Cbc0038I Pass  45: suminf.    9.90880 (58) obj. 32.6894 iterations 36
+Cbc0038I Pass  46: suminf.    9.76406 (58) obj. 32.6894 iterations 24
+Cbc0038I Pass  47: suminf.   11.10916 (62) obj. 32.6894 iterations 81
+Cbc0038I Pass  48: suminf.   10.16679 (61) obj. 32.6894 iterations 38
+Cbc0038I Pass  49: suminf.    9.45643 (58) obj. 32.6894 iterations 32
+Cbc0038I Pass  50: suminf.    9.44137 (59) obj. 32.6894 iterations 8
+Cbc0038I Pass  51: suminf.   14.76204 (70) obj. 32.6894 iterations 137
+Cbc0038I Pass  52: suminf.   13.28664 (73) obj. 32.6894 iterations 80
+Cbc0038I Pass  53: suminf.   12.89350 (71) obj. 32.6894 iterations 31
+Cbc0038I Pass  54: suminf.   12.72268 (68) obj. 32.6894 iterations 27
+Cbc0038I Pass  55: suminf.   12.64561 (65) obj. 32.6894 iterations 23
+Cbc0038I Pass  56: suminf.   11.77859 (67) obj. 32.6894 iterations 91
+Cbc0038I Pass  57: suminf.   11.36098 (65) obj. 32.6894 iterations 50
+Cbc0038I Pass  58: suminf.   10.63346 (57) obj. 32.6894 iterations 103
+Cbc0038I Pass  59: suminf.    9.80796 (59) obj. 32.6894 iterations 38
+Cbc0038I Pass  60: suminf.   11.24721 (65) obj. 32.6894 iterations 53
+Cbc0038I Pass  61: suminf.   10.87225 (60) obj. 32.6894 iterations 36
+Cbc0038I Pass  62: suminf.   10.13806 (55) obj. 32.6894 iterations 39
+Cbc0038I Pass  63: suminf.    9.77958 (58) obj. 32.6894 iterations 27
+Cbc0038I Pass  64: suminf.   11.64788 (65) obj. 32.6894 iterations 93
+Cbc0038I Pass  65: suminf.   10.14510 (59) obj. 32.6894 iterations 74
+Cbc0038I Pass  66: suminf.    9.63331 (58) obj. 32.6894 iterations 30
+Cbc0038I Pass  67: suminf.    9.47223 (58) obj. 32.6894 iterations 22
+Cbc0038I Pass  68: suminf.   12.58897 (60) obj. 32.6894 iterations 83
+Cbc0038I Pass  69: suminf.   10.60267 (60) obj. 32.6894 iterations 74
+Cbc0038I Pass  70: suminf.   10.31019 (59) obj. 32.6894 iterations 29
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 3856 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 144 columns
+Cbc0038I Mini branch and bound did not improve solution (9.41 seconds)
+Cbc0038I After 9.41 seconds - Feasibility pump exiting with objective of 36 - took 9.14 seconds
+Cbc0012I Integer solution of 36 found by feasibility pump after 0 iterations and 0 nodes (9.41 seconds)
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 89 columns
+Cbc0013I At root node, 0 cuts changed objective from 28.475688 to 28.475688 in 1 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.004 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.016 seconds - new frequency is -100
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.020 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.009 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 36 best solution, best possible 28.475688 (9.80 seconds)
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 279 rows 73 columns
+Cbc0038I Full problem 400 rows 4000 columns, reduced to 400 rows 339 columns
+Cbc0044I Reduced cost fixing - 400 rows, 339 columns - restarting search
+Cbc0012I Integer solution of 36 found by Previous solution after 0 iterations and 0 nodes (11.61 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 89 columns - 11 fixed gives 118, 78 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 118 rows 43 columns
+Cbc0031I 14 added rows had average density of 314.5
+Cbc0013I At root node, 14 cuts changed objective from 28.475688 to 28.975286 in 18 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.020 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 113 row cuts average 332.4 elements, 0 column cuts (0 active)  in 0.166 seconds - new frequency is -100
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.013 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.175 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.002 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 33 row cuts average 333.2 elements, 0 column cuts (0 active)  in 0.188 seconds - new frequency is -100
+Cbc0014I Cut generator 7 (ZeroHalf) - 4 row cuts average 81.0 elements, 0 column cuts (0 active)  in 0.064 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 36 best solution, best possible 28.975286 (13.41 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 319 rows 67 columns - 6 fixed gives 170, 61 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 170 rows 51 columns
+Cbc0038I Full problem 400 rows 339 columns, reduced to 263 rows 56 columns - 5 fixed gives 145, 51 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 145 rows 51 columns
+Cbc0010I After 100 nodes, 55 on tree, 36 best solution, best possible 28.975286 (16.42 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 357 rows 63 columns - 5 fixed gives 199, 58 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 186 rows 52 columns
+Cbc0010I After 200 nodes, 101 on tree, 36 best solution, best possible 28.975286 (17.53 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 356 rows 71 columns - 6 fixed gives 193, 65 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 176 rows 59 columns
+Cbc0010I After 300 nodes, 149 on tree, 36 best solution, best possible 28.975286 (18.32 seconds)
+Cbc0010I After 400 nodes, 188 on tree, 36 best solution, best possible 28.975286 (18.89 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 74 columns - 9 fixed gives 150, 65 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 136 rows 42 columns
+Cbc0010I After 500 nodes, 228 on tree, 36 best solution, best possible 28.975286 (19.75 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 79 columns - 7 fixed gives 196, 72 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 196 rows 53 columns
+Cbc0010I After 600 nodes, 256 on tree, 36 best solution, best possible 28.975286 (20.81 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 357 rows 72 columns - 8 fixed gives 155, 64 - ok now
+Cbc0010I After 700 nodes, 282 on tree, 36 best solution, best possible 28.975286 (22.43 seconds)
+Cbc0010I After 800 nodes, 291 on tree, 36 best solution, best possible 28.975286 (23.94 seconds)
+Cbc0010I After 900 nodes, 317 on tree, 36 best solution, best possible 28.975286 (25.33 seconds)
+Cbc0010I After 1000 nodes, 338 on tree, 36 best solution, best possible 28.975286 (26.81 seconds)
+Cbc0010I After 1100 nodes, 342 on tree, 36 best solution, best possible 28.975286 (28.13 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 286 rows 63 columns - 5 fixed gives 175, 58 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 175 rows 58 columns
+Cbc0010I After 1200 nodes, 333 on tree, 36 best solution, best possible 28.975286 (29.31 seconds)
+Cbc0010I After 1300 nodes, 315 on tree, 36 best solution, best possible 28.975286 (30.59 seconds)
+Cbc0010I After 1400 nodes, 295 on tree, 36 best solution, best possible 28.975286 (32.60 seconds)
+Cbc0010I After 1500 nodes, 278 on tree, 36 best solution, best possible 28.975286 (34.85 seconds)
+Cbc0010I After 1600 nodes, 252 on tree, 36 best solution, best possible 28.975286 (36.86 seconds)
+Cbc0010I After 1700 nodes, 238 on tree, 36 best solution, best possible 28.975286 (39.12 seconds)
+Cbc0010I After 1800 nodes, 213 on tree, 36 best solution, best possible 28.975286 (41.29 seconds)
+Cbc0010I After 1900 nodes, 190 on tree, 36 best solution, best possible 28.975286 (43.66 seconds)
+Cbc0010I After 2000 nodes, 169 on tree, 36 best solution, best possible 28.975286 (46.05 seconds)
+Cbc0010I After 2100 nodes, 158 on tree, 36 best solution, best possible 28.975286 (48.41 seconds)
+Cbc0010I After 2200 nodes, 143 on tree, 36 best solution, best possible 28.975286 (50.45 seconds)
+Cbc0010I After 2300 nodes, 132 on tree, 36 best solution, best possible 28.975286 (52.86 seconds)
+Cbc0010I After 2400 nodes, 105 on tree, 36 best solution, best possible 28.975286 (55.39 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 77 columns - 6 fixed gives 210, 71 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 196 rows 62 columns
+Cbc0010I After 2500 nodes, 97 on tree, 36 best solution, best possible 28.975286 (59.03 seconds)
+Cbc0010I After 2600 nodes, 83 on tree, 36 best solution, best possible 28.975286 (62.17 seconds)
+Cbc0010I After 2700 nodes, 70 on tree, 36 best solution, best possible 28.975286 (65.43 seconds)
+Cbc0010I After 2800 nodes, 57 on tree, 36 best solution, best possible 28.975286 (67.94 seconds)
+Cbc0010I After 2900 nodes, 43 on tree, 36 best solution, best possible 28.975286 (70.86 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 77 columns - 5 fixed gives 252, 72 - still too large
+Cbc0038I Full problem 400 rows 339 columns, reduced to 252 rows 71 columns - too large
+Cbc0010I After 3000 nodes, 25 on tree, 36 best solution, best possible 28.975286 (73.28 seconds)
+Cbc0010I After 3100 nodes, 9 on tree, 36 best solution, best possible 28.975286 (76.54 seconds)
+Cbc0010I After 3200 nodes, 17 on tree, 36 best solution, best possible 28.975286 (78.84 seconds)
+Cbc0010I After 3300 nodes, 12 on tree, 36 best solution, best possible 28.975286 (81.19 seconds)
+Cbc0010I After 3400 nodes, 15 on tree, 36 best solution, best possible 28.975286 (83.33 seconds)
+Cbc0010I After 3500 nodes, 10 on tree, 36 best solution, best possible 28.975286 (85.67 seconds)
+Cbc0010I After 3600 nodes, 14 on tree, 36 best solution, best possible 28.975286 (87.53 seconds)
+Cbc0010I After 3700 nodes, 9 on tree, 36 best solution, best possible 28.975286 (89.65 seconds)
+Cbc0010I After 3800 nodes, 20 on tree, 36 best solution, best possible 28.975286 (92.43 seconds)
+Cbc0010I After 3900 nodes, 13 on tree, 36 best solution, best possible 28.975286 (93.80 seconds)
+Cbc0010I After 4000 nodes, 11 on tree, 36 best solution, best possible 28.975286 (95.63 seconds)
+Cbc0010I After 4100 nodes, 6 on tree, 36 best solution, best possible 28.975286 (97.41 seconds)
+Cbc0010I After 4200 nodes, 14 on tree, 36 best solution, best possible 28.975286 (99.89 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 68 columns - 5 fixed gives 242, 63 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 242 rows 57 columns
+Cbc0010I After 4300 nodes, 8 on tree, 36 best solution, best possible 28.975286 (102.12 seconds)
+Cbc0010I After 4400 nodes, 7 on tree, 36 best solution, best possible 28.975286 (105.44 seconds)
+Cbc0010I After 4500 nodes, 16 on tree, 36 best solution, best possible 28.975286 (107.84 seconds)
+Cbc0010I After 4600 nodes, 12 on tree, 36 best solution, best possible 28.975286 (109.89 seconds)
+Cbc0010I After 4700 nodes, 11 on tree, 36 best solution, best possible 28.975286 (111.80 seconds)
+Cbc0010I After 4800 nodes, 8 on tree, 36 best solution, best possible 28.975286 (114.13 seconds)
+Cbc0010I After 4900 nodes, 13 on tree, 36 best solution, best possible 28.975286 (117.26 seconds)
+Cbc0010I After 5000 nodes, 11 on tree, 36 best solution, best possible 28.975286 (119.93 seconds)
+Cbc0010I After 5100 nodes, 19 on tree, 36 best solution, best possible 28.975286 (122.26 seconds)
+Cbc0010I After 5200 nodes, 21 on tree, 36 best solution, best possible 28.975286 (124.26 seconds)
+Cbc0010I After 5300 nodes, 8 on tree, 36 best solution, best possible 28.975286 (125.76 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 75 columns - 4 fixed gives 256, 71 - still too large
+Cbc0038I Full problem 400 rows 339 columns, reduced to 256 rows 71 columns - too large
+Cbc0010I After 5400 nodes, 5 on tree, 36 best solution, best possible 28.975286 (127.77 seconds)
+Cbc0010I After 5500 nodes, 6 on tree, 36 best solution, best possible 28.975286 (129.55 seconds)
+Cbc0010I After 5600 nodes, 6 on tree, 36 best solution, best possible 28.975286 (131.63 seconds)
+Cbc0010I After 5700 nodes, 14 on tree, 36 best solution, best possible 28.975286 (134.22 seconds)
+Cbc0010I After 5800 nodes, 8 on tree, 36 best solution, best possible 28.975286 (135.62 seconds)
+Cbc0010I After 5900 nodes, 9 on tree, 36 best solution, best possible 28.975286 (137.34 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 356 rows 66 columns - 6 fixed gives 191, 60 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 169 rows 49 columns
+Cbc0010I After 6000 nodes, 21 on tree, 36 best solution, best possible 28.975286 (139.74 seconds)
+Cbc0010I After 6100 nodes, 12 on tree, 36 best solution, best possible 28.975286 (142.03 seconds)
+Cbc0010I After 6200 nodes, 12 on tree, 36 best solution, best possible 28.975286 (143.85 seconds)
+Cbc0010I After 6300 nodes, 8 on tree, 36 best solution, best possible 28.975286 (145.43 seconds)
+Cbc0010I After 6400 nodes, 11 on tree, 36 best solution, best possible 28.975286 (146.98 seconds)
+Cbc0010I After 6500 nodes, 10 on tree, 36 best solution, best possible 28.975286 (148.98 seconds)
+Cbc0010I After 6600 nodes, 4 on tree, 36 best solution, best possible 28.975286 (151.36 seconds)
+Cbc0010I After 6700 nodes, 18 on tree, 36 best solution, best possible 29.680191 (154.80 seconds)
+Cbc0010I After 6800 nodes, 18 on tree, 36 best solution, best possible 29.680191 (157.66 seconds)
+Cbc0010I After 6900 nodes, 21 on tree, 36 best solution, best possible 29.680191 (159.94 seconds)
+Cbc0010I After 7000 nodes, 16 on tree, 36 best solution, best possible 29.680191 (162.13 seconds)
+Cbc0010I After 7100 nodes, 22 on tree, 36 best solution, best possible 29.680191 (164.32 seconds)
+Cbc0010I After 7200 nodes, 16 on tree, 36 best solution, best possible 29.680191 (165.77 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 351 rows 64 columns - 11 fixed gives 105, 53 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 105 rows 53 columns
+Cbc0010I After 7300 nodes, 12 on tree, 36 best solution, best possible 29.680191 (167.21 seconds)
+Cbc0010I After 7400 nodes, 11 on tree, 36 best solution, best possible 29.680191 (168.95 seconds)
+Cbc0010I After 7500 nodes, 13 on tree, 36 best solution, best possible 29.680191 (171.07 seconds)
+Cbc0010I After 7600 nodes, 10 on tree, 36 best solution, best possible 29.680191 (173.20 seconds)
+Cbc0010I After 7700 nodes, 10 on tree, 36 best solution, best possible 29.680191 (176.01 seconds)
+Cbc0010I After 7800 nodes, 18 on tree, 36 best solution, best possible 29.680191 (178.21 seconds)
+Cbc0010I After 7900 nodes, 12 on tree, 36 best solution, best possible 29.680191 (179.51 seconds)
+Cbc0010I After 8000 nodes, 10 on tree, 36 best solution, best possible 29.680191 (181.21 seconds)
+Cbc0010I After 8100 nodes, 10 on tree, 36 best solution, best possible 29.680191 (182.75 seconds)
+Cbc0010I After 8200 nodes, 14 on tree, 36 best solution, best possible 29.680191 (184.23 seconds)
+Cbc0010I After 8300 nodes, 22 on tree, 36 best solution, best possible 29.680191 (186.26 seconds)
+Cbc0010I After 8400 nodes, 6 on tree, 36 best solution, best possible 29.680191 (187.94 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 82 columns - 6 fixed gives 219, 76 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 219 rows 76 columns
+Cbc0010I After 8500 nodes, 9 on tree, 36 best solution, best possible 29.680191 (189.66 seconds)
+Cbc0010I After 8600 nodes, 10 on tree, 36 best solution, best possible 29.680191 (192.23 seconds)
+Cbc0010I After 8700 nodes, 8 on tree, 36 best solution, best possible 29.680191 (193.95 seconds)
+Cbc0010I After 8800 nodes, 10 on tree, 36 best solution, best possible 29.680191 (195.31 seconds)
+Cbc0010I After 8900 nodes, 18 on tree, 36 best solution, best possible 29.680191 (197.40 seconds)
+Cbc0010I After 9000 nodes, 12 on tree, 36 best solution, best possible 29.680191 (199.21 seconds)
+Cbc0010I After 9100 nodes, 11 on tree, 36 best solution, best possible 29.680191 (200.29 seconds)
+Cbc0010I After 9200 nodes, 10 on tree, 36 best solution, best possible 29.680191 (201.93 seconds)
+Cbc0010I After 9300 nodes, 9 on tree, 36 best solution, best possible 29.680191 (203.65 seconds)
+Cbc0010I After 9400 nodes, 8 on tree, 36 best solution, best possible 29.680191 (205.53 seconds)
+Cbc0010I After 9500 nodes, 11 on tree, 36 best solution, best possible 29.680191 (206.92 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 78 columns - 11 fixed gives 134, 67 - ok now
+Cbc0010I After 9600 nodes, 17 on tree, 36 best solution, best possible 29.680191 (209.44 seconds)
+Cbc0010I After 9700 nodes, 16 on tree, 36 best solution, best possible 29.680191 (211.51 seconds)
+Cbc0010I After 9800 nodes, 8 on tree, 36 best solution, best possible 29.680191 (213.42 seconds)
+Cbc0010I After 9900 nodes, 4 on tree, 36 best solution, best possible 29.680191 (215.37 seconds)
+Cbc0010I After 10000 nodes, 4 on tree, 36 best solution, best possible 29.680191 (217.09 seconds)
+Cbc0010I After 10100 nodes, 5 on tree, 36 best solution, best possible 29.680191 (219.53 seconds)
+Cbc0038I Full problem 400 rows 339 columns, reduced to 400 rows 77 columns - 11 fixed gives 116, 66 - ok now
+Cbc0038I Full problem 400 rows 339 columns, reduced to 116 rows 66 columns
+Cbc0010I After 10200 nodes, 17 on tree, 36 best solution, best possible 30.841569 (222.84 seconds)
+Cbc0010I After 10300 nodes, 12 on tree, 36 best solution, best possible 30.841569 (225.43 seconds)
+Cbc0010I After 10400 nodes, 9 on tree, 36 best solution, best possible 30.841569 (227.65 seconds)
+Cbc0010I After 10500 nodes, 16 on tree, 36 best solution, best possible 30.841569 (230.31 seconds)
+Cbc0010I After 10600 nodes, 7 on tree, 36 best solution, best possible 30.841569 (231.96 seconds)
+Cbc0010I After 10700 nodes, 6 on tree, 36 best solution, best possible 30.841569 (233.55 seconds)
+Cbc0010I After 10800 nodes, 12 on tree, 36 best solution, best possible 30.841569 (235.52 seconds)
+Cbc0010I After 10900 nodes, 12 on tree, 36 best solution, best possible 30.841569 (236.97 seconds)
+Cbc0010I After 11000 nodes, 7 on tree, 36 best solution, best possible 30.841569 (238.86 seconds)
+Cbc0010I After 11100 nodes, 6 on tree, 36 best solution, best possible 34.885656 (241.21 seconds)
+Cbc0001I Search completed - best objective 36, took 834847 iterations and 11112 nodes (241.24 seconds)
+Cbc0032I Strong branching done 30980 times (1429626 iterations), fathomed 2006 nodes and fixed 4203 variables
+Cbc0035I Maximum depth 39, 135350 variables fixed on reduced cost
+Cbc0038I Probing was tried 18 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.020 seconds)
+Cbc0038I Gomory was tried 18 times and created 113 cuts of which 0 were active after adding rounds of cuts (0.166 seconds)
+Cbc0038I Knapsack was tried 18 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.013 seconds)
+Cbc0038I Clique was tried 18 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+Cbc0038I MixedIntegerRounding2 was tried 18 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.175 seconds)
+Cbc0038I FlowCover was tried 18 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.002 seconds)
+Cbc0038I TwoMirCuts was tried 18 times and created 33 cuts of which 0 were active after adding rounds of cuts (0.188 seconds)
+Cbc0038I ZeroHalf was tried 18 times and created 4 cuts of which 0 were active after adding rounds of cuts (0.064 seconds)
+Cbc0001I Search completed - best objective 36, took 838641 iterations and 11162 nodes (241.25 seconds)
+Cbc0032I Strong branching done 250 times (3262 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 13, 4829 variables fixed on reduced cost
+Cuts at root node changed objective from 28.4757 to 28.4757
+Probing was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.004 seconds)
+Gomory was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.016 seconds)
+Knapsack was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.020 seconds)
+Clique was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.009 seconds)
+FlowCover was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+TwoMirCuts was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.019 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.013 seconds)
+
+Result - Optimal solution found
+
+Objective value:                36.00000000
+Enumerated nodes:               11162
+Total iterations:               838641
+Time (CPU seconds):             241.29
+Time (Wallclock seconds):       241.55
+
+Total time (CPU seconds):       241.31   (Wallclock seconds):       241.58
+

@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-30T00:15:51-03:00",
+  "commit": "4dc6caca0f2f134e4f592e5e79c8eb950afc30b2",
+  "parameters": {
+    "name": "pilot4c",
+    "targets_spec": "glpk-4_60,glpk-5_0",
+    "instances": [
+      "scpa2",
+      "scpa3",
+      "scpa4",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd3",
+      "scpd4",
+      "scpd5"
+    ],
+    "repetitions": 1,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261130,
+    "order_seed": 20261130,
+    "time_limit_seconds": 300,
+    "time_limit_per_instance": {}
+  },
+  "factors": {
+    "solver": [
+      "GLPK"
+    ],
+    "version_per_solver": {
+      "GLPK": [
+        "4.60",
+        "5.0"
+      ]
+    },
+    "instance": [
+      "scpa2",
+      "scpa3",
+      "scpa4",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd3",
+      "scpd4",
+      "scpd5"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "glpk-4_60",
+      "solver": "GLPK",
+      "version": "4.60"
+    },
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    }
+  ]
+}

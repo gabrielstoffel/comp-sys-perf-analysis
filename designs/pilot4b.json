@@ -1,0 +1,47 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-11-30T00:15:57-03:00",
+  "commit": "4dc6caca0f2f134e4f592e5e79c8eb950afc30b2",
+  "parameters": {
+    "name": "pilot4b",
+    "targets_spec": "highs-1_15_1",
+    "instances": [
+      "scpnrf2",
+      "scpnrf3",
+      "scpnrf4",
+      "scpnrf5"
+    ],
+    "repetitions": 1,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261130,
+    "order_seed": 20261130,
+    "time_limit_seconds": 600,
+    "time_limit_per_instance": {}
+  },
+  "factors": {
+    "solver": [
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "HiGHS": [
+        "1.15.1"
+      ]
+    },
+    "instance": [
+      "scpnrf2",
+      "scpnrf3",
+      "scpnrf4",
+      "scpnrf5"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    }
+  ]
+}

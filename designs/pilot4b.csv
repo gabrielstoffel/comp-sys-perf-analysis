@@ -1,0 +1,5 @@
+run_id,order,solver,version,build_attr,instance,repetition,solver_seed,time_limit_seconds
+highs-1_15_1__scpnrf5__r1,1,HiGHS,1.15.1,highs-1_15_1,scpnrf5,1,20261131,600
+highs-1_15_1__scpnrf2__r1,2,HiGHS,1.15.1,highs-1_15_1,scpnrf2,1,20261131,600
+highs-1_15_1__scpnrf4__r1,3,HiGHS,1.15.1,highs-1_15_1,scpnrf4,1,20261131,600
+highs-1_15_1__scpnrf3__r1,4,HiGHS,1.15.1,highs-1_15_1,scpnrf3,1,20261131,600

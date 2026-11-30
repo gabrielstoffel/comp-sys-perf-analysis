@@ -1,0 +1,112 @@
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option threads to 1
+Set option time_limit to 600
+Set option random_seed to 20261131
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T010850-0300/raw/highs-1_15_1__scpnre3__r1/solution"
+Number of BV entries in BOUNDS section is 5000
+MIP scpnre3 has 500 rows; 5000 cols; 249371 nonzeros; 5000 integer variables (5000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+500 rows, 5000 cols, 249371 nonzeros 0s
+500 rows, 5000 cols, 249371 nonzeros 0s
+Presolve reductions: rows 500(-0); columns 5000(-0); nonzeros 249371(-0) - Not reduced
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   500 rows
+   5000 cols (5000 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   249371 nonzeros
+   Thread count 1 (of 8 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            251672             Large        0      0      0         0     0.5s
+ J       0       0         0   0.00%   -inf            251573             Large        0      0      0         0     0.9s
+ S       0       0         0   0.00%   0               119              100.00%        0      0      0         0     1.2s
+ R       0       0         0   0.00%   20.48614224     118               82.64%        0      0      0       274     1.4s
+ L       0       0         0   0.00%   20.49068639     27                24.11%        1      1      8       280    12.4s
+
+92.7% inactive integer columns, restarting
+Model after restart has 500 rows, 364 cols (364 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 18050 nonzeros
+
+         0       0         0   0.00%   20.49068639     27                24.11%        1      0      0      9803    16.0s
+         0       0         0   0.00%   20.49068639     27                24.11%        1      1      6      9809    16.1s
+        10       0         1   0.20%   20.63950869     27                23.56%      174      3    297     27750    22.8s
+        42       0        20  21.88%   20.63950869     27                23.56%      305      3   1404     65731    27.8s
+       132       5        61  25.83%   20.91894694     27                22.52%      827     11   3009     95236    32.9s
+       359      23       165  37.33%   21.07815393     27                21.93%     1515      9   6083    120369    38.0s
+       629      43       291  46.39%   21.88462845     27                18.95%     3544     11   9841    142218    43.1s
+      1022      71       473  49.27%   22.01902207     27                18.45%     5768     12   7835    165438    48.1s
+      1442      86       677  55.03%   22.01902207     27                18.45%     6770     11   9802    188411    53.1s
+      1854     102       875  58.11%   22.39724744     27                17.05%     8374      8   9695    209906    58.4s
+      2248     115      1065  60.30%   22.39724744     27                17.05%     9204     10   9423    230835    63.5s
+      2655     128      1262  68.64%   22.42791526     27                16.93%     9862     12   9879    250763    68.7s
+      3025     138      1442  74.03%   22.67768904     27                16.01%     9536      7   9937    272775    73.7s
+      3264     143      1559  74.30%   22.67768904     27                16.01%     9855      8   9252    286194    82.1s
+      3644     158      1741  76.07%   22.67768904     27                16.01%     9190      8   9974    314692    87.1s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+      4048     162      1942  80.40%   22.97704802     27                14.90%     9049      6   9670    337056    92.2s
+      4404     169      2116  81.45%   23.06814082     27                14.56%     9478      8   9235    358346    97.2s
+      4818     169      2323  85.96%   23.07727361     27                14.53%     9925      6   8935    380044   102.2s
+      5184     170      2506  88.63%   23.2600648      27                13.85%     9521      9   8957    400323   107.2s
+      5558     177      2690  91.53%   23.66421992     27                12.35%     9643      4   9693    419970   112.2s
+      5907     176      2865  92.52%   23.71456959     27                12.17%     8900      8   9991    437594   117.3s
+      5933     176      2877  92.59%   23.71456959     27                12.17%     9708      6   9437    439309   123.1s
+      6203     167      3018  94.35%   24.14788011     27                10.56%     9662      5   9889    466143   128.1s
+      6451     151      3150  95.71%   24.44266108     27                 9.47%     4977     10   9213    486303   133.1s
+      6683     132      3276  96.97%   24.58620944     27                 8.94%     5185      6   9926    505289   138.1s
+      6882      95      3394  98.12%   24.88634379     27                 7.83%     4469     10   9890    522503   143.2s
+      7041      39      3501  99.28%   25.31803476     27                 6.23%     4423      5   9815    542118   148.2s
+
+Restarting search from the root node
+Model after restart has 401 rows, 76 cols (76 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 3060 nonzeros
+
+      7087       0         0   0.00%   25.87377219     27                 4.17%       11      0      0    549935   150.0s
+      7087       0         0   0.00%   25.90507755     27                 4.06%       11      0      4    550105   150.0s
+      7088       0         1 100.00%   26.03981964     27                 3.56%      416      1      4    550131   150.0s
+
+Solving report
+  Model             scpnre3
+  Status            Optimal
+  Primal bound      27
+  Dual bound        27
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      31.3832423917
+  Solution status   feasible
+                    27 (objective)
+                    0 (bound viol.)
+                    1.41886502547e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            150.02
+                    1.90 (Presolve)
+                        MIP    time [calls] = 0.43 [1]
+                        subMIP time [calls] = 1.46 [57]
+                    148.11 (Solve)
+                        MIP    time [calls] = 121.37 [1]
+                        subMIP time [calls] = 26.74 [57]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [57]
+  Max sub-MIP depth 12
+  Nodes             7088
+  Repair LPs        0
+  LP iterations     550131
+                    166491 (strong br.)
+                    16887 (separation)
+                    32313 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T010850-0300/raw/highs-1_15_1__scpnre3__r1/solution

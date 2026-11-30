@@ -1,0 +1,108 @@
+Running HiGHS 1.15.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option threads to 1
+Set option time_limit to 600
+Set option random_seed to 20261131
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T010850-0300/raw/highs-1_15_1__syn400d09s1__r1/solution"
+Number of BV entries in BOUNDS section is 4000
+MIP syn400d09s1 has 400 rows; 4000 cols; 144253 nonzeros; 4000 integer variables (4000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+400 rows, 4000 cols, 144253 nonzeros 0s
+400 rows, 4000 cols, 144253 nonzeros 0s
+Presolve reductions: rows 400(-0); columns 4000(-0); nonzeros 144253(-0) - Not reduced
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   144253 nonzeros
+   Thread count 1 (of 8 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            200540             Large        0      0      0         0     0.3s
+ J       0       0         0   0.00%   -inf            200440             Large        0      0      0         0     0.5s
+ S       0       0         0   0.00%   0               169              100.00%        0      0      0         0     0.7s
+ R       0       0         0   0.00%   28.47568831     168               83.05%        0      0      0       298     0.7s
+ L       0       0         0   0.00%   28.47568831     41                30.55%        0      0     12       298     3.2s
+ L       0       0         0   0.00%   28.47568831     38                25.06%        0      0     12      2797     5.6s
+
+89.8% inactive integer columns, restarting
+Model after restart has 400 rows, 407 cols (407 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 14814 nonzeros
+
+         0       0         0   0.00%   28.47568831     38                25.06%        0      0      0      5742     5.8s
+         0       0         0   0.00%   28.47568831     38                25.06%        0      0      5      5742     5.8s
+ L       0       0         0   0.00%   28.47568831     36                20.90%        0      0      5      5742     8.4s
+
+18.2% inactive integer columns, restarting
+Model after restart has 400 rows, 333 cols (333 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 12154 nonzeros
+
+         0       0         0   0.00%   28.63462528     36                20.46%        1      0      0     12815    10.7s
+         0       0         0   0.00%   28.63462528     36                20.46%        1      1      8     12849    10.7s
+        38       0        16  16.50%   28.8017504      36                20.00%      241      3   1091     55686    15.9s
+       216      20        96  31.45%   29.24255062     36                18.77%     1747     13   4844     90979    20.9s
+       672      41       314  53.25%   29.94498608     36                16.82%     3794      9   5905    118915    25.9s
+      1133      69       531  68.44%   30.74188651     36                14.61%     6413      9   9321    144489    30.9s
+      1575      93       739  77.42%   30.74188651     36                14.61%     8748     10   8033    164278    36.0s
+      2145     111      1017  82.84%   30.88967941     36                14.20%     9572     11   9396    188861    41.0s
+      2591     120      1235  87.52%   31.37987105     36                12.83%     9273      7   9275    210599    46.0s
+      3136     126      1504  91.66%   31.52898678     36                12.42%     9694      8   9456    233505    51.0s
+      3318     131      1592  91.82%   31.52898678     36                12.42%     9968      7   9028    240761    58.4s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+      3960     140      1909  93.41%   31.52898678     36                12.42%     9392      5   8809    273291    63.4s
+      4490     139      2176  95.65%   32.36134547     36                10.11%     5933      9   9836    294798    68.4s
+      4898     125      2386  97.05%   32.66664616     36                 9.26%     5425      4   9941    316371    73.4s
+      5205      98      2554  98.80%   33.53691958     36                 6.84%     4289      9   9234    335478    78.5s
+      5448      36      2706  99.71%   34.2238249      36                 4.93%     3873     11   9618    355581    83.5s
+
+Restarting search from the root node
+Model after restart has 284 rows, 69 cols (69 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 1859 nonzeros
+
+      5496       0         0   0.00%   34.91482105     36                 3.01%        8      0      0    361177    84.7s
+      5497       0         1 100.00%   36              36                 0.00%        8      0      0    361295    84.7s
+
+Solving report
+  Model             syn400d09s1
+  Status            Optimal
+  Primal bound      36
+  Dual bound        36
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      13.8873477671
+  Solution status   feasible
+                    36 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            84.73
+                    0.93 (Presolve)
+                        MIP    time [calls] = 0.25 [1]
+                        subMIP time [calls] = 0.68 [41]
+                    83.79 (Solve)
+                        MIP    time [calls] = 69.30 [1]
+                        subMIP time [calls] = 14.49 [41]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [41]
+  Max sub-MIP depth 10
+  Nodes             5497
+  Repair LPs        0
+  LP iterations     361295
+                    115373 (strong br.)
+                    12074 (separation)
+                    20437 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T010850-0300/raw/highs-1_15_1__syn400d09s1__r1/solution

@@ -1,0 +1,39 @@
+GLPSOL--GLPK LP/MIP Solver 5.0
+Parameter(s) specified in the command line:
+ --freemps /nix/store/3k43biw4lzrv8jhcvky52m1fqdam479g-orlib-scp-instances/scpa4.mps
+ --tmlim 300 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T001602-0300/raw/glpk-5_0__scpa4__r1/solution
+Reading problem data from '/nix/store/3k43biw4lzrv8jhcvky52m1fqdam479g-orlib-scp-instances/scpa4.mps'...
+Problem: SCPA4
+Objective: OBJ
+301 rows, 3000 columns, 21084 non-zeros
+3000 integer variables, all of which are binary
+14902 records were read
+One free row was removed
+GLPK Integer Optimizer 5.0
+300 rows, 3000 columns, 18084 non-zeros
+3000 integer variables, all of which are binary
+Preprocessing...
+300 rows, 3000 columns, 18084 non-zeros
+3000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 300
+Solving LP relaxation...
+GLPK Simplex Optimizer 5.0
+300 rows, 3000 columns, 18084 non-zeros
+      0: obj =   0.000000000e+00 inf =   3.000e+02 (300)
+     41: obj =   1.581000000e+03 inf =   0.000e+00 (0)
+*   780: obj =   2.313967517e+02 inf =   8.330e-15 (0) 6
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
+Long-step dual simplex will be used
++   780: mip =     not found yet >=              -inf        (1; 0)
++   949: >>>>>   2.340000000e+02 >=   2.320000000e+02   0.9% (11; 0)
++  1077: mip =   2.340000000e+02 >=     tree is empty   0.0% (0; 21)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   0.4 secs
+Memory used: 4.8 Mb (5005194 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T001602-0300/raw/glpk-5_0__scpa4__r1/solution'...
+3309 lines were written

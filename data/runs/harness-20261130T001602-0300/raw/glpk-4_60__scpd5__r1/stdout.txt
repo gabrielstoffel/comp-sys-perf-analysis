@@ -1,0 +1,43 @@
+GLPSOL: GLPK LP/MIP Solver, v4.60
+Parameter(s) specified in the command line:
+ --freemps /nix/store/3k43biw4lzrv8jhcvky52m1fqdam479g-orlib-scp-instances/scpd5.mps
+ --tmlim 300 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T001602-0300/raw/glpk-4_60__scpd5__r1/solution
+Reading problem data from '/nix/store/3k43biw4lzrv8jhcvky52m1fqdam479g-orlib-scp-instances/scpd5.mps'...
+Problem: SCPD5
+Objective: OBJ
+401 rows, 4000 columns, 84072 non-zeros
+4000 integer variables, all of which are binary
+47843 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.60
+400 rows, 4000 columns, 80072 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 80072 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.60
+400 rows, 4000 columns, 80072 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     27: obj =   1.078000000e+03 inf =   0.000e+00 (0)
+*   500: obj =   1.123260968e+02 inf =   0.000e+00 (688) 4
+*   963: obj =   5.861545177e+01 inf =   0.000e+00 (0) 4
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++   963: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 67
++  1592: >>>>>   6.400000000e+01 >=   5.900000000e+01   7.8% (27; 0)
++  4242: mip =   6.400000000e+01 >=   6.100000000e+01   4.7% (88; 16)
++  4914: >>>>>   6.300000000e+01 >=   6.100000000e+01   3.2% (97; 20)
++  4990: >>>>>   6.100000000e+01 >=   6.100000000e+01   0.0% (67; 77)
++  4990: mip =   6.100000000e+01 >=     tree is empty   0.0% (0; 229)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   8.3 secs
+Memory used: 14.7 Mb (15462128 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261130T001602-0300/raw/glpk-4_60__scpd5__r1/solution'...
+4409 lines were written
