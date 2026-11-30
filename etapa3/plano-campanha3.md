@@ -5,7 +5,8 @@ Orçamento de medição: cerca de 72 h (4 sessões de cerca de 15 h) mais piloto
 
 ## Objetivo
 
-Intra-solver (GLPK, CBC, HiGHS): mais versões e mais instâncias. A campanha 2
+Intra-solver (GLPK, CBC, HiGHS): mais versões e mais instâncias. A comparação
+entre solvers é métrica auxiliar, por isso todos rodam as mesmas instâncias. A campanha 2
 mostrou GLPK -47 % (4.65), CBC -25 %, HiGHS sem diferença detectada. A etapa 3
 precisa (a) localizar as mudanças com mais versões, (b) separar efeito de
 tamanho, densidade e "essa instância" com réplicas de instância, (c) medir CBC e
@@ -42,10 +43,10 @@ linear (critério MODEL) com ICs corretos (critério STAT).
 | Nível | Decisão |
 |---|---|
 | Blocos (sessões) | 4 sessões de cerca de 15 h, em dias diferentes. Cada uma é um design completo, com ordem aleatória própria (`--order-seed` distinto) e seeds distintas. Qualquer prefixo de blocos completos continua válido. |
-| Instâncias | Réplicas por tipo (a, b, c, d: 300x3000 e 400x4000, 2 % e 5 %). CBC e HiGHS recebem também um nível difícil calibrado pelo piloto. O GLPK usa a, b, c e d. Cada solver pode ter o seu conjunto (a comparação é intra-solver). |
+| Instâncias | **Um único conjunto, o mesmo para todos os solvers e todas as versões** (fatorial completo solver x versão x instância; é o que o `make-design` gera). Necessário porque a comparação entre solvers é uma métrica auxiliar. O conjunto é escolhido pelo piloto 4d: réplicas por tipo (a, b, c, d) mais as instâncias onde o GLPK ainda termina e CBC/HiGHS levam dezenas de segundos. Verificado por `python3 -m pipeline.design.check_common designs/campaign3-b*.csv` (falha se algum solver, versão ou bloco tiver conjunto, repetições ou limite diferente). |
 | Versões | GLPK cerca de 6, CBC cerca de 6, HiGHS cerca de 8. Só entram versões que constroem e passam no probe. |
 | Repetições | 1 a 2 por (versão, instância) dentro do bloco; valor final pela fórmula do item 4. |
-| Limites | GLPK 300 s em a..d. CBC/HiGHS no nível difícil: 600 a 900 s (a calibrar). |
+| Limites | Por instância, iguais para os três solvers (definidos pelo piloto 4d). |
 | Análise | Modelo misto: log(tempo) ~ versão * (tamanho + densidade) + (1 | instância) + (1 | bloco). Razões pareadas por instância. ICs pela t de Student. |
 
 Cada bloco é um `designs/campaign3-bN.csv`. A coluna `source_run` dos resultados
@@ -53,7 +54,8 @@ identifica o bloco; não precisa de mudança no harness.
 
 ## Estimativa de custo (a refinar com o piloto)
 
-- Tempo medido na campanha 2: cerca de 4,0 h; real cerca de 8 h (fator 2x).
+- Tempo medido na campanha 2: cerca de 4,0 h. O piloto 4 mostrou overhead do
+  harness cerca de zero; não usar o fator 2x.
 - GLPK em scpd1: 154 s em média por execução; é o maior custo (3 a 4 h por bloco
   com 3 a 4 instâncias d e 6 versões).
 - Nível difícil de CBC/HiGHS: cerca de 250 s por execução.
@@ -66,7 +68,8 @@ identifica o bloco; não precisa de mudança no harness.
 2. Censura: se scpd2..5 estouram 300 s no GLPK.
 3. Variância: s_D (log-razão entre versões e entre sessões) para fixar
    repetições e blocos pela fórmula.
-4. Overhead real (fator 2x) para dimensionar os blocos.
+4. Overhead do harness: medido no piloto 4, cerca de zero (a soma dos tempos de
+   parede bate com a duração real). Uma sessão de 15 h são 15 h de solver.
 
 ## Cronograma
 
