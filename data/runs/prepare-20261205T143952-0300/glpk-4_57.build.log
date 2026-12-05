@@ -1,0 +1,585 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --option cores 2 --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/glpk-4_57 '.#glpk-4_57'
+
+this derivation will be built:
+  /nix/store/0qbxhyghwsb1y16zrk8ggsf0p3rh8dzy-glpk-4.57.drv
+building '/nix/store/0qbxhyghwsb1y16zrk8ggsf0p3rh8dzy-glpk-4.57.drv'...
+glpk> Running phase: unpackPhase
+glpk> unpacking source archive /nix/store/wnamx4kr5c7zm2px7d88ai32hxwwwfd5-source
+glpk> source root is source
+glpk> Running phase: patchPhase
+glpk> substituteStream() in derivation glpk-4.57: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'configure')
+glpk> Running phase: updateAutotoolsGnuConfigScriptsPhase
+glpk> Updating Autotools / GNU config script to a newer upstream version: ./config.sub
+glpk> Updating Autotools / GNU config script to a newer upstream version: ./config.guess
+glpk> Running phase: configurePhase
+glpk> fixing libtool script ./ltmain.sh
+glpk> patching script interpreter paths in ./configure
+glpk> ./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/sh"
+glpk> configure flags: --disable-static --disable-dependency-tracking --prefix=/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57 --with-gmp
+glpk> checking for a BSD-compatible install... /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c
+glpk> checking whether build environment is sane... yes
+glpk> checking for a thread-safe mkdir -p... /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/mkdir -p
+glpk> checking for gawk... gawk
+glpk> checking whether make sets $(MAKE)... yes
+glpk> checking for gcc... gcc
+glpk> checking whether the C compiler works... yes
+glpk> checking for C compiler default output file name... a.out
+glpk> checking for suffix of executables...
+glpk> checking whether we are cross compiling... no
+glpk> checking for suffix of object files... o
+glpk> checking whether we are using the GNU C compiler... yes
+glpk> checking whether gcc accepts -g... yes
+glpk> checking for gcc option to accept ISO C89... none needed
+glpk> checking for style of include used by make... GNU
+glpk> checking dependency style of gcc... none
+glpk> checking build system type... x86_64-pc-linux-gnu
+glpk> checking host system type... x86_64-pc-linux-gnu
+glpk> checking how to print strings... printf
+glpk> checking for a sed that does not truncate output... /nix/store/9wc73n5izv0m7ppjbibi4hbr68rba1lj-gnused-4.10/bin/sed
+glpk> checking for grep that handles long lines and -e... /nix/store/c3f45pxlb81gzz4w1nym7lpznfypva7s-gnugrep-3.12/bin/grep
+glpk> checking for egrep... /nix/store/c3f45pxlb81gzz4w1nym7lpznfypva7s-gnugrep-3.12/bin/grep -E
+glpk> checking for fgrep... /nix/store/c3f45pxlb81gzz4w1nym7lpznfypva7s-gnugrep-3.12/bin/grep -F
+glpk> checking for ld used by gcc... ld
+glpk> checking if the linker (ld) is GNU ld... yes
+glpk> checking for BSD- or MS-compatible name lister (nm)... nm
+glpk> checking the name lister (nm) interface... BSD nm
+glpk> checking whether ln -s works... yes
+glpk> checking the maximum length of command line arguments... 1572864
+glpk> checking whether the shell understands some XSI constructs... yes
+glpk> checking whether the shell understands "+="... yes
+glpk> checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+glpk> checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+glpk> checking for ld option to reload object files... -r
+glpk> checking for objdump... objdump
+glpk> checking how to recognize dependent libraries... (cached) pass_all
+glpk> checking for dlltool... no
+glpk> checking how to associate runtime and link libraries... printf %s\n
+glpk> checking for archiver @FILE support... @
+glpk> checking for strip... strip
+glpk> checking for ranlib... ranlib
+glpk> checking command to parse nm output from gcc object... ok
+glpk> checking for sysroot... no
+glpk> ./configure: line 6180: /usr/bin/file: No such file or directory
+glpk> checking for mt... no
+glpk> checking if : is a manifest tool... no
+glpk> checking how to run the C preprocessor... gcc -E
+glpk> checking for ANSI C header files... yes
+glpk> checking for sys/types.h... yes
+glpk> checking for sys/stat.h... yes
+glpk> checking for stdlib.h... yes
+glpk> checking for string.h... yes
+glpk> checking for memory.h... yes
+glpk> checking for strings.h... yes
+glpk> checking for inttypes.h... yes
+glpk> checking for stdint.h... yes
+glpk> checking for unistd.h... yes
+glpk> checking for dlfcn.h... yes
+glpk> checking for objdir... .libs
+glpk> checking if gcc supports -fno-rtti -fno-exceptions... no
+glpk> checking for gcc option to produce PIC... -fPIC -DPIC
+glpk> checking if gcc PIC flag -fPIC -DPIC works... yes
+glpk> checking if gcc static flag -static works... no
+glpk> checking if gcc supports -c -o file.o... yes
+glpk> checking if gcc supports -c -o file.o... (cached) yes
+glpk> checking whether the gcc linker (ld) supports shared libraries... yes
+glpk> checking whether -lc should be explicitly linked in... no
+glpk> checking dynamic linker characteristics... GNU/Linux ld.so
+glpk> checking how to hardcode library paths into programs... immediate
+glpk> checking whether stripping libraries is possible... yes
+glpk> checking if libtool supports shared libraries... yes
+glpk> checking whether to build shared libraries... yes
+glpk> checking whether to build static libraries... no
+glpk> checking for exp in -lm... yes
+glpk> checking sys/time.h usability... yes
+glpk> checking sys/time.h presence... yes
+glpk> checking for sys/time.h... yes
+glpk> checking for gettimeofday... yes
+glpk> checking gmp.h usability... yes
+glpk> checking gmp.h presence... yes
+glpk> checking for gmp.h... yes
+glpk> checking whether to use GNU MP bignum library... yes
+glpk> checking whether to enable shared library support... no
+glpk> checking whether to enable MathProg ODBC support... no
+glpk> checking whether to enable MathProg MySQL support... no
+glpk> checking that generated files are newer than configure... done
+glpk> configure: creating ./config.status
+glpk> config.status: creating src/Makefile
+glpk> config.status: creating examples/Makefile
+glpk> config.status: creating Makefile
+glpk> config.status: creating config.h
+glpk> config.status: executing depfiles commands
+glpk> config.status: executing libtool commands
+glpk> Running phase: buildPhase
+glpk> build flags: SHELL=/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash
+glpk> make  all-recursive
+glpk> make[1]: Entering directory '/build/source'
+glpk> Making all in src
+glpk> make[2]: Entering directory '/build/source/src'
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-avl.lo `test -f 'avl.c' || echo './'`avl.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c avl.c  -fPIC -DPIC -o .libs/libglpk_la-avl.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-bfd.lo `test -f 'bfd.c' || echo './'`bfd.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bfd.c  -fPIC -DPIC -o .libs/libglpk_la-bfd.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-bfx.lo `test -f 'bfx.c' || echo './'`bfx.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bfx.c  -fPIC -DPIC -o .libs/libglpk_la-bfx.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi01.lo `test -f 'glpapi01.c' || echo './'`glpapi01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi01.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi02.lo `test -f 'glpapi02.c' || echo './'`glpapi02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi02.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi03.lo `test -f 'glpapi03.c' || echo './'`glpapi03.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi03.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi03.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi04.lo `test -f 'glpapi04.c' || echo './'`glpapi04.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi04.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi04.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi05.lo `test -f 'glpapi05.c' || echo './'`glpapi05.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi05.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi05.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi06.lo `test -f 'glpapi06.c' || echo './'`glpapi06.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi06.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi06.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi07.lo `test -f 'glpapi07.c' || echo './'`glpapi07.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi07.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi07.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi08.lo `test -f 'glpapi08.c' || echo './'`glpapi08.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi08.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi08.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi09.lo `test -f 'glpapi09.c' || echo './'`glpapi09.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi09.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi09.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi10.lo `test -f 'glpapi10.c' || echo './'`glpapi10.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi10.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi10.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi11.lo `test -f 'glpapi11.c' || echo './'`glpapi11.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi11.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi11.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi12.lo `test -f 'glpapi12.c' || echo './'`glpapi12.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi12.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi12.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi13.lo `test -f 'glpapi13.c' || echo './'`glpapi13.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi13.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi13.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi14.lo `test -f 'glpapi14.c' || echo './'`glpapi14.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi14.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi14.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi15.lo `test -f 'glpapi15.c' || echo './'`glpapi15.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi15.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi15.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi16.lo `test -f 'glpapi16.c' || echo './'`glpapi16.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi16.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi16.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi17.lo `test -f 'glpapi17.c' || echo './'`glpapi17.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi17.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi17.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi18.lo `test -f 'glpapi18.c' || echo './'`glpapi18.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi18.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi18.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi19.lo `test -f 'glpapi19.c' || echo './'`glpapi19.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi19.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi19.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi20.lo `test -f 'glpapi20.c' || echo './'`glpapi20.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi20.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi20.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpapi21.lo `test -f 'glpapi21.c' || echo './'`glpapi21.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpapi21.c  -fPIC -DPIC -o .libs/libglpk_la-glpapi21.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpcpx.lo `test -f 'glpcpx.c' || echo './'`glpcpx.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpcpx.c  -fPIC -DPIC -o .libs/libglpk_la-glpcpx.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpdmx.lo `test -f 'glpdmx.c' || echo './'`glpdmx.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpdmx.c  -fPIC -DPIC -o .libs/libglpk_la-glpdmx.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpgmp.lo `test -f 'glpgmp.c' || echo './'`glpgmp.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpgmp.c  -fPIC -DPIC -o .libs/libglpk_la-glpgmp.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glphbm.lo `test -f 'glphbm.c' || echo './'`glphbm.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glphbm.c  -fPIC -DPIC -o .libs/libglpk_la-glphbm.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpini01.lo `test -f 'glpini01.c' || echo './'`glpini01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpini01.c  -fPIC -DPIC -o .libs/libglpk_la-glpini01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpini02.lo `test -f 'glpini02.c' || echo './'`glpini02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpini02.c  -fPIC -DPIC -o .libs/libglpk_la-glpini02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios01.lo `test -f 'glpios01.c' || echo './'`glpios01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios01.c  -fPIC -DPIC -o .libs/libglpk_la-glpios01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios02.lo `test -f 'glpios02.c' || echo './'`glpios02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios02.c  -fPIC -DPIC -o .libs/libglpk_la-glpios02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios03.lo `test -f 'glpios03.c' || echo './'`glpios03.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios03.c  -fPIC -DPIC -o .libs/libglpk_la-glpios03.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios04.lo `test -f 'glpios04.c' || echo './'`glpios04.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios04.c  -fPIC -DPIC -o .libs/libglpk_la-glpios04.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios05.lo `test -f 'glpios05.c' || echo './'`glpios05.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios05.c  -fPIC -DPIC -o .libs/libglpk_la-glpios05.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios06.lo `test -f 'glpios06.c' || echo './'`glpios06.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios06.c  -fPIC -DPIC -o .libs/libglpk_la-glpios06.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios07.lo `test -f 'glpios07.c' || echo './'`glpios07.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios07.c  -fPIC -DPIC -o .libs/libglpk_la-glpios07.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios08.lo `test -f 'glpios08.c' || echo './'`glpios08.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios08.c  -fPIC -DPIC -o .libs/libglpk_la-glpios08.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios09.lo `test -f 'glpios09.c' || echo './'`glpios09.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios09.c  -fPIC -DPIC -o .libs/libglpk_la-glpios09.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios10.lo `test -f 'glpios10.c' || echo './'`glpios10.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios10.c  -fPIC -DPIC -o .libs/libglpk_la-glpios10.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios11.lo `test -f 'glpios11.c' || echo './'`glpios11.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios11.c  -fPIC -DPIC -o .libs/libglpk_la-glpios11.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpios12.lo `test -f 'glpios12.c' || echo './'`glpios12.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpios12.c  -fPIC -DPIC -o .libs/libglpk_la-glpios12.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpipm.lo `test -f 'glpipm.c' || echo './'`glpipm.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpipm.c  -fPIC -DPIC -o .libs/libglpk_la-glpipm.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmat.lo `test -f 'glpmat.c' || echo './'`glpmat.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmat.c  -fPIC -DPIC -o .libs/libglpk_la-glpmat.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl01.lo `test -f 'glpmpl01.c' || echo './'`glpmpl01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl01.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl02.lo `test -f 'glpmpl02.c' || echo './'`glpmpl02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl02.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl03.lo `test -f 'glpmpl03.c' || echo './'`glpmpl03.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl03.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl03.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl04.lo `test -f 'glpmpl04.c' || echo './'`glpmpl04.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl04.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl04.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl05.lo `test -f 'glpmpl05.c' || echo './'`glpmpl05.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl05.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl05.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmpl06.lo `test -f 'glpmpl06.c' || echo './'`glpmpl06.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmpl06.c  -fPIC -DPIC -o .libs/libglpk_la-glpmpl06.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpmps.lo `test -f 'glpmps.c' || echo './'`glpmps.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpmps.c  -fPIC -DPIC -o .libs/libglpk_la-glpmps.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnet03.lo `test -f 'glpnet03.c' || echo './'`glpnet03.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnet03.c  -fPIC -DPIC -o .libs/libglpk_la-glpnet03.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnet04.lo `test -f 'glpnet04.c' || echo './'`glpnet04.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnet04.c  -fPIC -DPIC -o .libs/libglpk_la-glpnet04.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnet05.lo `test -f 'glpnet05.c' || echo './'`glpnet05.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnet05.c  -fPIC -DPIC -o .libs/libglpk_la-glpnet05.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp01.lo `test -f 'glpnpp01.c' || echo './'`glpnpp01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp01.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp02.lo `test -f 'glpnpp02.c' || echo './'`glpnpp02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp02.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp03.lo `test -f 'glpnpp03.c' || echo './'`glpnpp03.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp03.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp03.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp04.lo `test -f 'glpnpp04.c' || echo './'`glpnpp04.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp04.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp04.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp05.lo `test -f 'glpnpp05.c' || echo './'`glpnpp05.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp05.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp05.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpnpp06.lo `test -f 'glpnpp06.c' || echo './'`glpnpp06.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpnpp06.c  -fPIC -DPIC -o .libs/libglpk_la-glpnpp06.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glprgr.lo `test -f 'glprgr.c' || echo './'`glprgr.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glprgr.c  -fPIC -DPIC -o .libs/libglpk_la-glprgr.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpscl.lo `test -f 'glpscl.c' || echo './'`glpscl.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpscl.c  -fPIC -DPIC -o .libs/libglpk_la-glpscl.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpsdf.lo `test -f 'glpsdf.c' || echo './'`glpsdf.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpsdf.c  -fPIC -DPIC -o .libs/libglpk_la-glpsdf.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpspm.lo `test -f 'glpspm.c' || echo './'`glpspm.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpspm.c  -fPIC -DPIC -o .libs/libglpk_la-glpspm.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpsql.lo `test -f 'glpsql.c' || echo './'`glpsql.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpsql.c  -fPIC -DPIC -o .libs/libglpk_la-glpsql.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpssx01.lo `test -f 'glpssx01.c' || echo './'`glpssx01.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpssx01.c  -fPIC -DPIC -o .libs/libglpk_la-glpssx01.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-glpssx02.lo `test -f 'glpssx02.c' || echo './'`glpssx02.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c glpssx02.c  -fPIC -DPIC -o .libs/libglpk_la-glpssx02.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-lux.lo `test -f 'lux.c' || echo './'`lux.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c lux.c  -fPIC -DPIC -o .libs/libglpk_la-lux.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_1.lo `test -f 'amd/amd_1.c' || echo './'`amd/amd_1.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_1.c  -fPIC -DPIC -o .libs/libglpk_la-amd_1.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_2.lo `test -f 'amd/amd_2.c' || echo './'`amd/amd_2.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_2.c  -fPIC -DPIC -o .libs/libglpk_la-amd_2.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_aat.lo `test -f 'amd/amd_aat.c' || echo './'`amd/amd_aat.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_aat.c  -fPIC -DPIC -o .libs/libglpk_la-amd_aat.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_control.lo `test -f 'amd/amd_control.c' || echo './'`amd/amd_control.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_control.c  -fPIC -DPIC -o .libs/libglpk_la-amd_control.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_defaults.lo `test -f 'amd/amd_defaults.c' || echo './'`amd/amd_defaults.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_defaults.c  -fPIC -DPIC -o .libs/libglpk_la-amd_defaults.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_dump.lo `test -f 'amd/amd_dump.c' || echo './'`amd/amd_dump.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_dump.c  -fPIC -DPIC -o .libs/libglpk_la-amd_dump.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_info.lo `test -f 'amd/amd_info.c' || echo './'`amd/amd_info.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_info.c  -fPIC -DPIC -o .libs/libglpk_la-amd_info.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_order.lo `test -f 'amd/amd_order.c' || echo './'`amd/amd_order.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_order.c  -fPIC -DPIC -o .libs/libglpk_la-amd_order.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_post_tree.lo `test -f 'amd/amd_post_tree.c' || echo './'`amd/amd_post_tree.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_post_tree.c  -fPIC -DPIC -o .libs/libglpk_la-amd_post_tree.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_postorder.lo `test -f 'amd/amd_postorder.c' || echo './'`amd/amd_postorder.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_postorder.c  -fPIC -DPIC -o .libs/libglpk_la-amd_postorder.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_preprocess.lo `test -f 'amd/amd_preprocess.c' || echo './'`amd/amd_preprocess.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_preprocess.c  -fPIC -DPIC -o .libs/libglpk_la-amd_preprocess.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-amd_valid.lo `test -f 'amd/amd_valid.c' || echo './'`amd/amd_valid.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c amd/amd_valid.c  -fPIC -DPIC -o .libs/libglpk_la-amd_valid.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-btf.lo `test -f 'bflib/btf.c' || echo './'`bflib/btf.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/btf.c  -fPIC -DPIC -o .libs/libglpk_la-btf.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-btfint.lo `test -f 'bflib/btfint.c' || echo './'`bflib/btfint.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/btfint.c  -fPIC -DPIC -o .libs/libglpk_la-btfint.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-fhv.lo `test -f 'bflib/fhv.c' || echo './'`bflib/fhv.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/fhv.c  -fPIC -DPIC -o .libs/libglpk_la-fhv.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-fhvint.lo `test -f 'bflib/fhvint.c' || echo './'`bflib/fhvint.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/fhvint.c  -fPIC -DPIC -o .libs/libglpk_la-fhvint.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-ifu.lo `test -f 'bflib/ifu.c' || echo './'`bflib/ifu.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/ifu.c  -fPIC -DPIC -o .libs/libglpk_la-ifu.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-luf.lo `test -f 'bflib/luf.c' || echo './'`bflib/luf.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/luf.c  -fPIC -DPIC -o .libs/libglpk_la-luf.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-lufint.lo `test -f 'bflib/lufint.c' || echo './'`bflib/lufint.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/lufint.c  -fPIC -DPIC -o .libs/libglpk_la-lufint.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-scf.lo `test -f 'bflib/scf.c' || echo './'`bflib/scf.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/scf.c  -fPIC -DPIC -o .libs/libglpk_la-scf.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-scfint.lo `test -f 'bflib/scfint.c' || echo './'`bflib/scfint.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/scfint.c  -fPIC -DPIC -o .libs/libglpk_la-scfint.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-sgf.lo `test -f 'bflib/sgf.c' || echo './'`bflib/sgf.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/sgf.c  -fPIC -DPIC -o .libs/libglpk_la-sgf.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-sva.lo `test -f 'bflib/sva.c' || echo './'`bflib/sva.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c bflib/sva.c  -fPIC -DPIC -o .libs/libglpk_la-sva.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-cfg.lo `test -f 'cglib/cfg.c' || echo './'`cglib/cfg.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c cglib/cfg.c  -fPIC -DPIC -o .libs/libglpk_la-cfg.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-cfg1.lo `test -f 'cglib/cfg1.c' || echo './'`cglib/cfg1.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c cglib/cfg1.c  -fPIC -DPIC -o .libs/libglpk_la-cfg1.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-colamd.lo `test -f 'colamd/colamd.c' || echo './'`colamd/colamd.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c colamd/colamd.c  -fPIC -DPIC -o .libs/libglpk_la-colamd.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-alloc.lo `test -f 'env/alloc.c' || echo './'`env/alloc.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/alloc.c  -fPIC -DPIC -o .libs/libglpk_la-alloc.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-dlsup.lo `test -f 'env/dlsup.c' || echo './'`env/dlsup.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/dlsup.c  -fPIC -DPIC -o .libs/libglpk_la-dlsup.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-env.lo `test -f 'env/env.c' || echo './'`env/env.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/env.c  -fPIC -DPIC -o .libs/libglpk_la-env.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-error.lo `test -f 'env/error.c' || echo './'`env/error.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/error.c  -fPIC -DPIC -o .libs/libglpk_la-error.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-stdout.lo `test -f 'env/stdout.c' || echo './'`env/stdout.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/stdout.c  -fPIC -DPIC -o .libs/libglpk_la-stdout.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-stream.lo `test -f 'env/stream.c' || echo './'`env/stream.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/stream.c  -fPIC -DPIC -o .libs/libglpk_la-stream.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-time.lo `test -f 'env/time.c' || echo './'`env/time.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/time.c  -fPIC -DPIC -o .libs/libglpk_la-time.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-tls.lo `test -f 'env/tls.c' || echo './'`env/tls.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c env/tls.c  -fPIC -DPIC -o .libs/libglpk_la-tls.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-minisat.lo `test -f 'minisat/minisat.c' || echo './'`minisat/minisat.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c minisat/minisat.c  -fPIC -DPIC -o .libs/libglpk_la-minisat.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-bignum.lo `test -f 'misc/bignum.c' || echo './'`misc/bignum.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/bignum.c  -fPIC -DPIC -o .libs/libglpk_la-bignum.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-dmp.lo `test -f 'misc/dmp.c' || echo './'`misc/dmp.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/dmp.c  -fPIC -DPIC -o .libs/libglpk_la-dmp.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-ffalg.lo `test -f 'misc/ffalg.c' || echo './'`misc/ffalg.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/ffalg.c  -fPIC -DPIC -o .libs/libglpk_la-ffalg.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-fp2rat.lo `test -f 'misc/fp2rat.c' || echo './'`misc/fp2rat.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/fp2rat.c  -fPIC -DPIC -o .libs/libglpk_la-fp2rat.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-gcd.lo `test -f 'misc/gcd.c' || echo './'`misc/gcd.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/gcd.c  -fPIC -DPIC -o .libs/libglpk_la-gcd.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-jd.lo `test -f 'misc/jd.c' || echo './'`misc/jd.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/jd.c  -fPIC -DPIC -o .libs/libglpk_la-jd.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-keller.lo `test -f 'misc/keller.c' || echo './'`misc/keller.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/keller.c  -fPIC -DPIC -o .libs/libglpk_la-keller.o
+glpk> In file included from /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/string.h:580,
+glpk>                  from ./env/stdc.h:37,
+glpk>                  from ./env/env.h:27,
+glpk>                  from misc/keller.c:25:
+glpk> In function 'memset',
+glpk>     inlined from '_glp_kellerman' at misc/keller.c:109:7:
+glpk> /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/bits/string_fortified.h:59:10: warning: '__builtin_memset' specified bound between 18446744065119617024 and 18446744073709551612 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+glpk>    59 |   return __builtin___memset_chk (__dest, __ch, __len,
+glpk>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk>    60 |                                  __glibc_objsize0 (__dest));
+glpk>       |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk> In function 'memset',
+glpk>     inlined from '_glp_kellerman' at misc/keller.c:114:7:
+glpk> /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/bits/string_fortified.h:59:10: warning: '__builtin_memset' specified bound between 18446744065119617024 and 18446744073709551612 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+glpk>    59 |   return __builtin___memset_chk (__dest, __ch, __len,
+glpk>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk>    60 |                                  __glibc_objsize0 (__dest));
+glpk>       |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-mc13d.lo `test -f 'misc/mc13d.c' || echo './'`misc/mc13d.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/mc13d.c  -fPIC -DPIC -o .libs/libglpk_la-mc13d.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-mc21a.lo `test -f 'misc/mc21a.c' || echo './'`misc/mc21a.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/mc21a.c  -fPIC -DPIC -o .libs/libglpk_la-mc21a.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-okalg.lo `test -f 'misc/okalg.c' || echo './'`misc/okalg.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/okalg.c  -fPIC -DPIC -o .libs/libglpk_la-okalg.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-qmd.lo `test -f 'misc/qmd.c' || echo './'`misc/qmd.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/qmd.c  -fPIC -DPIC -o .libs/libglpk_la-qmd.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-relax4.lo `test -f 'misc/relax4.c' || echo './'`misc/relax4.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/relax4.c  -fPIC -DPIC -o .libs/libglpk_la-relax4.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-rng.lo `test -f 'misc/rng.c' || echo './'`misc/rng.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/rng.c  -fPIC -DPIC -o .libs/libglpk_la-rng.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-rng1.lo `test -f 'misc/rng1.c' || echo './'`misc/rng1.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/rng1.c  -fPIC -DPIC -o .libs/libglpk_la-rng1.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-round2n.lo `test -f 'misc/round2n.c' || echo './'`misc/round2n.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/round2n.c  -fPIC -DPIC -o .libs/libglpk_la-round2n.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-str2int.lo `test -f 'misc/str2int.c' || echo './'`misc/str2int.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/str2int.c  -fPIC -DPIC -o .libs/libglpk_la-str2int.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-str2num.lo `test -f 'misc/str2num.c' || echo './'`misc/str2num.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/str2num.c  -fPIC -DPIC -o .libs/libglpk_la-str2num.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-strspx.lo `test -f 'misc/strspx.c' || echo './'`misc/strspx.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/strspx.c  -fPIC -DPIC -o .libs/libglpk_la-strspx.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-strtrim.lo `test -f 'misc/strtrim.c' || echo './'`misc/strtrim.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/strtrim.c  -fPIC -DPIC -o .libs/libglpk_la-strtrim.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-triang.lo `test -f 'misc/triang.c' || echo './'`misc/triang.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/triang.c  -fPIC -DPIC -o .libs/libglpk_la-triang.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-wclique.lo `test -f 'misc/wclique.c' || echo './'`misc/wclique.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/wclique.c  -fPIC -DPIC -o .libs/libglpk_la-wclique.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-wclique1.lo `test -f 'misc/wclique1.c' || echo './'`misc/wclique1.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c misc/wclique1.c  -fPIC -DPIC -o .libs/libglpk_la-wclique1.o
+glpk> In file included from /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/string.h:580,
+glpk>                  from ./env/stdc.h:37,
+glpk>                  from ./env/env.h:27,
+glpk>                  from misc/wclique1.c:24:
+glpk> In function 'memset',
+glpk>     inlined from '_glp_wclique1' at misc/wclique1.c:113:7:
+glpk> /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/bits/string_fortified.h:59:10: warning: '__builtin_memset' specified bound between 18446744071562067968 and 18446744073709551615 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+glpk>    59 |   return __builtin___memset_chk (__dest, __ch, __len,
+glpk>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk>    60 |                                  __glibc_objsize0 (__dest));
+glpk>       |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk> In function 'memset',
+glpk>     inlined from '_glp_wclique1' at misc/wclique1.c:115:7:
+glpk> /nix/store/3zlgjcfm8j3nscrldjv8izxciybg0nh3-glibc-2.44-57-dev/include/bits/string_fortified.h:59:10: warning: '__builtin_memset' specified bound between 18446744071562067968 and 18446744073709551615 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+glpk>    59 |   return __builtin___memset_chk (__dest, __ch, __len,
+glpk>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk>    60 |                                  __glibc_objsize0 (__dest));
+glpk>       |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-proxy.lo `test -f 'proxy/proxy.c' || echo './'`proxy/proxy.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c proxy/proxy.c  -fPIC -DPIC -o .libs/libglpk_la-proxy.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-proxy1.lo `test -f 'proxy/proxy1.c' || echo './'`proxy/proxy1.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c proxy/proxy1.c  -fPIC -DPIC -o .libs/libglpk_la-proxy1.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxat.lo `test -f 'simplex/spxat.c' || echo './'`simplex/spxat.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxat.c  -fPIC -DPIC -o .libs/libglpk_la-spxat.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxchuzc.lo `test -f 'simplex/spxchuzc.c' || echo './'`simplex/spxchuzc.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxchuzc.c  -fPIC -DPIC -o .libs/libglpk_la-spxchuzc.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxchuzr.lo `test -f 'simplex/spxchuzr.c' || echo './'`simplex/spxchuzr.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxchuzr.c  -fPIC -DPIC -o .libs/libglpk_la-spxchuzr.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxlp.lo `test -f 'simplex/spxlp.c' || echo './'`simplex/spxlp.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxlp.c  -fPIC -DPIC -o .libs/libglpk_la-spxlp.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxnt.lo `test -f 'simplex/spxnt.c' || echo './'`simplex/spxnt.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxnt.c  -fPIC -DPIC -o .libs/libglpk_la-spxnt.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxprim.lo `test -f 'simplex/spxprim.c' || echo './'`simplex/spxprim.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxprim.c  -fPIC -DPIC -o .libs/libglpk_la-spxprim.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spxprob.lo `test -f 'simplex/spxprob.c' || echo './'`simplex/spxprob.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spxprob.c  -fPIC -DPIC -o .libs/libglpk_la-spxprob.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spychuzc.lo `test -f 'simplex/spychuzc.c' || echo './'`simplex/spychuzc.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spychuzc.c  -fPIC -DPIC -o .libs/libglpk_la-spychuzc.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spychuzr.lo `test -f 'simplex/spychuzr.c' || echo './'`simplex/spychuzr.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spychuzr.c  -fPIC -DPIC -o .libs/libglpk_la-spychuzr.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-spydual.lo `test -f 'simplex/spydual.c' || echo './'`simplex/spydual.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c simplex/spydual.c  -fPIC -DPIC -o .libs/libglpk_la-spydual.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-adler32.lo `test -f 'zlib/adler32.c' || echo './'`zlib/adler32.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/adler32.c  -fPIC -DPIC -o .libs/libglpk_la-adler32.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-compress.lo `test -f 'zlib/compress.c' || echo './'`zlib/compress.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/compress.c  -fPIC -DPIC -o .libs/libglpk_la-compress.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-crc32.lo `test -f 'zlib/crc32.c' || echo './'`zlib/crc32.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/crc32.c  -fPIC -DPIC -o .libs/libglpk_la-crc32.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-deflate.lo `test -f 'zlib/deflate.c' || echo './'`zlib/deflate.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/deflate.c  -fPIC -DPIC -o .libs/libglpk_la-deflate.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-gzclose.lo `test -f 'zlib/gzclose.c' || echo './'`zlib/gzclose.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/gzclose.c  -fPIC -DPIC -o .libs/libglpk_la-gzclose.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-gzlib.lo `test -f 'zlib/gzlib.c' || echo './'`zlib/gzlib.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/gzlib.c  -fPIC -DPIC -o .libs/libglpk_la-gzlib.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-gzread.lo `test -f 'zlib/gzread.c' || echo './'`zlib/gzread.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/gzread.c  -fPIC -DPIC -o .libs/libglpk_la-gzread.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-gzwrite.lo `test -f 'zlib/gzwrite.c' || echo './'`zlib/gzwrite.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/gzwrite.c  -fPIC -DPIC -o .libs/libglpk_la-gzwrite.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-inffast.lo `test -f 'zlib/inffast.c' || echo './'`zlib/inffast.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/inffast.c  -fPIC -DPIC -o .libs/libglpk_la-inffast.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-inflate.lo `test -f 'zlib/inflate.c' || echo './'`zlib/inflate.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/inflate.c  -fPIC -DPIC -o .libs/libglpk_la-inflate.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-inftrees.lo `test -f 'zlib/inftrees.c' || echo './'`zlib/inftrees.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/inftrees.c  -fPIC -DPIC -o .libs/libglpk_la-inftrees.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-trees.lo `test -f 'zlib/trees.c' || echo './'`zlib/trees.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/trees.c  -fPIC -DPIC -o .libs/libglpk_la-trees.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-uncompr.lo `test -f 'zlib/uncompr.c' || echo './'`zlib/uncompr.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/uncompr.c  -fPIC -DPIC -o .libs/libglpk_la-uncompr.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-zio.lo `test -f 'zlib/zio.c' || echo './'`zlib/zio.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/zio.c  -fPIC -DPIC -o .libs/libglpk_la-zio.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I..  -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib   -g -O2 -c -o libglpk_la-zutil.lo `test -f 'zlib/zutil.c' || echo './'`zlib/zutil.c
+glpk> libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I.. -I. -I./amd -I./bflib -I./cglib -I./colamd -I./env -I./minisat -I./misc -I./proxy -I./simplex -I./zlib -g -O2 -c zlib/zutil.c  -fPIC -DPIC -o .libs/libglpk_la-zutil.o
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool --tag=CC   --mode=link gcc  -g -O2 -version-info 38:0:2 -export-symbols-regex '^glp_*'  -o libglpk.la -rpath /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib libglpk_la-avl.lo libglpk_la-bfd.lo libglpk_la-bfx.lo libglpk_la-glpapi01.lo libglpk_la-glpapi02.lo libglpk_la-glpapi03.lo libglpk_la-glpapi04.lo libglpk_la-glpapi05.lo libglpk_la-glpapi06.lo libglpk_la-glpapi07.lo libglpk_la-glpapi08.lo libglpk_la-glpapi09.lo libglpk_la-glpapi10.lo libglpk_la-glpapi11.lo libglpk_la-glpapi12.lo libglpk_la-glpapi13.lo libglpk_la-glpapi14.lo libglpk_la-glpapi15.lo libglpk_la-glpapi16.lo libglpk_la-glpapi17.lo libglpk_la-glpapi18.lo libglpk_la-glpapi19.lo libglpk_la-glpapi20.lo libglpk_la-glpapi21.lo libglpk_la-glpcpx.lo libglpk_la-glpdmx.lo libglpk_la-glpgmp.lo libglpk_la-glphbm.lo libglpk_la-glpini01.lo libglpk_la-glpini02.lo libglpk_la-glpios01.lo libglpk_la-glpios02.lo libglpk_la-glpios03.lo libglpk_la-glpios04.lo libglpk_la-glpios05.lo libglpk_la-glpios06.lo libglpk_la-glpios07.lo libglpk_la-glpios08.lo libglpk_la-glpios09.lo libglpk_la-glpios10.lo libglpk_la-glpios11.lo libglpk_la-glpios12.lo libglpk_la-glpipm.lo libglpk_la-glpmat.lo libglpk_la-glpmpl01.lo libglpk_la-glpmpl02.lo libglpk_la-glpmpl03.lo libglpk_la-glpmpl04.lo libglpk_la-glpmpl05.lo libglpk_la-glpmpl06.lo libglpk_la-glpmps.lo libglpk_la-glpnet03.lo libglpk_la-glpnet04.lo libglpk_la-glpnet05.lo libglpk_la-glpnpp01.lo libglpk_la-glpnpp02.lo libglpk_la-glpnpp03.lo libglpk_la-glpnpp04.lo libglpk_la-glpnpp05.lo libglpk_la-glpnpp06.lo libglpk_la-glprgr.lo libglpk_la-glpscl.lo libglpk_la-glpsdf.lo libglpk_la-glpspm.lo libglpk_la-glpsql.lo libglpk_la-glpssx01.lo libglpk_la-glpssx02.lo libglpk_la-lux.lo libglpk_la-amd_1.lo libglpk_la-amd_2.lo libglpk_la-amd_aat.lo libglpk_la-amd_control.lo libglpk_la-amd_defaults.lo libglpk_la-amd_dump.lo libglpk_la-amd_info.lo libglpk_la-amd_order.lo libglpk_la-amd_post_tree.lo libglpk_la-amd_postorder.lo libglpk_la-amd_preprocess.lo libglpk_la-amd_valid.lo libglpk_la-btf.lo libglpk_la-btfint.lo libglpk_la-fhv.lo libglpk_la-fhvint.lo libglpk_la-ifu.lo libglpk_la-luf.lo libglpk_la-lufint.lo libglpk_la-scf.lo libglpk_la-scfint.lo libglpk_la-sgf.lo libglpk_la-sva.lo libglpk_la-cfg.lo libglpk_la-cfg1.lo libglpk_la-colamd.lo libglpk_la-alloc.lo libglpk_la-dlsup.lo libglpk_la-env.lo libglpk_la-error.lo libglpk_la-stdout.lo libglpk_la-stream.lo libglpk_la-time.lo libglpk_la-tls.lo libglpk_la-minisat.lo libglpk_la-bignum.lo libglpk_la-dmp.lo libglpk_la-ffalg.lo libglpk_la-fp2rat.lo libglpk_la-gcd.lo libglpk_la-jd.lo libglpk_la-keller.lo libglpk_la-mc13d.lo libglpk_la-mc21a.lo libglpk_la-okalg.lo libglpk_la-qmd.lo libglpk_la-relax4.lo libglpk_la-rng.lo libglpk_la-rng1.lo libglpk_la-round2n.lo libglpk_la-str2int.lo libglpk_la-str2num.lo libglpk_la-strspx.lo libglpk_la-strtrim.lo libglpk_la-triang.lo libglpk_la-wclique.lo libglpk_la-wclique1.lo libglpk_la-proxy.lo libglpk_la-proxy1.lo libglpk_la-spxat.lo libglpk_la-spxchuzc.lo libglpk_la-spxchuzr.lo libglpk_la-spxlp.lo libglpk_la-spxnt.lo libglpk_la-spxprim.lo libglpk_la-spxprob.lo libglpk_la-spychuzc.lo libglpk_la-spychuzr.lo libglpk_la-spydual.lo libglpk_la-adler32.lo libglpk_la-compress.lo libglpk_la-crc32.lo libglpk_la-deflate.lo libglpk_la-gzclose.lo libglpk_la-gzlib.lo libglpk_la-gzread.lo libglpk_la-gzwrite.lo libglpk_la-inffast.lo libglpk_la-inflate.lo libglpk_la-inftrees.lo libglpk_la-trees.lo libglpk_la-uncompr.lo libglpk_la-zio.lo libglpk_la-zutil.lo  -lgmp -lm
+glpk> libtool: link: nm  .libs/libglpk_la-avl.o .libs/libglpk_la-bfd.o .libs/libglpk_la-bfx.o .libs/libglpk_la-glpapi01.o .libs/libglpk_la-glpapi02.o .libs/libglpk_la-glpapi03.o .libs/libglpk_la-glpapi04.o .libs/libglpk_la-glpapi05.o .libs/libglpk_la-glpapi06.o .libs/libglpk_la-glpapi07.o .libs/libglpk_la-glpapi08.o .libs/libglpk_la-glpapi09.o .libs/libglpk_la-glpapi10.o .libs/libglpk_la-glpapi11.o .libs/libglpk_la-glpapi12.o .libs/libglpk_la-glpapi13.o .libs/libglpk_la-glpapi14.o .libs/libglpk_la-glpapi15.o .libs/libglpk_la-glpapi16.o .libs/libglpk_la-glpapi17.o .libs/libglpk_la-glpapi18.o .libs/libglpk_la-glpapi19.o .libs/libglpk_la-glpapi20.o .libs/libglpk_la-glpapi21.o .libs/libglpk_la-glpcpx.o .libs/libglpk_la-glpdmx.o .libs/libglpk_la-glpgmp.o .libs/libglpk_la-glphbm.o .libs/libglpk_la-glpini01.o .libs/libglpk_la-glpini02.o .libs/libglpk_la-glpios01.o .libs/libglpk_la-glpios02.o .libs/libglpk_la-glpios03.o .libs/libglpk_la-glpios04.o .libs/libglpk_la-glpios05.o .libs/libglpk_la-glpios06.o .libs/libglpk_la-glpios07.o .libs/libglpk_la-glpios08.o .libs/libglpk_la-glpios09.o .libs/libglpk_la-glpios10.o .libs/libglpk_la-glpios11.o .libs/libglpk_la-glpios12.o .libs/libglpk_la-glpipm.o .libs/libglpk_la-glpmat.o .libs/libglpk_la-glpmpl01.o .libs/libglpk_la-glpmpl02.o .libs/libglpk_la-glpmpl03.o .libs/libglpk_la-glpmpl04.o .libs/libglpk_la-glpmpl05.o .libs/libglpk_la-glpmpl06.o .libs/libglpk_la-glpmps.o .libs/libglpk_la-glpnet03.o .libs/libglpk_la-glpnet04.o .libs/libglpk_la-glpnet05.o .libs/libglpk_la-glpnpp01.o .libs/libglpk_la-glpnpp02.o .libs/libglpk_la-glpnpp03.o .libs/libglpk_la-glpnpp04.o .libs/libglpk_la-glpnpp05.o .libs/libglpk_la-glpnpp06.o .libs/libglpk_la-glprgr.o .libs/libglpk_la-glpscl.o .libs/libglpk_la-glpsdf.o .libs/libglpk_la-glpspm.o .libs/libglpk_la-glpsql.o .libs/libglpk_la-glpssx01.o .libs/libglpk_la-glpssx02.o .libs/libglpk_la-lux.o .libs/libglpk_la-amd_1.o .libs/libglpk_la-amd_2.o .libs/libglpk_la-amd_aat.o .libs/libglpk_la-amd_control.o .libs/libglpk_la-amd_defaults.o .libs/libglpk_la-amd_dump.o .libs/libglpk_la-amd_info.o .libs/libglpk_la-amd_order.o .libs/libglpk_la-amd_post_tree.o .libs/libglpk_la-amd_postorder.o .libs/libglpk_la-amd_preprocess.o .libs/libglpk_la-amd_valid.o .libs/libglpk_la-btf.o .libs/libglpk_la-btfint.o .libs/libglpk_la-fhv.o .libs/libglpk_la-fhvint.o .libs/libglpk_la-ifu.o .libs/libglpk_la-luf.o .libs/libglpk_la-lufint.o .libs/libglpk_la-scf.o .libs/libglpk_la-scfint.o .libs/libglpk_la-sgf.o .libs/libglpk_la-sva.o .libs/libglpk_la-cfg.o .libs/libglpk_la-cfg1.o .libs/libglpk_la-colamd.o .libs/libglpk_la-alloc.o .libs/libglpk_la-dlsup.o .libs/libglpk_la-env.o .libs/libglpk_la-error.o .libs/libglpk_la-stdout.o .libs/libglpk_la-stream.o .libs/libglpk_la-time.o .libs/libglpk_la-tls.o .libs/libglpk_la-minisat.o .libs/libglpk_la-bignum.o .libs/libglpk_la-dmp.o .libs/libglpk_la-ffalg.o .libs/libglpk_la-fp2rat.o .libs/libglpk_la-gcd.o .libs/libglpk_la-jd.o .libs/libglpk_la-keller.o .libs/libglpk_la-mc13d.o .libs/libglpk_la-mc21a.o .libs/libglpk_la-okalg.o .libs/libglpk_la-qmd.o .libs/libglpk_la-relax4.o .libs/libglpk_la-rng.o .libs/libglpk_la-rng1.o .libs/libglpk_la-round2n.o .libs/libglpk_la-str2int.o .libs/libglpk_la-str2num.o .libs/libglpk_la-strspx.o .libs/libglpk_la-strtrim.o .libs/libglpk_la-triang.o .libs/libglpk_la-wclique.o .libs/libglpk_la-wclique1.o .libs/libglpk_la-proxy.o .libs/libglpk_la-proxy1.o .libs/libglpk_la-spxat.o .libs/libglpk_la-spxchuzc.o .libs/libglpk_la-spxchuzr.o .libs/libglpk_la-spxlp.o .libs/libglpk_la-spxnt.o .libs/libglpk_la-spxprim.o .libs/libglpk_la-spxprob.o .libs/libglpk_la-spychuzc.o .libs/libglpk_la-spychuzr.o .libs/libglpk_la-spydual.o .libs/libglpk_la-adler32.o .libs/libglpk_la-compress.o .libs/libglpk_la-crc32.o .libs/libglpk_la-deflate.o .libs/libglpk_la-gzclose.o .libs/libglpk_la-gzlib.o .libs/libglpk_la-gzread.o .libs/libglpk_la-gzwrite.o .libs/libglpk_la-inffast.o .libs/libglpk_la-inflate.o .libs/libglpk_la-inftrees.o .libs/libglpk_la-trees.o .libs/libglpk_la-uncompr.o .libs/libglpk_la-zio.o .libs/libglpk_la-zutil.o   | sed -n -e 's/^.*[     ]\([ABCDGIRSTW][ABCDGIRSTW]*\)[         ][      ]*\([_A-Za-z][_A-Za-z0-9]*\)$/\1 \2 \2/p' | sed '/ __gnu_lto/d' | /nix/store/9wc73n5izv0m7ppjbibi4hbr68rba1lj-gnused-4.10/bin/sed 's/.* //' | sort | uniq > .libs/libglpk.exp
+glpk> libtool: link: /nix/store/c3f45pxlb81gzz4w1nym7lpznfypva7s-gnugrep-3.12/bin/grep -E -e "^glp_*" ".libs/libglpk.exp" > ".libs/libglpk.expT"
+glpk> libtool: link: mv -f ".libs/libglpk.expT" ".libs/libglpk.exp"
+glpk> libtool: link: echo "{ global:" > .libs/libglpk.ver
+glpk> libtool: link:  cat .libs/libglpk.exp | sed -e "s/\(.*\)/\1;/" >> .libs/libglpk.ver
+glpk> libtool: link:  echo "local: *; };" >> .libs/libglpk.ver
+glpk> libtool: link:  gcc -shared  -fPIC -DPIC  .libs/libglpk_la-avl.o .libs/libglpk_la-bfd.o .libs/libglpk_la-bfx.o .libs/libglpk_la-glpapi01.o .libs/libglpk_la-glpapi02.o .libs/libglpk_la-glpapi03.o .libs/libglpk_la-glpapi04.o .libs/libglpk_la-glpapi05.o .libs/libglpk_la-glpapi06.o .libs/libglpk_la-glpapi07.o .libs/libglpk_la-glpapi08.o .libs/libglpk_la-glpapi09.o .libs/libglpk_la-glpapi10.o .libs/libglpk_la-glpapi11.o .libs/libglpk_la-glpapi12.o .libs/libglpk_la-glpapi13.o .libs/libglpk_la-glpapi14.o .libs/libglpk_la-glpapi15.o .libs/libglpk_la-glpapi16.o .libs/libglpk_la-glpapi17.o .libs/libglpk_la-glpapi18.o .libs/libglpk_la-glpapi19.o .libs/libglpk_la-glpapi20.o .libs/libglpk_la-glpapi21.o .libs/libglpk_la-glpcpx.o .libs/libglpk_la-glpdmx.o .libs/libglpk_la-glpgmp.o .libs/libglpk_la-glphbm.o .libs/libglpk_la-glpini01.o .libs/libglpk_la-glpini02.o .libs/libglpk_la-glpios01.o .libs/libglpk_la-glpios02.o .libs/libglpk_la-glpios03.o .libs/libglpk_la-glpios04.o .libs/libglpk_la-glpios05.o .libs/libglpk_la-glpios06.o .libs/libglpk_la-glpios07.o .libs/libglpk_la-glpios08.o .libs/libglpk_la-glpios09.o .libs/libglpk_la-glpios10.o .libs/libglpk_la-glpios11.o .libs/libglpk_la-glpios12.o .libs/libglpk_la-glpipm.o .libs/libglpk_la-glpmat.o .libs/libglpk_la-glpmpl01.o .libs/libglpk_la-glpmpl02.o .libs/libglpk_la-glpmpl03.o .libs/libglpk_la-glpmpl04.o .libs/libglpk_la-glpmpl05.o .libs/libglpk_la-glpmpl06.o .libs/libglpk_la-glpmps.o .libs/libglpk_la-glpnet03.o .libs/libglpk_la-glpnet04.o .libs/libglpk_la-glpnet05.o .libs/libglpk_la-glpnpp01.o .libs/libglpk_la-glpnpp02.o .libs/libglpk_la-glpnpp03.o .libs/libglpk_la-glpnpp04.o .libs/libglpk_la-glpnpp05.o .libs/libglpk_la-glpnpp06.o .libs/libglpk_la-glprgr.o .libs/libglpk_la-glpscl.o .libs/libglpk_la-glpsdf.o .libs/libglpk_la-glpspm.o .libs/libglpk_la-glpsql.o .libs/libglpk_la-glpssx01.o .libs/libglpk_la-glpssx02.o .libs/libglpk_la-lux.o .libs/libglpk_la-amd_1.o .libs/libglpk_la-amd_2.o .libs/libglpk_la-amd_aat.o .libs/libglpk_la-amd_control.o .libs/libglpk_la-amd_defaults.o .libs/libglpk_la-amd_dump.o .libs/libglpk_la-amd_info.o .libs/libglpk_la-amd_order.o .libs/libglpk_la-amd_post_tree.o .libs/libglpk_la-amd_postorder.o .libs/libglpk_la-amd_preprocess.o .libs/libglpk_la-amd_valid.o .libs/libglpk_la-btf.o .libs/libglpk_la-btfint.o .libs/libglpk_la-fhv.o .libs/libglpk_la-fhvint.o .libs/libglpk_la-ifu.o .libs/libglpk_la-luf.o .libs/libglpk_la-lufint.o .libs/libglpk_la-scf.o .libs/libglpk_la-scfint.o .libs/libglpk_la-sgf.o .libs/libglpk_la-sva.o .libs/libglpk_la-cfg.o .libs/libglpk_la-cfg1.o .libs/libglpk_la-colamd.o .libs/libglpk_la-alloc.o .libs/libglpk_la-dlsup.o .libs/libglpk_la-env.o .libs/libglpk_la-error.o .libs/libglpk_la-stdout.o .libs/libglpk_la-stream.o .libs/libglpk_la-time.o .libs/libglpk_la-tls.o .libs/libglpk_la-minisat.o .libs/libglpk_la-bignum.o .libs/libglpk_la-dmp.o .libs/libglpk_la-ffalg.o .libs/libglpk_la-fp2rat.o .libs/libglpk_la-gcd.o .libs/libglpk_la-jd.o .libs/libglpk_la-keller.o .libs/libglpk_la-mc13d.o .libs/libglpk_la-mc21a.o .libs/libglpk_la-okalg.o .libs/libglpk_la-qmd.o .libs/libglpk_la-relax4.o .libs/libglpk_la-rng.o .libs/libglpk_la-rng1.o .libs/libglpk_la-round2n.o .libs/libglpk_la-str2int.o .libs/libglpk_la-str2num.o .libs/libglpk_la-strspx.o .libs/libglpk_la-strtrim.o .libs/libglpk_la-triang.o .libs/libglpk_la-wclique.o .libs/libglpk_la-wclique1.o .libs/libglpk_la-proxy.o .libs/libglpk_la-proxy1.o .libs/libglpk_la-spxat.o .libs/libglpk_la-spxchuzc.o .libs/libglpk_la-spxchuzr.o .libs/libglpk_la-spxlp.o .libs/libglpk_la-spxnt.o .libs/libglpk_la-spxprim.o .libs/libglpk_la-spxprob.o .libs/libglpk_la-spychuzc.o .libs/libglpk_la-spychuzr.o .libs/libglpk_la-spydual.o .libs/libglpk_la-adler32.o .libs/libglpk_la-compress.o .libs/libglpk_la-crc32.o .libs/libglpk_la-deflate.o .libs/libglpk_la-gzclose.o .libs/libglpk_la-gzlib.o .libs/libglpk_la-gzread.o .libs/libglpk_la-gzwrite.o .libs/libglpk_la-inffast.o .libs/libglpk_la-inflate.o .libs/libglpk_la-inftrees.o .libs/libglpk_la-trees.o .libs/libglpk_la-uncompr.o .libs/libglpk_la-zio.o .libs/libglpk_la-zutil.o   -Wl,-rpath -Wl,/nix/store/7whfqxz5vs4kn8jiybvdj5k7ib6h4442-gmp-with-cxx-6.3.0/lib -Wl,-rpath -Wl,/nix/store/7whfqxz5vs4kn8jiybvdj5k7ib6h4442-gmp-with-cxx-6.3.0/lib /nix/store/7whfqxz5vs4kn8jiybvdj5k7ib6h4442-gmp-with-cxx-6.3.0/lib/libgmp.so -lm  -O2   -Wl,-soname -Wl,libglpk.so.36 -Wl,-version-script -Wl,.libs/libglpk.ver -o .libs/libglpk.so.36.2.0
+glpk> libtool: link: (cd ".libs" && rm -f "libglpk.so.36" && ln -s "libglpk.so.36.2.0" "libglpk.so.36")
+glpk> libtool: link: (cd ".libs" && rm -f "libglpk.so" && ln -s "libglpk.so.36.2.0" "libglpk.so")
+glpk> libtool: link: ( cd ".libs" && rm -f "libglpk.la" && ln -s "../libglpk.la" "libglpk.la" )
+glpk> make[2]: Leaving directory '/build/source/src'
+glpk> Making all in examples
+glpk> make[2]: Entering directory '/build/source/examples'
+glpk> gcc -DHAVE_CONFIG_H -I. -I..  -I./../src   -g -O2 -c glpsol.c
+glpk> /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool --tag=CC   --mode=link gcc  -g -O2   -o glpsol glpsol.o ../src/libglpk.la -lgmp -lm
+glpk> libtool: link: gcc -g -O2 -o .libs/glpsol glpsol.o  ../src/.libs/libglpk.so /nix/store/7whfqxz5vs4kn8jiybvdj5k7ib6h4442-gmp-with-cxx-6.3.0/lib/libgmp.so -lm -Wl,-rpath -Wl,/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib -Wl,-rpath -Wl,/nix/store/7whfqxz5vs4kn8jiybvdj5k7ib6h4442-gmp-with-cxx-6.3.0/lib
+glpk> make[2]: Leaving directory '/build/source/examples'
+glpk> make[2]: Entering directory '/build/source'
+glpk> make[2]: Leaving directory '/build/source'
+glpk> make[1]: Leaving directory '/build/source'
+glpk> buildPhase completed in 1 minutes 46 seconds
+glpk> Running phase: checkPhase
+glpk> check flags: SHELL=/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash VERBOSE=y check
+glpk> Making check in src
+glpk> make[1]: Entering directory '/build/source/src'
+glpk> make[1]: Nothing to be done for 'check'.
+glpk> make[1]: Leaving directory '/build/source/src'
+glpk> Making check in examples
+glpk> make[1]: Entering directory '/build/source/examples'
+glpk> ./glpsol --version
+glpk> GLPSOL: GLPK LP/MIP Solver, v4.57
+glpk> 
+glpk> Copyright (C) 2000-2015 Andrew Makhorin, Department for Applied
+glpk> Informatics, Moscow Aviation Institute, Moscow, Russia. All rights
+glpk> reserved. E-mail: <mao@gnu.org>.
+glpk> 
+glpk> This program has ABSOLUTELY NO WARRANTY.
+glpk> 
+glpk> This program is free software; you may re-distribute it under the terms
+glpk> of the GNU General Public License version 3 or later.
+glpk> ./glpsol --mps ./plan.mps
+glpk> GLPSOL: GLPK LP/MIP Solver, v4.57
+glpk> Parameter(s) specified in the command line:
+glpk>  --mps ./plan.mps
+glpk> Reading problem data from './plan.mps'...
+glpk> Problem: PLAN
+glpk> Objective: VALUE
+glpk> 8 rows, 7 columns, 48 non-zeros
+glpk> 54 records were read
+glpk> One free row was removed
+glpk> GLPK Simplex Optimizer, v4.57
+glpk> 7 rows, 7 columns, 41 non-zeros
+glpk> Preprocessing...
+glpk> 7 rows, 7 columns, 41 non-zeros
+glpk> Scaling...
+glpk>  A: min|aij| =  1.000e-02  max|aij| =  1.000e+00  ratio =  1.000e+02
+glpk> GM: min|aij| =  2.534e-01  max|aij| =  3.946e+00  ratio =  1.557e+01
+glpk> EQ: min|aij| =  6.422e-02  max|aij| =  1.000e+00  ratio =  1.557e+01
+glpk> Constructing initial basis...
+glpk> Size of triangular part is 7
+glpk>       0: obj =   6.500000000e+02 inf =   3.788e+03 (2)
+glpk>       2: obj =   4.376770833e+02 inf =   0.000e+00 (0)
+glpk> *    10: obj =   2.962166065e+02 inf =   0.000e+00 (0)
+glpk> OPTIMAL LP SOLUTION FOUND
+glpk> Time used:   0.0 secs
+glpk> Memory used: 0.0 Mb (36825 bytes)
+glpk> make[1]: Leaving directory '/build/source/examples'
+glpk> make[1]: Entering directory '/build/source'
+glpk> make[1]: Leaving directory '/build/source'
+glpk> Running phase: installPhase
+glpk> install flags: SHELL=/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash install
+glpk> Making install in src
+glpk> make[1]: Entering directory '/build/source/src'
+glpk> make[2]: Entering directory '/build/source/src'
+glpk>  /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/mkdir -p '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib'
+glpk>  /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool   --mode=install /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c   libglpk.la '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib'
+glpk> libtool: install: /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c .libs/libglpk.so.36.2.0 /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib/libglpk.so.36.2.0
+glpk> libtool: install: (cd /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib && { ln -s -f libglpk.so.36.2.0 libglpk.so.36 || { rm -f libglpk.so.36 && ln -s libglpk.so.36.2.0 libglpk.so.36; }; })
+glpk> libtool: install: (cd /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib && { ln -s -f libglpk.so.36.2.0 libglpk.so || { rm -f libglpk.so && ln -s libglpk.so.36.2.0 libglpk.so; }; })
+glpk> libtool: install: /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c .libs/libglpk.lai /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib/libglpk.la
+glpk> libtool: finish: PATH="/nix/store/dl38pix4jvabi5smb9wywhp6pimmpva6-patchelf-0.19.2/bin:/nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0/bin:/nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/bin:/nix/store/j64r0mf0yy7pvcbavlqidfnpsdnrldj2-glibc-2.44-57-bin/bin:/nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin:/nix/store/fi98g122a3kzbschgvbvsqvpyxrmqvvl-binutils-wrapper-2.46/bin:/nix/store/y6ri2r743ckh5kk160r461czl9n2f2wf-binutils-2.46/bin:/nix/store/x8s990lrsmsbb0461gilzas9yplx5xzc-mariadb-connector-c-3.3.5-dev/bin:/nix/store/zxvysjs44vl0hh0iqmh1s9jfjv9725x9-curl-8.22.0-dev/bin:/nix/store/aqg090a82fsn92fvq2pafs1kig928m6g-brotli-1.2.0/bin:/nix/store/36jqif7m8jgnk14zaxzs6fl9lknjch8w-krb5-1.22.2-dev/bin:/nix/store/xp4zisjhcys054h2fn1pqqhkv6j319fx-krb5-1.22.2/bin:/nix/store/zfchlak7hip2l7g9khi1wg40x5s67r3m-nghttp2-1.70.0/bin:/nix/store/6g6ag8hz3p41k1xczmb656j5hsfzc1hp-libidn2-2.3.8-bin/bin:/nix/store/gvglnxscmvx4mh9my0cy0xgi0l1z6l9s-openssl-3.5.9-bin/bin:/nix/store/njx84z0ra0xj8498l67y4yczhkg7wca7-libpsl-0.21.5/bin:/nix/store/yqgkjczmmxsp6l26nwriry7h3kq981vi-zstd-1.5.7-bin/bin:/nix/store/f5r77q40xh7rj30dfkajv8y6jwbf4xh2-zstd-1.5.7/bin:/nix/store/5lpg7j8y8lf8c4zv318yi4rmgyn5yhip-curl-8.22.0-bin/bin:/nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin:/nix/store/99v13ig4382mngi6ggf0csqi7rfa04j5-findutils-4.11.0/bin:/nix/store/9mpja553cbkr2rc37kzdg8zbbg2dyyvl-diffutils-3.12/bin:/nix/store/9wc73n5izv0m7ppjbibi4hbr68rba1lj-gnused-4.10/bin:/nix/store/c3f45pxlb81gzz4w1nym7lpznfypva7s-gnugrep-3.12/bin:/nix/store/h96s16mjssibkvk62pvmfm3lwfc3wnwp-gawk-5.4.1/bin:/nix/store/n318yf1q5vysgh2qn6fd1q8yjy9vmwvh-gnutar-1.35/bin:/nix/store/rpswfv0ff4wap9anx7k1224x2m94pfcc-gzip-1.15/bin:/nix/store/ai2km55ba8bxrn64xx7p9lgvrrzdzv43-bzip2-1.0.8-bin/bin:/nix/store/8xz4d9wp4jy49mhl306wyg55096wis3p-gnumake-4.4.1/bin:/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin:/nix/store/d5jz315vxbphknfawsrjs192ci9bc6df-patch-2.8/bin:/nix/store/nflpm51il93hxh2rba6dvz59kaff0i7v-xz-5.8.4-bin/bin:/nix/store/2qpmak7162vhqxjwfik4aqs9lff6sn7w-file-5.48/bin:/sbin" ldconfig -n /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib
+glpk> ----------------------------------------------------------------------
+glpk> Libraries have been installed in:
+glpk>    /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib
+glpk> 
+glpk> If you ever happen to want to link against installed libraries
+glpk> in a given directory, LIBDIR, you must either use libtool, and
+glpk> specify the full pathname of the library, or use the `-LLIBDIR'
+glpk> flag during linking and do at least one of the following:
+glpk>    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+glpk>      during execution
+glpk>    - add LIBDIR to the `LD_RUN_PATH' environment variable
+glpk>      during linking
+glpk>    - use the `-Wl,-rpath -Wl,LIBDIR' linker flag
+glpk> 
+glpk> See any operating system documentation about shared libraries for
+glpk> more information, such as the ld(1) and ld.so(8) manual pages.
+glpk> ----------------------------------------------------------------------
+glpk>  /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/mkdir -p '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/include'
+glpk>  /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c -m 644 glpk.h '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/include'
+glpk> make[2]: Leaving directory '/build/source/src'
+glpk> make[1]: Leaving directory '/build/source/src'
+glpk> Making install in examples
+glpk> make[1]: Entering directory '/build/source/examples'
+glpk> make[2]: Entering directory '/build/source/examples'
+glpk>  /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/mkdir -p '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/bin'
+glpk>   /nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash ../libtool   --mode=install /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c glpsol '/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/bin'
+glpk> libtool: install: /nix/store/cb987zkxvsv0490753ilrvn5yk7ylgxi-coreutils-9.12/bin/install -c .libs/glpsol /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/bin/glpsol
+glpk> make[2]: Nothing to be done for 'install-data-am'.
+glpk> make[2]: Leaving directory '/build/source/examples'
+glpk> make[1]: Leaving directory '/build/source/examples'
+glpk> make[1]: Entering directory '/build/source'
+glpk> make[2]: Entering directory '/build/source'
+glpk> make[2]: Nothing to be done for 'install-exec-am'.
+glpk> make[2]: Nothing to be done for 'install-data-am'.
+glpk> make[2]: Leaving directory '/build/source'
+glpk> make[1]: Leaving directory '/build/source'
+glpk> Running phase: fixupPhase
+glpk> shrinking RPATHs of ELF executables and libraries in /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57
+glpk> shrinking /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/bin/glpsol
+glpk> shrinking /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib/libglpk.so.36.2.0
+glpk> checking for references to /build/ in /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57...
+glpk> patching script interpreter paths in /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57
+glpk> stripping (with command strip and flags -S -p) in /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/lib /nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57/bin
+/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57
+
+EXIT_CODE: 0

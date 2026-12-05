@@ -1,0 +1,13 @@
+run_id,order,solver,version,build_attr,instance,repetition,solver_seed,time_limit_seconds
+cbc-2_10_13__syn400d06s1__r1,1,CBC,2.10.13,cbc-2_10_13,syn400d06s1,1,20261206,600
+glpk-5_0__syn400d06s3__r1,2,GLPK,5.0,glpk-5_0,syn400d06s3,1,,600
+cbc-2_10_13__syn400d06s4__r1,3,CBC,2.10.13,cbc-2_10_13,syn400d06s4,1,20261206,600
+glpk-5_0__syn400d06s2__r1,4,GLPK,5.0,glpk-5_0,syn400d06s2,1,,600
+highs-1_15_1__syn400d06s3__r1,5,HiGHS,1.15.1,highs-1_15_1,syn400d06s3,1,20261206,600
+glpk-5_0__syn400d06s4__r1,6,GLPK,5.0,glpk-5_0,syn400d06s4,1,,600
+cbc-2_10_13__syn400d06s2__r1,7,CBC,2.10.13,cbc-2_10_13,syn400d06s2,1,20261206,600
+highs-1_15_1__syn400d06s1__r1,8,HiGHS,1.15.1,highs-1_15_1,syn400d06s1,1,20261206,600
+highs-1_15_1__syn400d06s4__r1,9,HiGHS,1.15.1,highs-1_15_1,syn400d06s4,1,20261206,600
+highs-1_15_1__syn400d06s2__r1,10,HiGHS,1.15.1,highs-1_15_1,syn400d06s2,1,20261206,600
+cbc-2_10_13__syn400d06s3__r1,11,CBC,2.10.13,cbc-2_10_13,syn400d06s3,1,20261206,600
+glpk-5_0__syn400d06s1__r1,12,GLPK,5.0,glpk-5_0,syn400d06s1,1,,600

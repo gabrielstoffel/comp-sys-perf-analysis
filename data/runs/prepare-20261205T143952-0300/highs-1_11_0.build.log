@@ -1,0 +1,565 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --option cores 2 --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/highs-1_11_0 '.#highs-1_11_0'
+
+this derivation will be built:
+  /nix/store/b7qgg2yzakama3ssp1p5l8ln337i06mf-highs-1.11.0.drv
+building '/nix/store/b7qgg2yzakama3ssp1p5l8ln337i06mf-highs-1.11.0.drv'...
+highs> structuredAttrs is enabled
+highs> Using versionCheckHook
+highs> Running phase: unpackPhase
+highs> unpacking source archive /nix/store/s3fkwhhwalykh4gjfdjy9kxw97k1i7qf-source
+highs> source root is source
+highs> Running phase: patchPhase
+highs> Running phase: updateAutotoolsGnuConfigScriptsPhase
+highs> Running phase: configurePhase
+highs> cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/share/doc/HIGHS -DCMAKE_INSTALL_INFODIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include -DCMAKE_INSTALL_SBINDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib -DCMAKE_STRIP=/nix/store/i52d7j6ma8bh4ggg4r2hl4af7bychdpa-clang-wrapper-21.1.8/bin/strip -DCMAKE_RANLIB=/nix/store/i52d7j6ma8bh4ggg4r2hl4af7bychdpa-clang-wrapper-21.1.8/bin/ranlib -DCMAKE_AR=/nix/store/i52d7j6ma8bh4ggg4r2hl4af7bychdpa-clang-wrapper-21.1.8/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0
+highs> -- The CXX compiler identification is GNU 16.2.0
+highs> -- The C compiler identification is GNU 16.2.0
+highs> -- Detecting CXX compiler ABI info
+highs> -- Detecting CXX compiler ABI info - done
+highs> -- Check for working CXX compiler: /nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0/bin/g++ - skipped
+highs> -- Detecting CXX compile features
+highs> -- Detecting CXX compile features - done
+highs> -- Detecting C compiler ABI info
+highs> -- Detecting C compiler ABI info - done
+highs> -- Check for working C compiler: /nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0/bin/gcc - skipped
+highs> -- Detecting C compile features
+highs> -- Detecting C compile features - done
+highs> -- HIGHS version: 1.11.0
+highs> -- Git hash: n/a
+highs> -- Build C++ library: ON
+highs> -- Build C++ library: ON
+highs> -- Build Fortran: OFF
+highs> -- Build CSharp: OFF
+highs> -- Build Python: OFF
+highs> -- Build all tests: OFF
+highs> -- ZLIB: ON
+highs> -- Build pdlp with GPU: OFF
+highs> -- Use FindCUDAConf: OFF
+highs> -- Build type: Release
+highs> -- Looking for C++ include sys/types.h
+highs> -- Looking for C++ include sys/types.h - found
+highs> -- Looking for C++ include stdint.h
+highs> -- Looking for C++ include stdint.h - found
+highs> -- Looking for C++ include stddef.h
+highs> -- Looking for C++ include stddef.h - found
+highs> -- Check size of long
+highs> -- Check size of long - done
+highs> -- Found long size: 8
+highs> -- Check size of long long
+highs> -- Check size of long long - done
+highs> -- Found long long size: 8
+highs> -- Check size of int64_t
+highs> -- Check size of int64_t - done
+highs> -- Found int64_t size: 8
+highs> -- Check size of unsigned long
+highs> -- Check size of unsigned long - done
+highs> -- Found unsigned long size: 8
+highs> -- Check size of unsigned long long
+highs> -- Check size of unsigned long long - done
+highs> -- Found unsigned long long size: 8
+highs> -- Check size of uint64_t
+highs> -- Check size of uint64_t - done
+highs> -- Found uint64_t size: 8
+highs> -- Check size of int *
+highs> -- Check size of int * - done
+highs> -- Found int * size: 8
+highs> -- IPO / LTO supported by compiler: YES
+highs> -- IPO / LTO: enabled
+highs> -- Performing Test HIGHS_HAVE_MM_PAUSE
+highs> -- Performing Test HIGHS_HAVE_MM_PAUSE - Success
+highs> -- Performing Test HIGHS_HAVE_BUILTIN_CLZ
+highs> -- Performing Test HIGHS_HAVE_BUILTIN_CLZ - Success
+highs> -- Performing Test COMPILER_SUPPORTS_POPCNT
+highs> -- Performing Test COMPILER_SUPPORTS_POPCNT - Success
+highs> -- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) (Required is at least version "1.2.3")
+highs> -- FAST_BUILD set to on.
+highs> -- Build examples: ON
+highs> -- Build C++ example: ON
+highs> -- Build CSharp example: OFF
+highs> -- Build dotnet package: OFF
+highs> -- Performing Test COMPILER_SUPPORTS_INVALID_OFFSET
+highs> -- Performing Test COMPILER_SUPPORTS_INVALID_OFFSET - Success
+highs> -- No CSharp support
+highs> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+highs> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+highs> -- Found Threads: TRUE
+highs> -- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB
+highs> -- Performing Test HAVE_CXX_ATOMICS_WITHOUT_LIB - Success
+highs> -- Performing Test HAVE_CXX_ATOMICS64_WITHOUT_LIB
+highs> -- Performing Test HAVE_CXX_ATOMICS64_WITHOUT_LIB - Success
+highs> -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+highs> -- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+highs> -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+highs> -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+highs> -- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+highs> -- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+highs> -- Configuring test /build/source/examples/call_highs_from_cpp.cpp: ...
+highs> -- Configuring test /build/source/examples/call_highs_from_cpp.cpp: ...DONE
+highs> /build/source/examples/call_highs_from_c_minimal.c
+highs> -- Configuring test /build/source/examples/call_highs_from_c_minimal.c: ...
+highs> -- Configuring test /build/source/examples/call_highs_from_c_minimal.c: ...DONE
+highs> -- .Net: Use .Net Framework 2.1 support: ON
+highs> -- Configuring done (6.5s)
+highs> -- Generating done (0.1s)
+highs> CMake Warning (unused-cli):
+highs>   Manually-specified variables were not used by the project:
+highs> 
+highs>     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+highs> 
+highs> 
+highs> -- Build files have been written to: /build/source/build
+highs> Running phase: buildPhase
+highs> build flags: -j2 SHELL=/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash
+highs> [  0%] Building CXX object highs/CMakeFiles/highs.dir/__/extern/filereaderlp/reader.cpp.o
+highs> [  1%] Building CXX object highs/CMakeFiles/highs.dir/interfaces/highs_c_api.cpp.o
+highs> [  1%] Building CXX object highs/CMakeFiles/highs.dir/io/Filereader.cpp.o
+highs> [  2%] Building CXX object highs/CMakeFiles/highs.dir/io/FilereaderEms.cpp.o
+highs> [  2%] Building CXX object highs/CMakeFiles/highs.dir/io/FilereaderLp.cpp.o
+highs> [  3%] Building CXX object highs/CMakeFiles/highs.dir/io/FilereaderMps.cpp.o
+highs> [  4%] Building CXX object highs/CMakeFiles/highs.dir/io/HighsIO.cpp.o
+highs> [  4%] Building CXX object highs/CMakeFiles/highs.dir/io/HMpsFF.cpp.o
+highs> [  5%] Building CXX object highs/CMakeFiles/highs.dir/io/HMPSIO.cpp.o
+highs> [  5%] Building CXX object highs/CMakeFiles/highs.dir/io/LoadOptions.cpp.o
+highs> [  6%] Building CXX object highs/CMakeFiles/highs.dir/ipm/IpxWrapper.cpp.o
+highs> [  6%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/Highs.cpp.o
+highs> [  7%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsCallback.cpp.o
+highs> [  7%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsDebug.cpp.o
+highs> [  8%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsIis.cpp.o
+highs> [  8%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsInfo.cpp.o
+highs> [  9%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsInfoDebug.cpp.o
+highs> [ 10%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsDeprecated.cpp.o
+highs> [ 10%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsInterface.cpp.o
+highs> [ 11%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsLp.cpp.o
+highs> [ 11%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsLpUtils.cpp.o
+highs> [ 12%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsModelUtils.cpp.o
+highs> [ 12%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsOptions.cpp.o
+highs> [ 13%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsRanging.cpp.o
+highs> [ 13%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsSolution.cpp.o
+highs> [ 14%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsSolutionDebug.cpp.o
+highs> [ 14%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsSolve.cpp.o
+highs> [ 15%] Building CXX object highs/CMakeFiles/highs.dir/lp_data/HighsStatus.cpp.o
+highs> [ 16%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsCliqueTable.cpp.o
+highs> [ 16%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsConflictPool.cpp.o
+highs> [ 17%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsCutGeneration.cpp.o
+highs> [ 17%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsCutPool.cpp.o
+highs> [ 18%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsDebugSol.cpp.o
+highs> [ 18%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsDomain.cpp.o
+highs> [ 19%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsDynamicRowMatrix.cpp.o
+highs> [ 19%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsFeasibilityJump.cpp.o
+highs> [ 20%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsGFkSolve.cpp.o
+highs> [ 20%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsImplications.cpp.o
+highs> [ 21%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsLpAggregator.cpp.o
+highs> [ 22%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsLpRelaxation.cpp.o
+highs> [ 22%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsMipAnalysis.cpp.o
+highs> [ 23%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsMipSolver.cpp.o
+highs> [ 23%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsMipSolverData.cpp.o
+highs> [ 24%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsModkSeparator.cpp.o
+highs> [ 24%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsNodeQueue.cpp.o
+highs> [ 25%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsObjectiveFunction.cpp.o
+highs> [ 25%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsPathSeparator.cpp.o
+highs> [ 26%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsPrimalHeuristics.cpp.o
+highs> [ 26%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsPseudocost.cpp.o
+highs> [ 27%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsRedcostFixing.cpp.o
+highs> [ 28%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsSearch.cpp.o
+highs> [ 28%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsSeparation.cpp.o
+highs> [ 29%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsSeparator.cpp.o
+highs> [ 29%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsTableauSeparator.cpp.o
+highs> [ 30%] Building CXX object highs/CMakeFiles/highs.dir/mip/HighsTransformedLp.cpp.o
+highs> [ 30%] Building CXX object highs/CMakeFiles/highs.dir/model/HighsHessian.cpp.o
+highs> [ 31%] Building CXX object highs/CMakeFiles/highs.dir/model/HighsHessianUtils.cpp.o
+highs> [ 31%] Building CXX object highs/CMakeFiles/highs.dir/model/HighsModel.cpp.o
+highs> [ 32%] Building CXX object highs/CMakeFiles/highs.dir/parallel/HighsTaskExecutor.cpp.o
+highs> [ 32%] Building CXX object highs/CMakeFiles/highs.dir/pdlp/CupdlpWrapper.cpp.o
+highs> [ 33%] Building CXX object highs/CMakeFiles/highs.dir/presolve/HighsPostsolveStack.cpp.o
+highs> [ 34%] Building CXX object highs/CMakeFiles/highs.dir/presolve/HighsSymmetry.cpp.o
+highs> [ 34%] Building CXX object highs/CMakeFiles/highs.dir/presolve/HPresolve.cpp.o
+highs> [ 35%] Building CXX object highs/CMakeFiles/highs.dir/presolve/HPresolveAnalysis.cpp.o
+highs> [ 35%] Building CXX object highs/CMakeFiles/highs.dir/presolve/ICrash.cpp.o
+highs> [ 36%] Building CXX object highs/CMakeFiles/highs.dir/presolve/ICrashUtil.cpp.o
+highs> [ 36%] Building CXX object highs/CMakeFiles/highs.dir/presolve/ICrashX.cpp.o
+highs> [ 37%] Building CXX object highs/CMakeFiles/highs.dir/presolve/PresolveComponent.cpp.o
+highs> [ 37%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/a_asm.cpp.o
+highs> [ 38%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/a_quass.cpp.o
+highs> [ 38%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/basis.cpp.o
+highs> [ 39%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/perturbation.cpp.o
+highs> [ 40%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/quass.cpp.o
+highs> [ 40%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/ratiotest.cpp.o
+highs> [ 41%] Building CXX object highs/CMakeFiles/highs.dir/qpsolver/scaling.cpp.o
+highs> [ 41%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkk.cpp.o
+highs> [ 42%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkControl.cpp.o
+highs> [ 42%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkDebug.cpp.o
+highs> [ 43%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkDual.cpp.o
+highs> [ 43%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkDualMulti.cpp.o
+highs> [ 44%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkDualRHS.cpp.o
+highs> [ 44%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkDualRow.cpp.o
+highs> [ 45%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkInterface.cpp.o
+highs> [ 46%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HEkkPrimal.cpp.o
+highs> [ 46%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HighsSimplexAnalysis.cpp.o
+highs> [ 47%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplex.cpp.o
+highs> [ 47%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexDebug.cpp.o
+highs> [ 48%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexNla.cpp.o
+highs> [ 48%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexNlaDebug.cpp.o
+highs> [ 49%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexNlaFreeze.cpp.o
+highs> [ 49%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexNlaProductForm.cpp.o
+highs> [ 50%] Building CXX object highs/CMakeFiles/highs.dir/simplex/HSimplexReport.cpp.o
+highs> [ 51%] Building CXX object highs/CMakeFiles/highs.dir/test_kkt/KktCh2.cpp.o
+highs> [ 51%] Building CXX object highs/CMakeFiles/highs.dir/test_kkt/DevKkt.cpp.o
+highs> [ 52%] Building CXX object highs/CMakeFiles/highs.dir/util/HFactor.cpp.o
+highs> [ 52%] Building CXX object highs/CMakeFiles/highs.dir/util/HFactorDebug.cpp.o
+highs> [ 53%] Building CXX object highs/CMakeFiles/highs.dir/util/HFactorExtend.cpp.o
+highs> [ 53%] Building CXX object highs/CMakeFiles/highs.dir/util/HFactorRefactor.cpp.o
+highs> [ 54%] Building CXX object highs/CMakeFiles/highs.dir/util/HFactorUtils.cpp.o
+highs> [ 54%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsHash.cpp.o
+highs> [ 55%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsLinearSumBounds.cpp.o
+highs> [ 55%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsMatrixPic.cpp.o
+highs> [ 56%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsMatrixUtils.cpp.o
+highs> [ 57%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsSort.cpp.o
+highs> [ 57%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsSparseMatrix.cpp.o
+highs> [ 58%] Building CXX object highs/CMakeFiles/highs.dir/util/HighsUtils.cpp.o
+highs> [ 58%] Building CXX object highs/CMakeFiles/highs.dir/util/HSet.cpp.o
+highs> [ 59%] Building CXX object highs/CMakeFiles/highs.dir/util/HVectorBase.cpp.o
+highs> [ 59%] Building CXX object highs/CMakeFiles/highs.dir/util/stringutil.cpp.o
+highs> [ 60%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_cs.c.o
+highs> [ 60%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_linalg.c.o
+highs> [ 61%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_proj.c.o
+highs> [ 61%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_restart.c.o
+highs> [ 62%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_scaling.c.o
+highs> [ 63%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_solver.c.o
+highs> [ 63%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_step.c.o
+highs> [ 64%] Building C object highs/CMakeFiles/highs.dir/pdlp/cupdlp/cupdlp_utils.c.o
+highs> [ 64%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/basiclu_kernel.cc.o
+highs> [ 65%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/basiclu_wrapper.cc.o
+highs> [ 65%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/basis.cc.o
+highs> [ 66%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/conjugate_residuals.cc.o
+highs> [ 66%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/control.cc.o
+highs> [ 67%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/crossover.cc.o
+highs> [ 67%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/diagonal_precond.cc.o
+highs> [ 68%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/forrest_tomlin.cc.o
+highs> [ 69%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/guess_basis.cc.o
+highs> [ 69%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/indexed_vector.cc.o
+highs> [ 70%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/info.cc.o
+highs> [ 70%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/ipm.cc.o
+highs> [ 71%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/ipx_c.cc.o
+highs> [ 71%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/iterate.cc.o
+highs> [ 72%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/kkt_solver_basis.cc.o
+highs> [ 72%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/kkt_solver_diag.cc.o
+highs> [ 73%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/kkt_solver.cc.o
+highs> [ 73%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/linear_operator.cc.o
+highs> [ 74%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/lp_solver.cc.o
+highs> [ 75%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/lu_factorization.cc.o
+highs> [ 75%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/lu_update.cc.o
+highs> [ 76%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/maxvolume.cc.o
+highs> [ 76%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/model.cc.o
+highs> [ 77%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/normal_matrix.cc.o
+highs> [ 77%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/sparse_matrix.cc.o
+highs> [ 78%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/sparse_utils.cc.o
+highs> [ 78%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/splitted_normal_matrix.cc.o
+highs> [ 79%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/starting_basis.cc.o
+highs> [ 79%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/symbolic_invert.cc.o
+highs> [ 80%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/timer.cc.o
+highs> [ 81%] Building CXX object highs/CMakeFiles/highs.dir/ipm/ipx/utils.cc.o
+highs> [ 81%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_factorize.c.o
+highs> [ 82%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_get_factors.c.o
+highs> [ 82%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_initialize.c.o
+highs> [ 83%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_object.c.o
+highs> [ 83%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_solve_dense.c.o
+highs> [ 84%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_solve_for_update.c.o
+highs> [ 84%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_solve_sparse.c.o
+highs> [ 85%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/basiclu_update.c.o
+highs> [ 85%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_build_factors.c.o
+highs> [ 86%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_condest.c.o
+highs> [ 87%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_dfs.c.o
+highs> [ 87%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_factorize_bump.c.o
+highs> [ 88%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_file.c.o
+highs> [ 88%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_garbage_perm.c.o
+highs> [ 89%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_initialize.c.o
+highs> [ 89%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_internal.c.o
+highs> [ 90%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_markowitz.c.o
+highs> [ 90%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_matrix_norm.c.o
+highs> [ 91%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_pivot.c.o
+highs> [ 91%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_residual_test.c.o
+highs> [ 92%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_setup_bump.c.o
+highs> [ 93%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_singletons.c.o
+highs> [ 93%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_solve_dense.c.o
+highs> [ 94%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_solve_for_update.c.o
+highs> [ 94%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_solve_sparse.c.o
+highs> [ 95%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_solve_symbolic.c.o
+highs> [ 95%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_solve_triangular.c.o
+highs> [ 96%] Building C object highs/CMakeFiles/highs.dir/ipm/basiclu/lu_update.c.o
+highs> [ 96%] Linking CXX shared library ../nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so
+highs> [ 96%] Built target highs
+highs> [ 96%] Building CXX object examples/CMakeFiles/call_highs_from_cpp.dir/call_highs_from_cpp.cpp.o
+highs> [ 97%] Building CXX object app/CMakeFiles/highs-bin.dir/RunHighs.cpp.o
+highs> [ 98%] Linking CXX executable ../nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/call_highs_from_cpp
+highs> [ 98%] Built target call_highs_from_cpp
+highs> [ 98%] Building C object examples/CMakeFiles/call_highs_from_c_minimal.dir/call_highs_from_c_minimal.c.o
+highs> [ 99%] Linking C executable ../nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/call_highs_from_c_minimal
+highs> [ 99%] Built target call_highs_from_c_minimal
+highs> [100%] Linking CXX executable ../nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/highs
+highs> [100%] Built target highs-bin
+highs> buildPhase completed in 4 minutes 13 seconds
+highs> Running phase: installPhase
+highs> install flags: -j2 SHELL=/nix/store/nnm9gdr70ihc6zc9298mzz8jpcgaciql-bash-5.3p20/bin/bash install
+highs> [ 96%] Built target highs
+highs> [ 99%] Built target call_highs_from_cpp
+highs> [ 99%] Built target highs-bin
+highs> [100%] Built target call_highs_from_c_minimal
+highs> Install the project...
+highs> -- Install configuration: "Release"
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/filereaderlp/builder.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/filereaderlp/def.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/filereaderlp/model.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/filereaderlp/reader.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdqsort/pdqsort.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/zstr/strict_fstream.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/zstr/zstr.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/interfaces/highs_c_api.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/Filereader.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/FilereaderEms.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/FilereaderLp.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/FilereaderMps.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/HighsIO.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/HMpsFF.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/HMPSIO.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/io/LoadOptions.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/IpxSolution.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/IpxWrapper.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HConst.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsAnalysis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsCallback.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsCallbackStruct.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsDebug.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsIis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsInfo.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsInfoDebug.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsLp.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsLpSolverObject.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsLpUtils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsModelUtils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsOptions.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsRanging.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsSolution.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsSolutionDebug.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsSolve.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HighsStatus.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/lp_data/HStruct.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/feasibilityjump.hh
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsCliqueTable.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsConflictPool.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsCutGeneration.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsCutPool.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsDebugSol.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsDomain.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsDomainChange.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsDynamicRowMatrix.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsGFkSolve.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsImplications.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsLpAggregator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsLpRelaxation.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsMipAnalysis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsMipSolver.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsMipSolverData.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsModkSeparator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsNodeQueue.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsObjectiveFunction.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsPathSeparator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsPrimalHeuristics.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsPseudocost.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsRedcostFixing.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsSearch.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsSeparation.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsSeparator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsTableauSeparator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/HighsTransformedLp.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/mip/MipTimer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/model/HighsHessian.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/model/HighsHessianUtils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/model/HighsModel.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsBinarySemaphore.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsCacheAlign.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsCombinable.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsMutex.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsParallel.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsRaceTimer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsSchedulerConstants.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsSpinMutex.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsSplitDeque.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsTask.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/parallel/HighsTaskExecutor.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/CupdlpWrapper.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/HighsPostsolveStack.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/HighsSymmetry.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/HPresolve.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/HPresolveAnalysis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/ICrash.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/ICrashUtil.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/ICrashX.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/presolve/PresolveComponent.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/a_asm.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/a_quass.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/basis.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/crashsolution.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/dantzigpricing.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/devexpricing.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/eventhandler.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/factor.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/feasibility_bounded.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/feasibility_highs.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/gradient.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/instance.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/matrix.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/perturbation.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/pricing.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/qpconst.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/qpvector.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/quass.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/ratiotest.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/runtime.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/scaling.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/settings.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/snippets.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/statistics.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/qpsolver/steepestedgepricing.hpp
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HApp.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HEkk.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HEkkDual.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HEkkDualRHS.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HEkkDualRow.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HEkkPrimal.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HighsSimplexAnalysis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HSimplex.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HSimplexDebug.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HSimplexNla.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/HSimplexReport.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/SimplexConst.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/SimplexStruct.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/simplex/SimplexTimer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/test_kkt/DevKkt.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/test_kkt/KktCh2.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/FactorTimer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HFactor.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HFactorConst.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HFactorDebug.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsCDouble.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsComponent.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsDataStack.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsDisjointSets.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsHash.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsHashTree.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsInt.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsIntegers.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsLinearSumBounds.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsMatrixPic.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsMatrixSlice.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsMatrixUtils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsMemoryAllocation.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsRandom.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsRbTree.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsSort.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsSparseMatrix.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsSparseVectorSum.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsSplay.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsTimer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HighsUtils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HSet.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HVector.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/HVectorBase.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/util/stringutil.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/Highs.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_cs.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_defs.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_linalg.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_proj.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_restart.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_scaling.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_solver.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_step.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/pdlp/cupdlp/cupdlp_utils.c
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/basiclu_kernel.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/basiclu_wrapper.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/basis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/conjugate_residuals.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/control.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/crossover.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/diagonal_precond.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/forrest_tomlin.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/guess_basis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/indexed_vector.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/info.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipm.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_c.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_config.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_info.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_internal.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_parameters.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/ipx_status.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/iterate.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/kkt_solver_basis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/kkt_solver_diag.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/kkt_solver.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/linear_operator.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/lp_solver.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/lu_factorization.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/lu_update.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/maxvolume.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/model.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/multistream.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/normal_matrix.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/power_method.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/sparse_matrix.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/sparse_utils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/splitted_normal_matrix.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/starting_basis.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/symbolic_invert.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/timer.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/ipx/utils.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_factorize.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_get_factors.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_initialize.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_factorize.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_free.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_get_factors.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_initialize.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_solve_dense.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_solve_for_update.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_solve_sparse.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_obj_update.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_object.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_solve_dense.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_solve_for_update.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_solve_sparse.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu_update.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/basiclu.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/lu_def.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/lu_file.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/lu_internal.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/ipm/basiclu/lu_list.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs/HConfig.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/include/highs_export.h
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so.1.11.0
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so.1
+highs> -- Set non-toolchain portion of runtime path of "/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so.1.11.0" to "$ORIGIN"
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/cmake/highs/highs-targets.cmake
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/cmake/highs/highs-targets-release.cmake
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/cmake/highs/highs-config.cmake
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/cmake/highs/highs-config-version.cmake
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/pkgconfig/highs.pc
+highs> -- Installing: /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/highs
+highs> -- Set non-toolchain portion of runtime path of "/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/highs" to "$ORIGIN:$ORIGIN/..//nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib"
+highs> Running phase: fixupPhase
+highs> shrinking RPATHs of ELF executables and libraries in /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0
+highs> shrinking /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/highs
+highs> shrinking /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib/libhighs.so.1.11.0
+highs> checking for references to /build/ in /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0...
+highs> patching script interpreter paths in /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0
+highs> stripping (with command strip and flags -S -p) in /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/lib /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin
+highs> Running phase: installCheckPhase
+highs> Executing versionCheckPhase
+highs> Successfully managed to find version 1.11.0 in the output of the command /nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0/bin/highs --version
+highs> HiGHS version 1.11.0 Githash n/a. Copyright (c) 2025 HiGHS under MIT licence terms
+highs> Finished versionCheckPhase
+highs> no installcheck target in Makefile, doing nothing
+/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0
+
+EXIT_CODE: 0

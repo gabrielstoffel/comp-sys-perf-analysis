@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "purpose": "prepare and verify solver binaries; no benchmark measurements",
+  "status": "completed",
+  "started": "20261205T182910-0300",
+  "updated": "20261205T182919-0300",
+  "selection": "glpk-5_0,cbc-2_10_13,highs-1_15_1",
+  "options": {
+    "allow_toolchain_build": false,
+    "cores": 2,
+    "offline": false,
+    "rebuild": false
+  },
+  "provenance": {
+    "commit": "5d887060691934e585eb9aaebf9f1c629380c7cf",
+    "instrument_clean": true,
+    "changed_instrument_files": [],
+    "flake_nix_sha256": "1162584543f240f63a5b0be5456551d493a05656be15b9898d30a5cdb9ba645f",
+    "flake_lock_sha256": "b8d8b6064f270ca65feac65363c4f8fb11965cef27d0288390364dbbeeeaacc3",
+    "nix_version": "nix (Nix) 2.34.9",
+    "nix_command": [
+      "nix",
+      "--extra-experimental-features",
+      "nix-command flakes"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/zvy2kvaxj9f76dpfwfhbf3g326r2y0ar-glpk-5.0",
+      "status": "ready",
+      "gc_root": ".nix-roots/glpk-5_0",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/zvy2kvaxj9f76dpfwfhbf3g326r2y0ar-glpk-5.0",
+      "probe": {
+        "ok": true,
+        "banner_version": "5.0",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/glpsol": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.40": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.40.3.1": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "glpk-5_0.dry-run.log",
+        "build": "glpk-5_0.build.log",
+        "probe": "glpk-5_0.probe.txt"
+      }
+    },
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13",
+      "status": "ready",
+      "gc_root": ".nix-roots/cbc-2_10_13",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/c7qwvkr3l6v1wi21mqgzvygk4pym03gm-cbc-2.10.13",
+      "probe": {
+        "ok": true,
+        "banner_version": "2.10.13",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/cbc": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3.10.13": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3.10.13": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3.10.13": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "cbc-2_10_13.dry-run.log",
+        "build": "cbc-2_10_13.build.log",
+        "probe": "cbc-2_10_13.probe.txt"
+      }
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/dxxqgvn4gxsl35kjgsqh0gks7f6lg117-highs-1.15.1",
+      "status": "ready",
+      "gc_root": ".nix-roots/highs-1_15_1",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/dxxqgvn4gxsl35kjgsqh0gks7f6lg117-highs-1.15.1",
+      "probe": {
+        "ok": true,
+        "banner_version": "1.15.1",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/highs": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1.15.1": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "highs-1_15_1.dry-run.log",
+        "build": "highs-1_15_1.build.log",
+        "probe": "highs-1_15_1.probe.txt"
+      }
+    }
+  ]
+}

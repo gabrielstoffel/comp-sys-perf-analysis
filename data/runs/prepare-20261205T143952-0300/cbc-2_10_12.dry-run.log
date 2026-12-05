@@ -1,0 +1,6 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --dry-run '.#cbc-2_10_12'
+
+this derivation will be built:
+  /nix/store/l5mkcdrhj3hv02rm5ls3564mfz7w4nr8-cbc-2.10.12.drv
+
+EXIT_CODE: 0

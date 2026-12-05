@@ -1,0 +1,6 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --dry-run '.#highs-1_13_1'
+
+this derivation will be built:
+  /nix/store/ypz6imxv57j3hj0za68rmbh1m0vx107i-highs-1.13.1.drv
+
+EXIT_CODE: 0

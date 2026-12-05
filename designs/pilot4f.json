@@ -1,0 +1,65 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-12-05T18:29:27-03:00",
+  "commit": "5d887060691934e585eb9aaebf9f1c629380c7cf",
+  "parameters": {
+    "name": "pilot4f",
+    "targets_spec": "glpk-5_0,cbc-2_10_13,highs-1_15_1",
+    "instances": [
+      "syn400d06s1",
+      "syn400d06s2",
+      "syn400d06s3",
+      "syn400d06s4"
+    ],
+    "repetitions": 1,
+    "repetitions_per_instance": {},
+    "seed_mode": "varying",
+    "master_seed": 20261205,
+    "order_seed": 20261205,
+    "time_limit_seconds": 600,
+    "time_limit_per_instance": {}
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "GLPK": [
+        "5.0"
+      ],
+      "CBC": [
+        "2.10.13"
+      ],
+      "HiGHS": [
+        "1.15.1"
+      ]
+    },
+    "instance": [
+      "syn400d06s1",
+      "syn400d06s2",
+      "syn400d06s3",
+      "syn400d06s4"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    },
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    }
+  ]
+}

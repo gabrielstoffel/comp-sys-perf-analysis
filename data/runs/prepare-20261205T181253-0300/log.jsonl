@@ -1,0 +1,1 @@
+{"level": "info", "event_kind": "load_catalog.started", "data": {"timestamp": "2026-12-05T18:12:53.621-03:00", "source": "nix --extra-experimental-features nix-command flakes --extra-experimental-features nix-command flakes eval --json .#solverTargets"}}
