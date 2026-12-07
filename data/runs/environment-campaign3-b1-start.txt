@@ -1,11 +1,11 @@
 label: start
-timestamp: 2026-12-06T23:38:26-03:00
+timestamp: 2026-12-07T15:57:21-03:00
 host: Gabriel
 
 ## code
-commit: 91192a62bd2c12af4899052da5cc1553cf9ec6cd
+commit: 877428ce65f98178144ab727c81634350556ae8e
 branch: etapa3
-uncommitted paths: 4
+uncommitted paths: 2
 nix: nix (Nix) 2.35.4
 
 ## kernel
@@ -27,7 +27,7 @@ Thread(s) per core:                   2
 Core(s) per socket:                   4
 Socket(s):                            1
 Stepping:                             1
-BogoMIPS:                             4838.40
+BogoMIPS:                             4838.39
 Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities
 Virtualization:                       VT-x
 Hypervisor vendor:                    Microsoft
@@ -51,37 +51,37 @@ Vulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBP
 Vulnerability Srbds:                  Not affected
 Vulnerability Tsx async abort:        Not affected
 --- current MHz per logical CPU
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
-cpu MHz		: 2419.200
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
 
 ## load and uptime
-1.61 1.10 0.64 1/512 91131
- 23:38:26 up 1 day, 15 min,  1 user,  load average: 1.61, 1.10, 0.64
+0.22 0.12 0.09 1/600 19170
+ 15:57:22 up 10:42,  1 user,  load average: 0.22, 0.12, 0.09
 
 ## memory (MiB)
                total        used        free      shared  buff/cache   available
-Mem:            3808        1353        1246           4        1489        2454
-Swap:           1024          44         979
+Mem:            3808        1474         112          18        2517        2333
+Swap:           1024           1        1022
 
 ## temperatures (millidegrees C, when the kernel exposes them)
 unavailable (no thermal zones; common under WSL2)
 
 ## power
-AC1 type=Mains online=1 status=?
-BAT1 type=Battery online=? status=Full
+AC1 type=Mains online=0 status=?
+BAT1 type=Battery online=? status=Discharging
 
 ## heaviest processes (by CPU)
-  PID %CPU %MEM COMMAND
-91081  6.4  0.0 bash
-69372  0.1  6.5 codex
-  119  0.0  0.5 snapfuse
-68608  0.0  1.7 codex
-  242  0.0  1.1 snapd
- 3484  0.0  2.1 dockerd
- 1673  0.0  0.4 snapfuse
+    PID %CPU %MEM COMMAND
+  19102  1.6  0.0 bash
+  15623  0.9  3.3 node
+  15154  0.6  2.8 uvicorn
+  19087  0.4  0.0 bash
+  14834  0.2  0.3 containerd-shim
+    963  0.0  1.8 containerd
+  15406  0.0  1.7 npm run dev

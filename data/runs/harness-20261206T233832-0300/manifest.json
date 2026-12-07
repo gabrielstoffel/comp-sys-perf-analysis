@@ -1,9 +1,9 @@
 {
   "format_version": 1,
   "purpose": "measure the experimental design; raw output only, no normalised result",
-  "status": "running",
-  "started": "20261206T233837-0300",
-  "updated": "20261207T050812-0300",
+  "status": "completed",
+  "started": "20261207T155807-0300",
+  "updated": "20261207T162511-0300",
   "design": "designs/campaign3-b1.csv",
   "design_summary": {
     "cells": 480,
@@ -56,11 +56,11 @@
   },
   "watchdog_grace": 10.0,
   "counts": {
-    "runs": 465,
+    "runs": 15,
     "errors": 0
   },
   "provenance": {
-    "commit": "91192a62bd2c12af4899052da5cc1553cf9ec6cd",
+    "commit": "877428ce65f98178144ab727c81634350556ae8e",
     "instrument_clean": true,
     "changed_instrument_files": [],
     "flake_nix_sha256": "81c9e87669eab2adf47b7c2e15470f89c03460ac4796f1d874adcf37172f86d9",
