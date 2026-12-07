@@ -1,0 +1,49 @@
+GLPSOL: GLPK LP/MIP Solver, v4.57
+Parameter(s) specified in the command line:
+ --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc2.mps
+ --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261206T233832-0300/raw/glpk-4_57__scpc2__r2/solution
+Reading problem data from '/nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc2.mps'...
+Problem: SCPC2
+Objective: OBJ
+401 rows, 4000 columns, 35954 non-zeros
+4000 integer variables, all of which are binary
+23794 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.57
+400 rows, 4000 columns, 31954 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 31954 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.57
+400 rows, 4000 columns, 31954 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     47: obj =   1.843000000e+03 inf =   0.000e+00 (0)
+*   500: obj =   3.943510227e+02 inf =   4.337e-19 (1421) 3
+*  1000: obj =   2.204116177e+02 inf =   1.026e-16 (238) 5
+*  1163: obj =   2.128474771e+02 inf =   0.000e+00 (0) 2
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++  1163: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 239
++  2067: >>>>>   2.310000000e+02 >=   2.130000000e+02   7.8% (30; 0)
++  3794: >>>>>   2.250000000e+02 >=   2.150000000e+02   4.4% (88; 8)
++  5552: >>>>>   2.230000000e+02 >=   2.150000000e+02   3.6% (136; 56)
++ 10203: mip =   2.230000000e+02 >=   2.150000000e+02   3.6% (221; 141)
++ 12274: >>>>>   2.200000000e+02 >=   2.160000000e+02   1.8% (284; 146)
++ 16722: >>>>>   2.190000000e+02 >=   2.160000000e+02   1.4% (258; 406)
++ 21846: mip =   2.190000000e+02 >=   2.170000000e+02   0.9% (245; 616)
++ 28548: mip =   2.190000000e+02 >=   2.170000000e+02   0.9% (269; 706)
++ 36447: mip =   2.190000000e+02 >=   2.180000000e+02   0.5% (191; 1023)
++ 44524: mip =   2.190000000e+02 >=     tree is empty   0.0% (0; 1691)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   36.8 secs
+Memory used: 9.1 Mb (9511778 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261206T233832-0300/raw/glpk-4_57__scpc2__r2/solution'...
+4402 lines were written

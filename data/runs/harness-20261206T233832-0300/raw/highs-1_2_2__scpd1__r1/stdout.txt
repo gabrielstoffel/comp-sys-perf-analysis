@@ -1,0 +1,56 @@
+Running HiGHS 1.2.1 [date: 1980-01-01, git hash: n/a]
+Copyright (c) 2022 ERGO-Code under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  scpd1 has 400 rows; 4000 cols; 80143 nonzeros; 4000 integer variables
+Presolving model
+400 rows, 4000 cols, 80143 nonzeros
+400 rows, 4000 cols, 80143 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous)
+   80143 nonzeros
+
+( 0.3s) Starting symmetry detection
+( 0.3s) No symmetry present
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.3s
+ S       0       0         0   0.00%   0               193              100.00%        0      0      0         0     0.4s
+ R       0       0         0   0.00%   55.30883156     191               71.04%        0      0      0       340     0.4s
+ L       0       0         0   0.00%   55.30883156     65                14.91%        0      0      6       340     2.1s
+ L       0       0         0   0.00%   55.30883156     60                 7.82%        0      0      6      3108     4.2s
+
+93.8% inactive integer columns, restarting
+Model after restart has 400 rows, 250 cols (250 bin., 0 int., 0 impl., 0 cont.), and 5052 nonzeros
+
+         0       0         0   0.00%   55.30883156     60                 7.82%        0      0      0      6630     4.3s
+         0       0         0   0.00%   55.30883156     60                 7.82%        0      0      9      6630     4.3s
+
+6.8% inactive integer columns, restarting
+Model after restart has 400 rows, 233 cols (233 bin., 0 int., 0 impl., 0 cont.), and 4722 nonzeros
+
+         0       0         0   0.00%   55.76001765     60                 7.07%        3      0      0     11501     6.8s
+         0       0         0   0.00%   55.76001765     60                 7.07%        3      3      4     11548     6.8s
+
+Solving report
+  Status            Optimal
+  Primal bound      60
+  Dual bound        60
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    60 (objective)
+                    0 (bound viol.)
+                    3.00870439673e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            8.87 (total)
+                    0.14 (presolve)
+                    0.00 (postsolve)
+  Nodes             17
+  LP iterations     37462 (total)
+                    24030 (strong br.)
+                    191 (separation)
+                    11048 (heuristics)

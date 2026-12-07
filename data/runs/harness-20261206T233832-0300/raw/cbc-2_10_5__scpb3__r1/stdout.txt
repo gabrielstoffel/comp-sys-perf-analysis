@@ -1,0 +1,131 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.5 
+Build Date: Jan  1 1980 
+
+command line - /nix/store/r40pv2dkx0ij740qs09ahxdkrlc4wadx-cbc-2.10.5/bin/cbc /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpb3.mps -seconds 600 -randomSeed 20261212 -solve -solution /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261206T233832-0300/raw/cbc-2_10_5__scpb3__r1/solution (default strategy 1)
+At line 1 NAME          SCPB3
+At line 2 ROWS
+At line 304 COLUMNS
+At line 25015 RHS
+At line 25316 BOUNDS
+At line 28317 ENDATA
+Problem SCPB3 has 300 rows, 3000 columns and 44906 elements
+Coin0008I SCPB3 read with 0 errors
+seconds was changed from 1e+100 to 600
+randomSeed was changed from 1234567 to 20261212
+Continuous objective value is 74.1572 - 0.06 seconds
+Cgl0004I processed model has 300 rows, 3000 columns (3000 integer (3000 of which binary)) and 44906 elements
+Cutoff increment increased from 1e-05 to 0.9999
+Cbc0038I Initial state - 75 integers unsatisfied sum - 18.3283
+Cbc0038I Pass   1: suminf.    6.75018 (47) obj. 403.398 iterations 273
+Cbc0038I Pass   2: suminf.    5.96583 (37) obj. 427.14 iterations 36
+Cbc0038I Pass   3: suminf.    5.23714 (28) obj. 445.711 iterations 46
+Cbc0038I Solution found of 789
+Cbc0038I Rounding solution of 674 is better than previous of 789
+
+Cbc0038I Before mini branch and bound, 2866 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 300 rows 3000 columns, reduced to 208 rows 134 columns
+Cbc0038I Mini branch and bound improved solution from 674 to 81 (0.24 seconds)
+Cbc0038I Round again with cutoff of 79.4158
+Cbc0038I Reduced cost fixing fixed 2758 variables on major pass 2
+Cbc0038I Pass   4: suminf.    9.46182 (36) obj. 79.4158 iterations 205
+Cbc0038I Pass   5: suminf.    6.61131 (25) obj. 79.4158 iterations 55
+Cbc0038I Pass   6: suminf.    4.90698 (19) obj. 79.4158 iterations 33
+Cbc0038I Pass   7: suminf.    4.30660 (21) obj. 79.4158 iterations 22
+Cbc0038I Pass   8: suminf.    4.30660 (21) obj. 79.4158 iterations 6
+Cbc0038I Pass   9: suminf.    7.95336 (19) obj. 79.4158 iterations 89
+Cbc0038I Pass  10: suminf.    6.37628 (21) obj. 79.4158 iterations 32
+Cbc0038I Pass  11: suminf.    4.19512 (23) obj. 79.4158 iterations 52
+Cbc0038I Pass  12: suminf.    5.29847 (20) obj. 79.4158 iterations 39
+Cbc0038I Pass  13: suminf.    3.62628 (21) obj. 79.4158 iterations 32
+Cbc0038I Pass  14: suminf.    3.61077 (31) obj. 79.4158 iterations 9
+Cbc0038I Pass  15: suminf.    5.25415 (19) obj. 79.4158 iterations 41
+Cbc0038I Pass  16: suminf.    3.25256 (10) obj. 79.4158 iterations 49
+Cbc0038I Pass  17: suminf.    3.15139 (40) obj. 79.4158 iterations 52
+Cbc0038I Pass  18: suminf.    3.13275 (32) obj. 79.4158 iterations 24
+Cbc0038I Pass  19: suminf.    3.13275 (32) obj. 79.4158 iterations 8
+Cbc0038I Pass  20: suminf.    3.16837 (18) obj. 79.4158 iterations 30
+Cbc0038I Pass  21: suminf.    3.13275 (32) obj. 79.4158 iterations 28
+Cbc0038I Pass  22: suminf.    3.13275 (32) obj. 79.4158 iterations 15
+Cbc0038I Pass  23: suminf.    3.14747 (47) obj. 79.4158 iterations 29
+Cbc0038I Pass  24: suminf.    3.15623 (45) obj. 79.4158 iterations 23
+Cbc0038I Pass  25: suminf.    4.75110 (20) obj. 79.4158 iterations 54
+Cbc0038I Pass  26: suminf.    4.91581 (10) obj. 79.4158 iterations 33
+Cbc0038I Pass  27: suminf.    3.25256 (10) obj. 79.4158 iterations 71
+Cbc0038I Pass  28: suminf.    3.13470 (38) obj. 79.4158 iterations 48
+Cbc0038I Pass  29: suminf.    3.14592 (36) obj. 79.4158 iterations 11
+Cbc0038I Pass  30: suminf.    3.13275 (32) obj. 79.4158 iterations 23
+Cbc0038I Pass  31: suminf.    6.58419 (18) obj. 79.4158 iterations 67
+Cbc0038I Pass  32: suminf.    4.88775 (15) obj. 79.4158 iterations 56
+Cbc0038I Pass  33: suminf.    4.00992 (15) obj. 79.4158 iterations 24
+Cbc0038I No solution found this major pass
+Cbc0038I Before mini branch and bound, 2909 integers at bound fixed and 0 continuous
+Cbc0038I Full problem 300 rows 3000 columns, reduced to 251 rows 91 columns
+Cbc0038I Mini branch and bound did not improve solution (0.64 seconds)
+Cbc0038I After 0.64 seconds - Feasibility pump exiting with objective of 81 - took 0.57 seconds
+Cbc0012I Integer solution of 81 found by feasibility pump after 0 iterations and 0 nodes (0.65 seconds)
+Cbc0038I Full problem 300 rows 3000 columns, reduced to 208 rows 75 columns
+Cbc0031I 16 added rows had average density of 62.5625
+Cbc0013I At root node, 16 cuts changed objective from 74.15724 to 75.251605 in 11 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.009 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.055 seconds - new frequency is -100
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.024 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.031 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.003 seconds - new frequency is -100
+Cbc0014I Cut generator 7 (ZeroHalf) - 31 row cuts average 66.3 elements, 0 column cuts (0 active)  in 0.052 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 81 best solution, best possible 75.251605 (0.96 seconds)
+Cbc0004I Integer solution of 80 found after 1279 iterations and 25 nodes (1.27 seconds)
+Cbc0038I Full problem 300 rows 3000 columns, reduced to 193 rows 81 columns
+Cbc0038I Full problem 316 rows 3000 columns, reduced to 300 rows 226 columns
+Cbc0044I Reduced cost fixing - 300 rows, 226 columns - restarting search
+Cbc0012I Integer solution of 80 found by Previous solution after 0 iterations and 0 nodes (1.70 seconds)
+Cbc0038I Full problem 300 rows 226 columns, reduced to 224 rows 78 columns - 12 fixed gives 101, 65 - ok now
+Cbc0038I Full problem 300 rows 226 columns, reduced to 92 rows 54 columns
+Cbc0031I 21 added rows had average density of 46.52381
+Cbc0013I At root node, 21 cuts changed objective from 74.15724 to 75.690831 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.005 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 3 row cuts average 193.0 elements, 0 column cuts (0 active)  in 0.020 seconds - new frequency is -100
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.003 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.000 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.018 seconds - new frequency is -100
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.001 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 22 row cuts average 180.9 elements, 0 column cuts (0 active)  in 0.081 seconds - new frequency is -100
+Cbc0014I Cut generator 7 (ZeroHalf) - 17 row cuts average 26.4 elements, 0 column cuts (0 active)  in 0.017 seconds - new frequency is 1
+Cbc0014I Cut generator 8 (Stored from first) - 23 row cuts average 29.7 elements, 0 column cuts (0 active)
+Cbc0010I After 0 nodes, 1 on tree, 80 best solution, best possible 75.690831 (2.19 seconds)
+Cbc0001I Search completed - best objective 80, took 2971 iterations and 30 nodes (3.16 seconds)
+Cbc0032I Strong branching done 264 times (14406 iterations), fathomed 2 nodes and fixed 21 variables
+Cbc0035I Maximum depth 8, 451 variables fixed on reduced cost
+Cbc0038I Probing was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.005 seconds)
+Cbc0038I Gomory was tried 10 times and created 3 cuts of which 0 were active after adding rounds of cuts (0.020 seconds)
+Cbc0038I Knapsack was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.003 seconds)
+Cbc0038I Clique was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Cbc0038I MixedIntegerRounding2 was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.018 seconds)
+Cbc0038I FlowCover was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+Cbc0038I TwoMirCuts was tried 10 times and created 22 cuts of which 0 were active after adding rounds of cuts (0.081 seconds)
+Cbc0038I ZeroHalf was tried 24 times and created 71 cuts of which 0 were active after adding rounds of cuts (0.038 seconds)
+Cbc0038I Stored from first was tried 28 times and created 47 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Cbc0001I Search completed - best objective 80, took 5637 iterations and 80 nodes (3.16 seconds)
+Cbc0032I Strong branching done 258 times (2995 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 14, 3548 variables fixed on reduced cost
+Cuts at root node changed objective from 74.1572 to 75.2516
+Probing was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.009 seconds)
+Gomory was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.055 seconds)
+Knapsack was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.024 seconds)
+Clique was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.001 seconds)
+MixedIntegerRounding2 was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.031 seconds)
+FlowCover was tried 11 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.003 seconds)
+TwoMirCuts was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.005 seconds)
+ZeroHalf was tried 11 times and created 31 cuts of which 0 were active after adding rounds of cuts (0.052 seconds)
+
+Result - Optimal solution found
+
+Objective value:                80.00000000
+Enumerated nodes:               80
+Total iterations:               5637
+Time (CPU seconds):             3.17
+Time (Wallclock seconds):       3.17
+
+Total time (CPU seconds):       3.18   (Wallclock seconds):       3.18
+
