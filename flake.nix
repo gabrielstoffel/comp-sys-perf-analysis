@@ -314,7 +314,7 @@
         name = "cbc-2.10.12";
         src = cbc-2_10_12-src;
       });
-      highs142 = pkgs.highs.overrideAttrs (_: {
+      highs142 = pkgs.highs.overrideAttrs (old: {
         pname = "highs";
         version = "1.4.2";
         name = "highs-1.4.2";
@@ -323,6 +323,13 @@
         # nixpkgs' versionCheckHook runs; the version is checked from the
         # solver's run banner instead.
         doInstallCheck = false;
+        # HiGHS 1.4.2 writes highs.pc with "${prefix}//nix/store/..." (a doubled
+        # slash), and the nixpkgs fixup check rejects that (nixpkgs issue 144170).
+        # Repair only that packaging file; the solver sources and binary are
+        # untouched. HiGHS 1.6.0 and later generate it correctly.
+        postInstall = (old.postInstall or "") + ''
+          sed -i 's|''${prefix}//|/|' $out/lib/pkgconfig/highs.pc
+        '';
       });
       highs172 = pkgs.highs.overrideAttrs (_: {
         pname = "highs";
