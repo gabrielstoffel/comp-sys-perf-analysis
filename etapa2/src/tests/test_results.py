@@ -41,6 +41,11 @@ c Status:     INTEGER NON-OPTIMAL
 c Objective:  OBJ = 34 (MINimum)
 s mip 500 5000 f 34
 """
+# GLPK 4.57 writes an older raw format with the same --write option (real file head,
+# data/runs/harness-20261206T233832-0300/raw/glpk-4_57__scpa1__r1/solution).
+GLPK_457_OPTIMAL = "300 3000\n5 253\n1\n1\n3\n"
+GLPK_457_FEASIBLE = "500 5000\n2 34\n1\n2\n"
+GLPK_457_NO_SOLUTION = "500 5000\n1 0\n"
 GLPK_LIMIT_LOG = "+  7016: mip =   3.400000000e+01 >=   2.200000000e+01  35.3% (221; 14)\n"
 
 CBC_OPTIMAL = "Optimal - objective value 429.00000000\n      0 X000001  1  1\n"
@@ -90,6 +95,28 @@ class GlpkTests(unittest.TestCase):
     def test_no_solution_line_is_error(self):
         r = read_result("GLPK", "c Status: whatever\n", "")
         self.assertEqual(r.status, STATUS_ERROR)
+
+    def test_old_raw_format_optimal(self):
+        r = read_result("GLPK", GLPK_457_OPTIMAL, "")
+        self.assertEqual(r.status, STATUS_OPTIMAL)
+        self.assertEqual(r.objective, 253.0)
+        self.assertIn("raw mip 300 3000", r.evidence)
+
+    def test_old_raw_format_feasible_reads_dual_from_log(self):
+        r = read_result("GLPK", GLPK_457_FEASIBLE, GLPK_LIMIT_LOG)
+        self.assertEqual(r.status, STATUS_FEASIBLE_LIMIT)
+        self.assertEqual(r.objective, 34.0)
+        self.assertEqual(r.dual_bound, 22.0)
+
+    def test_old_raw_format_without_solution(self):
+        r = read_result("GLPK", GLPK_457_NO_SOLUTION, "")
+        self.assertNotEqual(r.status, STATUS_OPTIMAL)
+        self.assertIsNone(r.objective)
+
+    def test_unrecognised_text_stays_an_error(self):
+        for text in ("", "hello\nworld\n", "300 3000\n9 253\n", "300 3000\n5\n", "300 3000\n5 abc\n"):
+            with self.subTest(text=text):
+                self.assertEqual(read_result("GLPK", text, "").status, STATUS_ERROR)
 
 
 class CbcTests(unittest.TestCase):

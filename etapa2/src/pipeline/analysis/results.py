@@ -20,6 +20,10 @@ studied versions:
 
 * GLPK (--write): a machine-readable ``s mip <rows> <cols> <o|f|n> <obj>`` line,
   where o = proved optimal, f = feasible without proof, n = no solution.
+  GLPK 4.57 writes an older raw format with the same option: a ``<rows> <cols>``
+  header, then ``<status code> <objective>`` (5 = optimal, 2 = feasible, 1 and 4 =
+  no solution), then the row and column values. Found in campaign 3, block 1, where
+  every 4.57 run came out as ``error`` although its log said INTEGER OPTIMAL.
 * CBC (-solution): the first line is ``Optimal - objective value <x>`` or
   ``Stopped on time - objective value <x>``.
 * HiGHS (--solution_file): a ``Model status`` block (Optimal / Time limit
@@ -116,11 +120,18 @@ _GLPK_SMIP = re.compile(r"^s mip \d+ \d+ ([ofn]) (\S+)", re.MULTILINE)
 _GLPK_PROGRESS = re.compile(r"mip =\s*([-\d.eE+]+)\s*>=\s*([-\d.eE+]+)")
 
 
+# GLPK 4.57's older raw solution format: "<rows> <cols>" on the first line and
+# "<status code> <objective>" on the second. Status codes are the library's
+# glp_get_mip_status values: 1 undefined, 2 feasible, 3 infeasible, 4 no feasible
+# solution, 5 optimal, 6 unbounded.
+_GLPK_RAW = re.compile(r"\A\s*(\d+)\s+(\d+)[ \t]*\r?\n[ \t]*([1-6])\s+(\S+)")
+_GLPK_RAW_STATUS = {"5": "o", "2": "f", "1": "n", "4": "n"}
+
+
 def _read_glpk(solution_text: str, log_text: str) -> SolverResult:
     match = _GLPK_SMIP.search(solution_text)
     if match is None:
-        return SolverResult(STATUS_ERROR, None, None, None, None,
-                            evidence="no 's mip' line in GLPK solution")
+        return _read_glpk_raw(solution_text, log_text)
 
     code = match.group(1)
     objective = float(match.group(2))
@@ -142,6 +153,32 @@ def _read_glpk(solution_text: str, log_text: str) -> SolverResult:
             dual = float(progress[-1][1])
 
     return SolverResult(status, objective, dual, None, None, evidence=match.group(0))
+
+
+def _read_glpk_raw(solution_text: str, log_text: str) -> SolverResult:
+    """The older raw format of GLPK 4.57; anything else stays an error with its evidence."""
+    raw = _GLPK_RAW.match(solution_text)
+    code = _GLPK_RAW_STATUS.get(raw.group(3)) if raw else None
+    if raw is None or code is None:
+        return SolverResult(STATUS_ERROR, None, None, None, None,
+                            evidence="no 's mip' line in GLPK solution")
+
+    evidence = f"raw mip {raw.group(1)} {raw.group(2)} status {raw.group(3)} {raw.group(4)}"
+    if code == "n":
+        return SolverResult(STATUS_TIMEOUT_NO_SOLUTION, None, None, None, None, evidence=evidence)
+    try:
+        objective = float(raw.group(4))
+    except ValueError:
+        return SolverResult(STATUS_ERROR, None, None, None, None,
+                            evidence=f"unreadable objective in GLPK raw solution: {raw.group(4)!r}")
+
+    dual = None
+    if code == "f":
+        progress = _GLPK_PROGRESS.findall(log_text)
+        if progress:
+            dual = float(progress[-1][1])
+    status = STATUS_OPTIMAL if code == "o" else STATUS_FEASIBLE_LIMIT
+    return SolverResult(status, objective, dual, None, None, evidence=evidence)
 
 
 # --- CBC ---------------------------------------------------------------------
