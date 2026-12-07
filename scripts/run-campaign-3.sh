@@ -33,8 +33,16 @@
 #   - laptop on AC power, other programs closed, machine idle;
 #   - clean git tree, so the exact code that ran is recorded.
 #
-# Resuming: the harness skips runs already recorded in the same run dir, so an
-# interrupted block can be continued by re-running only the .#harness line.
+# Resuming an interrupted block: do NOT run the script again from the start (it would
+# generate the design again and open a second run directory). Pass the directory of
+# the interrupted run; the harness skips the runs already recorded in it:
+#   RESUME=data/runs/harness-<stamp> BLOCK=1 scripts/run-campaign-3.sh
+#
+# Experimental control: the script records the machine state at the start and at the
+# end of the block (scripts/log-environment.sh) and, during the block, one row per
+# minute of load, mean CPU frequency and temperature (scripts/sample-environment.sh),
+# in data/runs/environment-campaign3-b<N>-*. Commit them with the block.
+#
 # NIX may hold a wrapper for rootless setups, e.g.
 #   NIX="scripts/nix-userns.sh nix" BLOCK=1 scripts/run-campaign-3.sh
 
@@ -79,32 +87,49 @@ if [ -n "$INSTANCES_SYN06" ]; then
 fi
 
 DESIGN="campaign3-b$BLOCK"
+RESUME=${RESUME:-}
+ENV_PREFIX="data/runs/environment-$DESIGN"
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 
-say "1/4  prepare-solvers current (build + probe + compiler check of all 20 targets)"
-$NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets current --cores "$CORES"
+if [ -n "$RESUME" ]; then
+  [ -d "$RESUME" ] || { echo "RESUME=$RESUME is not a directory" >&2; exit 2; }
+  [ -f "designs/$DESIGN.csv" ] || { echo "designs/$DESIGN.csv not found; cannot resume" >&2; exit 2; }
+  say "RESUME: continuing block $BLOCK in $RESUME with the existing designs/$DESIGN.csv"
+else
+  say "1/4  prepare-solvers current (build + probe + compiler check of all 20 targets)"
+  $NIX "${FEATURES[@]}" run .#prepare-solvers -- --targets current --cores "$CORES"
 
-say "2/4  generate designs/$DESIGN.csv (block $BLOCK, seeds $MASTER_SEED / $ORDER_SEED)"
-$NIX "${FEATURES[@]}" run .#make-design -- --name "$DESIGN" \
-  --targets current --instances "$INSTANCES" \
-  --repetitions "$REPS" --repetitions-for "$REPS_FOR" \
-  --time-limit "$TIME_LIMIT" --time-limit-for "$TIME_LIMIT_FOR" \
-  --seed-mode varying --master-seed "$MASTER_SEED" --order-seed "$ORDER_SEED"
+  say "2/4  generate designs/$DESIGN.csv (block $BLOCK, seeds $MASTER_SEED / $ORDER_SEED)"
+  $NIX "${FEATURES[@]}" run .#make-design -- --name "$DESIGN" \
+    --targets current --instances "$INSTANCES" \
+    --repetitions "$REPS" --repetitions-for "$REPS_FOR" \
+    --time-limit "$TIME_LIMIT" --time-limit-for "$TIME_LIMIT_FOR" \
+    --seed-mode varying --master-seed "$MASTER_SEED" --order-seed "$ORDER_SEED"
 
-say "3/4  check: every solver, version and block runs the same instances"
-(cd etapa2/src && python3 -m pipeline.design.check_common ../../designs/campaign3-b*.csv)
+  say "3/4  check: every solver, version and block runs the same instances"
+  (cd etapa2/src && python3 -m pipeline.design.check_common ../../designs/campaign3-b*.csv)
 
-# Stop point: review and commit the generated design BEFORE measuring (the design
-# is a study artefact and belongs in version control before it drives a run).
-say "    designs/$DESIGN.csv generated and checked."
+  # The design is a study artefact: it is recorded under designs/ and committed
+  # together with the run record (the manifest stores the design path and commit).
+  say "    designs/$DESIGN.csv generated and checked."
+fi
 
 say "4/4  measure block $BLOCK under the harness (GNU time + external watchdog)"
-$NIX "${FEATURES[@]}" run .#harness -- --design "designs/$DESIGN.csv" \
-  --watchdog-grace "$WATCHDOG_GRACE"
+scripts/log-environment.sh "$ENV_PREFIX-start.txt" start || true
+scripts/sample-environment.sh "$ENV_PREFIX-samples.csv" 60 &
+SAMPLER=$!
+trap 'kill "$SAMPLER" 2>/dev/null || true' EXIT
 
-say "block $BLOCK done. Records under data/runs/harness-*/ (runs.csv, raw/, manifest.json)."
-echo "    Commit designs/$DESIGN.* and the run record, unedited."
+harness_args=(--design "designs/$DESIGN.csv" --watchdog-grace "$WATCHDOG_GRACE")
+[ -n "$RESUME" ] && harness_args+=(--resume "$RESUME")
+$NIX "${FEATURES[@]}" run .#harness -- "${harness_args[@]}"
+
+kill "$SAMPLER" 2>/dev/null || true
+scripts/log-environment.sh "$ENV_PREFIX-end.txt" end || true
+
+say "block $BLOCK done. Records under data/runs/harness-*/ (runs.csv, raw/, manifest.json)"
+echo "    and data/runs/environment-$DESIGN-{start,end}.txt and -samples.csv."
+echo "    Commit designs/$DESIGN.*, the run record and the environment files, unedited."
 echo "    A feasible_limit on a heavy instance for an old GLPK is expected data (censored)."
-echo "    Next: nix run .#collect-results -- --runs data/runs/harness-<stamp> \\"
-echo "          --out data/processed/campaign3-b$BLOCK/results.csv"
+echo "    Next, after the blocks you want to analyse:  scripts/collect-campaign-3.sh"
