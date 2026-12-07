@@ -1,0 +1,37 @@
+GLPSOL: GLPK LP/MIP Solver, v4.62
+Parameter(s) specified in the command line:
+ --freemps /tmp/solver-probe-mdtk484r/probe.mps -o /tmp/solver-probe-mdtk484r/probe.sol
+Reading problem data from '/tmp/solver-probe-mdtk484r/probe.mps'...
+Problem: PROBE
+Objective: OBJ
+2 rows, 2 columns, 4 non-zeros
+2 integer variables, all of which are binary
+13 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.62
+1 row, 2 columns, 2 non-zeros
+2 integer variables, all of which are binary
+Preprocessing...
+1 hidden packing inequaliti(es) were detected
+1 row, 2 columns, 2 non-zeros
+2 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 1
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.62
+1 row, 2 columns, 2 non-zeros
+      0: obj =   0.000000000e+00 inf =   1.000e+00 (1)
+      1: obj =   1.000000000e+00 inf =   0.000e+00 (0)
+*     2: obj =   1.000000000e+00 inf =   0.000e+00 (0)
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++     2: mip =     not found yet >=              -inf        (1; 0)
++     2: >>>>>   1.000000000e+00 >=   1.000000000e+00   0.0% (1; 0)
++     2: mip =   1.000000000e+00 >=     tree is empty   0.0% (0; 1)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   0.0 secs
+Memory used: 0.0 Mb (39984 bytes)
+Writing MIP solution to '/tmp/solver-probe-mdtk484r/probe.sol'...

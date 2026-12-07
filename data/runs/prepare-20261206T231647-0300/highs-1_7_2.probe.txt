@@ -1,0 +1,33 @@
+Running HiGHS 1.7.2 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 2
+MIP  probe has 1 rows; 2 cols; 2 nonzeros; 2 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+00]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+1 rows, 2 cols, 2 nonzeros  0s
+0 rows, 1 cols, 0 nonzeros  0s
+0 rows, 0 cols, 0 nonzeros  0s
+Presolve: Optimal
+
+Solving report
+  Status            Optimal
+  Primal bound      1
+  Dual bound        1
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    1 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.00 (total)
+                    0.00 (presolve)
+                    0.00 (postsolve)
+  Nodes             0
+  LP iterations     0 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+Writing the solution to /tmp/solver-probe-l65lrfj6/probe.sol
