@@ -20,7 +20,48 @@ from pipeline.instances.orlib_scp_to_mps import (RawDataError, SetCoverInstance,
 REPO = Path(__file__).resolve().parents[3]
 RAW = REPO / "data" / "raw" / "orlib"
 EXPECTED_MPS = REPO / "data" / "expected" / "orlib-mps.sha256"
-STUDY = ["scp41", "scpa1", "scpb1", "scpc1", "scpd1", "scpe1", "scpnre1", "scpnrf1"]
+# Every instance the study registers (data/raw/orlib/SHA256SUMS), in the order `build` writes them.
+# Adding an instance means adding it here too: this test is the guard against an unreviewed change.
+# The first eight are the instances of campaigns 1 and 2; the rest were added for campaign 3.
+STUDY = [
+    "scp41",
+    "scpa1",
+    "scpa2",
+    "scpa3",
+    "scpa4",
+    "scpb1",
+    "scpb2",
+    "scpb3",
+    "scpb4",
+    "scpc1",
+    "scpc2",
+    "scpc3",
+    "scpc4",
+    "scpd1",
+    "scpd2",
+    "scpd3",
+    "scpd4",
+    "scpd5",
+    "scpe1",
+    "scpnre1",
+    "scpnre2",
+    "scpnre3",
+    "scpnre4",
+    "scpnre5",
+    "scpnrf1",
+    "scpnrf2",
+    "scpnrf3",
+    "scpnrf4",
+    "scpnrf5",
+    "syn400d06s1",
+    "syn400d06s2",
+    "syn400d06s3",
+    "syn400d06s4",
+    "syn400d07s1",
+    "syn400d09s1",
+    "syn500d05s1",
+    "syn500d07s1",
+]
 
 
 def expected_hashes() -> dict[str, str]:

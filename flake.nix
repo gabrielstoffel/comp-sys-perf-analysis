@@ -586,6 +586,7 @@
       # Pinned analysis environment.
       analysisPython = pkgs.python3.withPackages (ps: [
         ps.pandas ps.polars ps.matplotlib ps.jupyterlab ps.nbconvert ps.ipykernel
+        ps.numpy ps.statsmodels
       ]);
 
       # Revision of the flake source being run. `self.rev` exists only for a clean
