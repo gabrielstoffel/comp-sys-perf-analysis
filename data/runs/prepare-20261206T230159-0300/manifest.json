@@ -1,0 +1,371 @@
+{
+  "format_version": 1,
+  "purpose": "prepare and verify solver binaries; no benchmark measurements",
+  "status": "completed",
+  "started": "20261206T230159-0300",
+  "updated": "20261206T230552-0300",
+  "selection": "glpk-4_57,glpk-4_62,cbc-2_10_5,cbc-2_10_12,highs-1_4_2,highs-1_7_2,highs-1_11_0,highs-1_13_1",
+  "options": {
+    "allow_toolchain_build": false,
+    "cores": 2,
+    "offline": false,
+    "rebuild": false
+  },
+  "provenance": {
+    "commit": "fc6a6c8660fd6c433612403d96d36ef2b54063e6",
+    "instrument_clean": true,
+    "changed_instrument_files": [],
+    "flake_nix_sha256": "ab8d4573af02bc7d7f955d5b3f847ce34f3e4346eb12a81dd01dcf3cb4883fe7",
+    "flake_lock_sha256": "b8d8b6064f270ca65feac65363c4f8fb11965cef27d0288390364dbbeeeaacc3",
+    "nix_version": "nix (Nix) 2.34.9",
+    "nix_command": [
+      "nix",
+      "--extra-experimental-features",
+      "nix-command flakes"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "glpk-4_57",
+      "solver": "GLPK",
+      "version": "4.57",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57",
+      "status": "ready",
+      "gc_root": ".nix-roots/glpk-4_57",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/ps2qqf6v36iyyjn925ccl1fyf0ccmyk7-glpk-4.57",
+      "probe": {
+        "ok": true,
+        "banner_version": "4.57",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/glpsol": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.36": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.36.2.0": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "glpk-4_57.dry-run.log",
+        "build": "glpk-4_57.build.log",
+        "probe": "glpk-4_57.probe.txt"
+      }
+    },
+    {
+      "attr": "glpk-4_62",
+      "solver": "GLPK",
+      "version": "4.62",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/1v94hjfixm9jgc7mf8m8kwx9kqq2m1n4-glpk-4.62",
+      "status": "ready",
+      "gc_root": ".nix-roots/glpk-4_62",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/1v94hjfixm9jgc7mf8m8kwx9kqq2m1n4-glpk-4.62",
+      "probe": {
+        "ok": true,
+        "banner_version": "4.62",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/glpsol": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.40": [
+            "16.2.0"
+          ],
+          "lib/libglpk.so.40.2.1": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "glpk-4_62.dry-run.log",
+        "build": "glpk-4_62.build.log",
+        "probe": "glpk-4_62.probe.txt"
+      }
+    },
+    {
+      "attr": "cbc-2_10_5",
+      "solver": "CBC",
+      "version": "2.10.5",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/r40pv2dkx0ij740qs09ahxdkrlc4wadx-cbc-2.10.5",
+      "status": "ready",
+      "gc_root": ".nix-roots/cbc-2_10_5",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/r40pv2dkx0ij740qs09ahxdkrlc4wadx-cbc-2.10.5",
+      "probe": {
+        "ok": true,
+        "banner_version": "2.10.5",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/cbc": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3.10.5": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3.10.5": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3.10.5": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "cbc-2_10_5.dry-run.log",
+        "build": "cbc-2_10_5.build.log",
+        "probe": "cbc-2_10_5.probe.txt"
+      }
+    },
+    {
+      "attr": "cbc-2_10_12",
+      "solver": "CBC",
+      "version": "2.10.12",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/x6fgnn6sw9g18d5zal2dzcx1r0v2nasm-cbc-2.10.12",
+      "status": "ready",
+      "gc_root": ".nix-roots/cbc-2_10_12",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/x6fgnn6sw9g18d5zal2dzcx1r0v2nasm-cbc-2.10.12",
+      "probe": {
+        "ok": true,
+        "banner_version": "2.10.12",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/cbc": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbc.so.3.10.12": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3": [
+            "16.2.0"
+          ],
+          "lib/libCbcSolver.so.3.10.12": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3": [
+            "16.2.0"
+          ],
+          "lib/libOsiCbc.so.3.10.12": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "cbc-2_10_12.dry-run.log",
+        "build": "cbc-2_10_12.build.log",
+        "probe": "cbc-2_10_12.probe.txt"
+      }
+    },
+    {
+      "attr": "highs-1_4_2",
+      "solver": "HiGHS",
+      "version": "1.4.2",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/6b0r2k9x21r9f5ivfxncky40qc070rj5-highs-1.4.2",
+      "status": "failed",
+      "gc_root": ".nix-roots/highs-1_4_2",
+      "build_exit_code": 1,
+      "store_path": "",
+      "probe": null,
+      "compiler": null,
+      "logs": {
+        "dry_run": "highs-1_4_2.dry-run.log",
+        "build": "highs-1_4_2.build.log",
+        "probe": "highs-1_4_2.probe.txt"
+      }
+    },
+    {
+      "attr": "highs-1_7_2",
+      "solver": "HiGHS",
+      "version": "1.7.2",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/yl8fa79xiqr4j91p9k1rl30nnfhklx7x-highs-1.7.2",
+      "status": "ready",
+      "gc_root": ".nix-roots/highs-1_7_2",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/yl8fa79xiqr4j91p9k1rl30nnfhklx7x-highs-1.7.2",
+      "probe": {
+        "ok": true,
+        "banner_version": "1.7.2",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/highs": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1.7.2": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "highs-1_7_2.dry-run.log",
+        "build": "highs-1_7_2.build.log",
+        "probe": "highs-1_7_2.probe.txt"
+      }
+    },
+    {
+      "attr": "highs-1_11_0",
+      "solver": "HiGHS",
+      "version": "1.11.0",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0",
+      "status": "ready",
+      "gc_root": ".nix-roots/highs-1_11_0",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/r58kr90l0nq8czjbixyhq96863zik1vm-highs-1.11.0",
+      "probe": {
+        "ok": true,
+        "banner_version": "1.11.0",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/highs": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1.11.0": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "highs-1_11_0.dry-run.log",
+        "build": "highs-1_11_0.build.log",
+        "probe": "highs-1_11_0.probe.txt"
+      }
+    },
+    {
+      "attr": "highs-1_13_1",
+      "solver": "HiGHS",
+      "version": "1.13.1",
+      "toolchain": "current",
+      "compiler_expected": "16.2.0",
+      "expected_out_path": "/nix/store/80dx9jh22w7r5gshz70v8wzl73fl7mny-highs-1.13.1",
+      "status": "ready",
+      "gc_root": ".nix-roots/highs-1_13_1",
+      "build_exit_code": 0,
+      "store_path": "/nix/store/80dx9jh22w7r5gshz70v8wzl73fl7mny-highs-1.13.1",
+      "probe": {
+        "ok": true,
+        "banner_version": "1.13.1",
+        "objective": 1.0,
+        "exit_code": 0
+      },
+      "compiler": {
+        "expected": "16.2.0",
+        "found": {
+          "bin/highs": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1": [
+            "16.2.0"
+          ],
+          "lib/libhighs.so.1.13.1": [
+            "16.2.0"
+          ]
+        },
+        "ok": true
+      },
+      "logs": {
+        "dry_run": "highs-1_13_1.dry-run.log",
+        "build": "highs-1_13_1.build.log",
+        "probe": "highs-1_13_1.probe.txt"
+      }
+    }
+  ]
+}
