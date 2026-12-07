@@ -38,6 +38,22 @@ linear (critério MODEL) com ICs corretos (critério STAT).
 6. Randomizar a ordem, registrar a ordem e verificar o efeito de ser o primeiro.
 7. Olhar os dados: sequência no tempo, defasagem lag-1, histograma e QQ-plot.
 
+## Gráficos obrigatórios (cobrados pelo professor)
+
+Na etapa 2 faltou o **histograma**. No relatório e no notebook 06 entram, para as
+medições de tempo:
+
+1. **Histograma** do tempo (e do log-tempo), por solver e por faixa de
+   dificuldade, para ver a forma da distribuição e se há mais de um modo
+   (parâmetro escondido).
+2. **Sequência**: tempo contra a ordem de execução, por solver e por sessão
+   (deriva térmica, aquecimento, periodicidade).
+3. **Defasagem lag-1**: x[i+1] contra x[i] (dependência temporal).
+4. **QQ-plot normal** do log-tempo e dos resíduos do modelo linear.
+5. Efeito de "ser o primeiro" do bloco (coluna `order` do design).
+
+Cada gráfico acompanha uma frase de interpretação (programação literal).
+
 ## Desenho
 
 | Nível | Decisão |
