@@ -1,0 +1,1 @@
+/nix/store/nz0i0f0rg1qxjqgnmivfgw7ffndzcp5y-cbc-2.8.13/bin/cbc /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpb1.mps -seconds 600 -randomSeed 20261214 -solve -solution /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/cbc-2_8_13__scpb1__r2/solution

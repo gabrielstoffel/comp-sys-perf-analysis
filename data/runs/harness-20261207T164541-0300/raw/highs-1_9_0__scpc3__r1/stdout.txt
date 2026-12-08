@@ -1,0 +1,63 @@
+Running HiGHS 1.9.0 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  scpc3 has 400 rows; 4000 cols; 31969 nonzeros; 4000 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+400 rows, 4000 cols, 31969 nonzeros  0s
+400 rows, 3973 cols, 31923 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   3973 cols (3973 binary, 0 integer, 0 implied int., 0 continuous)
+   31923 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            202829             Large        0   -400      0         0     0.0s
+ S       0       0         0   0.00%   0               606              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   234.5828818     599               60.84%        0      0      0       460     0.1s
+ S       0       0         0   0.00%   234.5828818     597               60.71%        1      1      0       460     0.2s
+ L       0       0         0   0.00%   234.6263364     243                3.45%        1      1      6       479     4.5s
+
+88.7% inactive integer columns, restarting
+Model after restart has 385 rows, 449 cols (449 bin., 0 int., 0 impl., 0 cont.), and 3649 nonzeros
+
+         0       0         0   0.00%   234.6263364     243                3.45%        1      0      0      6130     5.7s
+         0       0         0   0.00%   234.6263364     243                3.45%        1      1      4      6149     5.7s
+         7       0         1   1.56%   235.1231544     243                3.24%      207      3    275     27320    11.9s
+        43       0        22 100.00%   243             243                0.00%     3408     10   1893     68008    16.5s
+
+Solving report
+  Model             scpc3
+  Status            Optimal
+  Primal bound      243
+  Dual bound        243
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      3.12198420925
+  Solution status   feasible
+                    243 (objective)
+                    0 (bound viol.)
+                    7.21145365645e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            16.48 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 5
+  Nodes             43
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     68008 (total)
+                    51763 (strong br.)
+                    301 (separation)
+                    12525 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/highs-1_9_0__scpc3__r1/solution

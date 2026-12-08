@@ -1,0 +1,47 @@
+Running HiGHS 1.4.2 [date: 1980-01-01, git hash: n/a]
+Copyright (c) 2022 ERGO-Code under MIT licence terms
+Number of BV entries in BOUNDS section is 3000
+MIP  scpa2 has 300 rows; 3000 cols; 18073 nonzeros; 3000 integer variables
+Presolving model
+300 rows, 3000 cols, 18073 nonzeros
+300 rows, 2906 cols, 17920 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   300 rows
+   2906 cols (2906 binary, 0 integer, 0 implied int., 0 continuous)
+   17920 nonzeros
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+ S       0       0         0   0.00%   0               650              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   247.4963667     645               61.63%        0      0      0       347     0.1s
+ S       0       0         0   0.00%   247.4963667     635               61.02%        1      1      0       347     0.1s
+ L       0       0         0   0.00%   247.6628003     252                1.72%        2      2      2       377     3.7s
+
+92.3% inactive integer columns, restarting
+Model after restart has 269 rows, 223 cols (223 bin., 0 int., 0 impl., 0 cont.), and 1338 nonzeros
+
+         0       0         0   0.00%   247.6628003     252                1.72%        2      0      0      2632     4.3s
+         0       0         0   0.00%   247.6628003     252                1.72%        2      2      3      2849     4.3s
+
+Solving report
+  Status            Optimal
+  Primal bound      252
+  Dual bound        252
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    252 (objective)
+                    0 (bound viol.)
+                    7.1054273576e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            5.46 (total)
+                    0.03 (presolve)
+                    0.00 (postsolve)
+  Nodes             1
+  LP iterations     6523 (total)
+                    2283 (strong br.)
+                    143 (separation)
+                    3321 (heuristics)

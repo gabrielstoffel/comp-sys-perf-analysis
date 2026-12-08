@@ -1,0 +1,43 @@
+GLPSOL: GLPK LP/MIP Solver, v4.57
+Parameter(s) specified in the command line:
+ --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc4.mps
+ --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/glpk-4_57__scpc4__r1/solution
+Reading problem data from '/nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc4.mps'...
+Problem: SCPC4
+Objective: OBJ
+401 rows, 4000 columns, 35971 non-zeros
+4000 integer variables, all of which are binary
+23792 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.57
+400 rows, 4000 columns, 31971 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 31971 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.57
+400 rows, 4000 columns, 31971 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     46: obj =   2.000000000e+03 inf =   0.000e+00 (0)
+*   500: obj =   4.960137036e+02 inf =   6.095e-16 (1959) 3
+*  1000: obj =   2.414001122e+02 inf =   0.000e+00 (435) 5
+*  1244: obj =   2.138482989e+02 inf =   0.000e+00 (0) 3
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++  1244: mip =     not found yet >=              -inf        (1; 0)
++  1696: >>>>>   2.210000000e+02 >=   2.150000000e+02   2.7% (19; 0)
++  7298: mip =   2.210000000e+02 >=   2.170000000e+02   1.8% (131; 25)
++ 10209: >>>>>   2.200000000e+02 >=   2.180000000e+02   0.9% (184; 41)
++ 14026: >>>>>   2.190000000e+02 >=   2.190000000e+02   0.0% (117; 231)
++ 14026: mip =   2.190000000e+02 >=     tree is empty   0.0% (0; 557)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   11.0 secs
+Memory used: 8.9 Mb (9343034 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/glpk-4_57__scpc4__r1/solution'...
+4402 lines were written

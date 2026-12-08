@@ -1,0 +1,5 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file --print-build-logs --print-out-paths --option cores 2 --out-link /home/stoff/ufrgs/comp-sys-perf-analysis/.nix-roots/highs-1_13_1 '.#highs-1_13_1'
+
+/nix/store/80dx9jh22w7r5gshz70v8wzl73fl7mny-highs-1.13.1
+
+EXIT_CODE: 0

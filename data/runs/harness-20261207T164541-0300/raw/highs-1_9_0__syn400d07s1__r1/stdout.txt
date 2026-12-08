@@ -1,0 +1,63 @@
+Running HiGHS 1.9.0 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  syn400d07s1 has 400 rows; 4000 cols; 112428 nonzeros; 4000 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+400 rows, 4000 cols, 112428 nonzeros  0s
+400 rows, 4000 cols, 112428 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous)
+   112428 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            202732             Large        0   -400      0         0     0.1s
+ S       0       0         0   0.00%   0               211              100.00%        0      0      0         0     0.3s
+ R       0       0         0   0.00%   44.84669492     210               78.64%        0      0      0       256     0.3s
+ S       0       0         0   0.00%   44.84669492     202               77.80%        1      1      0       256     0.3s
+ L       0       0         0   0.00%   44.90891985     49                 8.35%        2      2     13       301     8.1s
+
+94.8% inactive integer columns, restarting
+Model after restart has 400 rows, 206 cols (206 bin., 0 int., 0 impl., 0 cont.), and 5920 nonzeros
+
+         0       0         0   0.00%   44.92410833     49                 8.32%        3      0      0      5866     9.2s
+         0       0         0   0.00%   44.92410833     49                 8.32%        3      3      4      5897     9.2s
+         8       0         4  75.00%   45.16227687     49                 7.83%     1745      4    330     28947    14.2s
+         9       0         5 100.00%   49              49                 0.00%     1746      4    334     28955    14.2s
+
+Solving report
+  Model             syn400d07s1
+  Status            Optimal
+  Primal bound      49
+  Dual bound        49
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      6.68640197249
+  Solution status   feasible
+                    49 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            14.25 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 6
+  Nodes             9
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     28955 (total)
+                    17372 (strong br.)
+                    201 (separation)
+                    10211 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/highs-1_9_0__syn400d07s1__r1/solution

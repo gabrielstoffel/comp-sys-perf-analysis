@@ -1,0 +1,57 @@
+Running HiGHS 1.7.2 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 3000
+MIP  scpa1 has 300 rows; 3000 cols; 18091 nonzeros; 3000 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+300 rows, 3000 cols, 18091 nonzeros  0s
+300 rows, 2903 cols, 17933 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   300 rows
+   2903 cols (2903 binary, 0 integer, 0 implied int., 0 continuous)
+   17933 nonzeros
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.0s
+ S       0       0         0   0.00%   0               609              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   246.8368421     608               59.40%        0      0      0       324     0.1s
+ L       0       0         0   0.00%   247.0444961     253                2.35%        3      3      4       384     4.4s
+
+90.9% inactive integer columns, restarting
+Model after restart has 282 rows, 263 cols (263 bin., 0 int., 0 impl., 0 cont.), and 1657 nonzeros
+
+         0       0         0   0.00%   247.0444961     253                2.35%        3      0      0      2959     5.0s
+         0       0         0   0.00%   247.0444961     253                2.35%        3      3      2      3004     5.0s
+
+6.1% inactive integer columns, restarting
+Model after restart has 282 rows, 247 cols (247 bin., 0 int., 0 impl., 0 cont.), and 1573 nonzeros
+
+         0       0         0   0.00%   247.9433982     253                2.00%        5      0      0      5304     6.5s
+         0       0         0   0.00%   247.9433982     253                2.00%        5      5      3      5360     6.5s
+
+Solving report
+  Status            Optimal
+  Primal bound      253
+  Dual bound        253
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    253 (objective)
+                    0 (bound viol.)
+                    2.17603712827e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            9.51 (total)
+                    0.04 (presolve)
+                    0.00 (postsolve)
+  Nodes             3
+  LP iterations     17226 (total)
+                    8679 (strong br.)
+                    402 (separation)
+                    7418 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261207T164541-0300/raw/highs-1_7_2__scpa1__r2/solution
