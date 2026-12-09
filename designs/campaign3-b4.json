@@ -1,0 +1,204 @@
+{
+  "format_version": 1,
+  "generator": "pipeline.make_design",
+  "generator_version": 1,
+  "created": "2026-12-09T04:04:59-03:00",
+  "commit": "6636c8e4ef4986da472b2a08ab56052ac04963c8",
+  "parameters": {
+    "name": "campaign3-b4",
+    "targets_spec": "current",
+    "instances": [
+      "scp41",
+      "scpa1",
+      "scpb1",
+      "scpc1",
+      "scpd1",
+      "scpa2",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd4",
+      "syn400d07s1",
+      "syn400d06s4"
+    ],
+    "repetitions": 2,
+    "repetitions_per_instance": {
+      "scpd1": 1,
+      "scpb2": 1,
+      "scpb4": 1,
+      "scpc3": 1,
+      "scpd2": 1,
+      "scpd4": 1,
+      "syn400d07s1": 1,
+      "syn400d06s4": 1
+    },
+    "seed_mode": "varying",
+    "master_seed": 20261214,
+    "order_seed": 20261314,
+    "time_limit_seconds": 600,
+    "time_limit_per_instance": {
+      "scpd2": 1500,
+      "scpd4": 1500,
+      "syn400d06s4": 1500
+    }
+  },
+  "factors": {
+    "solver": [
+      "CBC",
+      "GLPK",
+      "HiGHS"
+    ],
+    "version_per_solver": {
+      "CBC": [
+        "2.10.12",
+        "2.10.13",
+        "2.10.5",
+        "2.10.8",
+        "2.8.13",
+        "2.9.10"
+      ],
+      "GLPK": [
+        "4.57",
+        "4.60",
+        "4.62",
+        "4.64",
+        "4.65",
+        "5.0"
+      ],
+      "HiGHS": [
+        "1.11.0",
+        "1.13.1",
+        "1.15.1",
+        "1.2.2",
+        "1.4.2",
+        "1.6.0",
+        "1.7.2",
+        "1.9.0"
+      ]
+    },
+    "instance": [
+      "scp41",
+      "scpa1",
+      "scpb1",
+      "scpc1",
+      "scpd1",
+      "scpa2",
+      "scpb2",
+      "scpb3",
+      "scpb4",
+      "scpc2",
+      "scpc3",
+      "scpc4",
+      "scpd2",
+      "scpd4",
+      "syn400d07s1",
+      "syn400d06s4"
+    ]
+  },
+  "targets": [
+    {
+      "attr": "cbc-2_10_12",
+      "solver": "CBC",
+      "version": "2.10.12"
+    },
+    {
+      "attr": "cbc-2_10_13",
+      "solver": "CBC",
+      "version": "2.10.13"
+    },
+    {
+      "attr": "cbc-2_10_5",
+      "solver": "CBC",
+      "version": "2.10.5"
+    },
+    {
+      "attr": "cbc-2_10_8",
+      "solver": "CBC",
+      "version": "2.10.8"
+    },
+    {
+      "attr": "cbc-2_8_13",
+      "solver": "CBC",
+      "version": "2.8.13"
+    },
+    {
+      "attr": "cbc-2_9_10",
+      "solver": "CBC",
+      "version": "2.9.10"
+    },
+    {
+      "attr": "glpk-4_57",
+      "solver": "GLPK",
+      "version": "4.57"
+    },
+    {
+      "attr": "glpk-4_60",
+      "solver": "GLPK",
+      "version": "4.60"
+    },
+    {
+      "attr": "glpk-4_62",
+      "solver": "GLPK",
+      "version": "4.62"
+    },
+    {
+      "attr": "glpk-4_64",
+      "solver": "GLPK",
+      "version": "4.64"
+    },
+    {
+      "attr": "glpk-4_65",
+      "solver": "GLPK",
+      "version": "4.65"
+    },
+    {
+      "attr": "glpk-5_0",
+      "solver": "GLPK",
+      "version": "5.0"
+    },
+    {
+      "attr": "highs-1_11_0",
+      "solver": "HiGHS",
+      "version": "1.11.0"
+    },
+    {
+      "attr": "highs-1_13_1",
+      "solver": "HiGHS",
+      "version": "1.13.1"
+    },
+    {
+      "attr": "highs-1_15_1",
+      "solver": "HiGHS",
+      "version": "1.15.1"
+    },
+    {
+      "attr": "highs-1_2_2",
+      "solver": "HiGHS",
+      "version": "1.2.2"
+    },
+    {
+      "attr": "highs-1_4_2",
+      "solver": "HiGHS",
+      "version": "1.4.2"
+    },
+    {
+      "attr": "highs-1_6_0",
+      "solver": "HiGHS",
+      "version": "1.6.0"
+    },
+    {
+      "attr": "highs-1_7_2",
+      "solver": "HiGHS",
+      "version": "1.7.2"
+    },
+    {
+      "attr": "highs-1_9_0",
+      "solver": "HiGHS",
+      "version": "1.9.0"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+Running HiGHS 1.6.0: Copyright (c) 2023 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  syn400d06s4 has 400 rows; 4000 cols; 96256 nonzeros; 4000 integer variables
+Presolving model
+400 rows, 4000 cols, 96256 nonzeros
+400 rows, 4000 cols, 96256 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous)
+   96256 nonzeros
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.1s
+ S       0       0         0   0.00%   0               204              100.00%        0      0      0         0     0.2s
+ R       0       0         0   0.00%   47.6064484      203               76.55%        0      0      0       304     0.2s
+ L       0       0         0   0.00%   47.63843879     56                14.93%        1      1      4       323     5.2s
+
+89.7% inactive integer columns, restarting
+Model after restart has 400 rows, 411 cols (411 bin., 0 int., 0 impl., 0 cont.), and 10201 nonzeros
+
+         0       0         0   0.00%   47.63843879     56                14.93%        1      0      0      6680     7.5s
+         0       0         0   0.00%   47.63843879     56                14.93%        1      1      5      6699     7.5s
+         0       0         0   0.00%   47.80358597     56                14.64%      154      3      5     13611    13.2s
+        42       2        17  30.27%   47.80358597     56                14.64%      285      3   1677     60130    18.4s
+       305      27       138  53.25%   48.98260729     56                12.53%     1506     11   6422     93237    23.4s
+ T     365      14       167  56.47%   48.98260729     55                10.94%     1553     11   7149     96270    23.8s
+       663      27       311  93.92%   51.30611284     55                 6.72%     9241      9   6693    116265    28.8s
+       798       2       391  99.00%   53.29581934     55                 3.10%     5540     12   8139    127614    33.8s
+
+Solving report
+  Status            Optimal
+  Primal bound      55
+  Dual bound        55
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    55 (objective)
+                    0 (bound viol.)
+                    5.3290705182e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            33.84 (total)
+                    0.16 (presolve)
+                    0.00 (postsolve)
+  Nodes             805
+  LP iterations     127894 (total)
+                    76991 (strong br.)
+                    2952 (separation)
+                    13191 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261208T221259-0300/raw/highs-1_6_0__syn400d06s4__r1/solution

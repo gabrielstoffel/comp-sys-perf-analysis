@@ -1,0 +1,87 @@
+label: start
+timestamp: 2026-12-09T04:05:00-03:00
+host: Gabriel
+
+## code
+commit: 6636c8e4ef4986da472b2a08ab56052ac04963c8
+branch: etapa3
+uncommitted paths: 11
+nix: nix (Nix) 2.35.4
+
+## kernel
+Linux Gabriel 5.15.167.4-microsoft-standard-WSL2 #1 SMP Tue Nov 5 00:21:55 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+Linux version 5.15.167.4-microsoft-standard-WSL2 (root@f9c826d3017f) (gcc (GCC) 11.2.0, GNU ld (GNU Binutils) 2.37) #1 SMP Tue Nov 5 00:21:55 UTC 2024
+
+## cpu
+Architecture:                         x86_64
+CPU op-mode(s):                       32-bit, 64-bit
+Address sizes:                        39 bits physical, 48 bits virtual
+Byte Order:                           Little Endian
+CPU(s):                               8
+On-line CPU(s) list:                  0-7
+Vendor ID:                            GenuineIntel
+Model name:                           11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+CPU family:                           6
+Model:                                140
+Thread(s) per core:                   2
+Core(s) per socket:                   4
+Socket(s):                            1
+Stepping:                             1
+BogoMIPS:                             4838.39
+Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect md_clear flush_l1d arch_capabilities
+Virtualization:                       VT-x
+Hypervisor vendor:                    Microsoft
+Virtualization type:                  full
+L1d cache:                            192 KiB (4 instances)
+L1i cache:                            128 KiB (4 instances)
+L2 cache:                             5 MiB (4 instances)
+L3 cache:                             8 MiB (1 instance)
+Vulnerability Gather data sampling:   Unknown: Dependent on hypervisor status
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+--- current MHz per logical CPU
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+cpu MHz		: 2419.199
+
+## load and uptime
+1.07 1.02 1.00 1/484 17920
+ 04:05:00 up 13:54,  1 user,  load average: 1.07, 1.02, 1.00
+
+## memory (MiB)
+               total        used        free      shared  buff/cache   available
+Mem:            3808        1221         355           4        2512        2586
+Swap:           1024           0        1023
+
+## temperatures (millidegrees C, when the kernel exposes them)
+unavailable (no thermal zones; common under WSL2)
+
+## power
+AC1 type=Mains online=1 status=?
+BAT1 type=Battery online=? status=Full
+
+## heaviest processes (by CPU)
+    PID %CPU %MEM COMMAND
+    966  0.0  1.6 containerd
+  11803  0.0  3.0 codex
+   3554  0.0  1.7 codex
+    229  0.0  2.8 dockerd
+    134  0.0  0.3 snapfuse
+    125  0.0  0.4 snapfuse
+   3393  0.0  1.0 tmux: server

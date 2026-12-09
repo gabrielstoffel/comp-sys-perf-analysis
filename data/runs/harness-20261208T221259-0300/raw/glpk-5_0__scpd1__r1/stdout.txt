@@ -1,0 +1,63 @@
+GLPSOL--GLPK LP/MIP Solver 5.0
+Parameter(s) specified in the command line:
+ --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpd1.mps
+ --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261208T221259-0300/raw/glpk-5_0__scpd1__r1/solution
+Reading problem data from '/nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpd1.mps'...
+Problem: SCPD1
+Objective: OBJ
+401 rows, 4000 columns, 84143 non-zeros
+4000 integer variables, all of which are binary
+47906 records were read
+One free row was removed
+GLPK Integer Optimizer 5.0
+400 rows, 4000 columns, 80143 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 80143 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer 5.0
+400 rows, 4000 columns, 80143 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     27: obj =   1.268000000e+03 inf =   0.000e+00 (0)
+*   986: obj =   5.530883156e+01 inf =   0.000e+00 (0) 9
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
+Long-step dual simplex will be used
++   986: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 77
++  1934: >>>>>   6.600000000e+01 >=   5.600000000e+01  15.2% (37; 0)
++  2650: >>>>>   6.400000000e+01 >=   5.600000000e+01  12.5% (55; 13)
++  3708: >>>>>   6.100000000e+01 >=   5.700000000e+01   6.6% (83; 36)
++  6328: mip =   6.100000000e+01 >=   5.700000000e+01   6.6% (123; 94)
++  9564: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (186; 106)
++ 12622: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (243; 121)
++ 15125: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (303; 132)
++ 18087: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (358; 147)
++ 20939: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (415; 163)
++ 23536: mip =   6.100000000e+01 >=   5.800000000e+01   4.9% (472; 177)
++ 26812: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (523; 195)
++ 30243: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (565; 220)
++ 33957: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (592; 253)
+Time used: 60.0 secs.  Memory used: 14.6 Mb.
++ 37299: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (635; 281)
++ 40130: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (678; 305)
++ 43509: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (715; 334)
++ 47058: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (752; 362)
++ 50213: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (786; 388)
++ 53730: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (819; 417)
++ 58376: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (831; 465)
++ 61043: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (880; 483)
++ 64514: mip =   6.100000000e+01 >=   5.900000000e+01   3.3% (908; 515)
++ 66577: >>>>>   6.000000000e+01 >=   6.000000000e+01 < 0.1% (913; 552)
++ 66577: mip =   6.000000000e+01 >=     tree is empty   0.0% (0; 2821)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   104.9 secs
+Memory used: 17.0 Mb (17792118 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261208T221259-0300/raw/glpk-5_0__scpd1__r1/solution'...
+4409 lines were written

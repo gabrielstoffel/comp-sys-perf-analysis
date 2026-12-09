@@ -1,0 +1,4 @@
+COMMAND: nix --extra-experimental-features 'nix-command flakes' build --dry-run '.#cbc-2_9_10'
+
+
+EXIT_CODE: 0

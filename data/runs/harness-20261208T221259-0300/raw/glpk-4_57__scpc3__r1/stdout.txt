@@ -1,0 +1,73 @@
+GLPSOL: GLPK LP/MIP Solver, v4.57
+Parameter(s) specified in the command line:
+ --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc3.mps
+ --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261208T221259-0300/raw/glpk-4_57__scpc3__r1/solution
+Reading problem data from '/nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc3.mps'...
+Problem: SCPC3
+Objective: OBJ
+401 rows, 4000 columns, 35969 non-zeros
+4000 integer variables, all of which are binary
+23817 records were read
+One free row was removed
+GLPK Integer Optimizer, v4.57
+400 rows, 4000 columns, 31969 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 31969 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer, v4.57
+400 rows, 4000 columns, 31969 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     47: obj =   1.635000000e+03 inf =   0.000e+00 (0)
+*   500: obj =   3.727483012e+02 inf =   2.868e-15 (1393) 3
+*  1000: obj =   2.363287320e+02 inf =   2.989e-15 (218) 5
+*  1081: obj =   2.345828818e+02 inf =   0.000e+00 (0) 1
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
++  1081: mip =     not found yet >=              -inf        (1; 0)
+Solution found by heuristic: 297
++  2465: >>>>>   2.630000000e+02 >=   2.350000000e+02  10.6% (49; 0)
+Solution found by heuristic: 261
+Solution found by heuristic: 260
++  6985: mip =   2.600000000e+02 >=   2.360000000e+02   9.2% (178; 24)
++  7360: >>>>>   2.540000000e+02 >=   2.360000000e+02   7.1% (192; 24)
++  8957: >>>>>   2.520000000e+02 >=   2.360000000e+02   6.3% (196; 100)
++ 13719: mip =   2.520000000e+02 >=   2.370000000e+02   6.0% (297; 157)
++ 14779: >>>>>   2.470000000e+02 >=   2.370000000e+02   4.0% (339; 158)
++ 19500: mip =   2.470000000e+02 >=   2.380000000e+02   3.6% (357; 375)
++ 24231: mip =   2.470000000e+02 >=   2.380000000e+02   3.6% (479; 386)
++ 25951: >>>>>   2.460000000e+02 >=   2.380000000e+02   3.3% (518; 391)
++ 29854: >>>>>   2.430000000e+02 >=   2.390000000e+02   1.6% (545; 555)
++ 34670: mip =   2.430000000e+02 >=   2.390000000e+02   1.6% (404; 1052)
++ 40547: mip =   2.430000000e+02 >=   2.390000000e+02   1.6% (497; 1086)
++ 45257: mip =   2.430000000e+02 >=   2.400000000e+02   1.2% (587; 1111)
++ 51229: mip =   2.430000000e+02 >=   2.400000000e+02   1.2% (663; 1160)
++ 57505: mip =   2.430000000e+02 >=   2.400000000e+02   1.2% (732; 1211)
+Time used: 60.0 secs.  Memory used: 11.7 Mb.
++ 63597: mip =   2.430000000e+02 >=   2.400000000e+02   1.2% (807; 1261)
++ 69130: mip =   2.430000000e+02 >=   2.400000000e+02   1.2% (885; 1304)
++ 75604: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (943; 1363)
++ 82061: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (977; 1450)
++ 88096: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (1002; 1527)
++ 95820: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (1015; 1634)
++102069: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (1042; 1715)
++108522: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (1054; 1798)
++115397: mip =   2.430000000e+02 >=   2.410000000e+02   0.8% (1070; 1886)
++124883: mip =   2.430000000e+02 >=   2.420000000e+02   0.4% (930; 2365)
++135741: mip =   2.430000000e+02 >=   2.420000000e+02   0.4% (701; 3061)
++146139: mip =   2.430000000e+02 >=   2.420000000e+02   0.4% (506; 3698)
+Time used: 120.0 secs.  Memory used: 14.6 Mb.
++156348: mip =   2.430000000e+02 >=   2.420000000e+02   0.4% (313; 4446)
++166374: mip =   2.430000000e+02 >=   2.420000000e+02   0.4% (110; 5171)
++172238: mip =   2.430000000e+02 >=     tree is empty   0.0% (0; 5743)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   129.7 secs
+Memory used: 15.0 Mb (15706250 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261208T221259-0300/raw/glpk-4_57__scpc3__r1/solution'...
+4402 lines were written
