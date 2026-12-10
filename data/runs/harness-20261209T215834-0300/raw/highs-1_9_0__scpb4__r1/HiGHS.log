@@ -1,0 +1,68 @@
+Running HiGHS 1.9.0 (git hash: n/a): Copyright (c) 2024 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 3000
+MIP  scpb4 has 300 rows; 3000 cols; 44893 nonzeros; 3000 integer variables
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+300 rows, 3000 cols, 44893 nonzeros  0s
+300 rows, 3000 cols, 44893 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   300 rows
+   3000 cols (3000 binary, 0 integer, 0 implied int., 0 continuous)
+   44893 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            148689             Large        0   -300      0         0     0.1s
+ S       0       0         0   0.00%   0               257              100.00%        0      0      0         0     0.1s
+ R       0       0         0   0.00%   71.21604977     256               72.18%        0      0      0       256     0.1s
+ L       0       0         0   0.00%   71.31012695     79                 9.73%        1      1     12       277     3.8s
+
+90.1% inactive integer columns, restarting
+Model after restart has 300 rows, 298 cols (298 bin., 0 int., 0 impl., 0 cont.), and 4562 nonzeros
+
+         0       0         0   0.00%   71.34863369     79                 9.69%        2      0      0      7159     6.4s
+         0       0         0   0.00%   71.34863369     79                 9.69%        2      2      6      7176     6.4s
+
+5.7% inactive integer columns, restarting
+Model after restart has 300 rows, 281 cols (281 bin., 0 int., 0 impl., 0 cont.), and 4269 nonzeros
+
+         0       0         0   0.00%   72.02932754     79                 8.82%        3      0      0     13535    10.2s
+         0       0         0   0.00%   72.02932754     79                 8.82%        3      3      4     13587    10.2s
+        54       4        24  93.07%   73.8714194      79                 6.49%     2809     10   1671     74417    15.6s
+       151       0        76 100.00%   79              79                 0.00%     7800     10   3017     85337    17.4s
+
+Solving report
+  Model             scpb4
+  Status            Optimal
+  Primal bound      79
+  Dual bound        79
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      3.8691886307
+  Solution status   feasible
+                    79 (objective)
+                    0 (bound viol.)
+                    6.68354260824e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            17.41 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 5
+  Nodes             151
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     85337 (total)
+                    63202 (strong br.)
+                    616 (separation)
+                    13119 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_9_0__scpb4__r1/solution

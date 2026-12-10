@@ -1,0 +1,46 @@
+GLPSOL--GLPK LP/MIP Solver 5.0
+Parameter(s) specified in the command line:
+ --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc4.mps
+ --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/glpk-5_0__scpc4__r1/solution
+Reading problem data from '/nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpc4.mps'...
+Problem: SCPC4
+Objective: OBJ
+401 rows, 4000 columns, 35971 non-zeros
+4000 integer variables, all of which are binary
+23792 records were read
+One free row was removed
+GLPK Integer Optimizer 5.0
+400 rows, 4000 columns, 31971 non-zeros
+4000 integer variables, all of which are binary
+Preprocessing...
+400 rows, 4000 columns, 31971 non-zeros
+4000 integer variables, all of which are binary
+Scaling...
+ A: min|aij| =  1.000e+00  max|aij| =  1.000e+00  ratio =  1.000e+00
+Problem data seem to be well scaled
+Constructing initial basis...
+Size of triangular part is 400
+Solving LP relaxation...
+GLPK Simplex Optimizer 5.0
+400 rows, 4000 columns, 31971 non-zeros
+      0: obj =   0.000000000e+00 inf =   4.000e+02 (400)
+     46: obj =   2.000000000e+03 inf =   0.000e+00 (0)
+*  1244: obj =   2.138482989e+02 inf =   0.000e+00 (0) 11
+OPTIMAL LP SOLUTION FOUND
+Integer optimization begins...
+Long-step dual simplex will be used
++  1244: mip =     not found yet >=              -inf        (1; 0)
++  2165: >>>>>   2.350000000e+02 >=   2.150000000e+02   8.5% (46; 0)
++  3841: >>>>>   2.320000000e+02 >=   2.150000000e+02   7.3% (92; 4)
++  9205: >>>>>   2.300000000e+02 >=   2.150000000e+02   6.5% (208; 29)
++ 10601: >>>>>   2.290000000e+02 >=   2.160000000e+02   5.7% (237; 63)
++ 11123: >>>>>   2.240000000e+02 >=   2.160000000e+02   3.6% (238; 100)
++ 14462: >>>>>   2.230000000e+02 >=   2.160000000e+02   3.1% (222; 292)
++ 18377: >>>>>   2.200000000e+02 >=   2.170000000e+02   1.4% (274; 392)
++ 22189: >>>>>   2.190000000e+02 >=   2.180000000e+02   0.5% (155; 743)
++ 24825: mip =   2.190000000e+02 >=     tree is empty   0.0% (0; 1149)
+INTEGER OPTIMAL SOLUTION FOUND
+Time used:   20.0 secs
+Memory used: 9.0 Mb (9415212 bytes)
+Writing MIP solution to '/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/glpk-5_0__scpc4__r1/solution'...
+4409 lines were written

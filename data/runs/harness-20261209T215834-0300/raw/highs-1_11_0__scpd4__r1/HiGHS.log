@@ -1,0 +1,72 @@
+Running HiGHS 1.11.0 (git hash: n/a): Copyright (c) 2025 HiGHS under MIT licence terms
+Set option time_limit to 1500
+Set option random_seed to 20261215
+Set option threads to 1
+Set option log_file to "HiGHS.log"
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_11_0__scpd4__r1/solution"
+Number of BV entries in BOUNDS section is 4000
+MIP  scpd4 has 400 rows; 4000 cols; 80034 nonzeros; 4000 integer variables (4000 binary)
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+400 rows, 4000 cols, 80034 nonzeros  0s
+400 rows, 4000 cols, 80034 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   80034 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; J => Feasibility jump;
+     H => Heuristic; L => Sub-MIP; P => Empty MIP; R => Randomized rounding; Z => ZI Round;
+     I => Shifting; S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            2026               Large        0      0      0         0     0.3s
+ S       0       0         0   0.00%   0               223              100.00%        0      0      0         0     0.4s
+ R       0       0         0   0.00%   55.84147443     222               74.85%        0      0      0       340     0.4s
+ S       0       0         0   0.00%   55.91711424     220               74.58%        2      2      0       368     0.6s
+ L       0       0         0   0.00%   55.96566242     64                12.55%        3      3     12       408     5.7s
+ L       0       0         0   0.00%   55.96566242     63                11.17%        3      3     12      3920     7.7s
+
+91.1% inactive integer columns, restarting
+Model after restart has 400 rows, 354 cols (354 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 7028 nonzeros
+
+         0       0         0   0.00%   55.96566242     63                11.17%        3      0      0      7194     7.8s
+         0       0         0   0.00%   55.96566242     63                11.17%        3      3      6      7229     7.8s
+         7       0         1   1.56%   56.23598051     63                10.74%      626      6    229     24312    12.9s
+        75       2        34  18.55%   56.23598051     63                10.74%      846      6   2316     75789    17.9s
+ T     285       8       136  88.96%   58.56269691     62                 5.54%     4808      9   5916    106097    22.4s
+       334       0       165 100.00%   62              62                 0.00%     9585      3   6617    110085    24.1s
+
+Solving report
+  Model             scpd4
+  Status            Optimal
+  Primal bound      62
+  Dual bound        62
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      5.93420421903
+  Solution status   feasible
+                    62 (objective)
+                    0 (bound viol.)
+                    8.93729534823e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            24.15 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 5
+  Nodes             334
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     110085 (total)
+                    80089 (strong br.)
+                    1071 (separation)
+                    10723 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_11_0__scpd4__r1/solution

@@ -1,0 +1,74 @@
+Running HiGHS 1.13.1 (git hash: n/a): Copyright (c) 2026 under MIT licence terms
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option time_limit to 600
+Set option random_seed to 20261215
+Set option threads to 1
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_13_1__scpb4__r1/solution"
+Number of BV entries in BOUNDS section is 3000
+MIP scpb4 has 300 rows; 3000 cols; 44893 nonzeros; 3000 integer variables (3000 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+02]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+300 rows, 3000 cols, 44893 nonzeros  0s
+300 rows, 3000 cols, 44893 nonzeros  0s
+Presolve reductions: rows 300(-0); columns 3000(-0); nonzeros 44893(-0) - Not reduced
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   300 rows
+   3000 cols (3000 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   44893 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ u       0       0         0   0.00%   -inf            148689             Large        0      0      0         0     0.1s
+ J       0       0         0   0.00%   -inf            148589             Large        0      0      0         0     0.1s
+ S       0       0         0   0.00%   0               257              100.00%        0      0      0         0     0.2s
+ R       0       0         0   0.00%   71.21604977     256               72.18%        0      0      0       256     0.2s
+ L       0       0         0   0.00%   71.31012695     80                10.86%        1      1     12       277     3.8s
+ L       0       0         0   0.00%   71.34863369     79                 9.69%        3      2     12      3145     6.1s
+
+90.1% inactive integer columns, restarting
+Model after restart has 300 rows, 298 cols (298 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 4562 nonzeros
+
+         0       0         0   0.00%   71.34863369     79                 9.69%        2      0      0      6493     6.2s
+         0       0         0   0.00%   71.34863369     79                 9.69%        2      2      8      6510     6.2s
+
+5.7% inactive integer columns, restarting
+Model after restart has 300 rows, 281 cols (281 bin., 0 int., 0 impl., 0 cont., 0 dom.fix.), and 4269 nonzeros
+
+         0       0         0   0.00%   72.05152898     79                 8.80%        4      0      0     12721    10.3s
+         0       0         0   0.00%   72.05152898     79                 8.80%        4      4      6     12778    10.3s
+        40       6        17  81.45%   73.61203918     79                 6.82%     3119     11   1341     68517    15.5s
+       187       0        94 100.00%   79              79                 0.00%    10018     15   3260     89341    19.4s
+
+Solving report
+  Model             scpb4
+  Status            Optimal
+  Primal bound      79
+  Dual bound        79
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      3.9503786737
+  Solution status   feasible
+                    79 (objective)
+                    0 (bound viol.)
+                    1.08757447492e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            19.36
+  Max sub-MIP depth 5
+  Nodes             187
+  Repair LPs        0
+  LP iterations     89341
+                    66309 (strong br.)
+                    1061 (separation)
+                    12280 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_13_1__scpb4__r1/solution

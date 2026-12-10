@@ -1,0 +1,48 @@
+Running HiGHS 1.4.2 [date: 1980-01-01, git hash: n/a]
+Copyright (c) 2022 ERGO-Code under MIT licence terms
+Number of BV entries in BOUNDS section is 4000
+MIP  syn400d07s1 has 400 rows; 4000 cols; 112428 nonzeros; 4000 integer variables
+Presolving model
+400 rows, 4000 cols, 112428 nonzeros
+400 rows, 4000 cols, 112428 nonzeros
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   400 rows
+   4000 cols (4000 binary, 0 integer, 0 implied int., 0 continuous)
+   112428 nonzeros
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+     Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               inf                  inf        0      0      0         0     0.2s
+ S       0       0         0   0.00%   0               211              100.00%        0      0      0         0     0.3s
+ R       0       0         0   0.00%   44.84669492     210               78.64%        0      0      0       344     0.3s
+ S       0       0         0   0.00%   44.84669492     202               77.80%        1      1      0       344     0.4s
+ L       0       0         0   0.00%   44.90891985     49                 8.35%        2      2     13       388     7.7s
+
+94.8% inactive integer columns, restarting
+Model after restart has 400 rows, 206 cols (206 bin., 0 int., 0 impl., 0 cont.), and 5920 nonzeros
+
+         0       0         0   0.00%   44.92410833     49                 8.32%        3      0      0      5795     8.9s
+         0       0         0   0.00%   44.92410833     49                 8.32%        3      3      4      5826     8.9s
+         6       0         3  50.00%   45.16227687     49                 7.83%     1701      4    204     23181    13.9s
+
+Solving report
+  Status            Optimal
+  Primal bound      49
+  Dual bound        49
+  Gap               0% (tolerance: 0.01%)
+  Solution status   feasible
+                    49 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            14.64 (total)
+                    0.20 (presolve)
+                    0.00 (postsolve)
+  Nodes             7
+  LP iterations     30575 (total)
+                    17318 (strong br.)
+                    202 (separation)
+                    11833 (heuristics)

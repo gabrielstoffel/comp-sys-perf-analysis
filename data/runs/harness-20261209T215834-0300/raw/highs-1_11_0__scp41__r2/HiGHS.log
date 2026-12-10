@@ -1,0 +1,59 @@
+Running HiGHS 1.11.0 (git hash: n/a): Copyright (c) 2025 HiGHS under MIT licence terms
+Set option time_limit to 600
+Set option random_seed to 20261216
+Set option threads to 1
+Set option log_file to "HiGHS.log"
+Set option solution_file to "/home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_11_0__scp41__r2/solution"
+Number of BV entries in BOUNDS section is 1000
+MIP  scp41 has 200 rows; 1000 cols; 4009 nonzeros; 1000 integer variables (1000 binary)
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [1e+00, 1e+02]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+00]
+Presolving model
+200 rows, 1000 cols, 4009 nonzeros  0s
+200 rows, 939 cols, 3928 nonzeros  0s
+Objective function is integral with scale 1
+
+Solving MIP model with:
+   200 rows
+   939 cols (939 binary, 0 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   3928 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; J => Feasibility jump;
+     H => Heuristic; L => Sub-MIP; P => Empty MIP; R => Randomized rounding; Z => ZI Round;
+     I => Shifting; S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            2635               Large        0      0      0         0     0.0s
+ T       0       0         0   0.00%   0               429              100.00%        0      0      0       132     0.0s
+         1       0         1 100.00%   429             429                0.00%        0      0      0       132     0.0s
+
+Solving report
+  Model             scp41
+  Status            Optimal
+  Primal bound      429
+  Dual bound        429
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0.0040271282196
+  Solution status   feasible
+                    429 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.02 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     132 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+Writing the solution to /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/highs-1_11_0__scp41__r2/solution

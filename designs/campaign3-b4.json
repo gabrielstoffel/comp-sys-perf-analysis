@@ -2,8 +2,8 @@
   "format_version": 1,
   "generator": "pipeline.make_design",
   "generator_version": 1,
-  "created": "2026-12-09T04:04:59-03:00",
-  "commit": "6636c8e4ef4986da472b2a08ab56052ac04963c8",
+  "created": "2026-12-09T21:58:28-03:00",
+  "commit": "99c73cab591ea206504ff770fc745ad308630ab2",
   "parameters": {
     "name": "campaign3-b4",
     "targets_spec": "current",

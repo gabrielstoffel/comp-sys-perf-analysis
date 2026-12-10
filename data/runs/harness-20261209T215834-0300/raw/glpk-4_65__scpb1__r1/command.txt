@@ -1,0 +1,1 @@
+/nix/store/h5k7sxxfq60nr0kmvvaibg5h0l22f5pw-glpk-4.65/bin/glpsol --freemps /nix/store/mj6whcwr5q1qa2n2ilqmkh54vz6hp4pp-orlib-scp-instances/scpb1.mps --tmlim 600 -w /home/stoff/ufrgs/comp-sys-perf-analysis/data/runs/harness-20261209T215834-0300/raw/glpk-4_65__scpb1__r1/solution
