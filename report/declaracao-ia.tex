@@ -1,0 +1,58 @@
+\section{Declaração de uso de ferramentas de IA}
+\label{sec:ia}
+
+Esta seção segue os seis itens exigidos pelo enunciado. Os trechos marcados com
+\textcolor{red}{[CONFIRMAR]} descrevem decisões humanas que o agente não tem como atestar e devem ser
+conferidas pelo autor antes da entrega.
+
+\paragraph{1. Agente.}
+Kiro, um agente de programação em linha de comando (Kiro CLI), usado na Etapa~3. O modelo de linguagem por
+trás dele é escolhido dinamicamente pelo servidor (modo \emph{Auto}); o modelo específico de cada resposta não
+foi registrado e não pode ser informado. Nas etapas anteriores, o próprio autor declarou nas apresentações o uso
+de IA na escrita, no desenho do código e nos slides.
+
+\paragraph{2. Condições de uso.}
+Passo a passo, com supervisão humana a cada etapa. O agente trabalhou no repositório do projeto (leitura,
+edição de arquivos, execução de testes e de comandos locais) e propôs cada passo antes de executá-lo. Os
+\emph{commits} e os \emph{pushes} só foram feitos quando o autor pediu, e todas as medições foram executadas
+pelo autor no notebook de medição; o agente nunca teve acesso a essa máquina e só viu os resultados depois de
+o autor versioná-los. Nenhuma execução autônoma e prolongada foi permitida.
+
+\paragraph{3. Dados fornecidos ao agente.}
+O conteúdo do repositório (código, \emph{designs} experimentais, registros brutos de execução e tabelas de
+resultados); o texto do enunciado do trabalho; o texto da aula sobre comparação de alternativas com intervalos
+de confiança, colado pelo autor; e a tabela de notas da Etapa~2, também colada pelo autor. Nenhum dado
+pessoal ou de terceiros além dessas fontes foi enviado.
+
+\paragraph{4. Metodologia de uso e critérios de aceitação.}
+O fluxo foi: o autor define o objetivo; o agente investiga o repositório e os dados e propõe uma ação com seus
+custos; o autor aprova, recusa ou redireciona; o agente implementa e relata o que verificou e o que não
+conseguiu verificar; o autor revisa, versiona e roda a parte que depende do notebook de medição. Uma proposta
+foi aceita quando passava nos testes automáticos (231 testes de unidade ao final), quando reproduzia um
+resultado conhecido por outro caminho (por exemplo, o ajuste linear e a razão pareada coincidem até $10^{-15}$)
+e quando os números do texto conferiam com as tabelas geradas pelo caderno de análise. Houve redirecionamentos
+relevantes do autor: o conjunto de instâncias passou a ser o mesmo para os três solvers, porque a comparação
+entre solvers é uma métrica auxiliar (o agente havia proposto conjuntos diferentes por solver); o histograma
+passou a ser requisito explícito; e o bloco~4 foi refeito do zero depois de ser interrompido. O agente também
+errou, e os erros foram detectados e corrigidos: um fator de sobrecarga de $2\times$ estimado sem base, uma
+contagem de 17 instâncias que eram 15, uma leitura de que o bloco~1 ainda estava em andamento quando já havia
+parado, e a afirmação de que a frequência da CPU estava estável, quando o WSL2 informa um valor nominal
+constante.
+
+\paragraph{5. Verificação e validação humana.}
+Verificações automáticas: suíte de 231 testes de unidade; verificação de que todos os solvers e versões rodam
+as mesmas instâncias (\texttt{check\_common}); conferência dos hashes SHA-256 de todos os modelos; e execução
+do caderno de análise de ponta a ponta no ambiente fixado pelo Nix. Verificação humana: o autor executou todas
+as medições, versionou os resultados brutos sem edição e rodou o caderno final no notebook de medição.
+\textcolor{red}{[CONFIRMAR: descrever que partes do código e do texto o autor leu e revisou linha a linha, e
+quais conclusões o autor conferiu contra as tabelas.]}
+
+\paragraph{6. Partes produzidas com auxílio da IA.}
+Na Etapa~3: os \emph{scripts} de piloto e de campanha (\texttt{run-pilot-4*.sh}, \texttt{run-campaign-3.sh},
+\texttt{resume-campaign-3.sh}, \texttt{rerun-campaign-3.sh}, \texttt{collect-campaign-3.sh}, registro de
+ambiente e pausa de atualizações do Windows); o gerador de instâncias sintéticas e seu registro de hashes; a
+verificação \texttt{check\_common}; a correção do leitor de soluções do GLPK 4.57; o módulo
+\texttt{compare\_stats} e seus testes; o caderno de análise (\texttt{analysis/06-campaign3}); o plano da
+campanha; e o rascunho deste relatório. O desenho experimental, a escolha do problema e dos solvers, as
+decisões de projeto (blocos, conjunto comum de instâncias, regras de corte) e a execução das medições são do
+autor. \textcolor{red}{[CONFIRMAR: indicar o que, no texto final, foi reescrito pelo autor.]}
