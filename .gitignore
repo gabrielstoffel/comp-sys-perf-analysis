@@ -4,3 +4,7 @@
 # HiGHS default log written in the working directory; see specs/features/003-highs-log-location.md
 Highs.log
 __pycache__/
+
+# Template ACM baixado inteiro (PDFs de exemplo, marcadores do Windows); so o necessario fica em report/
+/acmart-primary/
+*:Zone.Identifier
