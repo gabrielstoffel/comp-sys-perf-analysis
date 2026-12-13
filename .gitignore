@@ -8,3 +8,16 @@ __pycache__/
 # Template ACM baixado inteiro (PDFs de exemplo, marcadores do Windows); so o necessario fica em report/
 /acmart-primary/
 *:Zone.Identifier
+
+# Relatório de outro grupo, usado só como referência de formato; não é nosso para redistribuir
+/references/
+
+# Artefatos de compilação LaTeX
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+
+# Ambiente Python local (alternativa ao Nix)
+/.venv/

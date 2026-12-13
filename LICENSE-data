@@ -1,0 +1,15 @@
+Os dados produzidos neste trabalho (designs/, data/runs/, data/processed/), as figuras
+(analysis/*/figures/), as tabelas geradas, o relatório e os slides são licenciados sob a
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Copyright (c) 2026 Gabriel Stoffel
+
+Texto da licença: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Em resumo: é permitido copiar, redistribuir, adaptar e usar para qualquer fim, inclusive
+comercial, desde que se dê o crédito ao autor, se indique a licença e se indiquem as
+alterações feitas.
+
+Não se aplica a:
+- data/raw/orlib/: instâncias da OR-Library (J. E. Beasley), sob os termos da OR-Library;
+- report/acmart.cls, report/ACM-Reference-Format.bst e report/LICENSE: da ACM.

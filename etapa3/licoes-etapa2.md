@@ -66,7 +66,10 @@ conferida: (10·1 + 10·2 + 10·1 + 10·2 + 10·2 + 10·2 + 8·2 + 9·2 + 10·2 
 ## O que ainda não resolvemos
 
 - **Uma só máquina.** Os blocos replicam dia e ordem, não hardware. Declarar como limitação.
-- **Registro do ambiente por bloco** (temperatura, frequência, carga de fundo): não implementado.
+- **Registro do ambiente por bloco:** implementado depois deste texto. `log-environment.sh` grava o
+  estado da máquina no início e no fim de cada sessão, e `sample-environment.sh` grava carga e
+  frequência a cada minuto (`data/runs/environment-campaign3-b*`). O WSL2 só expõe a frequência
+  nominal e nenhuma temperatura, então essas duas colunas não informam nada nesta máquina.
 - **Faixa estreita de dificuldade para CBC e HiGHS:** o GLPK define o teto do conjunto em comum.
 - **Pesos da Etapa 3 são maiores** (BOAS e DSBOX passam de 2 para 4). Os mesmos pontos fracos
   custam mais.

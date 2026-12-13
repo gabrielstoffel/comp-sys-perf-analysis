@@ -106,3 +106,14 @@ Corte se atrasar: menos versões ou menos instâncias, nunca menos blocos
 - Uma única máquina (laptop, WSL2): a conclusão vale para ela.
 - Blocos em dias diferentes mitigam deriva, mas não substituem outras máquinas.
 - OR-Library: instâncias de uma classe (Set Covering).
+
+## Registro: árvore de trabalho suja no início das sessões (verificado em 12/12/2026)
+
+Os registros de ambiente de início de sessão (`data/runs/environment-campaign3-b*-start.txt`)
+contam de 2 a 4 caminhos não versionados no momento da medição. Isso não afetou o
+instrumento: o `manifest.json` de cada uma das quatro sessões registra
+`"instrument_clean": true` e `"changed_instrument_files": []`, isto é, nenhum arquivo do
+*harness*, do flake ou dos leitores estava alterado em relação ao commit registrado. Os
+caminhos sujos eram arquivos produzidos pela própria campanha (registros de ambiente e
+saídas ainda não commitadas da sessão anterior). Os *hashes* do `flake.nix` e do
+`flake.lock` são os mesmos nas quatro sessões.
