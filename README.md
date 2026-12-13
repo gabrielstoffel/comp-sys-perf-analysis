@@ -24,7 +24,6 @@ O repositório completo está em **https://github.com/gabrielstoffel/comp-sys-pe
 - todas as instâncias da OR-Library e as sintéticas descartadas nos pilotos, em `data/raw/orlib/`;
 - os registros brutos das etapas anteriores (pilotos e campanhas 1 e 2), em `data/runs/`;
 - os arquivos de solução de todas as execuções, em `data/runs/*/raw/*/solution`;
-- as notas de planejamento da Etapa 3, em `etapa3/`.
 
 Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-perf-analysis.git`.
 
@@ -48,7 +47,6 @@ Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-p
 | `analysis/` | Cadernos Jupyter. **O `06-campaign3` e o `07-mecanismo` são os finais**: o 06 mede quanto o tempo muda entre versões, e o 07 explica por quê (gap de integralidade, iterações e fases do CBC, lidos dos logs brutos). Juntos geram todas as figuras e tabelas do relatório. Os de 01 a 05 são das etapas anteriores e ficam como histórico; para executá-los, use o repositório completo. |
 | `report/` | Relatório em LaTeX (classe `acmart`). |
 | `slides/` | Apresentações das três etapas (HTML 1280×720 e PDF). |
-| `etapa3/` | Roteiro de verificação humana dos resultados (no GitHub, também as notas de planejamento). |
 | `scripts/` | Pilotos, campanhas, retomada de sessão, coleta e registro de ambiente. |
 
 ## Reproduzir
