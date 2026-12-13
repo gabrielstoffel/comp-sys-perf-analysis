@@ -380,7 +380,7 @@
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>2 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 27</span>
       </div>
     </div>
 
@@ -429,7 +429,7 @@
       </table>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>3 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 27</span>
       </div>
     </div>
 
@@ -491,7 +491,7 @@
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>4 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 27</span>
       </div>
     </div>
 
@@ -545,7 +545,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>5 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 27</span>
       </div>
     </div>
 
@@ -581,7 +581,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>6 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 27</span>
       </div>
     </div>
 
@@ -622,7 +622,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>7 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 27</span>
       </div>
     </div>
 
@@ -643,7 +643,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>8 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 27</span>
       </div>
     </div>
 
@@ -666,7 +666,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>9 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 27</span>
       </div>
     </div>
 
@@ -689,7 +689,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>10 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 27</span>
       </div>
     </div>
 
@@ -720,7 +720,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>11 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 27</span>
       </div>
     </div>
 
@@ -750,7 +750,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>12 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 27</span>
       </div>
     </div>
 
@@ -786,7 +786,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>13 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 27</span>
       </div>
     </div>
 
@@ -817,7 +817,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>14 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 27</span>
       </div>
     </div>
 
@@ -846,7 +846,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </p>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>15 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 27</span>
       </div>
     </div>
 
@@ -855,7 +855,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
 
       <p class="small" style="margin-bottom: 8px">
         Tempo = iterações de simplex × tempo por iteração. Em log, a razão de tempo se
-        decompõe exatamente nas duas partes, lidas dos logs brutos.
+        decompõe exatamente nas duas partes, lidas dos logs brutos. Barras: IC de 95%.
       </p>
 
       <figure style="margin: 6px 0">
@@ -870,16 +870,18 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
           número de iterações, isto é, do caminho de busca.
         </div>
         <div>
-          <strong>CBC:</strong> cerca de 30% menos iterações, cada uma 12% mais cara.
+          <strong>CBC:</strong> cerca de 30% menos iterações (IC 0,53–0,89), cada uma 12% mais
+          cara (IC 1,01–1,24 na 2.10).
         </div>
         <div>
-          <strong>HiGHS:</strong> as iterações quase não mudam; cada uma fica até 15% mais
-          cara a partir da 1.11.0. Por isso a perda é igual em toda instância.
+          <strong>HiGHS:</strong> as iterações quase não mudam (IC 0,91–1,02); cada uma fica
+          15% mais cara a partir da 1.11.0 (IC 1,12–1,18). Por isso a perda é igual em toda
+          instância.
         </div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>16 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 27</span>
       </div>
     </div>
 
@@ -917,7 +919,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>17 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 27</span>
       </div>
     </div>
 
@@ -947,7 +949,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>18 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 27</span>
       </div>
     </div>
 
@@ -978,7 +980,52 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>19 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 27</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>O que a Etapa 2 dizia e o que se sustenta</h2>
+
+      <table>
+        <tr>
+          <th style="width: 14%">Solver</th>
+          <th style="width: 34%">Etapa 2 (scpd1, pseudo-réplicas)</th>
+          <th>Etapa 3 (15 instâncias, 4 sessões)</th>
+        </tr>
+        <tr>
+          <td>GLPK</td>
+          <td style="text-align: left">4.65 quase dobrou a velocidade</td>
+          <td style="text-align: left">
+            Reproduzido (0,53× contra a 4.60), mas é a recuperação de uma piora: contra a
+            4.57, na mesma instância, a 4.65 ainda leva 1,65 vez. Na média, nenhuma versão se separa.
+          </td>
+        </tr>
+        <tr>
+          <td>CBC</td>
+          <td style="text-align: left">2.9.10 cerca de 25% mais rápido</td>
+          <td style="text-align: left">
+            23% na média, sugerido mas não estabelecido após Holm: ganha nas fáceis e
+            perde nas difíceis.
+          </td>
+        </tr>
+        <tr>
+          <td>HiGHS</td>
+          <td style="text-align: left">sem diferença verificável</td>
+          <td style="text-align: left">
+            4% a 11% mais lento, com IC que exclui 1; cada iteração ficou mais cara.
+          </td>
+        </tr>
+      </table>
+
+      <p class="small" style="margin-top: 14px">
+        O número da Etapa 2 estava certo para aquela instância. A conclusão geral não estava:
+        uma instância e repetições seguidas não separam o efeito da versão do efeito da
+        instância.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 27</span>
       </div>
     </div>
 
@@ -1018,7 +1065,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </table>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>20 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 27</span>
       </div>
     </div>
 
@@ -1041,7 +1088,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>21 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>22 / 27</span>
       </div>
     </div>
 
@@ -1070,7 +1117,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>22 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>23 / 27</span>
       </div>
     </div>
 
@@ -1092,7 +1139,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>23 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>24 / 27</span>
       </div>
     </div>
 
@@ -1109,8 +1156,9 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
           informada pelo <em>solver</em> e SHA-256 do modelo.
         </li>
         <li>
-          Figuras e tabelas saem do caderno <code>analysis/06-campaign3</code>.
-          Executado fora do Nix, com outras versões das bibliotecas de Python, gerou
+          Figuras e tabelas saem dos cadernos <code>analysis/06-campaign3</code> e
+          <code>analysis/07-mecanismo</code>. O 06, executado fora do Nix, com outras versões
+          das bibliotecas de Python, gerou
           tabelas idênticas.
         </li>
         <li>231 testes de unidade.</li>
@@ -1121,7 +1169,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
 jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb</div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>24 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>25 / 27</span>
       </div>
     </div>
 
@@ -1134,9 +1182,9 @@ jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb</div>
           servidor e não foi registrado.
         </li>
         <li>
-          Com auxílio da IA: <em>scripts</em> de piloto, sessão e coleta, gerador de
-          instâncias, módulo de estatística e testes, caderno de análise, o texto do
-          relatório e estes slides.
+          A IA auxiliou na operacionalização da pesquisa: <em>scripts</em> de piloto,
+          sessão e coleta, gerador de instâncias, módulo de estatística e testes,
+          cadernos de análise, o texto do relatório e estes slides.
         </li>
         <li>
           Do autor: o desenho experimental, a escolha do problema e dos
@@ -1149,7 +1197,7 @@ jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb</div>
       </ul>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>25 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>26 / 27</span>
       </div>
     </div>
 
@@ -1161,7 +1209,7 @@ jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb</div>
       </div>
 
       <div class="footer">
-        <span>Gabriel Stoffel — UFRGS</span><span>26 / 26</span>
+        <span>Gabriel Stoffel — UFRGS</span><span>27 / 27</span>
       </div>
     </div>
   </body>
