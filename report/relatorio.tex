@@ -44,10 +44,7 @@ reprodutibilidade}
 \label{sec:intro}
 
 Solvers de programação inteira mista de código aberto lançam versões várias vezes por ano, e supõe-se que a nova seja
-mais rápida. Comparações informais usam poucas instâncias e execuções e não separam o efeito da versão do da
-instância e do ruído.
-
-Para solvers comerciais, o ganho entre versões já foi medido. Bixby~\cite{bixby2012} mostra que versões sucessivas
+mais rápida. Para solvers comerciais, o ganho entre versões já foi medido. Bixby~\cite{bixby2012} mostra que versões sucessivas
 do CPLEX ficaram muito mais rápidas na mesma máquina, e Achterberg e Wunderling~\cite{achterberg2013} estimam quanto
 cada componente do CPLEX contribui para isso. Esses estudos resumem o ganho por uma média sobre muitas instâncias.
 Lodi e Tramontani~\cite{lodi2013} mostram que o tempo de um solver MIP muda muito com alterações neutras, como
@@ -57,12 +54,6 @@ aberto, muitas versões de cada, e olhamos o efeito em cada instância, além da
 Perguntamos se, dentro de cada solver, o tempo para provar o ótimo em \emph{Set Covering} cai entre versões, em quais
 instâncias e em que ponto da história do solver. Não comparamos solvers entre si, pois compilações e configurações
 padrão diferem.
-
-Uma medição anterior deste projeto tinha três problemas: instâncias que o CBC e o HiGHS resolviam em segundos, perto
-do ruído; repetições seguidas na mesma sessão, que são pseudo-réplicas e estreitam o intervalo de confiança sem
-torná-lo confiável~\cite{aula-ic}; e uma só instância por tamanho e densidade, o que confundia o efeito da versão com
-o da instância. Esta campanha usa instâncias mais difíceis, repete o experimento em quatro sessões e trata a
-instância como bloco.
 
 %% =============================================================================================
 \FloatBarrier
@@ -174,7 +165,9 @@ O projeto completo rodou em quatro sessões de cerca de seis horas, cada uma com
 As sessões são os blocos: repetem dia e ordem, não a máquina. Em cada sessão, as instâncias mais pesadas para o GLPK
 rodam uma vez e as outras, duas. Repetir mais custaria horas e pouco ajudaria, pois o ruído do GLPK é de 1\%: a
 réplica que importa está entre sessões e instâncias, e as repetições na sessão entram só pela média. Das
-1920 execuções, nenhuma atingiu o limite de 600 s (1500 s nas três mais pesadas).
+1920 execuções, nenhuma atingiu o limite de 600 s (1500 s nas três mais pesadas). Duas sessões foram interrompidas
+por reinícios da máquina: a primeira foi retomada no ponto em que parou, com tempos do GLPK iguais antes e depois, e
+a quarta foi repetida do início.
 
 %% =============================================================================================
 \FloatBarrier
@@ -324,7 +317,7 @@ lentas que ela em todo o conjunto C; nas versões 4.60 a 4.64, a \texttt{scpd1} 
   \label{fig:mapa-cbc}
 \end{figure}
 
-Esperávamos ganhos maiores nas instâncias difíceis, com mais espaço para melhorias de busca. O CBC faz o contrário (Figuras~\ref{fig:mapa-cbc} e~\ref{fig:ganho}, Tabela~\ref{tab:dificuldade}): nas seis mais fáceis, as
+No CBC, o ganho diminui com a dificuldade (Figuras~\ref{fig:mapa-cbc} e~\ref{fig:ganho}, Tabela~\ref{tab:dificuldade}): nas seis mais fáceis, as
 versões novas levam de 40\% a 77\% do tempo da 2.8.13, e nas mais difíceis, \texttt{scpd2} e \texttt{scpd4}, 1,4 e
 1,5 vez. A relação é forte a partir da 2.10.5 e vale com a dificuldade medida só pelo HiGHS ou só pelo GLPK; o teste
 de interação concorda no CBC e não acha evidência nos outros dois, embora 15 instâncias deem pouco poder. No GLPK a inclinação é negativa, mas o intervalo cobre
@@ -424,8 +417,8 @@ cobertura binária, e as versões novas trazem melhorias em outros problemas.
 O CBC ilustra por que uma média engana: as versões novas aceleram a raiz e desaceleram a árvore, e o resultado
 depende de quanto cada instância passa em cada fase.
 
-O GLPK mostra por que medir muitas versões. Sem a 4.57, a medição anterior sugeria que a 4.65 dobrou a velocidade na
-\texttt{scpd1}; com ela, vê-se que o ``ganho'' recupera parte de uma piora surgida entre a 4.57 e a 4.60. Como o GLPK é determinístico, não é ruído; os \emph{logs}
+O GLPK mostra por que medir muitas versões. Comparada só com a 4.60, a 4.65 parece duas vezes mais rápida na
+\texttt{scpd1}; com a 4.57, vê-se que o ``ganho'' recupera parte de uma piora surgida entre a 4.57 e a 4.60. Como o GLPK é determinístico, não é ruído; os \emph{logs}
 mostram mais que o dobro de iterações nas versões intermediárias.
 
 As limitações são cinco. A máquina é uma só, em WSL2 e sem turbo, e as sessões repetem o dia, não o
@@ -476,22 +469,6 @@ próprio solver, como iterações e fases, para explicar o que o tempo mostra.
 
 Como trabalho futuro: mais instâncias em que o CBC e o HiGHS levem dezenas de segundos, outras máquinas e classes de
 problema, e separar o código do CBC das bibliotecas COIN-OR.
-
-%% =============================================================================================
-\FloatBarrier
-\section{Dificuldades encontradas}
-\label{sec:dificuldades}
-
-Achar instâncias que desafiassem o CBC e o HiGHS sem exceder o GLPK foi o mais difícil (Seção~\ref{sec:doe}); o plano
-inicial, com conjuntos diferentes por solver, deu lugar a um conjunto comum.
-
-Na primeira sessão, o GLPK 4.57 aparecia como erro, embora o \emph{log} indicasse o ótimo: essa versão grava a
-solução num formato antigo. Corrigido o analisador, as execuções ficaram válidas sem nova medição. A falha passou pela
-verificação prévia porque ela lia o \emph{log}, e o estudo lê o arquivo de solução.
-
-Duas sessões foram interrompidas por reinícios da máquina. A primeira, a 15 execuções do fim, foi retomada 11 horas
-depois, com tempos do GLPK iguais antes e depois. A quarta, parada após 38 minutos, foi refeita do zero, o que custava menos de uma hora. Criamos
-\emph{scripts} para pausar atualizações e para retomar ou refazer sessões com segurança.
 
 %% =============================================================================================
 \FloatBarrier
