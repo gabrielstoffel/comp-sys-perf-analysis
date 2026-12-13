@@ -3,37 +3,34 @@
 
 \paragraph{Agente.}
 Kiro CLI, na Etapa~3. O modelo é escolhido pelo servidor a cada resposta (modo \emph{Auto}) e não foi registrado.
-Nas etapas anteriores, o uso de IA foi declarado nas apresentações.
+Nas etapas anteriores, declaramos o uso de IA nas apresentações.
 
 \paragraph{Condições de uso.}
-Passo a passo, sob supervisão do autor: o agente lia e editava o repositório e rodava testes e comandos locais,
-propondo cada passo antes. \emph{Commits} e \emph{pushes} só a pedido do autor. As medições foram feitas pelo autor no
-notebook de medição, ao qual o agente nunca teve acesso. Não houve execução autônoma prolongada.
+Passo a passo. O agente lia e editava o repositório e rodava testes e comandos locais, sempre propondo o passo antes;
+\emph{commits} e \emph{pushes} só quando pedimos. Fizemos as medições no notebook de medição, ao qual o agente não
+teve acesso. Não houve execução autônoma prolongada.
 
 \paragraph{Dados fornecidos.}
-O repositório (código, projetos, registros e tabelas), o enunciado, as notas da Etapa~2 e o material das aulas.
+O repositório (código, projetos, registros e tabelas), o enunciado, nossas notas da Etapa~2 e o material das aulas.
 Para a escrita, também o relatório público de um grupo de semestre anterior, como referência de formato, e a página
 da Wikipedia sobre sinais de texto gerado por IA. Nenhum dado pessoal.
 
 \paragraph{Metodologia e critérios de aceitação.}
-O autor definia o objetivo e aprovava ou redirecionava cada proposta; o agente implementava e relatava o que verificou. Aceitava-se a proposta que passava nos testes, reproduzia o resultado por outro
-caminho (ajuste linear e razão pareada coincidem até $10^{-15}$) e cujos números conferiam com as tabelas.
-
-O autor exigiu o mesmo conjunto de instâncias para os três solvers (o agente propunha conjuntos diferentes), tornou o
-histograma obrigatório, mandou refazer a quarta sessão e pediu guias de método a partir das aulas e um guia de escrita
-baseado em \emph{The Elements of Style}. Erros do agente, corrigidos: uma sobrecarga de duas vezes estimada sem base,
-17 instâncias contadas onde havia 15, uma sessão parada lida como em andamento, e a frequência da CPU dada como
-estável quando o WSL2 só informa a nominal.
+Definíamos o objetivo de cada passo, o agente propunha e implementava, e nós aprovávamos, corrigíamos ou rejeitávamos.
+Aceitamos uma proposta quando ela passava nos testes, reproduzia o resultado por outro caminho (ajuste linear e razão
+pareada coincidem até $10^{-15}$) e tinha números iguais aos das tabelas geradas. Rejeitamos propostas que
+contrariavam o desenho, como usar conjuntos de instâncias diferentes por solver. Corrigimos afirmações sem base, como
+uma sobrecarga estimada sem medição, contagens erradas de instâncias e a frequência da CPU dada como estável quando o
+WSL2 só informa a nominal.
 
 \paragraph{Verificação humana.}
 Verificações automáticas: 231 testes de unidade, o conjunto comum de instâncias, os \emph{hashes} dos modelos e a
-execução do caderno de ponta a ponta. O autor executou as medições, versionou os dados brutos sem edição e rodou o
-caderno final.
+execução dos cadernos de ponta a ponta. Executamos as medições, versionamos os dados brutos sem edição e rodamos os
+cadernos finais.
 
 \paragraph{Partes produzidas com auxílio da IA.}
 Os \emph{scripts} de piloto, sessão, retomada, coleta, registro de ambiente e pausa de atualizações; o gerador de
 instâncias sintéticas; a verificação do conjunto comum; a correção do leitor do GLPK 4.57; o módulo de estatística e
-seus testes; os cadernos de análise, inclusive o do mecanismo, e o ajuste das figuras; o plano da campanha; o
-texto deste relatório; e os slides. Usamos a IA para auxiliar na operacionalização da pesquisa: implementar,
-executar e documentar o que o autor decidia. Desenho experimental, escolha do problema e dos solvers, decisões de
-projeto e medições são do autor.
+seus testes; os cadernos de análise e as figuras; o texto deste relatório; e os slides. A IA ajudou a implementar,
+executar e documentar o que decidimos. O desenho experimental, a escolha do problema e dos solvers, as decisões de
+projeto e as medições são nossos.
