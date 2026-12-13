@@ -122,7 +122,7 @@ e compilador conferidos.
 
 Um \emph{harness} executa o projeto experimental e mede cada execução inteira do solver: tempo de parede por relógio
 monotônico e CPU e memória de pico pelo GNU \texttt{time}. Um \emph{watchdog} encerra o processo 10 s após o limite,
-porque o limite interno do GLPK já falhou. O custo, dois processos por execução, é desprezível diante de tempos
+caso o limite interno do solver não seja respeitado. O custo, dois processos por execução, é desprezível diante de tempos
 de segundos a minutos. A saída é guardada intacta, e estado, objetivo e \emph{gap} são lidos depois do arquivo de
 solução, mais estável entre versões que o \emph{log}.
 
@@ -163,9 +163,7 @@ O projeto completo rodou em quatro sessões de cerca de seis horas, cada uma com
 As sessões são os blocos: repetem dia e ordem, não a máquina. Em cada sessão, as instâncias mais pesadas para o GLPK
 rodam uma vez e as outras, duas. Repetir mais custaria horas e pouco ajudaria, pois o ruído do GLPK é de 1\%: a
 réplica que importa está entre sessões e instâncias, e as repetições na sessão entram só pela média. Das
-1920 execuções, nenhuma atingiu o limite de 600 s (1500 s nas três mais pesadas). Duas sessões foram interrompidas
-por reinícios da máquina: a primeira foi retomada no ponto em que parou, com tempos do GLPK iguais antes e depois, e
-a quarta foi repetida do início.
+1920 execuções, nenhuma atingiu o limite de 600 s (1500 s nas três mais pesadas).
 
 %% =============================================================================================
 \FloatBarrier
