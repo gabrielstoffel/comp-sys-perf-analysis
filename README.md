@@ -26,7 +26,7 @@ quatro sessões.
 | `data/expected/` | *Hashes* esperados dos arquivos MPS. |
 | `data/runs/` | Registros brutos e imutáveis: um diretório `harness-*` por sessão, com saída de cada execução, `manifest.json` (commit, *hashes* do flake) e registros de ambiente. |
 | `data/processed/` | Uma tabela `results.csv` por campanha, extraída dos registros brutos. |
-| `analysis/` | Cadernos Jupyter. **O `06-campaign3` é o final** e gera todas as figuras e tabelas do relatório; os de 01 a 05 são das etapas anteriores e ficam como histórico. |
+| `analysis/` | Cadernos Jupyter. **O `06-campaign3` e o `07-mecanismo` são os finais**: o 06 mede quanto o tempo muda entre versões, e o 07 explica por quê (gap de integralidade, iterações e fases do CBC, lidos dos logs brutos). Juntos geram todas as figuras e tabelas do relatório. Os de 01 a 05 são das etapas anteriores e ficam como histórico. |
 | `report/` | Relatório em LaTeX (classe `acmart`). |
 | `slides/` | Apresentações das três etapas (HTML 1280×720 e PDF). |
 | `etapa3/` | Caderno de laboratório da Etapa 3: plano, decisões após os pilotos e lições da Etapa 2. |
@@ -47,7 +47,7 @@ Sem Nix, com Python 3.11 ou mais novo:
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install pandas polars matplotlib statsmodels scipy nbconvert ipykernel
-.venv/bin/jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb
+.venv/bin/jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb analysis/07-mecanismo/analysis.ipynb
 git diff --stat analysis/06-campaign3/tables   # vazio: as tabelas saíram idênticas
 ```
 

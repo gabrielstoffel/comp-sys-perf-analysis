@@ -4,7 +4,7 @@
 
 \usepackage[brazilian]{babel}
 \usepackage{placeins}  % \FloatBarrier: figuras e tabelas não passam para a seção seguinte
-\graphicspath{{../analysis/06-campaign3/figures/}}
+\graphicspath{{../analysis/06-campaign3/figures/}{../analysis/07-mecanismo/figures/}}
 
 \setcopyright{none}
 \settopmatter{printacmref=false}
@@ -199,6 +199,14 @@ com $n$ instâncias é a que iguala seu logaritmo à semi-largura do intervalo, 
 o desvio-padrão das diferenças entre versões.
 
 %% =============================================================================================
+\subsection{Mecanismo}
+
+Os logs trazem, além do tempo, a relaxação linear, as iterações de simplex e os nós. Deles saem três análises
+(caderno \texttt{analysis/07-mecanismo}). A dificuldade passa a ser medida pela própria instância, pelo gap de
+integralidade $100\,(z^* - z_{LP})/z^*$. Como $t$ = iterações $\times$ tempo por iteração, a razão de tempo se
+decompõe exatamente em razão de iterações (a busca mudou) e razão de tempo por iteração (cada passo ficou mais caro).
+No CBC, o log marca o fim da raiz, o que separa o tempo da raiz do tempo da árvore.
+
 \FloatBarrier
 \section{Resultados}
 \label{sec:resultados}
@@ -330,6 +338,56 @@ zero; no HiGHS a perda não depende da dificuldade.
   \input{\tabdir/dificuldade}
 \end{table}
 
+\subsection{Por que o tempo muda}
+\label{sec:mecanismo}
+
+A decomposição separa um mecanismo por solver (Figura~\ref{fig:decomp}, Tabela~\ref{tab:decomp}). No HiGHS, as
+iterações quase não mudam, e cada uma fica até 15\% mais cara a partir da 1.11.0: a perda está no custo do passo, o
+que explica por que é igual em toda instância. No GLPK, o tempo por iteração fica constante, e três quartos da
+variação acompanham o número de iterações: as versões seguem caminhos de busca diferentes. No CBC, as versões novas
+fazem cerca de 30\% menos iterações, cada uma 12\% mais cara.
+
+\begin{figure}[htbp]
+  \includegraphics[width=\linewidth]{decomposicao}
+  \caption{Razão de tempo, de iterações e de tempo por iteração contra a versão mais antiga.}
+  \Description{GLPK: o tempo acompanha as iterações. CBC: iterações perto de 0,7 e tempo por iteração perto de 1,1.
+  HiGHS: iterações perto de 1 e tempo por iteração subindo até 1,15.}
+  \label{fig:decomp}
+\end{figure}
+
+\begin{table}[htbp]
+  \caption{Média geométrica das razões contra a versão mais antiga: tempo, iterações e tempo por iteração.}
+  \label{tab:decomp}
+  \small
+  \input{../analysis/07-mecanismo/tables/decomposicao}
+\end{table}
+
+Com o gap de integralidade como dificuldade, a razão do CBC também cresce com a dificuldade, mais fracamente que com
+o tempo dos outros solvers: depois da correção de Holm, se separa de zero na 2.10.5 e na 2.10.8 e fica no limite nas
+duas mais recentes. O gap acompanha a densidade (correlação 0,9), e a inclinação está nas iterações, não no tempo por
+iteração.
+
+O CBC 2.10 faz a raiz em cerca de 60\% do tempo da 2.8.13 e a árvore em 1,2 vez, com o mesmo número médio de nós.
+Quanto maior o gap, maior a parcela do tempo na árvore (correlação 0,8), e menor o ganho (Figura~\ref{fig:cbc-fases}).
+Um modelo de duas fases, $r = (1-s)\,r_\text{raiz} + s\,r_\text{árvore}$, em que $s$ é a parcela da árvore na 2.8.13 e
+$r_\text{raiz}$ e $r_\text{árvore}$ são as razões médias de cada fase, não tem parâmetro por instância. Seu objetivo é
+explicar a tendência, não prever cada instância: o critério principal é se o resíduo ainda cresce com o gap. Nas
+versões 2.10, a inclinação cai de 0,09 para 0,05 e deixa de ser significativa; o modelo explica de 28\% a 39\% da
+variação entre instâncias, contra o de razão constante, e erra por um fator típico de 1,2. A composição das fases
+explica, portanto, cerca de metade da dependência da dificuldade; o resto é próprio de cada instância (na
+\texttt{scpd4}, a árvore explora o dobro de nós). A hipótese de que a 2.10 corta menos na raiz não se sustenta: a
+fração do gap fechada pelos cortes é parecida nas duas versões.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{cbc-raiz-arvore}
+  \caption{CBC: razão de tempo da 2.10.13 contra a 2.8.13 pela parcela do tempo da 2.8.13 gasta na árvore, com a curva
+  do modelo de duas fases.}
+  \Description{Instâncias que passam pouco tempo na árvore ficam abaixo de 0,7; as que passam mais ficam perto de 1
+  ou acima. A curva sobe de 0,6 a 1,25.}
+  \label{fig:cbc-fases}
+\end{figure}
+
 \subsection{O que o desenho consegue detectar}
 
 Com 15 instâncias, o desenho detecta mudanças médias a partir de 12\% no GLPK e no CBC e de 2\% no HiGHS
@@ -352,6 +410,9 @@ pois a variação vem de cada versão afetar cada instância de um jeito, não d
 O resultado do HiGHS é o mais sólido, mas não significa que o solver piorou: medimos só o tempo até o ótimo em
 cobertura binária, e as versões novas trazem melhorias em outros problemas.
 
+O CBC ilustra por que uma média engana: as versões novas aceleram a raiz e desaceleram a árvore, e o resultado
+depende de quanto cada instância passa em cada fase.
+
 O GLPK mostra por que medir muitas versões. Sem a 4.57, a medição anterior sugeria que a 4.65 dobrou a velocidade na
 \texttt{scpd1}; com ela, vê-se que o ``ganho'' recupera parte de uma piora surgida entre a 4.57 e a 4.60. Como o GLPK é determinístico, não é ruído; os \emph{logs}
 mostram mais que o dobro de iterações nas versões intermediárias.
@@ -368,19 +429,28 @@ COIN-OR da sua época, cujo efeito se soma ao do código.
 \section{Conclusões e recomendações}
 \label{sec:conclusoes}
 
-Em \emph{Set Covering} de 300 a 400 linhas, nesta máquina, nenhum solver confirma que a versão nova é mais rápida: o
-HiGHS perdeu até 11\%, o CBC trocou ganhos nas instâncias fáceis por perdas nas difíceis, e o GLPK não tem tendência.
+Em \emph{Set Covering} de 300 a 400 linhas, nesta máquina, nenhum solver confirma que a versão nova é mais rápida.
+A resposta depende de onde (Tabela~\ref{tab:tradeoff}).
 
-Antes de atualizar, meça nas suas instâncias, porque o efeito depende delas e a média pode esconder uma piora:
-\begin{itemize}
-  \item no CBC, as versões a partir da 2.9 favorecem instâncias de poucos segundos, e a 2.8.13 venceu nas duas mais
-        difíceis;
-  \item no GLPK, teste a 4.57 e a 5.0: uma pode ser três vezes mais rápida que a outra, e nenhuma vence sempre;
-  \item no HiGHS, atualizar não traz ganho de tempo nesses problemas e custa poucos por cento.
-\end{itemize}
+\begin{table}[htbp]
+  \caption{O que se ganha e o que se perde ao atualizar cada solver, e o mecanismo.}
+  \label{tab:tradeoff}
+  \small
+  \begin{tabular}{lp{0.27\linewidth}p{0.27\linewidth}p{0.27\linewidth}}
+    \toprule
+    Solver & Ganha & Perde & Por quê \\
+    \midrule
+    HiGHS & nada, em tempo & até 11\%, igual em toda instância & cada iteração ficou mais cara \\
+    CBC & cerca de metade do tempo nas fáceis & até 1,5 vez nas difíceis & raiz mais rápida, árvore mais lenta \\
+    GLPK & até 60\% em algumas instâncias & até o triplo em outras & caminho de busca diferente \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-Para quem mede, o estudo reforça as práticas das Seções~\ref{sec:doe} e~\ref{sec:analise} e uma folga de aquecimento no início de cada
-sessão.
+A recomendação para quem usa esses solvers é medir nas próprias instâncias antes de atualizar, porque o efeito da
+versão depende da instância e uma média pode esconder uma piora. Para quem mede, o estudo reforça as práticas das
+Seções~\ref{sec:doe} e~\ref{sec:analise}, uma folga de aquecimento no início de cada sessão e o uso de contadores do
+próprio solver, como iterações e fases, para explicar o que o tempo mostra.
 
 Como trabalho futuro: mais instâncias em que o CBC e o HiGHS levem dezenas de segundos, outras máquinas e classes de
 problema, e separar o código do CBC das bibliotecas COIN-OR.
@@ -406,11 +476,13 @@ depois, com tempos do GLPK iguais antes e depois. A quarta, parada após 38 minu
 \section{Reprodutibilidade}
 \label{sec:repro}
 
+{\sloppy
 O trabalho está em \url{https://github.com/gabrielstoffel/comp-sys-perf-analysis}, ramo \texttt{etapa3}. O
 \texttt{flake.lock} fixa o \texttt{nixpkgs} e os solvers; projetos experimentais, registros brutos e tabelas estão em
 \texttt{designs/}, \texttt{data/runs/} e \texttt{data/processed/}. As sessões rodam com
-\verb|BLOCK=1 scripts/run-campaign-3.sh| (1 a 4) e são coletadas com \verb|scripts/collect-campaign-3.sh|. O caderno
-\texttt{analysis/06-campaign3} gera figuras e tabelas com:
+\texttt{BLOCK=1 scripts/run-campaign-3.sh} (1 a 4) e são coletadas com
+\texttt{scripts/collect-campaign-3.sh}. Os cadernos \texttt{analysis/06-campaign3} e
+\texttt{analysis/07-mecanismo} geram figuras e tabelas com:\par}
 \begin{verbatim}
 nix run .#analysis
 \end{verbatim}
