@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final — Tempo de solução de GLPK, CBC e HiGHS entre versões</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Linux+Libertine&family=Source+Sans+Pro:wght@400;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+        background: #f5f5f5;
+        color: #333;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      .slide {
+        width: 1280px;
+        height: 720px;
+        margin: 20px auto;
+        background: white;
+        padding: 50px 60px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        position: relative;
+        page-break-after: always;
+        overflow: hidden;
+      }
+
+      /* Slide de título */
+      .slide-title {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .slide-title h1 {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 2.4em;
+        font-weight: normal;
+        color: #000;
+        margin-bottom: 30px;
+        line-height: 1.3;
+      }
+
+      .slide-title .authors {
+        font-size: 1.3em;
+        margin: 20px 0;
+      }
+
+      .slide-title .affiliation {
+        font-size: 1em;
+        color: #555;
+        font-style: italic;
+      }
+
+      .slide-title .course {
+        margin-top: 40px;
+        font-size: 1.1em;
+        color: #666;
+      }
+
+      /* Slides de conteúdo */
+      .slide-content h2 {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 1.8em;
+        font-weight: normal;
+        color: #000;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .slide-content h3 {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #333;
+        margin: 20px 0 10px 0;
+      }
+
+      ul,
+      ol {
+        margin-left: 30px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin-bottom: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 0.95em;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: center;
+        border: 1px solid #333;
+      }
+
+      th {
+        background: #f0f0f0;
+        font-weight: 600;
+      }
+
+      caption {
+        font-size: 0.9em;
+        margin-bottom: 8px;
+        font-style: italic;
+      }
+
+      .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .two-by-two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .three-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+      }
+
+      ul.spec {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      ul.spec li {
+        margin: 0;
+      }
+
+      figure {
+        text-align: center;
+        margin: 15px 0;
+      }
+
+      figure img {
+        max-width: 100%;
+        max-height: 400px;
+        border: 1px solid #ddd;
+      }
+
+      figure.large img {
+        max-height: 480px;
+      }
+
+      /* Three stacked wide panels (per-solver robustness), sized so all three
+         fit one 720px slide. */
+      .stack3 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .stack3 img {
+        max-width: 100%;
+        max-height: 165px;
+        border: 1px solid #ddd;
+      }
+
+      figcaption {
+        font-size: 0.85em;
+        color: #555;
+        margin-top: 8px;
+        font-style: italic;
+      }
+
+      .highlight {
+        font-weight: 600;
+      }
+
+      .small {
+        font-size: 0.85em;
+      }
+
+      .lead {
+        font-size: 1.15em;
+        margin-bottom: 20px;
+      }
+
+      code {
+        font-family: "Courier New", monospace;
+        background: #f5f5f5;
+        padding: 2px 6px;
+        font-size: 0.9em;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 20px;
+        left: 60px;
+        right: 60px;
+        font-size: 0.75em;
+        color: #888;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .algo-box {
+        padding: 20px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+      }
+
+      .algo-box p {
+        margin: 5px 0;
+      }
+
+      /* Literate-programming block: a code pane next to its plain-language
+         explanation, so the design reads as documented code. */
+      .lit {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .lit pre {
+        margin: 0;
+        padding: 16px 18px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        font-family: "Courier New", monospace;
+        font-size: 0.74em;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+
+      .lit .why {
+        font-size: 0.9em;
+        line-height: 1.5;
+      }
+
+      .lit .why dt {
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      .lit .why dt:first-child {
+        margin-top: 0;
+      }
+
+      .lit .why dd {
+        margin: 2px 0 0 0;
+        color: #333;
+      }
+
+      /* Standalone code / data block (e.g. a command or CSV rows). Wraps long
+         lines so wide CSV rows stay on the slide. */
+      .code-block {
+        margin: 10px 0;
+        padding: 12px 16px;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        font-family: "Courier New", monospace;
+        font-size: 0.72em;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      /* Compact data table (e.g. sample CSV rows): smaller monospace cells with
+         tight padding so many narrow columns fit one slide. */
+      table.csv {
+        font-family: "Courier New", monospace;
+        font-size: 0.62em;
+        margin: 12px 0;
+      }
+
+      table.csv th,
+      table.csv td {
+        padding: 6px 7px;
+        word-break: break-all;
+      }
+
+      table.csv th {
+        font-family: "Source Sans Pro", sans-serif;
+      }
+
+      .note {
+        margin-top: 18px;
+        padding: 15px;
+        background: #f5f5f5;
+        border-left: 3px solid #333;
+      }
+
+      .eq {
+        font-family: "Linux Libertine", "Times New Roman", serif;
+        font-size: 1.15em;
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .slide {
+          margin: 0;
+          box-shadow: none;
+          page-break-after: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide slide-title">
+      <h1>
+        O tempo de solução de GLPK, CBC e HiGHS<br />
+        entre versões, em problemas de <em>Set Covering</em>
+      </h1>
+      <div class="authors"><strong>Gabriel Stoffel</strong></div>
+      <div class="affiliation">
+        Universidade Federal do Rio Grande do Sul<br />
+        Porto Alegre, RS, Brasil
+      </div>
+      <div class="course">
+        Análise de Desempenho — PPGC/INF — Etapa 3: Final
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>A pergunta</h2>
+
+      <p class="lead">
+        Dentro de cada <em>solver</em>, o tempo para provar o ótimo em
+        <em>Set Covering</em> cai entre versões? Se muda, em quais instâncias e
+        em que ponto da história do <em>solver</em>?
+      </p>
+
+      <ul>
+        <li>
+          Supõe-se que a versão nova seja mais rápida. Comparações informais usam
+          poucas instâncias e execuções e não separam versão, instância e ruído.
+        </li>
+        <li>
+          Três <em>solvers</em> de código aberto: GLPK, CBC e HiGHS, com 20 versões
+          no total.
+        </li>
+        <li>
+          Não comparamos <em>solvers</em> entre si: compilações e configurações
+          padrão diferem.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>2 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>O que mudou desde a Etapa 2</h2>
+
+      <table>
+        <tr>
+          <th style="width: 50%">Problema na Etapa 2</th>
+          <th>O que a Etapa 3 fez</th>
+        </tr>
+        <tr>
+          <td style="text-align: left">
+            CBC e HiGHS resolviam tudo em poucos segundos, perto do ruído
+          </td>
+          <td style="text-align: left">
+            Pilotos de dificuldade e instâncias sintéticas mais pesadas
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: left">
+            20 repetições seguidas na mesma sessão: pseudo-réplicas, IC estreito
+            demais
+          </td>
+          <td style="text-align: left">
+            Quatro sessões separadas, cada uma com ordem e sementes próprias
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: left">
+            Uma instância por tamanho e densidade: versão confundida com instância
+          </td>
+          <td style="text-align: left">
+            15 instâncias, iguais para os três <em>solvers</em>; instância como
+            bloco
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: left">
+            Sem histograma, sequência, defasagem nem modelo linear
+          </td>
+          <td style="text-align: left">
+            As quatro verificações gráficas, Student, Holm e modelos lineares
+          </td>
+        </tr>
+      </table>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>3 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Objeto de estudo</h2>
+
+      <div class="two-columns">
+        <div>
+          <h3>O problema</h3>
+          <p>
+            Escolher colunas de custo mínimo que cubram todas as linhas:
+          </p>
+          <div class="eq">
+            min Σ<sub>j</sub> c<sub>j</sub> x<sub>j</sub> &nbsp; sujeito a &nbsp;
+            Σ<sub>j cobre i</sub> x<sub>j</sub> ≥ 1, &nbsp; x<sub>j</sub> ∈ {0, 1}
+          </div>
+          <p>
+            NP-difícil e cabe num arquivo MPS que os três <em>solvers</em> leem
+            sem código específico: só a versão muda.
+          </p>
+          <h3>Instâncias</h3>
+          <p>
+            Conjuntos 4 e A a D da OR-Library (Beasley) e duas sintéticas da mesma
+            receita. O SHA-256 de cada MPS é conferido.
+          </p>
+        </div>
+        <div>
+          <h3>Versões</h3>
+          <table class="small">
+            <tr>
+              <th>Solver</th>
+              <th>Versões (ano)</th>
+            </tr>
+            <tr>
+              <td>GLPK</td>
+              <td style="text-align: left">
+                4.57, 4.60, 4.62, 4.64, 4.65, 5.0 (2015–2020)
+              </td>
+            </tr>
+            <tr>
+              <td>CBC</td>
+              <td style="text-align: left">
+                2.8.13, 2.9.10, 2.10.5, 2.10.8, 2.10.12, 2.10.13 (2015–2026)
+              </td>
+            </tr>
+            <tr>
+              <td>HiGHS</td>
+              <td style="text-align: left">
+                1.2.2, 1.4.2, 1.6.0, 1.7.2, 1.9.0, 1.11.0, 1.13.1, 1.15.1
+                (2022–2026)
+              </td>
+            </tr>
+          </table>
+          <div class="note">
+            Por que medição: modelo analítico ou simulação teriam de prever como a
+            busca muda entre versões, que é o que queremos observar.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>4 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Ambiente e coleta</h2>
+
+      <div class="two-columns">
+        <div>
+          <h3>Máquina</h3>
+          <ul>
+            <li>
+              Notebook i5-1135G7, 8 GB, Ubuntu sob WSL2, na tomada, <em>turbo</em>
+              desligado, atualizações pausadas
+            </li>
+            <li>Uma <em>thread</em> por execução; até 320 MiB de memória</li>
+            <li>
+              Estado da máquina no início e no fim de cada sessão; carga a cada
+              minuto
+            </li>
+          </ul>
+          <h3>Compilação</h3>
+          <ul>
+            <li>
+              Nix com <code>nixpkgs</code> fixado, código-fonte oficial sem
+              alterações
+            </li>
+            <li>
+              Cada versão resolve um modelo mínimo e tem versão e compilador
+              conferidos antes de medir
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Execução</h3>
+          <ul>
+            <li>
+              Tempo de parede por relógio monotônico; CPU e memória pelo GNU
+              <code>time</code>
+            </li>
+            <li>
+              <em>Watchdog</em> externo 10 s após o limite (o limite interno do GLPK
+              já falhou)
+            </li>
+            <li>
+              Saída guardada intacta; resultado lido depois, do arquivo de solução
+            </li>
+          </ul>
+          <div class="code-block">make-design → harness → collect-results → caderno 06
+designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>5 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Projeto experimental</h2>
+
+      <ul>
+        <li>
+          Resposta: tempo de parede até provar o ótimo (menor é melhor).
+        </li>
+        <li>
+          Fator primário: a versão (6 a 8 níveis por <em>solver</em>). Fator
+          secundário: a instância, a separar, não a estimar.
+        </li>
+        <li>
+          Fatorial completo, com as mesmas instâncias, repetições e limites para os
+          três <em>solvers</em>, verificados automaticamente.
+        </li>
+        <li>
+          Instâncias escolhidas por pilotos com a versão mais nova de cada
+          <em>solver</em>: o GLPK, 25 vezes mais lento que o CBC, define o teto.
+          O critério nunca olhou a diferença entre versões.
+        </li>
+        <li>
+          Quatro sessões de cerca de seis horas, cada uma com ordem sorteada e
+          sementes próprias. A réplica está entre sessões e instâncias; as
+          repetições dentro da sessão entram pela média.
+        </li>
+      </ul>
+
+      <div class="note">
+        1920 execuções, todas no ótimo e abaixo do limite de tempo.
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>6 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Análise: razão de tempo com a instância como bloco</h2>
+
+      <p class="lead">
+        A instância multiplica o tempo de todas as versões, então comparamos
+        razões, sempre na mesma instância.
+      </p>
+
+      <div class="eq">
+        d<sub>i</sub> = ln t<sub>v,i</sub> − ln t<sub>0,i</sub>
+        &nbsp;&nbsp;⟶&nbsp;&nbsp; razão média = e<sup>d̄</sup>
+      </div>
+
+      <ul>
+        <li>
+          Razão abaixo de 1: a versão <em>v</em> é mais rápida que a mais antiga do
+          <em>solver</em>.
+        </li>
+        <li>IC de 95% com <em>t</em> de Student, 15 instâncias.</li>
+        <li>
+          17 comparações: correção de Holm. Só afirmamos diferença com
+          <em>p</em> corrigido abaixo de 0,05.
+        </li>
+        <li>
+          IC que inclui 1 significa efeito não detectado, não versão igual à base.
+        </li>
+        <li>
+          Conferência: o modelo ln t ~ versão + instância reproduz as mesmas razões.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>7 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Qualidade: o tempo bruto tem um pico por grupo de instâncias</h2>
+
+      <figure>
+        <img src="../analysis/06-campaign3/figures/hist-tempo-bruto.png"
+             alt="Histogramas do tempo até o ótimo por solver, em escala log, com vários picos." />
+        <figcaption>
+          Tempo até o ótimo de todas as execuções, por <em>solver</em>.
+        </figcaption>
+      </figure>
+
+      <p>
+        Os picos são grupos de instâncias de dificuldade parecida. Por isso a
+        comparação entre versões é feita dentro de cada instância.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>8 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Qualidade: o ruído entre execuções</h2>
+
+      <div class="stack3">
+        <img style="max-height: 220px" src="../analysis/06-campaign3/figures/hist-residuo-celula.png"
+             alt="Histogramas do resíduo por solver." />
+        <img style="max-height: 220px" src="../analysis/06-campaign3/figures/qq-residuo.png"
+             alt="Gráficos quantil-quantil do resíduo por solver." />
+      </div>
+
+      <ul class="small" style="margin-top: 14px">
+        <li>Ruído de cerca de 1,6% no GLPK e 11% no CBC e no HiGHS.</li>
+        <li>
+          HiGHS quase normal; CBC com caudas longas, compatíveis com a semente (o
+          2.8.13 levou 22 s numa sessão e 58 s nas outras, na mesma instância).
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>9 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Qualidade: sem deriva, exceto um aquecimento</h2>
+
+      <figure>
+        <img src="../analysis/06-campaign3/figures/sequencia-residuo.png"
+             style="max-height: 380px"
+             alt="Resíduo contra a ordem de execução, por solver e sessão." />
+        <figcaption>
+          Resíduo contra a ordem de execução, com média móvel de 30 execuções.
+        </figcaption>
+      </figure>
+
+      <p class="small">
+        As primeiras 60 execuções do GLPK na sessão 4, logo após compilar, ficaram
+        3% acima. Mantidas na análise; sem elas, nenhuma razão muda mais que 0,5%.
+        A defasagem lag-1 não mostra dependência entre execuções seguidas.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>10 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Efeito da versão dentro de cada <em>solver</em></h2>
+
+      <figure>
+        <img src="../analysis/06-campaign3/figures/efeito-versao-razao.png"
+             alt="Razão de tempo de cada versão contra a mais antiga, com IC de 95%." />
+        <figcaption>
+          Razão de tempo contra a versão mais antiga, com IC de 95%. Cada painel
+          tem a sua escala.
+        </figcaption>
+      </figure>
+
+      <div class="three-columns small">
+        <div>
+          <strong>GLPK:</strong> razões entre 1 e 1,2; nenhuma se separa da 4.57.
+        </div>
+        <div>
+          <strong>CBC:</strong> cerca de 23% mais rápido, mas o <em>p</em>
+          corrigido passa de 0,05: sugerido, não estabelecido.
+        </div>
+        <div>
+          <strong>HiGHS:</strong> de 4% a 11% mais lento; três versões se separam
+          da 1.2.2.
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>11 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>HiGHS: a perda se acumula aos poucos</h2>
+
+      <ul>
+        <li>
+          Todas as versões depois da 1.2.2 são mais lentas, e a perda cresce ao
+          longo das versões, com o maior salto na 1.11.0.
+        </li>
+        <li>
+          Nenhum passo entre versões vizinhas é detectável sozinho: só a soma deles.
+        </li>
+        <li>
+          A perda é a mesma em instâncias fáceis e difíceis.
+        </li>
+        <li>
+          Não quer dizer que o HiGHS piorou: medimos só o tempo até o ótimo em
+          cobertura binária, e as versões novas trazem melhorias em outros problemas.
+        </li>
+      </ul>
+
+      <div class="note">
+        É o resultado mais sólido do estudo: o HiGHS tem o menor desvio entre
+        instâncias, e o desenho detecta mudanças a partir de 2%.
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>12 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>GLPK: a média esconde efeitos grandes de sinais opostos</h2>
+
+      <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
+        <figure style="margin: 0">
+          <img src="../analysis/06-campaign3/figures/mapa-interacao-glpk.png"
+               style="max-height: 520px"
+               alt="Razão de tempo de cada versão do GLPK contra a 4.57, por instância." />
+        </figure>
+        <div>
+          <ul>
+            <li>
+              A 4.65 e a 5.0 levam 40% do tempo da 4.57 na sintética de 6% e são
+              mais lentas que ela em todo o conjunto C.
+            </li>
+            <li>
+              Nas versões 4.60 a 4.64, a <code>scpd1</code> leva o triplo.
+            </li>
+            <li>
+              Na Etapa 2, sem a 4.57, a 4.65 parecia ter dobrado a velocidade na
+              <code>scpd1</code>. Ela só recupera parte de uma piora surgida
+              entre a 4.57 e a 4.60.
+            </li>
+            <li>
+              O GLPK é determinístico: os <em>logs</em> mostram mais que o dobro de
+              iterações nas versões intermediárias.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>13 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>CBC: ganha nas instâncias fáceis, perde nas difíceis</h2>
+
+      <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
+        <figure style="margin: 0">
+          <img src="../analysis/06-campaign3/figures/mapa-interacao-cbc.png"
+               style="max-height: 520px"
+               alt="Razão de tempo de cada versão do CBC contra a 2.8.13, por instância." />
+        </figure>
+        <div>
+          <ul>
+            <li>
+              Nas seis instâncias mais fáceis, as versões novas levam de 40% a 77%
+              do tempo da 2.8.13.
+            </li>
+            <li>
+              Nas mais difíceis, <code>scpd2</code> e <code>scpd4</code>, levam 1,4
+              e 1,5 vez o tempo.
+            </li>
+            <li>
+              Por isso o ganho médio de 23% não se sustenta após a correção.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>14 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>A hipótese que se inverteu</h2>
+
+      <p class="lead">
+        Esperávamos ganhos maiores nas instâncias difíceis, com mais espaço para
+        melhorias de busca.
+      </p>
+
+      <figure>
+        <img src="../analysis/06-campaign3/figures/ganho-vs-dificuldade.png"
+             style="max-height: 330px"
+             alt="Razão de tempo da versão mais nova contra a mais antiga pela dificuldade da instância." />
+        <figcaption>
+          Versão mais nova contra a mais antiga, pela dificuldade (tempo médio dos
+          outros dois <em>solvers</em>). Eixos em escala log.
+        </figcaption>
+      </figure>
+
+      <p class="small">
+        No CBC, a razão sobe com a dificuldade, a partir da 2.10.5, com qualquer
+        uma das três medidas de dificuldade. No GLPK o IC da inclinação cobre zero;
+        no HiGHS não há relação.
+      </p>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>15 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>O que o desenho consegue detectar</h2>
+
+      <table>
+        <tr>
+          <th>Solver</th>
+          <th>Menor mudança detectável (15 instâncias)</th>
+          <th>Instâncias para detectar 10%</th>
+        </tr>
+        <tr><td>GLPK</td><td>12%</td><td>21</td></tr>
+        <tr><td>CBC</td><td>11%</td><td>20</td></tr>
+        <tr><td>HiGHS</td><td>2%</td><td>4</td></tr>
+      </table>
+
+      <ul>
+        <li>
+          Mais sessões não ajudariam: o desvio entre instâncias do GLPK quase não
+          mudou de uma para quatro sessões.
+        </li>
+        <li>
+          A variação vem de cada versão afetar cada instância de um jeito, não do
+          ruído. Só mais instâncias, ou um modelo da causa, estreitariam o IC.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>16 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Limitações</h2>
+
+      <ul>
+        <li>
+          Uma só máquina, em WSL2 e sem <em>turbo</em>: as sessões repetem o dia,
+          não o <em>hardware</em>.
+        </li>
+        <li>
+          O WSL2 não informa frequência real nem temperatura; a ausência de deriva
+          térmica se apoia no ruído de 1% do GLPK.
+        </li>
+        <li>
+          Uma classe de problema, numa faixa de dificuldade limitada pelo GLPK e
+          estreita para o CBC e o HiGHS (a maior parte entre 1 e 20 s).
+        </li>
+        <li>
+          A precisão é limitada pela variação entre instâncias, e a correção de Holm
+          é conservadora.
+        </li>
+        <li>
+          Cada versão do CBC usa as bibliotecas COIN-OR da sua época, cujo efeito se
+          soma ao do código.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>17 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Conclusões</h2>
+
+      <p class="lead">
+        Em <em>Set Covering</em> de 300 a 400 linhas, nesta máquina, nenhum
+        <em>solver</em> confirma que a versão nova é mais rápida.
+      </p>
+
+      <table>
+        <tr>
+          <th>Solver</th>
+          <th>O que muda entre versões</th>
+        </tr>
+        <tr>
+          <td>HiGHS</td>
+          <td style="text-align: left">
+            Até 11% mais lento, igual em instâncias fáceis e difíceis
+          </td>
+        </tr>
+        <tr>
+          <td>CBC</td>
+          <td style="text-align: left">
+            Cerca de metade do tempo nas fáceis, até 1,5 vez nas difíceis
+          </td>
+        </tr>
+        <tr>
+          <td>GLPK</td>
+          <td style="text-align: left">
+            Sem tendência; a versão mais rápida muda conforme a instância
+          </td>
+        </tr>
+      </table>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>18 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Recomendações</h2>
+
+      <h3>Para quem usa os <em>solvers</em></h3>
+      <ul>
+        <li>
+          Antes de atualizar, meça nas suas instâncias: a média pode esconder uma
+          piora.
+        </li>
+        <li>
+          CBC: a partir da 2.9 favorece instâncias de poucos segundos; a 2.8.13
+          venceu nas duas mais difíceis.
+        </li>
+        <li>
+          GLPK: teste a 4.57 e a 5.0; uma pode ser três vezes mais rápida, e nenhuma
+          vence sempre.
+        </li>
+        <li>HiGHS: atualizar não traz ganho de tempo nesses problemas.</li>
+      </ul>
+
+      <h3>Para quem mede</h3>
+      <ul>
+        <li>
+          Replicar em sessões separadas, usar a instância como bloco, comparar razões
+          em escala log, usar Student com poucas réplicas, corrigir comparações
+          múltiplas e reservar o início da sessão para aquecimento.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>19 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Dificuldades encontradas</h2>
+
+      <ul>
+        <li>
+          Achar instâncias que desafiassem o CBC e o HiGHS sem exceder o GLPK:
+          pilotos e instâncias sintéticas, com critério fixado antes de olhar
+          diferenças entre versões.
+        </li>
+        <li>
+          O GLPK 4.57 grava a solução num formato antigo e aparecia como erro.
+          Corrigido o leitor, as execuções ficaram válidas sem nova medição.
+        </li>
+        <li>
+          Duas sessões interrompidas por reinícios da máquina. A primeira foi
+          retomada no ponto em que parou; a quarta, parada após 38 minutos, foi
+          refeita do zero.
+        </li>
+        <li>
+          <em>Scripts</em> novos para pausar atualizações do Windows e para retomar ou
+          refazer sessões com segurança.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>20 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Próximos passos</h2>
+
+      <ul>
+        <li>
+          Mais instâncias em que o CBC e o HiGHS levem dezenas de segundos, sem o
+          teto do GLPK.
+        </li>
+        <li>Outras máquinas e outras classes de problema.</li>
+        <li>
+          Separar o efeito do código do CBC do efeito das bibliotecas COIN-OR.
+        </li>
+        <li>
+          Arquivar uma <em>release</em> do repositório no Zenodo, com DOI.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>21 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Reprodutibilidade</h2>
+
+      <ul>
+        <li>
+          Repositório público, ramo <code>etapa3</code>: projetos, registros brutos
+          imutáveis, tabelas, caderno e relatório.
+        </li>
+        <li>
+          Cada execução registra commit, <em>store path</em> do binário, versão
+          informada pelo <em>solver</em> e SHA-256 do modelo.
+        </li>
+        <li>
+          Figuras e tabelas saem do caderno <code>analysis/06-campaign3</code>.
+          Executado fora do Nix, com outras versões das bibliotecas de Python, gerou
+          tabelas idênticas.
+        </li>
+        <li>231 testes de unidade.</li>
+      </ul>
+
+      <div class="code-block">nix run .#analysis
+# ou, sem Nix:
+jupyter nbconvert --execute --to html analysis/06-campaign3/analysis.ipynb</div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>22 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-content">
+      <h2>Uso de IA</h2>
+
+      <ul>
+        <li>
+          Agente Kiro CLI, passo a passo e sob supervisão; o modelo é escolhido pelo
+          servidor e não foi registrado.
+        </li>
+        <li>
+          Com auxílio da IA: <em>scripts</em> de piloto, sessão e coleta, gerador de
+          instâncias, módulo de estatística e testes, caderno de análise, o texto do
+          relatório e estes slides.
+        </li>
+        <li>
+          Do autor: o desenho experimental, a escolha do problema e dos
+          <em>solvers</em>, as decisões de projeto e todas as medições.
+        </li>
+        <li>
+          Critério de aceitação: passar nos testes, reproduzir o resultado por outro
+          caminho e conferir os números com as tabelas geradas.
+        </li>
+      </ul>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>23 / 24</span>
+      </div>
+    </div>
+
+    <div class="slide slide-title">
+      <h1>Obrigado!</h1>
+      <div class="course">Perguntas?</div>
+      <div class="affiliation" style="margin-top: 20px">
+        github.com/gabrielstoffel/comp-sys-perf-analysis
+      </div>
+
+      <div class="footer">
+        <span>Gabriel Stoffel — UFRGS</span><span>24 / 24</span>
+      </div>
+    </div>
+  </body>
+</html>
