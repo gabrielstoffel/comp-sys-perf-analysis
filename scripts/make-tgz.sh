@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # make-tgz.sh — empacota o diretório de trabalho para a entrega (um .tgz).
 #
-# O Moodle aceita até 32 MB, então o pacote leva só o necessário para avaliar e
+# O Moodle aceita até 16 MB, então o pacote leva só o necessário para avaliar e
 # reproduzir a análise final (cadernos 06 e 07). O resto fica no GitHub:
 #   - o histórico do git (.git/);
+#   - os testes de unidade (etapa2/src/tests/);
+#   - as instâncias que não entram na campanha 3 (só as usadas vão no pacote);
 #   - os registros brutos das etapas anteriores (só os da campanha 3 entram);
 #   - os arquivos de solução de cada execução (o resultado deles já está em
 #     data/processed/; os logs, que o caderno 07 lê, entram);
@@ -17,7 +19,7 @@ cd "$(dirname "$0")/.."
 
 OUT="${1:-../entrega-tf.tgz}"
 NAME="$(basename "$PWD")"
-LIMIT_MB=32
+LIMIT_MB=16
 
 # Avisa se há mudanças não commitadas: o tgz reflete a árvore de trabalho.
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -42,7 +44,19 @@ for f in glob.glob("data/processed/campaign3-b*/results.csv"):
 print(" ".join(sorted(runs)))
 EOF
 )"
+read -r -a KEEP_INSTANCES <<< "$(python3 -c '
+import csv, glob
+names = set()
+for f in glob.glob("data/processed/campaign3-b*/results.csv"):
+    names |= {r["instance"] for r in csv.DictReader(open(f))}
+print(" ".join(sorted(names)))
+')"
+
 EXCLUDES=()
+for f in data/raw/orlib/*.txt; do
+  inst="$(basename "$f" .txt)"
+  [[ " ${KEEP_INSTANCES[*]} " == *" $inst "* ]] || EXCLUDES+=(--exclude="$NAME/$f")
+done
 for d in data/runs/harness-*; do
   run="$(basename "$d")"
   [[ " ${KEEP_RUNS[*]} " == *" $run "* ]] || EXCLUDES+=(--exclude="$NAME/$d")
@@ -50,6 +64,7 @@ done
 
 tar \
     --exclude="$NAME/.git" \
+    --exclude="$NAME/etapa2/src/tests" \
     --exclude="$NAME/references" \
     --exclude="$NAME/acmart-primary" \
     --exclude="$NAME/etapa3/decisoes-pos-piloto4d.md" \
@@ -66,8 +81,8 @@ tar \
     --exclude="*.blg" --exclude="*.toc" --exclude="*.fls" --exclude="*.fdb_latexmk" \
     -czf "$OUT" -C .. "$NAME"
 
-SIZE_MB=$(( $(stat -c %s "$OUT") / 1000000 ))
-echo "Gerado: $OUT (${SIZE_MB} MB; sessões brutas mantidas: ${#KEEP_RUNS[@]})"
+SIZE_MB=$(( $(stat -c %s "$OUT") / 1048576 ))
+echo "Gerado: $OUT (${SIZE_MB} MiB; sessões brutas: ${#KEEP_RUNS[@]}; instâncias: ${#KEEP_INSTANCES[@]})"
 tar -tzf "$OUT" | grep -c . | xargs echo "arquivos:"
 if [ "$SIZE_MB" -ge "$LIMIT_MB" ]; then
   echo "AVISO: o pacote passa de ${LIMIT_MB} MB." >&2

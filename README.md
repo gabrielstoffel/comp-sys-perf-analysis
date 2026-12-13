@@ -7,24 +7,26 @@ quatro sessões.
 
 - Relatório final: [`report/relatorio.pdf`](report/relatorio.pdf)
 - Apresentação final: [`slides/final-etapa3.html`](slides/final-etapa3.html) (PDF ao lado)
-- Repositório: https://github.com/gabrielstoffel/comp-sys-perf-analysis (ramo `etapa3`)
+- Repositório: https://github.com/gabrielstoffel/comp-sys-perf-analysis (ramo `main`)
 
 ## Arquivo de entrega e repositório completo
 
-O arquivo `.tgz` enviado no Moodle tem o limite de 32 MB, então leva só o necessário para avaliar o trabalho e
-refazer a análise final: código, testes, projetos experimentais, instâncias, as tabelas processadas, os registros
-brutos das quatro sessões da campanha 3 (sem os arquivos de solução, cujo conteúdo já está nas tabelas
+O arquivo `.tgz` enviado no Moodle tem o limite de 16 MB, então leva só o necessário para avaliar o trabalho e
+refazer a análise final: código, projetos experimentais, as 16 instâncias usadas, as tabelas processadas, os
+registros brutos das quatro sessões da campanha 3 (sem os arquivos de solução, cujo conteúdo já está nas tabelas
 processadas), os cadernos 06 e 07, o relatório e os slides. Nele, os cadernos 06 e 07 rodam e geram as mesmas
-tabelas, e os testes passam; um teste é pulado porque usa os registros dos pilotos, que ficam só no GitHub.
+tabelas do relatório.
 
-O repositório completo está em **https://github.com/gabrielstoffel/comp-sys-perf-analysis** (ramo `etapa3`), com:
+O repositório completo está em **https://github.com/gabrielstoffel/comp-sys-perf-analysis** (ramo `main`), com:
 
 - o histórico de versões (git);
+- os 231 testes de unidade, em `etapa2/src/tests/`;
+- todas as instâncias da OR-Library e as sintéticas descartadas nos pilotos, em `data/raw/orlib/`;
 - os registros brutos das etapas anteriores (pilotos e campanhas 1 e 2), em `data/runs/`;
 - os arquivos de solução de todas as execuções, em `data/runs/*/raw/*/solution`;
 - as notas de planejamento da Etapa 3, em `etapa3/`.
 
-Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-perf-analysis.git && git checkout etapa3`.
+Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-perf-analysis.git`.
 
 ## Resultado em uma frase por solver
 
@@ -37,7 +39,7 @@ Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-p
 | Pasta | Conteúdo |
 |---|---|
 | `etapa2/src/pipeline/` | Código do estudo (gerador do projeto, *harness*, leitores de solução, estatística). Ficou nesta pasta desde a Etapa 2 e é o código usado também na Etapa 3. |
-| `etapa2/src/tests/` | 231 testes de unidade. |
+| `etapa2/src/tests/` | 231 testes de unidade (só no GitHub; fora do pacote de entrega). |
 | `designs/` | Projetos experimentais (um CSV e um JSON de proveniência por campanha; `campaign3-b1` a `b4` são as quatro sessões finais). |
 | `data/raw/orlib/` | Instâncias originais da OR-Library, com `SHA256SUMS`. |
 | `data/expected/` | *Hashes* esperados dos arquivos MPS. |
@@ -70,7 +72,7 @@ git diff --stat analysis/06-campaign3/tables   # vazio: as tabelas saíram idên
 
 As duas formas geram as mesmas tabelas (conferido com versões diferentes das bibliotecas).
 
-### Testes
+### Testes (no repositório completo)
 
 ```sh
 cd etapa2/src && python3 -m pytest -q          # ou scripts/run-tests.sh
