@@ -29,7 +29,7 @@ quatro sessões.
 | `analysis/` | Cadernos Jupyter. **O `06-campaign3` e o `07-mecanismo` são os finais**: o 06 mede quanto o tempo muda entre versões, e o 07 explica por quê (gap de integralidade, iterações e fases do CBC, lidos dos logs brutos). Juntos geram todas as figuras e tabelas do relatório. Os de 01 a 05 são das etapas anteriores e ficam como histórico. |
 | `report/` | Relatório em LaTeX (classe `acmart`). |
 | `slides/` | Apresentações das três etapas (HTML 1280×720 e PDF). |
-| `etapa3/` | Caderno de laboratório da Etapa 3: plano, decisões após os pilotos e lições da Etapa 2. |
+| `etapa3/` | Roteiro de verificação humana dos resultados. |
 | `scripts/` | Pilotos, campanhas, retomada de sessão, coleta e registro de ambiente. |
 
 ## Reproduzir

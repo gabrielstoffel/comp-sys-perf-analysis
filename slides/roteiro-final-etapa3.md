@@ -184,7 +184,7 @@ a 26.
   DOI no Zenodo.
 - **Reprodutibilidade:** os dados brutos são imutáveis; o caderno 06 gerou tabelas idênticas fora
   do Nix.
-- **IA:** a IA auxiliou na operacionalização; desenho, decisões e medições são do autor.
+- **IA:** a IA auxiliou na operacionalização; desenho, decisões e medições são nossos.
 
 ---
 
