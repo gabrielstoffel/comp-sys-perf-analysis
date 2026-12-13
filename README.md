@@ -9,6 +9,23 @@ quatro sessões.
 - Apresentação final: [`slides/final-etapa3.html`](slides/final-etapa3.html) (PDF ao lado)
 - Repositório: https://github.com/gabrielstoffel/comp-sys-perf-analysis (ramo `etapa3`)
 
+## Arquivo de entrega e repositório completo
+
+O arquivo `.tgz` enviado no Moodle tem o limite de 32 MB, então leva só o necessário para avaliar o trabalho e
+refazer a análise final: código, testes, projetos experimentais, instâncias, as tabelas processadas, os registros
+brutos das quatro sessões da campanha 3 (sem os arquivos de solução, cujo conteúdo já está nas tabelas
+processadas), os cadernos 06 e 07, o relatório e os slides. Nele, os cadernos 06 e 07 rodam e geram as mesmas
+tabelas, e os testes passam; um teste é pulado porque usa os registros dos pilotos, que ficam só no GitHub.
+
+O repositório completo está em **https://github.com/gabrielstoffel/comp-sys-perf-analysis** (ramo `etapa3`), com:
+
+- o histórico de versões (git);
+- os registros brutos das etapas anteriores (pilotos e campanhas 1 e 2), em `data/runs/`;
+- os arquivos de solução de todas as execuções, em `data/runs/*/raw/*/solution`;
+- as notas de planejamento da Etapa 3, em `etapa3/`.
+
+Para trabalhar com tudo: `git clone https://github.com/gabrielstoffel/comp-sys-perf-analysis.git && git checkout etapa3`.
+
 ## Resultado em uma frase por solver
 
 - **HiGHS:** as versões após a 1.2.2 são até 11% mais lentas, igualmente em instâncias fáceis e difíceis.
@@ -26,10 +43,10 @@ quatro sessões.
 | `data/expected/` | *Hashes* esperados dos arquivos MPS. |
 | `data/runs/` | Registros brutos e imutáveis: um diretório `harness-*` por sessão, com saída de cada execução, `manifest.json` (commit, *hashes* do flake) e registros de ambiente. |
 | `data/processed/` | Uma tabela `results.csv` por campanha, extraída dos registros brutos. |
-| `analysis/` | Cadernos Jupyter. **O `06-campaign3` e o `07-mecanismo` são os finais**: o 06 mede quanto o tempo muda entre versões, e o 07 explica por quê (gap de integralidade, iterações e fases do CBC, lidos dos logs brutos). Juntos geram todas as figuras e tabelas do relatório. Os de 01 a 05 são das etapas anteriores e ficam como histórico. |
+| `analysis/` | Cadernos Jupyter. **O `06-campaign3` e o `07-mecanismo` são os finais**: o 06 mede quanto o tempo muda entre versões, e o 07 explica por quê (gap de integralidade, iterações e fases do CBC, lidos dos logs brutos). Juntos geram todas as figuras e tabelas do relatório. Os de 01 a 05 são das etapas anteriores e ficam como histórico; para executá-los, use o repositório completo. |
 | `report/` | Relatório em LaTeX (classe `acmart`). |
 | `slides/` | Apresentações das três etapas (HTML 1280×720 e PDF). |
-| `etapa3/` | Roteiro de verificação humana dos resultados. |
+| `etapa3/` | Roteiro de verificação humana dos resultados (no GitHub, também as notas de planejamento). |
 | `scripts/` | Pilotos, campanhas, retomada de sessão, coleta e registro de ambiente. |
 
 ## Reproduzir
