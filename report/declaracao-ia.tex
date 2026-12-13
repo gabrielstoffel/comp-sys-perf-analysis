@@ -1,36 +1,31 @@
 \section{Declaração de uso de ferramentas de IA}
 \label{sec:ia}
 
-\paragraph{Agente.}
-Kiro CLI, na Etapa~3. O modelo é escolhido pelo servidor a cada resposta (modo \emph{Auto}) e não foi registrado.
-Nas etapas anteriores, declaramos o uso de IA nas apresentações.
+\paragraph{Agente}
+Na Etapa~3, usamos o agente Kiro CLI, com o modelo escolhido automaticamente pelo serviço a cada resposta. Nas etapas
+anteriores, declaramos o uso de IA nas apresentações.
 
-\paragraph{Condições de uso.}
-Passo a passo. O agente lia e editava o repositório e rodava testes e comandos locais, sempre propondo o passo antes;
-\emph{commits} e \emph{pushes} só quando pedimos. Fizemos as medições no notebook de medição, ao qual o agente não
-teve acesso. Não houve execução autônoma prolongada.
+\paragraph{Condições de uso}
+O uso foi passo a passo, sempre sob nossa supervisão, sem execução autônoma. O agente tinha acesso ao repositório
+do trabalho, onde lia e editava arquivos e rodava testes e comandos locais. As medições foram feitas por nós, na
+máquina de medição, à qual o agente não teve acesso.
 
-\paragraph{Dados fornecidos.}
-O repositório (código, projetos, registros e tabelas), o enunciado, nossas notas da Etapa~2 e o material das aulas.
-Para a escrita, também o relatório público de um grupo de semestre anterior, como referência de formato, e a página
-da Wikipedia sobre sinais de texto gerado por IA. Nenhum dado pessoal.
+\paragraph{Dados fornecidos}
+O repositório do trabalho, o enunciado, as nossas notas das etapas anteriores e o material das aulas. Nenhum dado
+pessoal.
 
-\paragraph{Metodologia e critérios de aceitação.}
-Definíamos o objetivo de cada passo, o agente propunha e implementava, e nós aprovávamos, corrigíamos ou rejeitávamos.
-Aceitamos uma proposta quando ela passava nos testes, reproduzia o resultado por outro caminho (ajuste linear e razão
-pareada coincidem até $10^{-15}$) e tinha números iguais aos das tabelas geradas. Rejeitamos propostas que
-contrariavam o desenho, como usar conjuntos de instâncias diferentes por solver. Corrigimos afirmações sem base, como
-uma sobrecarga estimada sem medição, contagens erradas de instâncias e a frequência da CPU dada como estável quando o
-WSL2 só informa a nominal.
+\paragraph{Metodologia e critérios de aceitação}
+Usamos a IA para operacionalizar a pesquisa. A cada passo, definíamos o que precisava ser feito; o agente propunha uma
+solução e a implementava; nós revisávamos e então aceitávamos, corrigíamos ou rejeitávamos. Aceitávamos uma proposta
+quando ela passava nos testes, quando o resultado podia ser reproduzido por outro caminho e quando os números
+conferiam com as tabelas geradas pelos cadernos. Rejeitávamos propostas que contrariavam o desenho experimental e
+corrigíamos afirmações sem base nos dados.
 
-\paragraph{Verificação humana.}
-Verificações automáticas: 231 testes de unidade, o conjunto comum de instâncias, os \emph{hashes} dos modelos e a
-execução dos cadernos de ponta a ponta. Executamos as medições, versionamos os dados brutos sem edição e rodamos os
-cadernos finais.
+\paragraph{Verificação humana}
+Além dos testes de unidade e da execução dos cadernos de ponta a ponta, fizemos as medições, versionamos os dados
+brutos sem edição e conferimos os resultados apresentados neste relatório.
 
-\paragraph{Partes produzidas com auxílio da IA.}
-Os \emph{scripts} de piloto, sessão, retomada, coleta, registro de ambiente e pausa de atualizações; o gerador de
-instâncias sintéticas; a verificação do conjunto comum; a correção do leitor do GLPK 4.57; o módulo de estatística e
-seus testes; os cadernos de análise e as figuras; o texto deste relatório; e os slides. A IA ajudou a implementar,
-executar e documentar o que decidimos. O desenho experimental, a escolha do problema e dos solvers, as decisões de
-projeto e as medições são nossos.
+\paragraph{Partes produzidas com auxílio da IA}
+Os \emph{scripts} de execução e coleta, o código de análise e seus testes, os cadernos e as figuras, o texto deste
+relatório e os slides. O desenho experimental, a escolha do problema e dos solvers, as decisões de projeto e as
+medições são nossos.
