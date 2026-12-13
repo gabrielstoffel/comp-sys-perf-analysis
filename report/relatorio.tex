@@ -194,10 +194,13 @@ tamanho e densidade, para indicar se o efeito depende da instância. Também reg
 
 \subsection{Verificações}
 
-Para checar se as execuções são réplicas independentes, examinamos o resíduo (desvio do log do tempo em relação à
-combinação) em histograma, quantil-quantil, sequência e defasagem. A menor razão detectável
-com $n$ instâncias é a que iguala seu logaritmo à semi-largura do intervalo, $t_{n-1}\, s_D/\sqrt{n}$, em que $s_D$ é
-o desvio-padrão das diferenças entre versões.
+Antes de comparar versões, conferimos se as execuções se comportam como repetições de um mesmo experimento. Para
+cada execução, olhamos quanto o tempo se afasta da média da sua combinação de solver, versão e instância. Se esse
+desvio for só ruído, ele forma um sino em torno de zero, não muda ao longo da sessão e uma execução não ajuda a
+prever a seguinte. A Seção~\ref{sec:qualidade} mostra os gráficos de cada uma dessas checagens.
+
+Também calculamos o menor efeito que o experimento consegue ver: uma mudança menor que a metade da largura do
+intervalo de confiança não se distingue do acaso.
 
 %% =============================================================================================
 \subsection{Mecanismo}
