@@ -97,9 +97,7 @@ COIN-OR, e o HiGHS~\cite{huangfu2018}, da Universidade de Edimburgo, usam sement
 \subsection{Por que medição}
 
 Os solvers rodam numa máquina comum, e medir é a técnica de maior credibilidade~\cite{jain1991}; um modelo analítico
-ou uma simulação teria de prever como a busca muda entre versões, justamente o que queremos observar. Validamos a
-medição por dois caminhos: o ótimo de cada instância é o mesmo em todas as execuções, e as razões de tempo coincidem
-com as de um modelo linear (Seção~\ref{sec:analise}).
+ou uma simulação teria de prever como a busca muda entre versões, justamente o que queremos observar.
 
 %% =============================================================================================
 \FloatBarrier
@@ -110,7 +108,7 @@ com as de um modelo linear (Seção~\ref{sec:analise}).
 
 Usamos um notebook Intel Core i5-1135G7 (4 núcleos) com 8 GB, Ubuntu sob WSL2, na tomada, com \emph{turbo boost}
 desligado e atualizações do Windows pausadas. Cada execução usa uma \emph{thread}, com CPU quase igual ao tempo de
-parede e até 320 MiB de memória. Não fixamos a afinidade dos processos. Os \emph{scripts} registram o estado da máquina no
+parede. Não fixamos a afinidade dos processos. Os \emph{scripts} registram o estado da máquina no
 início e no fim de cada sessão e a carga a cada minuto.
 
 \subsection{Compilação}
@@ -188,8 +186,8 @@ versão igual à base.
 
 \subsection{Modelos lineares}
 
-O modelo $\ln t \sim \text{versão} + \text{instância}$ reproduz as razões e serve de conferência; um teste $F$ contra o
-modelo com interação entre versão, tamanho e densidade indica se o efeito depende da instância. Também regredimos a razão de tempo ($\log_2$) de cada versão sobre a dificuldade da instância, medida pelo tempo médio dos
+Um teste $F$ compara o modelo $\ln t \sim \text{versão} + \text{instância}$ com o modelo com interação entre versão,
+tamanho e densidade, para indicar se o efeito depende da instância. Também regredimos a razão de tempo ($\log_2$) de cada versão sobre a dificuldade da instância, medida pelo tempo médio dos
 \emph{outros dois} solvers, para que o ruído do próprio solver não apareça nos dois lados.
 
 \subsection{Verificações}
