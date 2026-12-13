@@ -10,7 +10,7 @@
 #   - os arquivos de solução de cada execução (o resultado deles já está em
 #     data/processed/; os logs, que o caderno 07 lê, entram);
 #   - material de terceiros (references/), o template ACM completo (acmart-primary/),
-#     as notas de decisão da Etapa 3, os roteiros de apresentação e .kiro/;
+#     as notas de decisão da Etapa 3, os .md de apoio dos slides e .kiro/;
 #   - caches e artefatos de compilação.
 #
 # Uso: scripts/make-tgz.sh [saida.tgz]    (padrão: ../entrega-tf.tgz)
@@ -71,8 +71,7 @@ tar \
     --exclude="$NAME/etapa3/plano-campanha3.md" \
     --exclude="$NAME/etapa3/licoes-etapa2.md" \
     --exclude="$NAME/.kiro" \
-    --exclude="$NAME/slides/roteiro-final-etapa3.md" \
-    --exclude="$NAME/slides/roteiro-parcial-etapa2.md" \
+    --exclude="$NAME/slides/*.md" \
     "${EXCLUDES[@]}" \
     --exclude="$NAME/data/runs/*/raw/*/solution" \
     --exclude="*:Zone.Identifier" \
