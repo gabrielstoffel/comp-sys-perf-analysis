@@ -381,9 +381,10 @@ pouco mais.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{decomposicao}
-  \caption{Razão de tempo, de iterações e de tempo por iteração contra a versão mais antiga, com IC de 95\%.}
-  \Description{GLPK: o tempo acompanha as iterações. CBC: iterações perto de 0,7 e tempo por iteração perto de 1,1.
-  HiGHS: iterações perto de 1 e tempo por iteração subindo até 1,15.}
+  \caption{Razão de iterações (em cima) e de tempo por iteração (embaixo) contra a versão mais antiga de cada solver,
+  com IC de 95\%. Acima da linha tracejada, a versão faz mais iterações ou gasta mais tempo em cada uma.}
+  \Description{Seis painéis. Em cima, iterações: GLPK acima de 1, CBC perto de 0,7, HiGHS em 1. Embaixo, tempo por
+  iteração: GLPK em torno de 1, CBC perto de 1,1, HiGHS subindo de 1,05 a 1,15 a partir da 1.11.0.}
   \label{fig:decomp}
 \end{figure}
 
