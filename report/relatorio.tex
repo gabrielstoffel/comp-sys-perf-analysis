@@ -47,6 +47,13 @@ Solvers de programação inteira mista de código aberto lançam versões vária
 mais rápida. Comparações informais usam poucas instâncias e execuções e não separam o efeito da versão do da
 instância e do ruído.
 
+Para solvers comerciais, o ganho entre versões já foi medido. Bixby~\cite{bixby2012} mostra que versões sucessivas
+do CPLEX ficaram muito mais rápidas na mesma máquina, e Achterberg e Wunderling~\cite{achterberg2013} estimam quanto
+cada componente do CPLEX contribui para isso. Esses estudos resumem o ganho por uma média sobre muitas instâncias.
+Lodi e Tramontani~\cite{lodi2013} mostram que o tempo de um solver MIP muda muito com alterações neutras, como
+permutar linhas ou trocar de máquina, o que exige repetir e controlar o ambiente. Aqui medimos solvers de código
+aberto, muitas versões de cada, e olhamos o efeito em cada instância, além da média.
+
 Perguntamos se, dentro de cada solver, o tempo para provar o ótimo em \emph{Set Covering} cai entre versões, em quais
 instâncias e em que ponto da história do solver. Não comparamos solvers entre si, pois compilações e configurações
 padrão diferem.
@@ -451,8 +458,19 @@ A resposta depende de onde (Tabela~\ref{tab:tradeoff}).
   \end{tabular}
 \end{table}
 
-A recomendação para quem usa esses solvers é medir nas próprias instâncias antes de atualizar, porque o efeito da
-versão depende da instância e uma média pode esconder uma piora. Para quem mede, o estudo reforça as práticas das
+Para quem usa esses solvers, a regra geral é medir nas próprias instâncias antes de atualizar, porque o efeito da
+versão depende da instância e uma média pode esconder uma piora. Os resultados também dão uma regra para cada solver:
+\begin{itemize}
+  \item No HiGHS, a perda é igual em toda instância. Quem resolve problemas binários desse tipo e não precisa das
+  novidades pode fixar uma versão anterior à 1.11.0, que perde até 6\% contra a 1.2.2, em vez de até 11\%.
+  \item No CBC, o gap de integralidade indica a versão. Nas nove instâncias com gap abaixo de 8\%, a 2.10.13 levou
+  de 40\% a 85\% do tempo da 2.8.13; acima disso, de 0,8 a 1,5 vez. O gap pode ser estimado antes, com a relaxação
+  linear e uma solução viável qualquer. O limiar vem de 15 instâncias e é aproximado.
+  \item No GLPK, nenhuma versão é a melhor em todas as instâncias. Como ele é determinístico, uma execução por versão
+  e instância basta para escolher.
+\end{itemize}
+
+Para quem mede, o estudo reforça as práticas das
 Seções~\ref{sec:doe} e~\ref{sec:analise}, uma folga de aquecimento no início de cada sessão e o uso de contadores do
 próprio solver, como iterações e fases, para explicar o que o tempo mostra.
 

@@ -48,7 +48,9 @@ a 26.
 ### Slide 2: A pergunta
 - **Diz:** dentro de cada solver, o tempo para provar o ótimo cai entre versões? Em quais
   instâncias, em que ponto da história?
-- **Fale:** a suposição comum é que a versão nova é mais rápida. A comparação é dentro de cada
+- **Fale:** a suposição comum é que a versão nova é mais rápida. No CPLEX, comercial, o ganho entre
+  versões já foi medido (Bixby; Achterberg e Wunderling), mas como média sobre muitas instâncias.
+  A diferença aqui: código aberto, muitas versões e o efeito em cada instância. A comparação é dentro de cada
   solver; não comparamos solvers entre si.
 - **Pergunta provável:** "qual solver é melhor?" → fora do escopo; compilações e configurações
   padrão diferem, então a comparação não seria justa.
@@ -168,8 +170,12 @@ a 26.
   rápida nesses problemas.
 
 ### Slide 22: O que fazer com isso
-- **Fale:** para quem usa, a recomendação única é medir nas próprias instâncias. Para quem mede,
-  as cinco práticas.
+- **Fale:** a regra geral é medir nas próprias instâncias. Depois, uma regra por solver: no HiGHS,
+  versão anterior à 1.11.0; no CBC, o gap de integralidade decide (abaixo de cerca de 8%, a 2.10
+  ganha); no GLPK, uma execução por versão basta, porque ele é determinístico. Para quem mede, as
+  cinco práticas.
+- **Pergunta provável:** "o limiar de 8% é confiável?" → vem de 15 instâncias e é aproximado; nas
+  nove abaixo dele a 2.10 ganhou em todas.
 
 ### Slides 23 a 27
 - **Dificuldades:** instâncias que desafiassem CBC e HiGHS sem estourar o GLPK; o leitor do

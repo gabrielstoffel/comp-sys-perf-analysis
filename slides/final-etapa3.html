@@ -370,6 +370,11 @@
           poucas instâncias e execuções e não separam versão, instância e ruído.
         </li>
         <li>
+          O ganho entre versões já foi medido no CPLEX, comercial, como média sobre
+          muitas instâncias (Bixby 2012; Achterberg e Wunderling 2013). Aqui: código
+          aberto, muitas versões e o efeito em cada instância.
+        </li>
+        <li>
           Três <em>solvers</em> de código aberto: GLPK, CBC e HiGHS, com 20 versões
           no total.
         </li>
@@ -1077,6 +1082,14 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
         Antes de atualizar, meça nas suas instâncias. O efeito da versão depende da
         instância, e uma média pode esconder uma piora.
       </p>
+      <ul class="small">
+        <li><strong>HiGHS:</strong> sem precisar das novidades, fixar uma versão anterior à
+          1.11.0 limita a perda a 6%, contra até 11%.</li>
+        <li><strong>CBC:</strong> com gap de integralidade abaixo de cerca de 8%, a 2.10 levou
+          de 40% a 85% do tempo; acima, de 0,8 a 1,5 vez. O gap se estima antes de resolver.</li>
+        <li><strong>GLPK:</strong> nenhuma versão vence em todas; por ser determinístico, uma
+          execução por versão e instância basta para escolher.</li>
+      </ul>
 
       <h3>Para quem mede</h3>
       <ul>
