@@ -1,6 +1,6 @@
 # Roteiro de apresentação: Etapa 3 (Final)
 
-Fonte: `slides/final-etapa3.html` e `final-etapa3.pdf` (27 slides).
+Fonte: `slides/final-etapa3.html` e `final-etapa3.pdf` (26 slides).
 
 ## Visão geral
 
@@ -17,12 +17,12 @@ ruído.
 5. Mecanismo: por que o tempo muda (slides 16 e 17).
 6. Poder e limitações (slides 18 e 19).
 7. Etapa 2 contra Etapa 3, conclusões e o que fazer (slides 20 a 22).
-8. Dificuldades, próximos passos, reprodutibilidade, IA (slides 23 a 27).
+8. Dificuldades, reprodutibilidade, IA (slides 23 a 26).
 
 **Tempo (20 min):** cerca de 1,5 min na parte 1, 4 min no método, 2 min na qualidade, 5 min nos
 resultados, 3 min no mecanismo, 1,5 min em poder e limitações, 2 min nas conclusões e 1 min no
 fechamento. Se faltar tempo, passe rápido pelos slides 8 a 10 (uma frase cada) e pelos slides 23
-a 26.
+a 25.
 
 **Força de cada afirmação.** Use estes graus ao falar e ao responder perguntas.
 
@@ -177,11 +177,9 @@ a 26.
 - **Pergunta provável:** "o limiar de 8% é confiável?" → vem de 15 instâncias e é aproximado; nas
   nove abaixo dele a 2.10 ganhou em todas.
 
-### Slides 23 a 27
+### Slides 23 a 26
 - **Dificuldades:** instâncias que desafiassem CBC e HiGHS sem estourar o GLPK; o leitor do
   GLPK 4.57; as sessões interrompidas.
-- **Próximos passos:** mais instâncias, outras máquinas, separar código e bibliotecas no CBC,
-  DOI no Zenodo.
 - **Reprodutibilidade:** os dados brutos são imutáveis; o caderno 06 gerou tabelas idênticas fora
   do Nix.
 - **IA:** a IA auxiliou na operacionalização; desenho, decisões e medições são nossos.
