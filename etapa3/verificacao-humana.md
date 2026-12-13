@@ -70,7 +70,7 @@ Abra `report/relatorio.pdf` ao lado do caderno exportado (`analysis/06-campaign3
 | 6.4 Mecanismo | **[P]** 30% menos iterações, 12% e 15% mais caras | `07/tables/decomposicao.tex` |
 | 6.4 Mecanismo | raiz 60%, árvore 1,2 vez, correlação 0,8, critérios do modelo | caderno 07, seção 6 |
 | 6.5 Poder | 2%, 11%, 12%; instâncias para 10% | `06/tables/poder.tex` |
-| 8 Conclusões | **[P]** tabela de trade-off; 6% e 11% (HiGHS); gap de 8%, 40% a 85%, 0,8 a 1,5 vez (CBC) | `06/tables/efeito-versao.tex`; caderno 07, seções 3 e 4 (gap por instância e razões da 2.10.13) |
+| 8 Conclusões | **[P]** tabela de trade-off; 6% e 11% (HiGHS); gap de 8%, 40% a 85%, 0,8 a 1,5 vez (CBC) | `06/tables/efeito-versao.tex`; gap por instância no caderno 07, seção 3; razão por instância no mapa do CBC (Figura do relatório, coluna 2.10.13) |
 
 ## 5. As figuras dizem o que o texto diz (15 min)
 
