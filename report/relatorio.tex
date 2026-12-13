@@ -76,12 +76,12 @@ o mesmo arquivo serve para todas as versões, e só o solver muda.
 
 \subsection{Instâncias}
 
-Usamos os conjuntos 4 e A a D de Beasley~\cite{beasley1987}, disponíveis na OR-Library~\cite{beasley1990orlib}, e
-duas instâncias sintéticas geradas com a mesma receita: custos de 1 a 100, dez vezes mais colunas que linhas, e cada
-elemento pertence a cada subconjunto com probabilidade igual à densidade. As sementes da geração estão registradas, e
-o SHA-256 de cada arquivo MPS é conferido, o que garante que todas as versões resolvem exatamente o mesmo modelo. A
-OR-Library é a referência clássica para esse problema, mas é antiga e tem instâncias pequenas. Por isso, os
-resultados valem para \emph{Set Covering} de algumas centenas de linhas, e não para MILP em geral.
+Usamos instâncias clássicas de Beasley~\cite{beasley1987}, disponíveis na OR-Library~\cite{beasley1990orlib}, e
+duas instâncias sintéticas geradas com a mesma receita, com sementes registradas. No início de cada sessão, o \emph{hash} de
+cada arquivo é conferido contra o valor esperado, e cada execução registra esse \emph{hash}; assim, todas as
+versões resolvem exatamente o mesmo modelo. A OR-Library
+é a referência clássica para esse problema, mas é antiga e tem instâncias pequenas. Por isso, os resultados valem
+para \emph{Set Covering} de algumas centenas de linhas, e não para MILP em geral.
 
 \subsection{Solvers e versões}
 
@@ -118,20 +118,17 @@ estado da máquina no início e no fim de cada sessão e a carga a cada minuto.
 
 \subsection{Compilação}
 
-Todas as versões são compiladas com o Nix~\cite{dolstra2004}, que fixa as versões de todas as dependências (pelo
-\texttt{nixpkgs}) e usa o código-fonte oficial de cada solver. Só mudamos o mínimo necessário para compilar as
-versões antigas: o padrão de C do GLPK, as bibliotecas COIN-OR da época do CBC 2.8 e 2.9 e um arquivo de
-empacotamento do HiGHS 1.4.2. Antes de medir, cada versão resolve um modelo pequeno de teste, e conferimos a versão e
-o compilador que ela informa.
+Todas as versões são compiladas com o Nix~\cite{dolstra2004}, que fixa as versões de todas as dependências e usa o
+código-fonte oficial de cada solver. Nas versões mais antigas, mudamos só o mínimo necessário para que compilassem,
+como usar as bibliotecas da época. Antes de medir, cada versão resolve um modelo pequeno de teste, e conferimos a
+versão que ela informa.
 
 \subsection{Execução e registro}
 
 Um programa de controle (\emph{harness}) executa as rodadas na ordem do projeto experimental e mede cada execução
-completa do solver. O tempo de parede vem de um relógio monotônico; o tempo de CPU e a memória de pico vêm do GNU
-\texttt{time}. Um \emph{watchdog} encerra o processo 10 s depois do limite de tempo, caso o limite interno do solver
-não seja respeitado. Isso custa só dois processos extras por execução, o que é desprezível diante de tempos de
-segundos a minutos. A saída de cada execução é guardada sem alteração. O resultado (se chegou ao ótimo, o valor e o
-\emph{gap}) é lido depois, do arquivo de solução, que muda menos entre versões do que o \emph{log}.
+completa do solver: o tempo de parede, o tempo de CPU e a memória de pico. Se o solver não respeitar o próprio limite
+de tempo, um \emph{watchdog} encerra o processo. A saída de cada execução é guardada sem alteração, e o resultado (se
+chegou ao ótimo e com que valor) é lido depois, do arquivo de solução.
 
 %% =============================================================================================
 \FloatBarrier
@@ -147,15 +144,14 @@ solvers usam as mesmas instâncias, repetições e limites, e um \emph{script} c
 
 \subsection{Escolha das instâncias}
 
-Como os três solvers usam as mesmas instâncias, o GLPK, cerca de 25 vezes mais lento que o CBC, limita o quão
-difíceis elas podem ser. Para escolhê-las, fizemos três rodadas de teste (pilotos) com a versão mais nova de cada
-solver. Procuramos instâncias que o GLPK resolve em cerca de 20 minutos e que levam dezenas de segundos nos outros
-dois. Nessa escolha, usamos só o tempo de uma versão, nunca a diferença entre versões, para não enviesar o resultado.
-Descartamos as instâncias que o GLPK não terminou e as que todos resolviam em menos de 8 s.
+Como os três solvers usam as mesmas instâncias, o GLPK, muito mais lento que os outros dois, limita o quão
+difíceis elas podem ser. Para escolhê-las, fizemos rodadas de teste (pilotos) com a versão mais nova de cada solver
+e procuramos instâncias que o GLPK ainda resolve em tempo razoável e que não sejam triviais para o CBC e o HiGHS.
+Nessa escolha, olhamos só o tempo de uma versão, nunca a diferença entre versões, para não enviesar o resultado.
 
-Restaram 16 instâncias (Tabela~\ref{tab:instancias}). A \texttt{scp41}, resolvida em menos de 0,1 s, serve só para
-conferir se as respostas estão corretas; a análise de tempo usa as outras 15. No GLPK, os tempos vão de segundos a
-mais de dez minutos; no CBC e no HiGHS, a maioria fica entre 1 e 20 s.
+Restaram 16 instâncias (Tabela~\ref{tab:instancias}). A menor delas, a \texttt{scp41}, serve só para conferir se as
+respostas estão corretas; a análise de tempo usa as outras 15. No GLPK, os tempos vão de segundos a mais de dez
+minutos; no CBC e no HiGHS, a maioria fica em poucos segundos.
 
 \begin{table}[htbp]
   \caption{Instâncias, repetições por sessão, limite de tempo e tempo mediano até o ótimo de cada solver (todas as
@@ -167,12 +163,11 @@ mais de dez minutos; no CBC e no HiGHS, a maioria fica entre 1 e 20 s.
 
 \subsection{Sessões, ordem e repetições}
 
-O projeto completo foi executado quatro vezes, em sessões de cerca de seis horas, cada uma com a ordem das execuções
-sorteada e sementes próprias. Cada sessão é um bloco: repete o experimento em outro dia e em outra ordem, na mesma
-máquina. Dentro de uma sessão, as instâncias mais pesadas para o GLPK rodam uma vez, e as demais, duas. Repetir mais
-custaria horas e ajudaria pouco, porque o ruído do GLPK é de cerca de 1,6\%. As repetições que contam para a análise
-são as sessões e as instâncias; as repetições dentro de uma sessão só entram pela média. Nenhuma das 1920 execuções
-atingiu o limite de tempo (600 s, ou 1500 s nas três instâncias mais pesadas).
+O projeto completo foi executado quatro vezes, em sessões separadas, cada uma com a ordem das execuções sorteada e
+sementes próprias. Cada sessão é um bloco: repete o experimento em outro dia e em outra ordem, na mesma máquina.
+Dentro de uma sessão, cada combinação roda uma ou duas vezes; repetir mais custaria horas e ajudaria pouco, porque o
+que limita a precisão é a variação entre instâncias, não o ruído entre execuções. As repetições que contam para a análise são as sessões e as instâncias. Nenhuma
+execução atingiu o limite de tempo.
 
 %% =============================================================================================
 \FloatBarrier
@@ -192,12 +187,12 @@ quer dizer que a versão leva 80\% do tempo da mais antiga. Usamos a média geom
 referência, o resultado simplesmente vira o inverso. Com a média aritmética das razões isso não acontece, e a
 conclusão pode mudar conforme a referência escolhida~\cite{jain1991}.
 
-O intervalo de confiança de 95\% usa a distribuição $t$ de Student com 14 graus de liberdade, porque temos 15
-instâncias~\cite{aula-ic,jain1991}. Esse cálculo supõe que os $d_i$ sigam aproximadamente uma normal. A suposição vale para
+O intervalo de confiança de 95\% usa a distribuição $t$ de Student, adequada quando há poucas amostras, aqui as
+15 instâncias~\cite{aula-ic,jain1991}. Esse cálculo supõe que os $d_i$ sigam aproximadamente uma normal. A suposição vale para
 o CBC e o HiGHS; no GLPK 4.60 a 4.64, a \texttt{scpd1} destoa das demais, mas um
 intervalo calculado por reamostragem (\emph{bootstrap}) fica parecido.
 
-Como fazemos 17 comparações com 95\% de confiança cada, uma ou duas podem parecer significativas só por acaso. Para
+Como fazemos muitas comparações, algumas podem parecer significativas só por acaso. Para
 evitar isso, corrigimos os valores de $p$ pelo método de Holm~\cite{holm1979} e só afirmamos que há diferença quando o
 $p$ corrigido fica abaixo de 0,05. Os intervalos mostrados não passam por essa correção, então um intervalo pode não
 incluir 1 e, mesmo assim, o $p$ corrigido ficar acima de 0,05. Quando o intervalo inclui 1, dizemos que não
@@ -208,8 +203,8 @@ detectamos efeito, o que é diferente de dizer que a versão é igual à mais an
 Além das razões, ajustamos dois tipos de regressão. O modelo $\ln t \sim \text{versão} + \text{instância}$ supõe que
 cada versão muda o tempo pelo mesmo fator em todas as instâncias. Um teste $F$ compara esse modelo com outro em que o
 efeito da versão pode depender do tamanho e da densidade da instância; se o segundo explica bem melhor os dados, o
-efeito depende da instância. Também regredimos o logaritmo na base 2 da razão de tempo de cada versão sobre a
-dificuldade da instância. Medimos a dificuldade pelo tempo médio dos \emph{outros dois} solvers, e não do próprio,
+efeito depende da instância. Também fazemos uma regressão da razão de tempo de cada versão sobre a dificuldade da
+instância. Medimos a dificuldade pelo tempo médio dos \emph{outros dois} solvers, e não do próprio,
 para que o ruído do solver analisado não apareça dos dois lados da regressão.
 
 \subsection{Verificações}
@@ -243,8 +238,8 @@ raiz do tempo gasto na árvore de busca.
 \subsection{Qualidade das medições}
 \label{sec:qualidade}
 
-Todas as 1920 execuções chegaram ao ótimo, e, em cada instância, o valor encontrado foi o mesmo em todas as versões
-e solvers. O
+Todas as execuções chegaram ao ótimo, e, em cada instância, o valor encontrado foi o mesmo em todas as versões e
+solvers. O
 histograma do tempo bruto tem vários picos, um para cada grupo de instâncias de dificuldade parecida
 (Figura~\ref{fig:hist-bruto}). A instância pesa muito no tempo, e por isso comparamos versões sempre dentro da mesma
 instância.
@@ -258,9 +253,9 @@ instância.
 \end{figure}
 
 O ruído entre execuções é de cerca de 1,6\% no GLPK e de 11\% no CBC e no HiGHS (Figura~\ref{fig:hist-resid}). No
-HiGHS, os desvios seguem quase uma normal (Figura~\ref{fig:qq}). No CBC, a maioria fica perto da média, mas há caudas
-longas, o que combina com o efeito da semente aleatória: o CBC 2.8.13 levou 22 s numa sessão e 58 s nas outras, na
-mesma instância.
+HiGHS, os desvios seguem quase uma normal (Figura~\ref{fig:qq}). No CBC, a maioria fica perto da média, mas há algumas
+execuções muito mais lentas, o que combina com o efeito da semente aleatória: numa mesma instância, o CBC 2.8.13
+levou menos da metade do tempo numa sessão do que nas outras.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{hist-residuo-celula}
@@ -314,24 +309,24 @@ e as conclusões continuam as mesmas.
   \input{\tabdir/efeito-versao}
 \end{table}
 
-No HiGHS (Figura~\ref{fig:efeito}, Tabela~\ref{tab:efeito}), todas as versões depois da 1.2.2 são mais lentas, de
-4\% a 11\%, e três delas se separam da 1.2.2 depois da correção de Holm. A perda vai se acumulando ao longo das
+No HiGHS (Figura~\ref{fig:efeito}, Tabela~\ref{tab:efeito}), todas as versões depois da 1.2.2 são mais lentas, até 11\%,
+e as maiores perdas se sustentam depois da correção de Holm. A perda vai se acumulando ao longo das
 versões, com o maior salto na 1.11.0; nenhuma mudança entre duas versões vizinhas é grande o bastante para ser
 detectada sozinha.
 
-No CBC, a 2.9.10 leva 23\% menos tempo que a 2.8.13, e as versões seguintes ficam no mesmo patamar. O intervalo não
-inclui 1, mas o $p$ corrigido fica acima de 0,05. O ganho é sugerido pelos dados, mas não fica estabelecido; a
+No CBC, a 2.9.10 leva cerca de um quarto a menos de tempo que a 2.8.13, e as versões seguintes ficam no mesmo
+patamar. O intervalo não inclui 1, mas a diferença não se sustenta depois da correção. O ganho é sugerido pelos dados, mas não fica estabelecido; a
 Seção~\ref{sec:instancia} mostra por quê.
 
-No GLPK, nenhuma versão se separa da 4.57 (as razões ficam entre 1 e 1,2). Como mostra a seção seguinte, a média
+No GLPK, nenhuma versão se separa da 4.57. Como mostra a seção seguinte, a média
 esconde efeitos grandes, que vão em direções opostas em instâncias diferentes.
 
 \subsection{O efeito depende da instância}
 \label{sec:instancia}
 
-No GLPK (Figura~\ref{fig:mapa-glpk}), a 4.65 e a 5.0 levam 40\% do tempo da 4.57 na instância sintética de 6\%
-de densidade, mas são mais lentas que ela em todas as instâncias do conjunto C. Nas versões 4.60 a 4.64, a
-\texttt{scpd1} leva o triplo do tempo.
+No GLPK (Figura~\ref{fig:mapa-glpk}), as versões mais novas são bem mais rápidas que a 4.57 numa das instâncias
+sintéticas, mas mais lentas em todo o conjunto C. Nas versões intermediárias, a \texttt{scpd1} leva o triplo do
+tempo.
 
 \begin{figure}[htbp]
   \centering
