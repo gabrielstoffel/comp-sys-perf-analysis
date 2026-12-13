@@ -194,8 +194,8 @@ referência, o resultado simplesmente vira o inverso. Com a média aritmética d
 conclusão pode mudar conforme a referência escolhida~\cite{jain1991}.
 
 O intervalo de confiança de 95\% usa a distribuição $t$ de Student com 14 graus de liberdade, porque temos 15
-instâncias~\cite{aula-ic,jain1991}. Esse cálculo supõe que os $d_i$ sigam aproximadamente uma normal. No caderno de
-análise, a suposição vale para o CBC e o HiGHS; no GLPK 4.60 a 4.64, a \texttt{scpd1} destoa das demais, mas um
+instâncias~\cite{aula-ic,jain1991}. Esse cálculo supõe que os $d_i$ sigam aproximadamente uma normal. A suposição vale para
+o CBC e o HiGHS; no GLPK 4.60 a 4.64, a \texttt{scpd1} destoa das demais, mas um
 intervalo calculado por reamostragem (\emph{bootstrap}) fica parecido.
 
 Como fazemos 17 comparações com 95\% de confiança cada, uma ou duas podem parecer significativas só por acaso. Para
