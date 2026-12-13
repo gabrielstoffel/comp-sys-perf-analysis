@@ -1,23 +1,20 @@
-%% Relatório final: Análise de Desempenho de Sistemas Computacionais (UFRGS).
-%% Template: ACM Primary Article Template (acmart), classe `acmsmall`.
-%% A classe acmart.cls desta pasta é a v2.22, a versão que o link do enunciado serve hoje
-%% (o texto do enunciado cita a 2.14).
-\documentclass[acmsmall]{acmart}
+%% Relatório final, Análise de Desempenho de Sistemas Computacionais (UFRGS).
+%% Classe acmart (acmsmall), v2.22. Estrutura e estilo: .kiro/skills/relatorio-final.
+\documentclass[acmsmall,nonacm]{acmart}
 
 \usepackage[brazilian]{babel}
+\usepackage{placeins}  % \FloatBarrier: figuras e tabelas não passam para a seção seguinte
 \graphicspath{{../analysis/06-campaign3/figures/}}
 
 \setcopyright{none}
 \settopmatter{printacmref=false}
-\renewcommand\footnotetextcopyrightpermission[1]{}
-\pagestyle{plain}
+\AtBeginDocument{\renewcommand\keywordsname{Palavras-chave}}
 
 \newcommand{\tabdir}{../analysis/06-campaign3/tables}
-\newcommand{\solver}[1]{\textsc{#1}}
 
 \begin{document}
 
-\title{Evolução do desempenho de solvers de programação inteira mista de código aberto em problemas de \emph{Set Covering}: GLPK, CBC e HiGHS}
+\title{O tempo de solução de GLPK, CBC e HiGHS entre versões, em problemas de \emph{Set Covering}}
 
 \author{Gabriel Stoffel}
 \affiliation{%
@@ -25,526 +22,402 @@
   \city{Porto Alegre}
   \country{Brasil}}
 \email{stoffelg015@gmail.com}
+\authorsaddresses{}
 
 \begin{abstract}
-Atualizar um solver de programação inteira mista (MILP) costuma ser tratado como um ganho garantido de desempenho.
-Este trabalho mede se isso vale para três solvers de código aberto, GLPK, CBC e HiGHS, em 20 versões lançadas entre
-2015 e 2026, sobre 16 instâncias de \emph{Set Covering}. As medições somam 1920 execuções (23,6 h de solver)
-organizadas em quatro blocos replicados em sessões separadas, num único notebook com ambiente controlado e
-compilações reprodutíveis por Nix. A comparação é feita dentro de cada solver, com a instância como bloco, razões
-de tempo em escala logarítmica, intervalos de confiança de Student e correção de Holm para comparações múltiplas.
-Os resultados são: (i) todas as versões do HiGHS posteriores à 1.2.2 são mais lentas, entre 4\% e 11\%, e a 1.13.1
-se separa do ruído (+11\%, $p$ ajustado 0,003); (ii) no CBC, o ganho médio de 23\% da 2.9.10 não se sustenta
-após a correção ($p$ ajustado 0,11) porque depende da dificuldade: as versões novas levam cerca de metade do tempo
-em instâncias fáceis e até 1,5 vez o tempo nas difíceis; (iii) o GLPK não evolui de forma monótona, com razões de 0,40
-a 3,1 entre instâncias e nenhum efeito médio detectável. O desenho consegue enxergar mudanças médias de cerca de
-12\% no GLPK e no CBC e de 2,3\% no HiGHS. Todo o pipeline, dos dados brutos às figuras, está versionado.
+Supõe-se que a versão nova de um solver de programação inteira mista (MILP) seja mais rápida. Testamos isso em 20
+versões de GLPK, CBC e HiGHS, em instâncias de \emph{Set Covering} da OR-Library, comparando cada versão com a mais
+antiga do mesmo solver na mesma instância. O HiGHS ficou até 11\% mais lento depois da 1.2.2, igualmente em
+instâncias fáceis e difíceis. O CBC, a partir da 2.9, leva cerca de metade do tempo nas instâncias fáceis e até 1,5
+vez o tempo nas difíceis. No GLPK, a versão mais rápida muda conforme a instância. Antes de atualizar, é preciso
+medir nas próprias instâncias.
 \end{abstract}
 
 \keywords{programação inteira mista, \emph{Set Covering}, GLPK, CBC, HiGHS, medição de desempenho,
-reprodutibilidade, intervalos de confiança}
+reprodutibilidade}
 
 \maketitle
 
-%% ---------------------------------------------------------------------------------------------
+%% =============================================================================================
+\FloatBarrier
 \section{Introdução}
 \label{sec:intro}
 
-Solvers de programação inteira mista (MILP) são usados em planejamento, logística e otimização combinatória, e
-os de código aberto evoluem de forma contínua. A expectativa comum é que uma versão mais nova resolva o mesmo
-problema em menos tempo. Essa expectativa raramente é medida com método: comparam-se poucas instâncias, em
-poucas execuções, sem separar o efeito da versão do efeito da instância nem do ruído da máquina.
+Solvers de programação inteira mista de código aberto lançam versões várias vezes por ano, e supõe-se que a nova seja
+mais rápida. Comparações informais usam poucas instâncias e execuções e não separam o efeito da versão do da
+instância e do ruído.
 
-Este trabalho pergunta, \emph{dentro de cada solver}, se o tempo para provar a solução ótima de problemas de
-\emph{Set Covering} melhora entre versões e, quando muda, em que instâncias e em que momento da história do
-solver. A comparação entre solvers é secundária, porque as compilações e as configurações padrão são
-diferentes.
+Perguntamos se, dentro de cada solver, o tempo para provar o ótimo em \emph{Set Covering} cai entre versões, em quais
+instâncias e em que ponto da história do solver. Não comparamos solvers entre si, pois compilações e configurações
+padrão diferem.
 
-O estudo estende uma medição anterior do mesmo projeto (12 versões, 6 instâncias, repetições seguidas em uma
-única sessão). Aquela medição tinha três limitações que este relatório trata de frente: as instâncias eram fáceis
-para o CBC e o HiGHS (1 a 10 s), perto do piso de ruído; as 20 repetições de cada célula rodaram na mesma
-sessão e, pela aula de comparação de alternativas~\cite{aula-ic}, são pseudo-réplicas que estreitam o intervalo
-de confiança sem torná-lo mais confiável; e havia uma só instância por combinação de tamanho e densidade, de
-modo que o efeito da versão não se separava do efeito de ``aquela instância''.
+Uma medição anterior deste projeto tinha três problemas: instâncias que o CBC e o HiGHS resolviam em segundos, perto
+do ruído; repetições seguidas na mesma sessão, que são pseudo-réplicas e estreitam o intervalo de confiança sem
+torná-lo confiável~\cite{aula-ic}; e uma só instância por tamanho e densidade, o que confundia o efeito da versão com
+o da instância. Esta campanha usa instâncias mais difíceis, repete o experimento em quatro sessões e trata a
+instância como bloco.
 
-As contribuições são:
-\begin{itemize}
-  \item um desenho com \textbf{20 versões} (GLPK 6, CBC 6, HiGHS 8) e \textbf{16 instâncias iguais para os três
-        solvers}, escolhidas por pilotos para ficarem numa faixa em que o GLPK, o mais lento, ainda termina;
-  \item \textbf{quatro blocos replicados}, cada um com ordem aleatória e sementes próprias, e a instância como
-        bloco da análise, de modo que a réplica que sustenta os intervalos é a instância e a sessão, e não a
-        repetição seguida;
-  \item uma análise com razões em escala logarítmica, intervalos de Student, correção de Holm, modelos lineares
-        e verificações gráficas (histograma, sequência, defasagem e gráfico quantil-quantil);
-  \item três achados sobre a evolução dos solvers, e um deles contraria a hipótese que tínhamos
-        (Seção~\ref{sec:resultados});
-  \item o registro das falhas de medição e de como foram tratadas (Seção~\ref{sec:dificuldades}).
-\end{itemize}
-
-O restante do texto apresenta o objeto de estudo (Seção~\ref{sec:objeto}), o ambiente e as ferramentas
-(Seção~\ref{sec:ambiente}), o projeto experimental (Seção~\ref{sec:doe}), as métricas e a análise
-(Seção~\ref{sec:metodo}), os resultados (Seção~\ref{sec:resultados}), a discussão crítica
-(Seção~\ref{sec:discussao}), as conclusões e recomendações (Seção~\ref{sec:conclusoes}), as dificuldades
-(Seção~\ref{sec:dificuldades}), a reprodutibilidade (Seção~\ref{sec:repro}) e o uso de IA
-(Seção~\ref{sec:ia}).
-
-%% ---------------------------------------------------------------------------------------------
+%% =============================================================================================
+\FloatBarrier
 \section{Objeto de estudo}
 \label{sec:objeto}
 
 \subsection{O problema}
 
-No \emph{Set Covering}, dados $m$ elementos (linhas) e $n$ subconjuntos (colunas), cada coluna $j$ com custo $c_j$,
-escolhe-se o conjunto de colunas de menor custo total que cobre todas as linhas:
+No \emph{Set Covering}, escolhem-se colunas (subconjuntos) de custo $c_j$ que cubram todas as $m$ linhas
+(elementos) com custo mínimo:
 \begin{equation}
   \min \sum_{j=1}^{n} c_j x_j
   \quad \text{sujeito a} \quad
   \sum_{j \,:\, j \text{ cobre } i} x_j \ge 1 \;\; (i = 1,\dots,m),
   \qquad x_j \in \{0,1\}.
 \end{equation}
-É um problema NP-difícil, binário, estático e compacto: cabe em um arquivo MPS e roda por linha de comando em
-qualquer solver, sem código específico por solver. Isso isola o fator que nos interessa, a versão do solver.
+O problema é NP-difícil e cabe num arquivo MPS que os três solvers leem sem código específico; só a versão muda
+entre execuções de um solver.
 
 \subsection{Instâncias}
 
-Usamos instâncias da OR-Library~\cite{beasley1990orlib}: os conjuntos 4 e A--D, de Beasley~\cite{beasley1987}, que
-têm valor ótimo publicado, e duas instâncias sintéticas geradas pela mesma receita (custos inteiros de 1 a 100,
-$n = 10m$, cada célula da matriz cobre com probabilidade igual à densidade, sem linha nem coluna vazia),
-com sementes registradas. O gerador é determinístico e está no repositório. Cada instância é convertida para MPS
-dentro de uma derivação Nix, e o SHA-256 de cada modelo é conferido contra uma lista versionada, de modo que todas
-as versões resolvem exatamente o mesmo modelo. As instâncias sintéticas não têm ótimo publicado: sua correção
-é verificada pela concordância do objetivo ótimo entre os solvers.
+Usamos os conjuntos 4 e A a D de Beasley~\cite{beasley1987}, da OR-Library~\cite{beasley1990orlib}, e duas
+instâncias sintéticas geradas pela mesma receita (custos de 1 a 100, dez vezes mais colunas que linhas, cada célula
+preenchida com probabilidade igual à densidade), com sementes registradas. O SHA-256 de cada MPS é conferido: todas as versões resolvem o mesmo modelo.
+A OR-Library é a referência para esse problema, mas antiga e pequena: os resultados valem para cobertura de algumas centenas de
+linhas, não MILP em geral.
 
 \subsection{Solvers e versões}
 
-GLPK~\cite{glpk} é o kit de programação linear do projeto GNU, com um \emph{branch-and-cut} sequencial e sem
-semente. CBC~\cite{cbc} é o \emph{branch-and-cut} do COIN-OR e usa uma semente aleatória. HiGHS~\cite{huangfu2018}
-é um solver de LP e MIP desenvolvido na Universidade de Edimburgo, também com semente. A Tabela~\ref{tab:versoes}
-lista as 20 versões. Elas foram escolhidas para espalhar pontos ao longo da história de cada solver. Todas são
-compiladas pela mesma regra (Seção~\ref{sec:ambiente}).
+O GLPK~\cite{glpk}, do projeto GNU, tem \emph{branch-and-cut} sequencial e sem semente. O CBC~\cite{cbc}, do
+COIN-OR, e o HiGHS~\cite{huangfu2018}, da Universidade de Edimburgo, usam semente. As 20 versões
+(Tabela~\ref{tab:versoes}) cobrem a história de cada solver.
 
-\begin{table}[t]
-  \caption{As 20 versões estudadas e o mês de lançamento. O binário do HiGHS 1.2.2 imprime ``1.2.1'' em seu banner.}
+\begin{table}[htbp]
+  \caption{Versões estudadas e mês de lançamento. O HiGHS 1.2.2 se identifica como ``1.2.1''.}
   \label{tab:versoes}
   \small
   \input{\tabdir/versoes}
 \end{table}
 
-%% ---------------------------------------------------------------------------------------------
-\section{Ambiente, ferramentas e método de medição}
+\subsection{Por que medição}
+
+Os solvers rodam numa máquina comum, e medir é a técnica de maior credibilidade~\cite{jain1991}; um modelo analítico
+ou uma simulação teria de prever como a busca muda entre versões, justamente o que queremos observar. Validamos a
+medição por dois caminhos: o ótimo de cada instância é o mesmo em todas as execuções, e as razões de tempo coincidem
+com as de um modelo linear (Seção~\ref{sec:analise}).
+
+%% =============================================================================================
+\FloatBarrier
+\section{Ambiente e coleta}
 \label{sec:ambiente}
 
-\paragraph{Máquina.}
-Um único notebook com Intel Core i5-1135G7 (4 núcleos, 8 \emph{threads}, 2,40 GHz de base, 8 MB de cache L3) e
-8 GB de memória, rodando Ubuntu sob WSL2 sobre Windows, na tomada e com o \emph{turbo boost} desligado no plano
-de energia do Windows (estado máximo do processador em 99\%). O WSL2 enxerga 3,8 GiB de memória; o maior consumo
-de memória de uma execução foi de 317~MiB (HiGHS), sem uso de \emph{swap}. Cada execução usa uma \emph{thread}.
-O uso de CPU medido é praticamente igual ao tempo de parede (razão mediana 0,998).
+\subsection{Máquina}
 
-\paragraph{Compilações reprodutíveis.}
-As versões são compiladas com Nix~\cite{dolstra2004} a partir de um \texttt{nixpkgs} fixado por \emph{hash}
-(GCC 16.2.0), com os códigos-fonte oficiais de cada versão e sem \emph{patches} do código dos solvers. Mudamos
-apenas o necessário para compilar: \texttt{-std=gnu17} no GLPK; no CBC 2.8.13 e 2.9.10, as bibliotecas COIN-OR da
-época de cada um; e, no HiGHS 1.4.2, o reparo de uma barra dupla no arquivo \texttt{highs.pc}, que o Nix rejeita
-(só o arquivo de empacotamento é alterado, não o binário). Antes de qualquer medição, cada versão resolve um
-modelo mínimo, tem a versão conferida no \emph{banner} e o compilador conferido na seção \texttt{.comment} do ELF.
+Usamos um notebook Intel Core i5-1135G7 (4 núcleos) com 8 GB, Ubuntu sob WSL2, na tomada, com \emph{turbo boost}
+desligado e atualizações do Windows pausadas. Cada execução usa uma \emph{thread}, com CPU quase igual ao tempo de
+parede e até 320 MiB de memória. Não fixamos a afinidade dos processos. Os \emph{scripts} registram o estado da máquina no
+início e no fim de cada sessão e a carga a cada minuto.
 
-\paragraph{Execução e coleta.}
-Um \emph{harness} executa cada linha do projeto experimental sob o GNU \texttt{time} (CPU e memória de pico), mede o
-tempo de parede com relógio monotônico e usa um \emph{watchdog} externo que encerra o processo (\texttt{SIGTERM},
-depois \texttt{SIGKILL}) se ele passar do limite mais 10 s. O limite nativo do solver não é confiável: o GLPK já
-ultrapassou o seu. A saída bruta é guardada sem alteração, e o estado (ótimo ou não), o objetivo, o limitante dual
-e o \emph{gap} só são lidos depois, por um analisador versionado, a partir do \emph{arquivo de solução}, cujo
-formato é mais estável entre versões do que o texto do \emph{log}. Cada solver recebe um limite de tempo, a semente
-(CBC e HiGHS) e uma \emph{thread}.
+\subsection{Compilação}
 
-\paragraph{Cadeia de dados.}
-\texttt{make-design} gera o projeto experimental (um CSV por bloco); \texttt{harness} mede e grava os registros
-brutos; \texttt{collect-results} produz uma tabela por bloco; e o caderno
-\texttt{analysis/06-campaign3} gera todas as figuras e tabelas deste relatório. Os registros brutos são imutáveis
-e o repositório registra o \emph{commit} de cada execução.
+As versões são compiladas com Nix~\cite{dolstra2004}, com \texttt{nixpkgs} fixado e código-fonte oficial sem
+alterações. Mudamos só o necessário para compilar: o padrão de C do GLPK, as bibliotecas COIN-OR da época do CBC 2.8
+e 2.9 e um arquivo de empacotamento do HiGHS 1.4.2. Antes de medir, cada versão resolve um modelo mínimo e tem versão
+e compilador conferidos.
 
-%% ---------------------------------------------------------------------------------------------
+\subsection{Execução e registro}
+
+Um \emph{harness} executa o projeto experimental e mede cada execução inteira do solver: tempo de parede por relógio
+monotônico e CPU e memória de pico pelo GNU \texttt{time}. Um \emph{watchdog} encerra o processo 10 s após o limite,
+porque o limite interno do GLPK já falhou. O custo, dois processos por execução, é desprezível diante de tempos
+de segundos a minutos. A saída é guardada intacta, e estado, objetivo e \emph{gap} são lidos depois do arquivo de
+solução, mais estável entre versões que o \emph{log}.
+
+%% =============================================================================================
+\FloatBarrier
 \section{Projeto experimental}
 \label{sec:doe}
 
-\subsection{Fatores e conjunto comum de instâncias}
+\subsection{Fatores e resposta}
 
-Os fatores são solver (3), versão (20 no total, 6 a 8 por solver) e instância (16). O projeto é o fatorial completo:
-\textbf{todo solver e toda versão rodam exatamente as mesmas 16 instâncias}, com as mesmas repetições e o mesmo
-limite de tempo por instância. Isso é necessário porque a comparação entre solvers é uma métrica auxiliar, e uma
-verificação automática (\texttt{check\_common}) falha se qualquer bloco, solver ou versão tiver um conjunto,
-repetições ou limite diferente.
+A resposta é o tempo de parede até provar o ótimo (menor é melhor). O fator primário é a versão (6 a 8 níveis por
+solver); a instância é fator secundário, a separar, não a estimar. O projeto é fatorial completo, com as mesmas
+instâncias, repetições e limites para os três solvers, verificados automaticamente.
 
-\subsection{Como as instâncias foram escolhidas}
+\subsection{Escolha das instâncias}
 
-O GLPK é cerca de 25 vezes mais lento que o CBC, e o conjunto precisa ser comum. Assim, o GLPK define o teto de
-dificuldade. Na medição anterior as instâncias eram resolvidas por CBC e HiGHS em 1 a 10 s. Procuramos, por
-pilotos de uma execução cada, instâncias em que o GLPK termina e CBC e HiGHS levam dezenas de segundos:
-\begin{itemize}
-  \item o piloto~4 mediu CBC e HiGHS nas instâncias difíceis (\texttt{scpnre1--5} e quatro sintéticas) e o GLPK
-        nas réplicas de tamanho e densidade (A--D);
-  \item o piloto~4d mediu as versões mais novas dos três solvers em 15 candidatas, com limite de 1200 s nas mais
-        pesadas;
-  \item o piloto~4f gerou quatro instâncias sintéticas de 400$\times$4000 com 6\% de densidade e aceitou as que o
-        GLPK 5.0 resolvia em até 600 s. Só uma passou (\texttt{syn400d06s4}).
-\end{itemize}
-O critério usa apenas o tempo de uma versão por solver, nunca o efeito entre versões. Ficaram de fora:
-\texttt{scpa3}, \texttt{scpa4} e \texttt{scpd5} (rápidas demais, todas abaixo de 8 s nos três solvers),
-\texttt{scpd3} e \texttt{syn500d05s1} (o GLPK 5.0 não terminou em 1200 s), \texttt{syn400d06s1--3} (idem, em
-600 s), as \texttt{scpnre} e \texttt{scpnrf} (o GLPK não resolve) e as sintéticas de 7\% a 9\% de densidade de
-500 linhas. A \texttt{scp41} é mantida só como verificação de correção (o ótimo publicado é 429), e seu tempo
-(abaixo de 0,1 s) não entra nos modelos de tempo.
+O GLPK é cerca de 25 vezes mais lento que o CBC e, como o conjunto é comum, limita a dificuldade. Três pilotos com
+a versão mais nova de cada solver buscaram instâncias que o GLPK termina em cerca de 20 minutos e que levam dezenas
+de segundos nos outros, usando só o tempo de uma versão, nunca a diferença entre versões. Saíram as
+que o GLPK não terminou e as que todos resolviam em menos de 8 s; das quatro sintéticas de 6\% de densidade, uma
+passou.
 
-A Tabela~\ref{tab:instancias} mostra as 16 instâncias, com o tempo mediano de cada solver (sobre todas as suas
-versões e blocos). A faixa de dificuldade é larga para o GLPK (de 6 a 821 s), mas estreita para CBC e HiGHS (de 1
-a 47 s): a maior parte do conjunto fica na faixa de 1 a 20 s para esses dois. Essa é uma limitação do estudo.
+Restaram 16 instâncias (Tabela~\ref{tab:instancias}). A \texttt{scp41}, resolvida em menos de 0,1 s, só verifica
+correção; os modelos de tempo usam as outras 15. A faixa vai de segundos a mais de dez minutos no GLPK, mas a maior
+parte fica entre 1 e 20 s no CBC e no HiGHS.
 
-\begin{table}[t]
-  \caption{As 16 instâncias, as repetições por bloco, o limite de tempo e o tempo mediano até o ótimo de cada solver
-  (todas as versões e blocos). Todas as execuções terminaram no ótimo antes do limite.}
+\begin{table}[htbp]
+  \caption{Instâncias, repetições por sessão, limite de tempo e tempo mediano até o ótimo de cada solver (todas as
+  versões e sessões).}
   \label{tab:instancias}
   \small
   \resizebox{\linewidth}{!}{\input{\tabdir/instancias}}
 \end{table}
 
-\subsection{Blocos, repetições, ordem e sementes}
+\subsection{Sessões, ordem e repetições}
 
-O projeto tem \textbf{quatro blocos}, cada um um projeto completo de $20 \times 16$ células, executado em sessão
-separada, com ordem de execução embaralhada por uma semente própria e sementes de solver próprias
-(sementes mestras 20261211 a 20261214 e de ordem 20261311 a 20261314). Em cada bloco, as 8 instâncias em que o
-GLPK 5.0 leva 90 s ou mais têm 1 repetição, e as outras 8 têm 2, o que dá 480 execuções por bloco e 1920 no total.
-O GLPK tem ruído de cerca de 1\%, então repetir uma instância pesada quase não estreita o intervalo e custaria
-horas: a réplica que importa está entre blocos e entre instâncias. As repetições dentro de um bloco são
-pseudo-réplicas e são resumidas pela média (Seção~\ref{sec:metodo}). Os limites são de 600 s, e de 1500 s para as
-três instâncias mais pesadas (\texttt{scpd2}, \texttt{scpd4} e \texttt{syn400d06s4}); nenhuma execução chegou ao
-limite.
+O projeto completo rodou em quatro sessões de cerca de seis horas, cada uma com ordem sorteada e sementes próprias.
+As sessões são os blocos: repetem dia e ordem, não a máquina. Em cada sessão, as instâncias mais pesadas para o GLPK
+rodam uma vez e as outras, duas. Repetir mais custaria horas e pouco ajudaria, pois o ruído do GLPK é de 1\%: a
+réplica que importa está entre sessões e instâncias, e as repetições na sessão entram só pela média. Das
+1920 execuções, nenhuma atingiu o limite de 600 s (1500 s nas três mais pesadas).
 
-%% ---------------------------------------------------------------------------------------------
-\section{Métricas e análise estatística}
-\label{sec:metodo}
+%% =============================================================================================
+\FloatBarrier
+\section{Análise}
+\label{sec:analise}
 
-\paragraph{Métrica principal.}
-Tempo de parede até a prova de otimalidade, em segundos. Também são registrados CPU, memória de pico, objetivo,
-limitante dual e \emph{gap}. Como nenhuma execução atingiu o limite, não há tempo censurado nesta campanha.
+\subsection{Razão de tempo com a instância como bloco}
 
-\paragraph{Unidade de análise.}
-Cada observação é a média dos logaritmos dos tempos das repetições de um bloco, e depois a média entre blocos,
-para cada \emph{célula} (solver, versão, instância). Isso trata a repetição seguida como pseudo-réplica.
+Cada combinação de solver, versão e instância é resumida pela média do log do tempo, na sessão e depois entre
+sessões. Como o efeito da instância é multiplicativo, comparamos razões: na instância $i$,
+$d_i = \ln t_{v,i} - \ln t_{0,i}$ compara a versão $v$ com a mais antiga, e o efeito médio é $e^{\bar d}$ (abaixo de
+1, a versão é mais rápida). O intervalo de 95\% usa $t$ de Student com 14 graus de liberdade (15
+instâncias)~\cite{aula-ic,jain1991}. Em 17 comparações a 95\%, uma ou duas sairiam por acaso, então corrigimos os $p$ pelo método de
+Holm~\cite{holm1979} e só
+afirmamos diferença com $p$ corrigido abaixo de 0,05. Intervalo que inclui 1 significa efeito não detectado, não
+versão igual à base.
 
-\paragraph{Instância como bloco, escala logarítmica.}
-Uma instância multiplica o tempo de todas as versões (o efeito é multiplicativo), então comparamos versões pela
-diferença de logaritmos, que é o logaritmo da razão de tempo. Para cada instância, o efeito da versão $v$ contra a
-mais antiga do solver é $d_i = \ln t_{v,i} - \ln t_{0,i}$. O efeito médio é $\bar d$ e a razão é $e^{\bar d}$:
-abaixo de 1, a versão é mais rápida. O intervalo de 95\% usa o quantil $t$ de Student com $n-1$ graus de
-liberdade, e não $1{,}96$, porque $n = 15$ instâncias por solver~\cite{aula-ic,jain1991}.
+\subsection{Modelos lineares}
 
-\paragraph{Comparações múltiplas.}
-Cada tabela contém 17 comparações a 95\%, e esperam-se cerca de uma ou duas ``descobertas'' só por acaso.
-Aplicamos a correção de Holm~\cite{holm1979} sobre a família e só afirmamos diferença quando o $p$ ajustado é
-menor que 0,05.
+O modelo $\ln t \sim \text{versão} + \text{instância}$ reproduz as razões e serve de conferência; um teste $F$ contra o
+modelo com interação entre versão, tamanho e densidade indica se o efeito depende da instância. Também regredimos a razão de tempo ($\log_2$) de cada versão sobre a dificuldade da instância, medida pelo tempo médio dos
+\emph{outros dois} solvers, para que o ruído do próprio solver não apareça nos dois lados.
 
-\paragraph{Modelos lineares.}
-(i) $\ln t \sim \text{versão} + \text{instância}$, por mínimos quadrados, por solver (os coeficientes de versão
-reproduzem as razões acima, o que serve de conferência); (ii) o mesmo modelo com a interação
-$\text{versão} \times (\text{densidade}, \text{linhas})$, comparado por teste $F$ com o modelo sem interação;
-(iii) um modelo misto com intercepto aleatório por instância e componente de variância por bloco; e (iv) a
-regressão do $\log_2$ da razão de tempo na \emph{dificuldade} da instância. Como medida de dificuldade usamos o
-tempo médio dos \emph{outros dois} solvers (em $\log_{10}$ s), para que o ruído do próprio solver não entre nos
-dois lados da regressão.
+\subsection{Verificações}
 
-\paragraph{Quantas réplicas.}
-Pela aula~\cite{aula-ic}, para ver uma diferença $d$ o intervalo precisa ser menor que $d$:
-$t_{n-1}\, s_D/\sqrt{n} < \ln(1+d)$, em que $s_D$ é o desvio-padrão das diferenças entre versões adjacentes,
-medido nos dados.
+Para checar se as execuções são réplicas independentes, examinamos o resíduo (desvio do log do tempo em relação à
+combinação) em histograma, quantil-quantil, sequência e defasagem. A menor razão detectável
+com $n$ instâncias é a que iguala seu logaritmo à semi-largura do intervalo, $t_{n-1}\, s_D/\sqrt{n}$, em que $s_D$ é
+o desvio-padrão das diferenças entre versões.
 
-\paragraph{Verificações gráficas.}
-Histogramas do tempo e do resíduo dentro da célula, gráfico de sequência (resíduo contra a ordem de execução
-no bloco), gráfico de defasagem 1 (lag-1), gráfico quantil-quantil, e o resíduo médio por décimo do bloco.
-O resíduo é o desvio do logaritmo do tempo em relação à média da célula, multiplicado por $\sqrt{n/(n-1)}$ para
-compensar o fato de que a média da célula absorve parte do ruído.
-
-%% ---------------------------------------------------------------------------------------------
+%% =============================================================================================
+\FloatBarrier
 \section{Resultados}
 \label{sec:resultados}
 
 \subsection{Qualidade das medições}
+\label{sec:qualidade}
 
-\begin{table}[t]
-  \caption{Execuções por bloco. Todas terminaram no ótimo e nenhum \emph{watchdog} foi acionado.}
-  \label{tab:integridade}
-  \small
-  \input{\tabdir/integridade}
-\end{table}
+Todas as execuções chegaram ao ótimo, com o mesmo valor em todas as versões e solvers. O tempo bruto tem um pico por grupo de
+instâncias de dificuldade parecida (Figura~\ref{fig:hist-bruto}); daí comparar versões dentro da instância.
 
-As 1920 execuções terminaram no ótimo, sem \emph{watchdog} (Tabela~\ref{tab:integridade}), e o objetivo ótimo
-coincide entre todas as versões e solvers em toda instância. A Figura~\ref{fig:hist-bruto} mostra que o tempo
-bruto é multimodal nos três solvers: cada pico é um grupo de instâncias de dificuldade parecida, ou seja, o
-parâmetro escondido que o bloco por instância remove.
-
-\begin{figure}[t]
+\begin{figure}[htbp]
   \includegraphics[width=\linewidth]{hist-tempo-bruto}
-  \caption{Tempo até o ótimo por solver, em escala logarítmica. Os vários picos são grupos de instâncias.}
+  \caption{Tempo até o ótimo de todas as execuções. Cada pico é um grupo de instâncias.}
+  \Description{Histogramas do tempo, um por solver, em escala log: GLPK de 4 a 1000 s, CBC de 1 a 50 s, HiGHS de 3 a
+  40 s, todos com vários picos.}
   \label{fig:hist-bruto}
 \end{figure}
 
-O ruído de execução (Figura~\ref{fig:hist-resid}) é muito diferente entre solvers: desvio de 0,016 no GLPK (cerca
-de 1,6\%), de 0,116 no CBC e de 0,108 no HiGHS. O HiGHS é praticamente normal. O CBC tem pico agudo e caudas
-pesadas, de $-0{,}8$ a $+0{,}55$: a maior parte das execuções repete o tempo da célula com folga de poucos por
-cento, e uma minoria se afasta muito, o que combina com o efeito da semente aleatória (o CBC 2.8.13 em
-\texttt{syn400d06s4} levou 22 s num bloco e 58 s nos outros). O gráfico quantil-quantil (Figura~\ref{fig:qq}) mostra o
-mesmo: reta no HiGHS, cauda à direita no GLPK e forma de S no CBC.
+O ruído entre execuções é de cerca de 1,6\% no GLPK e 11\% no CBC e no HiGHS (Figura~\ref{fig:hist-resid}). O HiGHS é
+quase normal (Figura~\ref{fig:qq}); o CBC se concentra perto da média, com caudas longas compatíveis com o efeito da semente: o 2.8.13 levou 22 s
+numa sessão e 58 s nas outras, na mesma instância.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \includegraphics[width=\linewidth]{hist-residuo-celula}
-  \caption{Resíduo dentro da célula por solver, com a normal de mesmo desvio (linha). Cada painel tem sua escala.}
+  \caption{Resíduo de cada execução, com a normal de mesmo desvio.}
+  \Description{Histogramas de resíduos: GLPK estreito, CBC com pico alto e caudas longas, HiGHS próximo da normal.}
   \label{fig:hist-resid}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \includegraphics[width=\linewidth]{qq-residuo}
-  \caption{Gráfico quantil-quantil do resíduo dentro da célula.}
+  \caption{Quantis do resíduo contra os da normal; a reta é a normal de mesmo desvio.}
+  \Description{O HiGHS segue a reta, o GLPK se afasta na cauda direita e o CBC forma um S.}
   \label{fig:qq}
 \end{figure}
 
-Não há deriva nem dependência temporal relevante (Figuras~\ref{fig:seq} e~\ref{fig:lag}). O lag-1 fica entre
-$-0{,}09$ e $+0{,}12$, dentro do limite de $\pm 2/\sqrt{n}$ (cerca de 0,15 a 0,17), com uma exceção: o GLPK no
-bloco~4 ($r = 0{,}33$). Ela vem das primeiras 60 execuções do bloco, em que o GLPK ficou em média 3,1\% acima das
-mesmas células dos outros blocos, com uma execução a +17,9\%. É compatível com aquecimento: o bloco começou logo
-depois de compilar e preparar as versões. Depois disso o resíduo do GLPK volta a $\pm 1\%$.
-A análise principal mantém todas as execuções. Como sensibilidade, refizemos todas as razões sem essas 60
-execuções (54 das 1760 que entram nos modelos de tempo): nenhuma razão muda mais de 0,5\% e 16 das 17 conclusões
-permanecem; a única que muda é a do HiGHS 1.15.1 ($p$ ajustado de 0,054 para 0,030), que está no limite do
-critério nos dois casos.
+Não há deriva nem dependência entre execuções seguidas (Figuras~\ref{fig:seq} e~\ref{fig:lag}), exceto no início da
+quarta sessão, que começou logo após a compilação: as primeiras 60 execuções do GLPK ficaram 3\% acima das outras
+sessões, um aquecimento. Mantivemos todas; sem essas 60, nenhuma razão muda mais que 0,5\%, e só o HiGHS 1.15.1, que estava no limite,
+passa a ficar abaixo do critério.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \includegraphics[width=\linewidth]{sequencia-residuo}
-  \caption{Resíduo contra a ordem de execução, por solver e bloco (linha: média móvel de 30 execuções). Cada
-  linha tem a sua escala vertical. O início do bloco~4 do GLPK fica acima de zero.}
+  \caption{Resíduo contra a ordem de execução, por solver e sessão, com média móvel de 30 execuções.}
+  \Description{Doze painéis. As médias ficam perto de zero, exceto no começo da quarta sessão do GLPK, que desce nas
+  primeiras cem execuções.}
   \label{fig:seq}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \includegraphics[width=\linewidth]{lag1}
-  \caption{Defasagem 1: resíduo da execução seguinte contra o da atual. Nuvens sem estrutura indicam
-  execuções independentes.}
+  \caption{Resíduo de cada execução contra o da seguinte; nuvem sem forma indica independência.}
+  \Description{Três nuvens centradas na origem, sem inclinação.}
   \label{fig:lag}
 \end{figure}
 
 \subsection{Efeito da versão dentro de cada solver}
 
-A Tabela~\ref{tab:efeito} e a Figura~\ref{fig:efeito} trazem a razão de tempo de cada versão contra a mais
-antiga do solver, com a instância como bloco.
+\begin{figure}[htbp]
+  \includegraphics[width=\linewidth]{efeito-versao-razao}
+  \caption{Razão de tempo contra a versão mais antiga, com IC de 95\%. Abaixo da linha tracejada, a versão é mais
+  rápida.}
+  \Description{GLPK: razões entre 1 e 1,2 com intervalos que cruzam 1. CBC: razões perto de 0,77, abaixo de 1. HiGHS:
+  razões de 1,04 a 1,11, acima de 1.}
+  \label{fig:efeito}
+\end{figure}
 
-\begin{table}[t]
-  \caption{Razão de tempo de cada versão contra a mais antiga do solver (menor que 1 = mais rápida), IC de 95\% e
-  $p$ bruto e ajustado por Holm (família de 17 comparações). $n = 15$ instâncias por solver.}
+\begin{table}[htbp]
+  \caption{Razão de tempo contra a versão mais antiga, IC de 95\% e $p$ antes e depois da correção de Holm.}
   \label{tab:efeito}
   \small
   \input{\tabdir/efeito-versao}
 \end{table}
 
-\begin{figure}[t]
-  \includegraphics[width=\linewidth]{efeito-versao-razao}
-  \caption{Razão de tempo contra a versão mais antiga, com IC de 95\%. A linha tracejada marca 1.}
-  \label{fig:efeito}
-\end{figure}
+No HiGHS (Figura~\ref{fig:efeito}, Tabela~\ref{tab:efeito}), as versões após a 1.2.2 são de 4\% a 11\% mais lentas,
+e três se separam da base após a correção. A perda se acumula, com o maior salto na 1.11.0; nenhum passo entre
+versões vizinhas é detectável sozinho.
 
-\textbf{HiGHS.} Todas as versões são mais lentas que a 1.2.2: $+3{,}9\%$ (1.4.2), $+4{,}6\%$ (1.6.0), $+4{,}9\%$
-(1.7.2), $+5{,}5\%$ (1.9.0), $+10\%$ (1.11.0), $+11\%$ (1.13.1) e $+8{,}7\%$ (1.15.1). Depois do ajuste de Holm
-separam-se de 1 as versões 1.9.0 ($p$ ajustado 0,045), 1.11.0 (0,018) e 1.13.1 (0,003); a 1.15.1 fica no limite
-(0,054). Nenhum passo entre versões adjacentes sobrevive ao ajuste, então a lentidão se acumula aos poucos, com o
-maior degrau na 1.11.0 (+4,3\% contra a 1.9.0). A lentidão é uniforme: a inclinação contra a dificuldade é
-indistinguível de zero (Tabela~\ref{tab:dificuldade}).
+No CBC, a 2.9.10 leva 23\% menos tempo que a 2.8.13, e as seguintes ficam no mesmo patamar. O intervalo exclui 1,
+mas o $p$ corrigido passa de 0,05: o ganho é sugerido, não estabelecido (Seção~\ref{sec:instancia}).
 
-\textbf{CBC.} A 2.9.10 leva 23\% menos tempo que a 2.8.13 (razão 0,77, IC 0,63 a 0,93), e as versões seguintes
-ficam entre 0,77 e 0,80, sem diferença entre si. O IC exclui 1, mas o $p$ ajustado é 0,11: o dado sugere um ganho,
-mas a média não o estabelece. A próxima subseção mostra por quê.
-
-\textbf{GLPK.} Nenhuma versão se separa da 4.57: as razões são 1,19 (4.60), 1,18 (4.62), 1,17 (4.64) e 1,00 (4.65 e
-5.0), todas com IC que inclui 1. A média esconde o efeito, porque ele muda de sinal entre instâncias.
+No GLPK, nenhuma versão se separa da 4.57 (razões entre 1 e 1,2), porque a média esconde efeitos grandes de sinais
+opostos.
 
 \subsection{O efeito depende da instância}
+\label{sec:instancia}
 
-\begin{figure}[t]
+No GLPK (Figura~\ref{fig:mapa-glpk}), a 4.65 e a 5.0 levam 40\% do tempo da 4.57 na sintética de 6\% e são mais
+lentas que ela em todo o conjunto C; nas versões 4.60 a 4.64, a \texttt{scpd1} leva o triplo.
+
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.78\linewidth]{mapa-interacao-glpk}
-  \caption{GLPK: razão de tempo contra a 4.57, por instância. Números acima de 1 são piora; abaixo de 1, melhora.}
-  \label{fig:mapa}
+  \caption{GLPK: razão de tempo contra a 4.57, por instância. Escuro é mais lento; claro, mais rápido.}
+  \Description{Tabela de 15 instâncias por 6 versões. A scpd1 tem razão 3,1 nas versões 4.60 a 4.64; a syn400d06s4,
+  0,4 nas 4.65 e 5.0.}
+  \label{fig:mapa-glpk}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.78\linewidth]{mapa-interacao-cbc}
-  \caption{CBC: razão de tempo contra a 2.8.13, por instância. As instâncias fáceis (acima) ganham; as difíceis
-  (\texttt{scpd4}, \texttt{scpd2}) perdem.}
+  \caption{CBC: razão de tempo contra a 2.8.13, por instância. As fáceis ficam claras; \texttt{scpd2} e
+  \texttt{scpd4}, escuras.}
+  \Description{Tabela de 15 instâncias por 6 versões. Várias instâncias têm razão perto de 0,5; scpd2 e scpd4, entre
+  1,4 e 1,5 nas versões recentes.}
   \label{fig:mapa-cbc}
 \end{figure}
 
-As Figuras~\ref{fig:mapa} e~\ref{fig:mapa-cbc} mostram a razão por instância. No GLPK o efeito vai de 0,40 (\texttt{syn400d06s4}, na 4.65
-e na 5.0) a 3,1 (\texttt{scpd1}, na 4.60 a 4.64): a mesma versão ganha muito em uma instância e perde em outras, e
-por isso a média não separa nada. No CBC, a razão da 2.10.13 contra a 2.8.13 vai de 0,41 (\texttt{scpc4}) a 1,52
-(\texttt{scpd4}).
+Esperávamos ganhos maiores nas instâncias difíceis, com mais espaço para melhorias de busca. O CBC faz o contrário (Figuras~\ref{fig:mapa-cbc} e~\ref{fig:ganho}, Tabela~\ref{tab:dificuldade}): nas seis mais fáceis, as
+versões novas levam de 40\% a 77\% do tempo da 2.8.13, e nas mais difíceis, \texttt{scpd2} e \texttt{scpd4}, 1,4 e
+1,5 vez. A relação é forte a partir da 2.10.5 e vale com a dificuldade medida só pelo HiGHS ou só pelo GLPK; o teste
+de interação concorda no CBC e não acha evidência nos outros dois, embora 15 instâncias deem pouco poder. No GLPK a inclinação é negativa, mas o intervalo cobre
+zero; no HiGHS a perda não depende da dificuldade.
 
-A Tabela~\ref{tab:dificuldade} e a Figura~\ref{fig:ganho} testam se o ganho cresce com a dificuldade. O resultado
-para o CBC é o oposto do esperado: a inclinação é \textbf{positiva} e forte ($+1{,}04$ de $\log_2$ da razão por
-$\log_{10}$ s para a 2.10.13, IC 0,66 a 1,42, $R^2 = 0{,}73$, $p$ ajustado menor que 0,001 da 2.10.5 em diante). Nas
-seis instâncias mais fáceis (2 a 4,5 s na 2.8.13), o CBC novo leva de 0,41 a 0,77 do tempo, em quatro delas
-cerca de metade; nas mais difíceis ele perde: em \texttt{scpd4} e \texttt{scpd2} leva 1,5 e 1,4 vez o tempo
-(22,7 s e 26,5 s, contra 15,0 s e 19,3 s) e em \texttt{syn400d06s4} empata. A relação se mantém quando a
-dificuldade é medida só pelo HiGHS ou só pelo GLPK ($+1{,}86$ e $+0{,}63$, ambos com $p = 0{,}0001$). No GLPK a
-inclinação é negativa ($-0{,}32$), mas o IC cobre zero ($-1{,}31$ a $0{,}66$ para a 5.0) e a dispersão é grande,
-então a hipótese nem se confirma nem se refuta. O teste de interação com tamanho e densidade aponta o mesmo no CBC
-($p = 0{,}005$) e não encontra evidência no GLPK ($p = 0{,}54$) nem no HiGHS ($p = 0{,}070$), com a ressalva de
-que 15 instâncias dão pouca potência.
+\begin{figure}[htbp]
+  \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
+  \caption{Razão de tempo da versão mais nova contra a mais antiga, pela dificuldade da instância, com a regressão.}
+  \Description{GLPK: pontos entre 0,4 e 1,8 sem tendência. CBC: sobem de 0,5 nas fáceis a 1,5 nas difíceis. HiGHS:
+  entre 0,95 e 1,25, sem tendência.}
+  \label{fig:ganho}
+\end{figure}
 
-\begin{table}[t]
-  \caption{Regressão do $\log_2$ da razão de tempo (contra a versão mais antiga) na dificuldade da instância
-  (tempo médio dos outros solvers, em $\log_{10}$ s). Inclinação positiva: o ganho é maior nas instâncias fáceis.}
+\begin{table}[htbp]
+  \caption{Regressão do $\log_2$ da razão de tempo sobre a dificuldade ($\log_{10}$ do tempo médio dos outros
+  solvers). Inclinação positiva: ganho maior nas fáceis.}
   \label{tab:dificuldade}
   \small
   \input{\tabdir/dificuldade}
 \end{table}
 
-\begin{figure}[t]
-  \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
-  \caption{Razão de tempo da versão mais nova contra a mais antiga em função da dificuldade da instância, com a
-  reta ajustada. No CBC, o ganho está nas instâncias fáceis.}
-  \label{fig:ganho}
-\end{figure}
+\subsection{O que o desenho consegue detectar}
 
-\subsection{O que o desenho consegue enxergar}
+Com 15 instâncias, o desenho detecta mudanças médias a partir de 12\% no GLPK e no CBC e de 2\% no HiGHS
+(Tabela~\ref{tab:poder}). Mais sessões não ajudariam: o $s_D$ do GLPK quase não mudou de uma para quatro sessões,
+pois a variação vem de cada versão afetar cada instância de um jeito, não do ruído.
 
-\begin{table}[t]
-  \caption{Variação entre instâncias ($s_D$, em $\ln$), menor razão de tempo detectável com $n = 15$ instâncias
-  e instâncias necessárias para detectar 25\%, 10\% e 5\%.}
+\begin{table}[htbp]
+  \caption{Desvio das diferenças entre versões ($s_D$, log natural), menor razão detectável e instâncias necessárias
+  para detectar 25\%, 10\% e 5\%.}
   \label{tab:poder}
   \small
   \input{\tabdir/poder}
 \end{table}
 
-A Tabela~\ref{tab:poder} mostra que o desenho enxerga mudanças médias de cerca de 12\% no GLPK e de 11\% no CBC, e de
-2,3\% no HiGHS. Para ver 10\% seriam necessárias 21 instâncias no GLPK e 20 no CBC. Mais blocos não resolvem isso: o
-$s_D$ do GLPK foi 0,210 com um bloco, 0,211 com dois e 0,209 com quatro. A variação vem de a versão afetar cada
-instância de um jeito, e não do ruído de medição, e por isso só diminui com mais instâncias ou modelando a causa.
-Um intervalo largo no GLPK e no CBC significa que não detectamos efeito médio maior que cerca de 12\%, e não que
-não haja efeito.
-
-%% ---------------------------------------------------------------------------------------------
-\section{Discussão crítica}
+%% =============================================================================================
+\FloatBarrier
+\section{Discussão}
 \label{sec:discussao}
 
-\paragraph{O que os dados sustentam.}
-O resultado mais robusto é o do HiGHS: as versões novas são consistentemente mais lentas que a 1.2.2 nesta classe de
-problemas e nesta máquina, de 4\% a 11\%, de forma uniforme entre instâncias. Isso não diz que o HiGHS piorou em
-geral: ele mede só o tempo até o ótimo de problemas binários de cobertura, e novas versões trazem outras
-mudanças (rotinas, correções, outras classes de problema) que não foram medidas. O resultado do CBC é um
-\emph{trade-off}: as versões novas aceleram as instâncias pequenas e desaceleram as grandes. O do GLPK é de
-heterogeneidade sem tendência.
+O resultado do HiGHS é o mais sólido, mas não significa que o solver piorou: medimos só o tempo até o ótimo em
+cobertura binária, e as versões novas trazem melhorias em outros problemas.
 
-\paragraph{Uma releitura da medição anterior.}
-Na medição anterior o GLPK parecia ``dobrar de velocidade na 4.65'' em \texttt{scpd1} (de cerca de 200 s para 106 s).
-Com a 4.57 incluída vemos que a 4.57 resolve \texttt{scpd1} em 65 s, ou seja, 3,1 vezes mais rápido que a 4.60 a 4.64.
-O ``ganho'' da 4.65 foi a recuperação parcial de uma regressão introduzida entre a 4.57 e a 4.60. Como o GLPK é
-determinístico, isso não é ruído: os \emph{logs} mostram buscas diferentes na mesma instância (43\,186 iterações na
-4.57, mais de 97\,000 na 4.60 a 4.64 e 66\,577 na 4.65 e na 5.0). A evolução do GLPK não é monótona, e uma janela de
-versões mais curta levaria a uma conclusão enganosa. Isso reforça a escolha de ter mais versões por solver.
+O GLPK mostra por que medir muitas versões. Sem a 4.57, a medição anterior sugeria que a 4.65 dobrou a velocidade na
+\texttt{scpd1}; com ela, vê-se que o ``ganho'' recupera parte de uma piora surgida entre a 4.57 e a 4.60. Como o GLPK é determinístico, não é ruído; os \emph{logs}
+mostram mais que o dobro de iterações nas versões intermediárias.
 
-\paragraph{A hipótese que não se confirmou.}
-Tínhamos a hipótese de que o ganho de uma versão nova cresce com a dificuldade. No CBC o resultado é o inverso, e
-ele se mantém com três definições de dificuldade. Uma ressalva: as versões do CBC diferem também nas bibliotecas
-COIN-OR da sua época, de modo que o efeito é do conjunto e não só do código do CBC.
+As limitações são cinco. A máquina é uma só, em WSL2 e sem turbo, e as sessões repetem o dia, não o
+\emph{hardware}. O WSL2 não informa a frequência real nem a temperatura, então a ausência de deriva térmica se apoia no ruído de 1\%
+do GLPK. A
+carga é uma classe de problema, numa faixa limitada pelo GLPK e estreita para o CBC e o HiGHS. A precisão é
+limitada pela variação entre instâncias, com uma correção de Holm conservadora. E cada versão do CBC usa as bibliotecas
+COIN-OR da sua época, cujo efeito se soma ao do código.
 
-\paragraph{Ameaças à validade.}
-\emph{Interna.} Uma só máquina, em WSL2, com turbo desligado: o relatório mede essa configuração. O WSL2 informa uma
-frequência de CPU constante (valor nominal) e não expõe temperatura, então o registro de ambiente só captura de fato
-a carga; a ausência de deriva se apoia nos tempos do GLPK, que têm ruído de 1\%. Três interrupções ocorreram
-(Seção~\ref{sec:dificuldades}), e o aquecimento do início do bloco~4 foi tratado por sensibilidade.
-\emph{De construto.} O tempo de parede com uma \emph{thread} mede a configuração padrão de cada solver; não
-comparamos solvers justamente. \emph{Externa.} Uma classe de problema (\emph{Set Covering}), 16 instâncias,
-duas delas sintéticas, em uma faixa em que o GLPK termina; não se generaliza para MILP em geral. A faixa útil
-para CBC e HiGHS é estreita (a maior parte do conjunto resolve em 1 a 20 s). \emph{Estatística.} O limite de precisão
-vem da variação entre instâncias, não do ruído, e são 17 comparações por tabela; a correção de Holm é
-conservadora e, por isso, o ganho do CBC fica como ``sugerido''. Os blocos são sessões, não máquinas diferentes:
-replicam o dia e a ordem, não o \emph{hardware}.
-
-%% ---------------------------------------------------------------------------------------------
+%% =============================================================================================
+\FloatBarrier
 \section{Conclusões e recomendações}
 \label{sec:conclusoes}
 
-\paragraph{Conclusões.}
-Em \emph{Set Covering} binário de 300 a 400 linhas, nesta máquina: (i) o HiGHS ficou mais lento entre a 1.2.2 e as
-versões de 2025 e 2026, em 4\% a 11\%, sem relação com a dificuldade; (ii) o CBC ganhou cerca de metade do tempo nas
-instâncias fáceis e perdeu até 50\% nas difíceis, de modo que a média não é uma boa descrição do seu efeito;
-(iii) o GLPK não tem tendência de evolução: a versão que vence depende da instância, com razões de 0,40 a 3,1.
+Em \emph{Set Covering} de 300 a 400 linhas, nesta máquina, nenhum solver confirma que a versão nova é mais rápida: o
+HiGHS perdeu até 11\%, o CBC trocou ganhos nas instâncias fáceis por perdas nas difíceis, e o GLPK não tem tendência.
 
-\paragraph{Recomendações.}
+Antes de atualizar, meça nas suas instâncias, porque o efeito depende delas e a média pode esconder uma piora:
 \begin{itemize}
-  \item \textbf{Não atualize um solver esperando velocidade sem medir nas suas instâncias.} O efeito da versão
-        depende da instância e da dificuldade; uma média de poucas instâncias pode esconder uma piora.
-  \item \textbf{Para o CBC, escolha pela dificuldade típica do seu problema:} as versões 2.9 em diante favorecem
-        instâncias que resolvem em poucos segundos; para instâncias de dezenas de segundos, a 2.8.13 foi mais
-        rápida em \texttt{scpd2} e \texttt{scpd4}.
-  \item \textbf{Para o GLPK, teste a 4.57 e a 5.0} nas suas instâncias: uma das duas pode ser até 3 vezes mais
-        rápida, e nenhuma domina.
-  \item \textbf{Para o HiGHS}, nesta classe de problemas, a atualização não traz ganho de tempo; se ela for
-        necessária por outros motivos, o custo esperado é de poucos por cento.
-  \item \textbf{Em estudos de desempenho:} replique em sessões separadas, trate a instância como bloco, compare
-        por razão em escala logarítmica, use intervalos de Student com poucas réplicas, corrija comparações
-        múltiplas e deixe uma folga de aquecimento no início de cada sessão.
+  \item no CBC, as versões a partir da 2.9 favorecem instâncias de poucos segundos, e a 2.8.13 venceu nas duas mais
+        difíceis;
+  \item no GLPK, teste a 4.57 e a 5.0: uma pode ser três vezes mais rápida que a outra, e nenhuma vence sempre;
+  \item no HiGHS, atualizar não traz ganho de tempo nesses problemas e custa poucos por cento.
 \end{itemize}
 
-\paragraph{Trabalho futuro.}
-Mais instâncias na faixa em que o CBC e o HiGHS levam dezenas de segundos (o GLPK limita o conjunto comum), outras
-classes de problema, mais de uma máquina e a separação do efeito do CBC e do da pilha COIN-OR que o acompanha.
+Para quem mede, o estudo reforça as práticas das Seções~\ref{sec:doe} e~\ref{sec:analise} e uma folga de aquecimento no início de cada
+sessão.
 
-%% ---------------------------------------------------------------------------------------------
-\section{Dificuldades encontradas e soluções}
+Como trabalho futuro: mais instâncias em que o CBC e o HiGHS levem dezenas de segundos, outras máquinas e classes de
+problema, e separar o código do CBC das bibliotecas COIN-OR.
+
+%% =============================================================================================
+\FloatBarrier
+\section{Dificuldades encontradas}
 \label{sec:dificuldades}
 
-\begin{itemize}
-  \item \textbf{Instâncias fáceis demais.} Na medição anterior, CBC e HiGHS resolviam tudo em 1 a 10 s. Solução:
-        pilotos de dificuldade e geração de instâncias sintéticas, com um critério fixado antes de olhar o efeito
-        entre versões.
-  \item \textbf{Conjunto comum de instâncias.} A primeira ideia foi usar instâncias diferentes por solver, mas a
-        comparação entre solvers é uma métrica auxiliar; o conjunto passou a ser comum, com verificação
-        automática.
-  \item \textbf{Formato de solução do GLPK 4.57.} Todas as 23 execuções dessa versão no bloco~1 saíram como erro,
-        embora o \emph{log} dissesse que o ótimo foi encontrado: a opção de escrita de solução do 4.57 grava um
-        formato mais antigo. O analisador passou a reconhecê-lo, com testes; as 465 execuções do bloco ficaram
-        válidas, sem refazer nenhuma medição. A causa de fundo é que a verificação de cada versão antes das
-        medições lê o \emph{log} e não o arquivo de solução que o estudo usa.
-  \item \textbf{Compilação do HiGHS 1.4.2.} O Nix rejeitou o arquivo de empacotamento com barra dupla; só esse
-        arquivo foi reparado.
-  \item \textbf{Interrupções.} O bloco~1 parou na execução 466 de 480 por um reinício do WSL e foi retomado no
-        mesmo diretório (as 15 execuções restantes rodaram cerca de 11 h depois; o GLPK, com ruído de 1\%,
-        deu o mesmo tempo antes e depois). O bloco~4 foi interrompido 38 minutos depois de começar, com 29 de
-        480 execuções, por um reinício de madrugada; como refazê-lo custava só cerca de 40 minutos, o registro
-        parcial foi descartado e o bloco foi refeito do zero. Foi criado um \emph{script} que pausa as
-        atualizações automáticas do Windows e outro que retoma ou refaz um bloco com travas de segurança.
-  \item \textbf{Aquecimento no bloco 4.} Tratado por análise de sensibilidade (Seção~\ref{sec:resultados}).
-  \item \textbf{Limites do registro de ambiente.} Sob o WSL2 a frequência aparece constante e não há temperatura;
-        a carga do sistema foi registrada a cada minuto, e a estabilidade se apoia nos tempos do GLPK.
-\end{itemize}
+Achar instâncias que desafiassem o CBC e o HiGHS sem exceder o GLPK foi o mais difícil (Seção~\ref{sec:doe}); o plano
+inicial, com conjuntos diferentes por solver, deu lugar a um conjunto comum.
 
-%% ---------------------------------------------------------------------------------------------
+Na primeira sessão, o GLPK 4.57 aparecia como erro, embora o \emph{log} indicasse o ótimo: essa versão grava a
+solução num formato antigo. Corrigido o analisador, as execuções ficaram válidas sem nova medição. A falha passou pela
+verificação prévia porque ela lia o \emph{log}, e o estudo lê o arquivo de solução.
+
+Duas sessões foram interrompidas por reinícios da máquina. A primeira, a 15 execuções do fim, foi retomada 11 horas
+depois, com tempos do GLPK iguais antes e depois. A quarta, parada após 38 minutos, foi refeita do zero, o que custava menos de uma hora. Criamos
+\emph{scripts} para pausar atualizações e para retomar ou refazer sessões com segurança.
+
+%% =============================================================================================
+\FloatBarrier
 \section{Reprodutibilidade}
 \label{sec:repro}
 
-Todo o trabalho está em \url{https://github.com/gabrielstoffel/comp-sys-perf-analysis}, no ramo \texttt{etapa3}.
-Os modelos de instância são conferidos por SHA-256, as versões dos solvers e o \texttt{nixpkgs} são fixados no
-\texttt{flake.lock}, os projetos experimentais estão em \texttt{designs/}, os registros brutos em
-\texttt{data/runs/} e as tabelas por bloco em \texttt{data/processed/}. A análise inteira, com figuras e tabelas
-deste relatório, regenera-se com um comando:
+O trabalho está em \url{https://github.com/gabrielstoffel/comp-sys-perf-analysis}, ramo \texttt{etapa3}. O
+\texttt{flake.lock} fixa o \texttt{nixpkgs} e os solvers; projetos experimentais, registros brutos e tabelas estão em
+\texttt{designs/}, \texttt{data/runs/} e \texttt{data/processed/}. As sessões rodam com
+\verb|BLOCK=1 scripts/run-campaign-3.sh| (1 a 4) e são coletadas com \verb|scripts/collect-campaign-3.sh|. O caderno
+\texttt{analysis/06-campaign3} gera figuras e tabelas com:
 \begin{verbatim}
 nix run .#analysis
 \end{verbatim}
-Os blocos são medidos com \verb|BLOCK=1 scripts/run-campaign-3.sh| (de 1 a 4), retomados com
-\verb|scripts/resume-campaign-3.sh| e coletados com \verb|scripts/collect-campaign-3.sh|. O plano e as decisões
-estão em \texttt{etapa3/}. O relatório foi escrito para a classe \texttt{acmart} v2.22, que é a versão distribuída
-pelo link do enunciado (o texto do enunciado cita a 2.14).
+Executado fora do Nix, com outras versões das bibliotecas de Python, ele gerou tabelas idênticas.
 
-%% ---------------------------------------------------------------------------------------------
+%% =============================================================================================
+\FloatBarrier
 \input{declaracao-ia}
 
 \begin{acks}
