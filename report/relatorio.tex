@@ -172,15 +172,19 @@ réplica que importa está entre sessões e instâncias, e as repetições na se
 
 \subsection{Razão de tempo com a instância como bloco}
 
-Cada combinação de solver, versão e instância é resumida pela média do log do tempo, na sessão e depois entre
-sessões. Como o efeito da instância é multiplicativo, comparamos razões: na instância $i$,
-$d_i = \ln t_{v,i} - \ln t_{0,i}$ compara a versão $v$ com a mais antiga, e o efeito médio é $e^{\bar d}$ (abaixo de
-1, a versão é mais rápida). Esse efeito é a média geométrica das razões por instância; ao contrário da média
-aritmética das razões, não depende de qual versão é a base~\cite{jain1991}. O intervalo de 95\% usa $t$ de Student com 14 graus de liberdade (15
-instâncias)~\cite{aula-ic,jain1991}. Em 17 comparações a 95\%, uma ou duas sairiam por acaso, então corrigimos os $p$ pelo método de
-Holm~\cite{holm1979} e só
-afirmamos diferença com $p$ corrigido abaixo de 0,05. Intervalo que inclui 1 significa efeito não detectado, não
-versão igual à base.
+Cada combinação de solver, versão e instância é resumida pela média do log do tempo, primeiro na sessão e depois
+entre as quatro sessões, presentes em todas as combinações. Como o efeito da instância é multiplicativo, comparamos
+razões: na instância $i$, $d_i = \ln t_{v,i} - \ln t_{0,i}$ compara a versão $v$ com a mais antiga, e o efeito médio
+é $e^{\bar d}$ (abaixo de 1, a versão é mais rápida). Esse efeito é a média geométrica das razões por instância, e o
+intervalo, calculado em log e exponenciado, é o dessa média. Com outra versão como base, o resultado é exatamente o
+inverso, o que não vale para a média aritmética das razões~\cite{jain1991}.
+
+O intervalo de 95\% usa $t$ de Student com 14 graus de liberdade (15 instâncias)~\cite{aula-ic,jain1991}, o que supõe
+os $d_i$ aproximadamente normais. Isso vale no CBC e no HiGHS; no GLPK 4.60 a 4.64, a \texttt{scpd1} deixa a
+distribuição assimétrica, e um intervalo \emph{bootstrap} fica parecido. Em 17 comparações a 95\%, uma ou duas
+sairiam por acaso, então corrigimos os $p$ pelo método de Holm~\cite{holm1979} e só afirmamos diferença com $p$
+corrigido abaixo de 0,05. Os intervalos não são ajustados: um intervalo pode excluir 1 sem que o $p$ corrigido fique
+abaixo de 0,05. Intervalo que inclui 1 significa efeito não detectado, não versão igual à base.
 
 \subsection{Modelos lineares}
 
