@@ -179,7 +179,8 @@ réplica que importa está entre sessões e instâncias, e as repetições na se
 Cada combinação de solver, versão e instância é resumida pela média do log do tempo, na sessão e depois entre
 sessões. Como o efeito da instância é multiplicativo, comparamos razões: na instância $i$,
 $d_i = \ln t_{v,i} - \ln t_{0,i}$ compara a versão $v$ com a mais antiga, e o efeito médio é $e^{\bar d}$ (abaixo de
-1, a versão é mais rápida). O intervalo de 95\% usa $t$ de Student com 14 graus de liberdade (15
+1, a versão é mais rápida). Esse efeito é a média geométrica das razões por instância; ao contrário da média
+aritmética das razões, não depende de qual versão é a base~\cite{jain1991}. O intervalo de 95\% usa $t$ de Student com 14 graus de liberdade (15
 instâncias)~\cite{aula-ic,jain1991}. Em 17 comparações a 95\%, uma ou duas sairiam por acaso, então corrigimos os $p$ pelo método de
 Holm~\cite{holm1979} e só
 afirmamos diferença com $p$ corrigido abaixo de 0,05. Intervalo que inclui 1 significa efeito não detectado, não
@@ -345,20 +346,23 @@ A decomposição separa um mecanismo por solver (Figura~\ref{fig:decomp}, Tabela
 iterações quase não mudam, e cada uma fica até 15\% mais cara a partir da 1.11.0: a perda está no custo do passo, o
 que explica por que é igual em toda instância. No GLPK, o tempo por iteração fica constante, e três quartos da
 variação acompanham o número de iterações: as versões seguem caminhos de busca diferentes. No CBC, as versões novas
-fazem cerca de 30\% menos iterações, cada uma 12\% mais cara.
+fazem cerca de 30\% menos iterações, cada uma 12\% mais cara. Os intervalos confirmam a leitura: no HiGHS, o das
+iterações fica entre 0,91 e 1,02, e o do tempo por iteração fica acima de 1 em todas as versões; no CBC 2.10, os dois se separam de 1.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{decomposicao}
-  \caption{Razão de tempo, de iterações e de tempo por iteração contra a versão mais antiga.}
+  \caption{Razão de tempo, de iterações e de tempo por iteração contra a versão mais antiga, com IC de 95\%.}
   \Description{GLPK: o tempo acompanha as iterações. CBC: iterações perto de 0,7 e tempo por iteração perto de 1,1.
   HiGHS: iterações perto de 1 e tempo por iteração subindo até 1,15.}
   \label{fig:decomp}
 \end{figure}
 
 \begin{table}[htbp]
-  \caption{Média geométrica das razões contra a versão mais antiga: tempo, iterações e tempo por iteração.}
+  \caption{Média geométrica das razões contra a versão mais antiga, com IC de 95\%: tempo, iterações e tempo por
+  iteração.}
   \label{tab:decomp}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \input{../analysis/07-mecanismo/tables/decomposicao}
 \end{table}
 
