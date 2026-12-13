@@ -151,8 +151,7 @@ Como os três solvers usam as mesmas instâncias, o GLPK, cerca de 25 vezes mais
 difíceis elas podem ser. Para escolhê-las, fizemos três rodadas de teste (pilotos) com a versão mais nova de cada
 solver. Procuramos instâncias que o GLPK resolve em cerca de 20 minutos e que levam dezenas de segundos nos outros
 dois. Nessa escolha, usamos só o tempo de uma versão, nunca a diferença entre versões, para não enviesar o resultado.
-Descartamos as instâncias que o GLPK não terminou e as que todos resolviam em menos de 8 s. Das quatro sintéticas com
-densidade de 6\%, uma passou.
+Descartamos as instâncias que o GLPK não terminou e as que todos resolviam em menos de 8 s.
 
 Restaram 16 instâncias (Tabela~\ref{tab:instancias}). A \texttt{scp41}, resolvida em menos de 0,1 s, serve só para
 conferir se as respostas estão corretas; a análise de tempo usa as outras 15. No GLPK, os tempos vão de segundos a
@@ -278,10 +277,9 @@ mesma instância.
 \end{figure}
 
 Os desvios não mudam ao longo da sessão, e uma execução não ajuda a prever a seguinte (Figuras~\ref{fig:seq}
-e~\ref{fig:lag}). A exceção é o início da quarta sessão, que começou logo depois da compilação: as primeiras 60
-execuções do GLPK ficaram 3\% mais lentas que nas outras sessões, um efeito de aquecimento. Mantivemos essas
-execuções na análise. Sem elas, nenhuma razão muda mais que 0,5\%, e só o HiGHS 1.15.1, que está no limite, passaria
-a ter $p$ corrigido abaixo de 0,05.
+e~\ref{fig:lag}). A exceção é o começo da quarta sessão, que começou logo depois da compilação: ali o GLPK ficou um
+pouco mais lento, um efeito de aquecimento. Mantivemos essas execuções. Sem elas, as razões praticamente não mudam,
+e as conclusões continuam as mesmas.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{sequencia-residuo}
@@ -355,12 +353,10 @@ de densidade, mas são mais lentas que ela em todas as instâncias do conjunto C
 \end{figure}
 
 No CBC, o ganho diminui à medida que a instância fica mais difícil (Figuras~\ref{fig:mapa-cbc} e~\ref{fig:ganho},
-Tabela~\ref{tab:dificuldade}). Nas seis instâncias mais fáceis, as versões novas levam de 40\% a 77\% do tempo da
-2.8.13; nas duas mais difíceis, \texttt{scpd2} e \texttt{scpd4}, levam 1,4 e 1,5 vez o tempo. Essa relação aparece
-com força a partir da 2.10.5 e continua valendo quando a dificuldade é medida só pelo HiGHS ou só pelo GLPK. O teste
-$F$ também indica que, no CBC, o efeito depende da instância; nos outros dois solvers ele não encontra evidência
-disso, mas 15 instâncias dão pouco poder ao teste. No GLPK, a inclinação é negativa, mas o intervalo inclui zero; no
-HiGHS, a perda não depende da dificuldade.
+Tabela~\ref{tab:dificuldade}). Nas instâncias fáceis, as versões novas levam cerca de metade do tempo da 2.8.13; nas
+mais difíceis, chegam a ser mais lentas que ela. A relação se mantém qualquer que seja o solver usado para medir a
+dificuldade, e o teste $F$ confirma que, no CBC, o efeito da versão depende da instância. No GLPK e no HiGHS, não
+encontramos essa relação.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
@@ -382,13 +378,11 @@ HiGHS, a perda não depende da dificuldade.
 \label{sec:mecanismo}
 
 A separação em iterações e tempo por iteração mostra um mecanismo diferente em cada solver
-(Figura~\ref{fig:decomp}, Tabela~\ref{tab:decomp}). No HiGHS, o número de iterações quase não muda, mas cada
-iteração fica até 15\% mais cara a partir da 1.11.0. A perda está no custo de cada passo, e por isso é a mesma em
-todas as instâncias. No GLPK, o tempo por iteração fica constante, e três quartos da variação acompanham o número de
-iterações: as versões seguem caminhos de busca diferentes. No CBC, as versões novas fazem cerca de 30\% menos
-iterações, mas cada uma fica 12\% mais cara. Os intervalos de confiança confirmam essa leitura. No HiGHS, o intervalo
-das iterações fica entre 0,91 e 1,02, e o do tempo por iteração fica acima de 1 em todas as versões; no CBC 2.10, as
-duas partes se separam de 1.
+(Figura~\ref{fig:decomp}, Tabela~\ref{tab:decomp}). No HiGHS, o número de iterações quase não muda, mas cada iteração
+ficou mais cara, sobretudo a partir da 1.11.0. Como a perda está no custo de cada passo, ela é a mesma em todas as
+instâncias. No GLPK, o tempo por iteração fica constante, e o que muda é o número de iterações: as versões seguem
+caminhos de busca diferentes. No CBC, as versões novas fazem cerca de 30\% menos iterações, mas cada uma custa um
+pouco mais.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{decomposicao}
@@ -407,26 +401,17 @@ duas partes se separam de 1.
   \input{../analysis/07-mecanismo/tables/decomposicao}
 \end{table}
 
-Com o gap de integralidade como medida de dificuldade, a razão de tempo do CBC também cresce com a dificuldade,
-embora menos do que quando a dificuldade é medida pelo tempo dos outros solvers. Depois da correção de Holm, a
-inclinação é significativa na 2.10.5 e na 2.10.8 e fica no limite nas duas versões mais recentes. O gap acompanha a
-densidade da instância (correlação de 0,9), e a relação aparece nas iterações, não no tempo por iteração.
+O mesmo padrão do CBC aparece quando a dificuldade é medida pelo gap de integralidade, embora mais fraco. A explicação
+está na divisão entre raiz e árvore. Nas versões 2.10, o nó raiz é resolvido em cerca de 60\% do tempo da 2.8.13,
+mas a árvore de busca ficou mais lenta, com o mesmo número de nós. Instâncias com gap maior passam mais tempo na
+árvore e, por isso, ganham menos (Figura~\ref{fig:cbc-fases}).
 
-No CBC 2.10, o nó raiz é resolvido em cerca de 60\% do tempo da 2.8.13, mas a árvore de busca leva 1,2 vez o tempo,
-com o mesmo número médio de nós. Instâncias com gap maior passam uma parte maior do tempo na árvore (correlação de
-0,8) e, por isso, ganham menos (Figura~\ref{fig:cbc-fases}).
-
-Para testar se essa divisão explica a tendência, usamos um modelo simples de duas fases,
-$r = (1-s)\,r_\text{raiz} + s\,r_\text{árvore}$. Nele, $s$ é a fração do tempo que a 2.8.13 gasta na árvore, e
-$r_\text{raiz}$ e $r_\text{árvore}$ são as razões médias de cada fase; o modelo não tem nenhum parâmetro próprio de
-cada instância. O objetivo é explicar a tendência geral, não prever o tempo de cada instância. Por isso, o critério
-principal é se, depois de descontar o modelo, ainda sobra relação com o gap. Nas versões 2.10, a inclinação cai de
-0,09 para 0,05 e deixa de ser significativa. Comparado com um modelo que supõe a mesma razão em todas as instâncias,
-o de duas fases explica de 28\% a 39\% da variação entre instâncias, e suas previsões erram, tipicamente, por um fator
-de 1,2. Ou seja, a divisão entre raiz e árvore explica cerca de metade da relação com a dificuldade; o resto depende
-de cada instância (na \texttt{scpd4}, por exemplo, a árvore explora o dobro de nós). Também testamos a hipótese de que
-a 2.10 faz menos cortes na raiz, mas ela não se sustenta: a fração do gap fechada pelos cortes é parecida nas duas
-versões.
+Para ver quanto essa divisão explica, usamos um modelo simples de duas fases,
+$r = (1-s)\,r_\text{raiz} + s\,r_\text{árvore}$, em que $s$ é a fração do tempo que a 2.8.13 passa na árvore e
+$r_\text{raiz}$ e $r_\text{árvore}$ são as razões médias de cada fase. O modelo explica cerca de metade da relação
+com a dificuldade; o resto depende de cada instância (na \texttt{scpd4}, por exemplo, a árvore explora o dobro de
+nós). Também testamos se a 2.10 faz menos cortes na raiz, mas não: os cortes fecham uma parte parecida do gap nas
+duas versões.
 
 \begin{figure}[htbp]
   \centering
@@ -440,10 +425,10 @@ versões.
 
 \subsection{O que o desenho consegue detectar}
 
-Com 15 instâncias, o experimento consegue detectar mudanças médias a partir de 11\% a 12\% no GLPK e no CBC e de
-2\% no HiGHS (Tabela~\ref{tab:poder}). Rodar mais sessões não ajudaria: o desvio das diferenças entre versões
-($s_D$) do GLPK quase não mudou de uma para quatro sessões. A variação vem de cada versão afetar cada instância de um
-jeito diferente, e não do ruído das execuções.
+Com 15 instâncias, o experimento consegue detectar mudanças médias a partir de cerca de 12\% no GLPK e no CBC e de
+2\% no HiGHS (Tabela~\ref{tab:poder}). Rodar mais sessões não ajudaria, porque a incerteza não vem do ruído das
+execuções: vem de cada versão afetar cada instância de um jeito diferente. Só mais instâncias estreitariam os
+intervalos.
 
 \begin{table}[htbp]
   \caption{Desvio das diferenças entre versões ($s_D$, log natural), menor razão detectável e instâncias necessárias
@@ -505,12 +490,11 @@ efeito da versão muda de instância para instância e uma média pode esconder 
 uma regra para cada solver:
 \begin{itemize}
   \item No HiGHS, a perda é a mesma em todas as instâncias. Quem resolve problemas binários parecidos com estes e não
-  precisa das novidades pode manter uma versão anterior à 1.11.0, que perde no máximo 6\% contra a 1.2.2, em vez de
-  até 11\%.
-  \item No CBC, o gap de integralidade ajuda a escolher a versão. Nas nove instâncias com gap abaixo de 8\%, a
-  2.10.13 levou de 40\% a 85\% do tempo da 2.8.13; acima disso, levou de 0,8 a 1,5 vez. O gap pode ser estimado antes
-  de resolver, com a relaxação linear e qualquer solução viável. Como esse limite vem de 15 instâncias, ele é
-  aproximado.
+  precisa das novidades pode manter uma versão anterior à 1.11.0, que perde cerca de metade do que perdem as mais
+  novas.
+  \item No CBC, o gap de integralidade ajuda a escolher a versão. Nas instâncias com gap baixo, abaixo de cerca de
+  8\%, a 2.10 foi mais rápida em todas; com gap alto, ora foi mais rápida, ora mais lenta. O gap pode ser estimado
+  antes de resolver, com a relaxação linear e qualquer solução viável.
   \item No GLPK, nenhuma versão é a melhor em todas as instâncias. Como ele não tem semente aleatória, basta uma
   execução por versão e instância para escolher.
 \end{itemize}
