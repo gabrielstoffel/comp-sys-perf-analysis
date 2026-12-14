@@ -293,6 +293,21 @@ e as conclusões continuam as mesmas.
 
 \subsection{Efeito da versão dentro de cada solver}
 
+A Figura~\ref{fig:tempo} mostra o tempo de cada versão em segundos, com uma linha por instância. No HiGHS, as linhas
+sobem quase juntas, um pouco a cada versão. No CBC, as das instâncias fáceis descem, e as da \texttt{scpd2} e da
+\texttt{scpd4} sobem. No GLPK, elas se cruzam: a \texttt{scpd1}, por exemplo, triplica na 4.60 e cai pela metade na
+4.65. As razões a seguir resumem esses padrões, sempre comparando versões na mesma instância.
+
+\begin{figure}[htbp]
+  \includegraphics[width=\linewidth]{tempo-por-versao}
+  \caption{Tempo até o ótimo de cada versão, uma linha por instância (média geométrica das quatro sessões). Em preto,
+  as instâncias citadas no texto.}
+  \Description{Três painéis em escala log. GLPK: linhas que se cruzam; a scpd1 sobe de cerca de 60 s para 200 s na
+  4.60 e volta a 100 s na 4.65. CBC: as linhas das instâncias fáceis descem de cerca de 2 s para 1 s, e as da scpd2
+  e da scpd4 sobem. HiGHS: as linhas sobem levemente e quase em paralelo.}
+  \label{fig:tempo}
+\end{figure}
+
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{efeito-versao-razao}
   \caption{Razão de tempo contra a versão mais antiga, com IC de 95\%. Abaixo da linha tracejada, a versão é mais
