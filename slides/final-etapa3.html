@@ -855,19 +855,19 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       </p>
 
       <figure>
-        <img src="../analysis/06-campaign3/figures/ganho-vs-dificuldade.png"
+        <img src="../analysis/06-campaign3/figures/faceis-vs-dificeis.png"
              style="max-height: 330px"
-             alt="Tempo da versão nova dividido pelo da antiga em cada instância, da mais fácil para a mais difícil." />
+             alt="Tempo típico das cinco instâncias mais fáceis e das cinco mais difíceis, por versão, em segundos." />
         <figcaption>
-          Cada barra é uma instância, da mais fácil (esquerda) para a mais difícil (direita).
-          Barra para baixo: a versão nova é mais rápida; para cima, mais lenta.
+          Em cima, as cinco instâncias mais fáceis; embaixo, as cinco mais difíceis. Tempo típico
+          em segundos, com IC de 95%; linha tracejada: a versão mais antiga.
         </figcaption>
       </figure>
 
       <p class="small">
-        <strong>CBC:</strong> o contrário do esperado. As fáceis ficam com metade do tempo; as
-        mais difíceis, mais lentas. <strong>GLPK:</strong> sobe e desce sem ordem.
-        <strong>HiGHS:</strong> um pouco mais lento em quase todas, fáceis ou difíceis.
+        <strong>CBC:</strong> o contrário do esperado. Nas fáceis, cai de 2,5 s para 1,3 s; nas
+        difíceis, o ganho some (cerca de 17 s em todas as versões). <strong>GLPK:</strong> nada muda
+        nos dois grupos. <strong>HiGHS:</strong> sobe um pouco nos dois.
       </p>
 
       <div class="footer">

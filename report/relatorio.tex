@@ -390,13 +390,13 @@ dificuldade, e o teste $F$ confirma que, no CBC, o efeito da versão depende da 
 encontramos essa relação.
 
 \begin{figure}[htbp]
-  \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
-  \caption{Tempo da versão mais nova dividido pelo da mais antiga, em cada instância. As instâncias estão ordenadas da
-  mais fácil para a mais difícil, pela média de tempo dos outros dois solvers. Barra para cima: a versão nova é mais
-  lenta; para baixo, mais rápida.}
-  \Description{CBC: as barras começam bem abaixo de igual nas instâncias fáceis, chegando a menos da metade do
-  tempo, e terminam acima de igual nas duas mais difíceis, scpd2 e scpd4. GLPK: barras para cima e para baixo sem
-  ordem. HiGHS: quase todas as barras um pouco acima de igual.}
+  \includegraphics[width=\linewidth]{faceis-vs-dificeis}
+  \caption{Tempo típico (média geométrica) das cinco instâncias mais fáceis e das cinco mais difíceis, por versão,
+  em segundos. A dificuldade é o tempo médio dos outros dois solvers. Barras: IC de 95\% da diferença contra a versão
+  mais antiga (linha tracejada). Escala linear a partir de zero.}
+  \Description{CBC: nas fáceis, o tempo cai de 2,5 s para cerca de 1,3 s; nas difíceis, fica perto de 17 s em todas
+  as versões. GLPK: os dois grupos ficam estáveis, com intervalos largos. HiGHS: os dois grupos sobem um pouco, de
+  6,2 s para 6,7 s e de 21 s para 22 s.}
   \label{fig:ganho}
 \end{figure}
 
