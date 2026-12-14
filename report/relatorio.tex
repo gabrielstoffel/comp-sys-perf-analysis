@@ -450,11 +450,13 @@ duas versões.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.7\linewidth]{cbc-raiz-arvore}
-  \caption{CBC: razão de tempo da 2.10.13 contra a 2.8.13 pela parcela do tempo da 2.8.13 gasta na árvore, com a curva
-  do modelo de duas fases.}
-  \Description{Instâncias que passam pouco tempo na árvore ficam abaixo de 0,7; as que passam mais ficam perto de 1
-  ou acima. A curva sobe de 0,6 a 1,25.}
+  \includegraphics[width=\linewidth]{cbc-raiz-arvore}
+  \caption{CBC: tempo da fase da raiz (cinza claro) e da árvore de busca (preto), em segundos, na 2.8.13 e na 2.10.13,
+  no típico das 15 instâncias, numa instância fácil e numa difícil. O total é o tempo típico usado nas outras
+  figuras; a divisão segue a parcela mediana da raiz nas execuções.}
+  \Description{Típico: a raiz cai de 4,5 s para 2,6 s e a árvore sobe de 2,1 s para 2,6 s; o total cai de 6,6 s para
+  5,2 s. scpc4: quase tudo é raiz, e o total cai de 3,1 s para 1,3 s. scpd4: a árvore sobe de 6,2 s para 17 s, e o
+  total sobe de 15 s para 23 s.}
   \label{fig:cbc-fases}
 \end{figure}
 

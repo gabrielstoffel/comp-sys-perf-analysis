@@ -914,35 +914,35 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
     <div class="slide slide-content">
       <h2>CBC: a raiz ficou mais rápida, a árvore não</h2>
 
-      <div class="two-columns" style="grid-template-columns: 1.05fr 1fr; gap: 28px">
-        <figure style="margin: 0">
-          <img src="../analysis/07-mecanismo/figures/cbc-raiz-arvore.png"
-               style="max-height: 400px"
-               alt="Razão de tempo do CBC 2.10.13 pela parcela do tempo da 2.8.13 gasta na árvore, com a curva do modelo de duas fases." />
-        </figure>
-        <div class="small">
-          <p>
-            Na 2.10, a fase da raiz leva 60% do tempo da 2.8.13 e a da árvore 1,2 vez, com o
-            mesmo número de nós. Instâncias com gap de integralidade maior passam mais tempo
-            na árvore (correlação 0,8) e perdem o ganho.
-          </p>
-          <p>
-            <strong>Modelo:</strong> razão = (1 − s)·r<sub>raiz</sub> + s·r<sub>árvore</sub>,
-            sem parâmetro por instância. O objetivo é explicar a tendência, não prever cada
-            instância.
-          </p>
-          <table class="small" style="margin: 6px 0">
-            <tr><th>Critério</th><th>Versões 2.10</th></tr>
-            <tr><td style="text-align: left">Inclinação no gap: observada → resíduo</td><td>0,09 → 0,05</td></tr>
-            <tr><td style="text-align: left">Variação explicada (R²) contra razão constante</td><td>28% a 39%</td></tr>
-            <tr><td style="text-align: left">Erro típico da razão prevista</td><td>fator de 1,2</td></tr>
-          </table>
-          <p>
-            Explica cerca de metade da dependência da dificuldade. O resto é próprio de cada
-            instância: na <code>scpd4</code>, a árvore explora o dobro de nós.
-          </p>
+      <figure style="margin: 4px 0">
+        <img src="../analysis/07-mecanismo/figures/cbc-raiz-arvore.png"
+             style="max-height: 300px"
+             alt="Tempo da raiz e da árvore, em segundos, na 2.8.13 e na 2.10.13: típico, scpc4 e scpd4." />
+        <figcaption>
+          Cinza claro: fase da raiz. Preto: fase da árvore de busca. Tempo em segundos, escala a partir
+          de zero.
+        </figcaption>
+      </figure>
+
+      <div class="three-columns small">
+        <div>
+          <strong>Típico:</strong> a raiz cai de 4,5 s para 2,6 s, mas a árvore sobe de 2,1 s para
+          2,6 s, com o mesmo número de nós.
+        </div>
+        <div>
+          <strong>Fácil (<code>scpc4</code>):</strong> quase todo o tempo é raiz, então o ganho da
+          raiz domina: de 3,1 s para 1,3 s.
+        </div>
+        <div>
+          <strong>Difícil (<code>scpd4</code>):</strong> a árvore pesa mais e quase triplica (6,2 s
+          para 17 s): de 15 s para 23 s.
         </div>
       </div>
+
+      <p class="small" style="margin-top: 8px">
+        Um modelo simples com só essas duas fases explica cerca de metade da diferença entre
+        fáceis e difíceis.
+      </p>
 
       <div class="footer">
         <span>Gabriel Stoffel — UFRGS</span><span>18 / 27</span>
