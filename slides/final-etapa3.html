@@ -857,18 +857,17 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       <figure>
         <img src="../analysis/06-campaign3/figures/ganho-vs-dificuldade.png"
              style="max-height: 330px"
-             alt="Razão de tempo da versão mais nova contra a mais antiga pela dificuldade da instância." />
+             alt="Tempo da versão nova dividido pelo da antiga em cada instância, da mais fácil para a mais difícil." />
         <figcaption>
-          Cada ponto é uma instância: tempo da versão nova ÷ tempo da antiga. Abaixo de 1×,
-          a nova é mais rápida. Faixa cinza: IC de 95% da reta. Mesma escala nos três; eixos em
-          log porque a dificuldade vai de 3 s a 200 s.
+          Cada barra é uma instância, da mais fácil (esquerda) para a mais difícil (direita).
+          Barra para baixo: a versão nova é mais rápida; para cima, mais lenta.
         </figcaption>
       </figure>
 
       <p class="small">
-        No CBC, a razão sobe com a dificuldade, a partir da 2.10.5, com qualquer
-        uma das três medidas de dificuldade. No GLPK o IC da inclinação cobre zero;
-        no HiGHS não há relação.
+        <strong>CBC:</strong> o contrário do esperado. As fáceis ficam com metade do tempo; as
+        mais difíceis, mais lentas. <strong>GLPK:</strong> sobe e desce sem ordem.
+        <strong>HiGHS:</strong> um pouco mais lento em quase todas, fáceis ou difíceis.
       </p>
 
       <div class="footer">

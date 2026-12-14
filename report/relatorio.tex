@@ -391,12 +391,12 @@ encontramos essa relação.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
-  \caption{Tempo da versão mais nova dividido pelo da mais antiga, em cada instância, pela dificuldade da instância
-  (tempo médio dos outros dois solvers). A reta é a regressão, e a faixa cinza, o seu IC de 95\%. Os três painéis
-  usam a mesma escala vertical. Os eixos são logarítmicos porque a dificuldade vai de 3 s a 200 s e porque, assim,
-  ``metade'' e ``dobro'' ficam à mesma distância de 1.}
-  \Description{GLPK: pontos entre 0,4 e 1,8 sem tendência. CBC: sobem de 0,5 nas fáceis a 1,5 nas difíceis. HiGHS:
-  entre 0,95 e 1,25, sem tendência.}
+  \caption{Tempo da versão mais nova dividido pelo da mais antiga, em cada instância. As instâncias estão ordenadas da
+  mais fácil para a mais difícil, pela média de tempo dos outros dois solvers. Barra para cima: a versão nova é mais
+  lenta; para baixo, mais rápida.}
+  \Description{CBC: as barras começam bem abaixo de igual nas instâncias fáceis, chegando a menos da metade do
+  tempo, e terminam acima de igual nas duas mais difíceis, scpd2 e scpd4. GLPK: barras para cima e para baixo sem
+  ordem. HiGHS: quase todas as barras um pouco acima de igual.}
   \label{fig:ganho}
 \end{figure}
 
