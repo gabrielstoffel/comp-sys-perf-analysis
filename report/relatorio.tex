@@ -30,7 +30,9 @@ isso em 20 versões de três solvers de código aberto, GLPK, CBC e HiGHS, com i
 OR-Library, comparando cada versão com a mais antiga do mesmo solver, sempre na mesma instância. O HiGHS ficou até
 11\% mais lento depois da versão 1.2.2, tanto nas instâncias fáceis quanto nas difíceis. O CBC, a partir da 2.9,
 gasta cerca de metade do tempo nas instâncias fáceis e até 1,5 vez o tempo nas difíceis. No GLPK, a versão mais
-rápida muda de uma instância para outra. Antes de atualizar um solver, vale medir nas próprias instâncias.
+rápida muda de uma instância para outra. Os \emph{logs} dos solvers mostram um mecanismo diferente em cada
+um: no HiGHS, cada iteração do simplex ficou mais cara; no CBC, a raiz ficou mais rápida e a árvore de busca mais
+lenta; no GLPK, as versões seguem caminhos de busca diferentes. Antes de atualizar um solver, vale medir nas próprias instâncias.
 \end{abstract}
 
 \keywords{programação inteira mista, \emph{Set Covering}, GLPK, CBC, HiGHS, medição de desempenho,
@@ -129,8 +131,8 @@ estado da máquina no início e no fim de cada sessão e a carga a cada minuto.
 \subsection{Compilação}
 
 Todas as versões são compiladas com o Nix~\cite{dolstra2004}, que fixa as versões de todas as dependências e usa o
-código-fonte oficial de cada solver. Nas versões mais antigas, mudamos só o mínimo necessário para que compilassem,
-como usar as bibliotecas da época. Antes de medir, cada versão resolve um modelo pequeno de teste, e conferimos a
+código-fonte oficial de cada solver, sem alterá-lo. Nas versões mais antigas, ajustamos só a compilação, como o
+padrão da linguagem e as bibliotecas da época. Antes de medir, cada versão resolve um modelo pequeno de teste, e conferimos a
 versão que ela informa.
 
 \subsection{Execução e registro}

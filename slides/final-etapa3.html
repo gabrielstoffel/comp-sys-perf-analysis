@@ -953,12 +953,12 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
           número de iterações, isto é, do caminho de busca.
         </div>
         <div>
-          <strong>CBC:</strong> cerca de 30% menos iterações (IC 0,53–0,89), cada uma 12% mais
-          cara (IC 1,01–1,24 na 2.10).
+          <strong>CBC:</strong> cerca de 30% menos iterações, mas cada uma um pouco
+          mais cara. O ganho na raiz e a perda na árvore estão no próximo slide.
         </div>
         <div>
-          <strong>HiGHS:</strong> as iterações quase não mudam (IC 0,91–1,02); cada uma fica
-          15% mais cara a partir da 1.11.0 (IC 1,12–1,18). Por isso a perda é igual em toda
+          <strong>HiGHS:</strong> as iterações quase não mudam; cada uma fica cerca de
+          15% mais cara a partir da 1.11.0. Por isso a perda é igual em toda
           instância.
         </div>
       </div>
@@ -1046,7 +1046,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
         </li>
         <li>
           O WSL2 não informa frequência real nem temperatura; a ausência de deriva
-          térmica se apoia no ruído de 1% do GLPK.
+          térmica se apoia no ruído baixo do GLPK (1,6%).
         </li>
         <li>
           Uma classe de problema, numa faixa de dificuldade limitada pelo GLPK e
@@ -1163,8 +1163,8 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
       <ul class="small">
         <li><strong>HiGHS:</strong> sem precisar das novidades, fixar uma versão anterior à
           1.11.0 limita a perda a 6%, contra até 11%.</li>
-        <li><strong>CBC:</strong> com gap de integralidade abaixo de cerca de 8%, a 2.10 levou
-          de 40% a 85% do tempo; acima, de 0,8 a 1,5 vez. O gap se estima antes de resolver.</li>
+        <li><strong>CBC:</strong> com gap de integralidade abaixo de cerca de 8%, a 2.10 foi
+          mais rápida em todas as instâncias; acima, ora mais rápida, ora mais lenta. O gap se estima antes de resolver.</li>
         <li><strong>GLPK:</strong> nenhuma versão vence em todas; por ser determinístico, uma
           execução por versão e instância basta para escolher.</li>
       </ul>
