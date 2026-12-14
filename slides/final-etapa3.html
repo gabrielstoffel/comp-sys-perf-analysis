@@ -696,8 +696,8 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
         <img src="../analysis/06-campaign3/figures/tempo-por-versao.png"
              alt="Tempo até o ótimo de cada versão, uma linha por instância, por solver, com três instâncias destacadas." />
         <figcaption>
-          Em cinza, todas as instâncias. Em preto, as de maior ganho, efeito mediano e maior perda
-          da versão mais nova contra a mais antiga. Escala log.
+          Três instâncias por solver: as de maior ganho, efeito mediano e maior perda da versão
+          mais nova contra a mais antiga. Escala linear a partir de zero.
         </figcaption>
       </figure>
 
@@ -711,7 +711,8 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
           sobe de 15 s para 23 s na <code>scpd4</code>.
         </div>
         <div>
-          <strong>HiGHS:</strong> quase todas as linhas sobem um pouco, versão após versão.
+          <strong>HiGHS:</strong> mesmo a de maior ganho quase não muda; a de maior perda sobe
+          cerca de um quarto.
         </div>
       </div>
 
@@ -725,24 +726,25 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
 
       <figure>
         <img src="../analysis/06-campaign3/figures/efeito-versao-razao.png"
-             alt="Razão de tempo de cada versão contra a mais antiga, com IC de 95%." />
+             alt="Tempo típico de cada versão, em segundos, com IC de 95%." />
         <figcaption>
-          Razão de tempo contra a versão mais antiga, com IC de 95%. Cada painel
-          tem a sua escala.
+          Tempo típico: média geométrica das 15 instâncias, em segundos. Barras: IC de 95% da
+          diferença contra a versão mais antiga (linha tracejada). Escala linear a partir de zero.
         </figcaption>
       </figure>
 
       <div class="three-columns small">
         <div>
-          <strong>GLPK:</strong> razões entre 1 e 1,2; nenhuma se separa da 4.57.
+          <strong>GLPK:</strong> de 58 s para cerca de 69 s e de volta a 58 s; nenhuma versão se
+          separa da 4.57.
         </div>
         <div>
-          <strong>CBC:</strong> cerca de 23% mais rápido, mas o <em>p</em>
+          <strong>CBC:</strong> de 6,6 s para cerca de 5 s (23% a menos), mas o <em>p</em>
           corrigido passa de 0,05: sugerido, não estabelecido.
         </div>
         <div>
-          <strong>HiGHS:</strong> de 4% a 11% mais lento; três versões se separam
-          da 1.2.2.
+          <strong>HiGHS:</strong> de 11,5 s para até 12,8 s (até 11% a mais); três versões
+          se separam da 1.2.2.
         </div>
       </div>
 
@@ -862,7 +864,8 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
              alt="Razão de tempo da versão mais nova contra a mais antiga pela dificuldade da instância." />
         <figcaption>
           Cada ponto é uma instância: tempo da versão nova ÷ tempo da antiga. Abaixo de 1×,
-          a nova é mais rápida. Faixa cinza: IC de 95% da reta. Mesma escala nos três.
+          a nova é mais rápida. Faixa cinza: IC de 95% da reta. Mesma escala nos três; eixos em
+          log porque a dificuldade vai de 3 s a 200 s.
         </figcaption>
       </figure>
 
