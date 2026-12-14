@@ -385,9 +385,11 @@ típico fica igual. Nas versões intermediárias, a \texttt{scpd1} leva o triplo
 
 No CBC, o ganho diminui à medida que a instância fica mais difícil (Figuras~\ref{fig:mapa-cbc} e~\ref{fig:ganho},
 Tabela~\ref{tab:dificuldade}). Nas instâncias fáceis, as versões novas levam cerca de metade do tempo da 2.8.13; nas
-mais difíceis, chegam a ser mais lentas que ela. A relação se mantém qualquer que seja o solver usado para medir a
-dificuldade, e o teste $F$ confirma que, no CBC, o efeito da versão depende da instância. No GLPK e no HiGHS, não
-encontramos essa relação.
+mais difíceis, chegam a ser mais lentas que ela. A regressão da Tabela~\ref{tab:dificuldade} quantifica isso: nas
+versões 2.10, a cada instância dez vezes mais difícil, a vantagem da versão nova cai pela metade, e a dificuldade
+explica cerca de três quartos da diferença entre as instâncias. A relação se mantém qualquer que seja o solver usado
+para medir a dificuldade, e o teste $F$ confirma que, no CBC, o efeito da versão depende da instância. No GLPK e no
+HiGHS, a inclinação fica perto de zero e não encontramos essa relação.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{faceis-vs-dificeis}
@@ -401,8 +403,9 @@ encontramos essa relação.
 \end{figure}
 
 \begin{table}[htbp]
-  \caption{Regressão do $\log_2$ da razão de tempo sobre a dificuldade ($\log_{10}$ do tempo médio dos outros
-  solvers). Inclinação positiva: ganho maior nas fáceis.}
+  \caption{Regressão do efeito da versão (razão de tempo, em $\log_2$) sobre a dificuldade (tempo médio dos outros
+  solvers, em $\log_{10}$). Uma inclinação de 1 quer dizer que, a cada instância dez vezes mais difícil, a razão de
+  tempo dobra. Inclinação positiva: a versão nova ganha mais nas fáceis.}
   \label{tab:dificuldade}
   \small
   \input{\tabdir/dificuldade}

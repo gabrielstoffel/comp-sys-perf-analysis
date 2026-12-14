@@ -1,6 +1,6 @@
 # Roteiro de apresentação: Etapa 3 (Final)
 
-Fonte: `slides/final-etapa3.html` e `final-etapa3.pdf` (27 slides).
+Fonte: `slides/final-etapa3.html` e `final-etapa3.pdf` (28 slides).
 
 ## Visão geral
 
@@ -93,7 +93,7 @@ a 26.
 
 ## Parte 3: qualidade
 
-### Slides 8 a 10
+### Slides 9 a 11
 - **Slide 8:** os picos do histograma são grupos de instâncias, por isso a comparação é dentro
   de cada instância.
 - **Slide 9:** ruído de 1,6% no GLPK e 12% no CBC e no HiGHS. As caudas do CBC vêm da semente.
@@ -134,13 +134,19 @@ a 26.
 
 ## Parte 5: mecanismo
 
-### Slide 17: Decomposição
+### Slide 17: O teste da dificuldade
+- **Fale:** "No CBC, a cada instância dez vezes mais difícil, a vantagem da versão nova cai pela metade, e a
+  dificuldade explica 73% da diferença entre instâncias (*p* < 0,001). No GLPK e no HiGHS, a inclinação é zero."
+- **Pergunta provável:** "por que log?" → a dificuldade vai de 3 s a 200 s; em log, cada passo é "10 vezes mais
+  difícil" e o efeito vira "dobra" ou "cai pela metade".
+
+### Slide 18: Decomposição
 - **Fale:** tempo = iterações × tempo por iteração, lido dos logs. Separa "a busca mudou" de
   "cada passo ficou mais caro". Os ICs estão nas barras.
 - HiGHS: só o custo do passo muda, por isso a perda é igual em toda instância. GLPK: muda o
   caminho de busca. CBC: menos iterações, cada uma mais cara.
 
-### Slide 18: CBC, raiz e árvore
+### Slide 19: CBC, raiz e árvore
 - **Fale:** a raiz ficou mais rápida, a árvore não. Instâncias com gap maior passam mais tempo na
   árvore e perdem o ganho.
 - **Meta do modelo:** explicar a tendência, não prever cada instância. Três critérios: a
@@ -153,28 +159,28 @@ a 26.
 
 ## Parte 6: poder e limitações
 
-### Slide 19: O que o desenho detecta
+### Slide 20: O que o desenho detecta
 - **Fale:** HiGHS detecta 2%; GLPK e CBC só a partir de 12% e 13%. Mais sessões não ajudariam: a
   variação vem da interação versão × instância. Só mais instâncias estreitariam o IC.
 
-### Slide 20: Limitações
+### Slide 21: Limitações
 - Leia só os títulos. Uma máquina, uma classe de problema, faixa de dificuldade estreita,
   bibliotecas COIN-OR de cada época no CBC.
 
 ## Parte 7: fechamento
 
-### Slide 21: O que a Etapa 2 dizia e o que se sustenta
+### Slide 22: O que a Etapa 2 dizia e o que se sustenta
 - **Fale:** o número da Etapa 2 no GLPK foi reproduzido (0,53× contra a 4.60 na `scpd1`). O que
   mudou foi a conclusão: era a recuperação de uma piora. No CBC, o ganho virou um trade-off. No
   HiGHS, "sem diferença" virou uma perda detectada.
 - É o argumento de que o método novo valeu: a medição da Etapa 2 se repete, mas o desenho
   melhor muda a conclusão.
 
-### Slide 22: Conclusões
+### Slide 23: Conclusões
 - **Fale:** a tabela de ganha, perde e por quê. Nenhum solver confirma que a versão nova é mais
   rápida nesses problemas.
 
-### Slide 23: O que fazer com isso
+### Slide 24: O que fazer com isso
 - **Fale:** a regra geral é medir nas próprias instâncias. Depois, uma regra por solver: no HiGHS,
   versão anterior à 1.11.0; no CBC, o gap de integralidade decide (abaixo de cerca de 8%, a 2.10
   ganha); no GLPK, uma execução por versão basta, porque ele é determinístico. Para quem mede, as
@@ -182,7 +188,7 @@ a 26.
 - **Pergunta provável:** "o limiar de 8% é confiável?" → vem de 16 instâncias e é aproximado; nas
   nove abaixo dele a 2.10 ganhou em todas.
 
-### Slides 24 a 27
+### Slides 25 a 28
 - **Dificuldades:** instâncias que desafiassem CBC e HiGHS sem estourar o GLPK; o leitor do
   GLPK 4.57; as sessões interrompidas.
 - **Reprodutibilidade:** os dados brutos são imutáveis; o caderno 06 gerou tabelas idênticas fora
