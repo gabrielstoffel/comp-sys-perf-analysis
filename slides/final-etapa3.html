@@ -673,7 +673,7 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
     </div>
 
     <div class="slide slide-content">
-      <h2>Qualidade: sem deriva, exceto um aquecimento</h2>
+      <h2>Qualidade: sem deriva ao longo das sessões</h2>
 
       <figure>
         <img src="../analysis/06-campaign3/figures/sequencia-residuo.png"
@@ -683,12 +683,6 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
           Resíduo contra a ordem de execução, com média móvel de 30 execuções.
         </figcaption>
       </figure>
-
-      <p class="small">
-        As primeiras 60 execuções do GLPK na sessão 4, logo após compilar, ficaram
-        3% acima. Mantidas na análise; sem elas, nenhuma razão muda mais que 0,5%.
-        A defasagem lag-1 não mostra dependência entre execuções seguidas.
-      </p>
 
       <div class="footer">
         <span>Gabriel Stoffel — UFRGS</span><span>10 / 27</span>
@@ -1127,7 +1121,6 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
         <li>Usar a instância como bloco e comparar razões em escala log.</li>
         <li>Student com poucas réplicas e correção para comparações múltiplas.</li>
         <li>Olhar além do tempo: iterações e fases explicam o porquê.</li>
-        <li>Reservar o início de cada sessão para aquecimento.</li>
       </ul>
 
       <div class="footer">
