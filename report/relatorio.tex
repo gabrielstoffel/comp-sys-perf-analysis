@@ -293,18 +293,22 @@ e as conclusões continuam as mesmas.
 
 \subsection{Efeito da versão dentro de cada solver}
 
-A Figura~\ref{fig:tempo} mostra o tempo de cada versão em segundos, com uma linha por instância. No HiGHS, as linhas
-sobem quase juntas, um pouco a cada versão. No CBC, as das instâncias fáceis descem, e as da \texttt{scpd2} e da
-\texttt{scpd4} sobem. No GLPK, elas se cruzam: a \texttt{scpd1}, por exemplo, triplica na 4.60 e cai pela metade na
-4.65. As razões a seguir resumem esses padrões, sempre comparando versões na mesma instância.
+A Figura~\ref{fig:tempo} mostra o tempo de cada versão em segundos, com uma linha por instância. Em cada solver,
+destacamos três instâncias escolhidas por uma regra fixa: aquelas em que a versão mais nova teve, contra a mais
+antiga, o maior ganho, o efeito mediano e a maior perda. No GLPK, a versão mais nova leva menos da metade do tempo
+na \texttt{syn400d06s4} e quase o dobro na \texttt{scpc4}. No CBC, o tempo cai de 3 s para pouco mais de 1 s na
+\texttt{scpc4} e sobe de 15 s para 23 s na \texttt{scpd4}. No HiGHS, quase todas as linhas sobem um pouco ao longo
+das versões. As razões a seguir resumem esses padrões, sempre comparando versões na mesma instância.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{tempo-por-versao}
   \caption{Tempo até o ótimo de cada versão, uma linha por instância (média geométrica das quatro sessões). Em preto,
-  as instâncias citadas no texto.}
-  \Description{Três painéis em escala log. GLPK: linhas que se cruzam; a scpd1 sobe de cerca de 60 s para 200 s na
-  4.60 e volta a 100 s na 4.65. CBC: as linhas das instâncias fáceis descem de cerca de 2 s para 1 s, e as da scpd2
-  e da scpd4 sobem. HiGHS: as linhas sobem levemente e quase em paralelo.}
+  em cada solver, as instâncias de maior ganho, efeito mediano e maior perda da versão mais nova contra a mais
+  antiga.}
+  \Description{Três painéis em escala log, com as instâncias em cinza e três destacadas. GLPK: a syn400d06s4 cai de
+  cerca de 1000 s para 430 s, a scpb4 fica estável e a scpc4 sobe de 11 s para 20 s. CBC: a scpc4 cai de 3 s para
+  1,3 s, a scpd1 cai pouco e a scpd4 sobe de 15 s para 23 s. HiGHS: quase todas as linhas sobem levemente; a scpb1
+  sobe de 7,6 s para 9,4 s.}
   \label{fig:tempo}
 \end{figure}
 
@@ -370,7 +374,9 @@ encontramos essa relação.
 
 \begin{figure}[htbp]
   \includegraphics[width=\linewidth]{ganho-vs-dificuldade}
-  \caption{Razão de tempo da versão mais nova contra a mais antiga, pela dificuldade da instância, com a regressão.}
+  \caption{Tempo da versão mais nova dividido pelo da mais antiga, em cada instância, pela dificuldade da instância
+  (tempo médio dos outros dois solvers). A reta é a regressão, e a faixa cinza, o seu IC de 95\%. Os três painéis
+  usam a mesma escala vertical.}
   \Description{GLPK: pontos entre 0,4 e 1,8 sem tendência. CBC: sobem de 0,5 nas fáceis a 1,5 nas difíceis. HiGHS:
   entre 0,95 e 1,25, sem tendência.}
   \label{fig:ganho}

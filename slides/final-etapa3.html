@@ -694,25 +694,24 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
 
       <figure>
         <img src="../analysis/06-campaign3/figures/tempo-por-versao.png"
-             alt="Tempo até o ótimo de cada versão, uma linha por instância, por solver." />
+             alt="Tempo até o ótimo de cada versão, uma linha por instância, por solver, com três instâncias destacadas." />
         <figcaption>
-          Uma linha por instância (média geométrica das quatro sessões); em preto, as citadas
-          no texto. Escala log.
+          Em cinza, todas as instâncias. Em preto, as de maior ganho, efeito mediano e maior perda
+          da versão mais nova contra a mais antiga. Escala log.
         </figcaption>
       </figure>
 
       <div class="three-columns small">
         <div>
-          <strong>GLPK:</strong> as linhas se cruzam. A <code>scpd1</code> vai de cerca de
-          60 s para 200 s na 4.60 e volta para 100 s na 4.65.
+          <strong>GLPK:</strong> a versão nova leva menos da metade do tempo na
+          <code>syn400d06s4</code> e quase o dobro na <code>scpc4</code>.
         </div>
         <div>
-          <strong>CBC:</strong> as fáceis caem de 2 s para cerca de 1 s; a
-          <code>scpd2</code> e a <code>scpd4</code> sobem.
+          <strong>CBC:</strong> cai de 3 s para pouco mais de 1 s na <code>scpc4</code> e
+          sobe de 15 s para 23 s na <code>scpd4</code>.
         </div>
         <div>
-          <strong>HiGHS:</strong> as linhas sobem juntas, um pouco a cada versão: a mesma
-          perda em toda instância.
+          <strong>HiGHS:</strong> quase todas as linhas sobem um pouco, versão após versão.
         </div>
       </div>
 
@@ -862,8 +861,8 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
              style="max-height: 330px"
              alt="Razão de tempo da versão mais nova contra a mais antiga pela dificuldade da instância." />
         <figcaption>
-          Versão mais nova contra a mais antiga, pela dificuldade (tempo médio dos
-          outros dois <em>solvers</em>). Eixos em escala log.
+          Cada ponto é uma instância: tempo da versão nova ÷ tempo da antiga. Abaixo de 1×,
+          a nova é mais rápida. Faixa cinza: IC de 95% da reta. Mesma escala nos três.
         </figcaption>
       </figure>
 
