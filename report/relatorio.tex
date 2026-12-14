@@ -347,26 +347,27 @@ esconde efeitos grandes, que vão em direções opostas em instâncias diferente
 \subsection{O efeito depende da instância}
 \label{sec:instancia}
 
-No GLPK (Figura~\ref{fig:mapa-glpk}), as versões mais novas são bem mais rápidas que a 4.57 numa das instâncias
-sintéticas, mas mais lentas em todo o conjunto C. Nas versões intermediárias, a \texttt{scpd1} leva o triplo do
-tempo.
+No GLPK (Figura~\ref{fig:mapa-glpk}), a média esconde efeitos grandes que se cancelam. Na 4.65 e na 5.0, a média
+fica em zero, mas as instâncias vão de 60\% a menos de tempo, na \texttt{syn400d06s4}, a 80\% a mais, na
+\texttt{scpc4}. Nas versões intermediárias, a \texttt{scpd1} leva o triplo do tempo.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\linewidth]{mapa-interacao-glpk}
-  \caption{GLPK: razão de tempo contra a 4.57, por instância. Escuro é mais lento; claro, mais rápido.}
-  \Description{Tabela de 15 instâncias por 6 versões. A scpd1 tem razão 3,1 nas versões 4.60 a 4.64; a syn400d06s4,
-  0,4 nas 4.65 e 5.0.}
+  \includegraphics[width=0.72\linewidth]{variacao-por-instancia-glpk}
+  \caption{GLPK: variação do tempo de cada instância contra a 4.57 (pontos) e a média, com IC de 95\% (losango). Em
+  preto, as instâncias citadas no texto.}
+  \Description{Em cada versão, os pontos vão de cerca de -60\% a +80\%, e a scpd1 fica em +200\% nas versões 4.60 a
+  4.64. A média fica perto de +18\% nas versões 4.60 a 4.64 e em 0\% na 4.65 e na 5.0, com intervalos que incluem 0.}
   \label{fig:mapa-glpk}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\linewidth]{mapa-interacao-cbc}
-  \caption{CBC: razão de tempo contra a 2.8.13, por instância. As fáceis ficam claras; \texttt{scpd2} e
-  \texttt{scpd4}, escuras.}
-  \Description{Tabela de 15 instâncias por 6 versões. Várias instâncias têm razão perto de 0,5; scpd2 e scpd4, entre
-  1,4 e 1,5 nas versões recentes.}
+  \includegraphics[width=0.72\linewidth]{variacao-por-instancia-cbc}
+  \caption{CBC: variação do tempo de cada instância contra a 2.8.13 (pontos) e a média, com IC de 95\% (losango). Em
+  preto, as instâncias citadas no texto.}
+  \Description{A maioria dos pontos fica entre -60\% e 0\%, e a scpd2 e a scpd4 sobem para cerca de +40\% e +50\% nas
+  versões 2.10.12 e 2.10.13. A média fica perto de -22\%.}
   \label{fig:mapa-cbc}
 \end{figure}
 

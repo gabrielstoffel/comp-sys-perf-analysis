@@ -784,19 +784,19 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
     </div>
 
     <div class="slide slide-content">
-      <h2>GLPK: a média esconde efeitos grandes de sinais opostos</h2>
+      <h2>GLPK: ganhos e perdas grandes que se cancelam na média</h2>
 
       <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
         <figure style="margin: 0">
-          <img src="../analysis/06-campaign3/figures/mapa-interacao-glpk.png"
-               style="max-height: 520px"
-               alt="Razão de tempo de cada versão do GLPK contra a 4.57, por instância." />
+          <img src="../analysis/06-campaign3/figures/variacao-por-instancia-glpk.png"
+               style="max-height: 420px"
+               alt="Variação do tempo de cada instância do GLPK contra a 4.57, com a média e o IC de 95%." />
         </figure>
         <div>
           <ul>
             <li>
-              A 4.65 e a 5.0 levam 40% do tempo da 4.57 na sintética de 6% e são
-              mais lentas que ela em todo o conjunto C.
+              Na 4.65 e na 5.0, a média fica em 0%, mas as instâncias vão de −60%
+              (<code>syn400d06s4</code>) a +80% (<code>scpc4</code>).
             </li>
             <li>
               Nas versões 4.60 a 4.64, a <code>scpd1</code> leva o triplo.
@@ -824,22 +824,23 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
 
       <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
         <figure style="margin: 0">
-          <img src="../analysis/06-campaign3/figures/mapa-interacao-cbc.png"
-               style="max-height: 520px"
-               alt="Razão de tempo de cada versão do CBC contra a 2.8.13, por instância." />
+          <img src="../analysis/06-campaign3/figures/variacao-por-instancia-cbc.png"
+               style="max-height: 420px"
+               alt="Variação do tempo de cada instância do CBC contra a 2.8.13, com a média e o IC de 95%." />
         </figure>
         <div>
           <ul>
             <li>
-              Nas seis instâncias mais fáceis, as versões novas levam de 40% a 77%
-              do tempo da 2.8.13.
+              Nas seis instâncias mais fáceis, as versões novas levam de 23% a 60%
+              menos tempo que a 2.8.13.
             </li>
             <li>
-              Nas mais difíceis, <code>scpd2</code> e <code>scpd4</code>, levam 1,4
-              e 1,5 vez o tempo.
+              Nas mais difíceis, <code>scpd2</code> e <code>scpd4</code>, levam cerca
+              de 40% e 50% a mais.
             </li>
             <li>
-              Por isso o ganho médio de 23% não se sustenta após a correção.
+              A média (losango) fica em cerca de −22%, mas, com ganhos e perdas tão
+              diferentes, não se sustenta após a correção.
             </li>
           </ul>
         </div>
