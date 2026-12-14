@@ -784,33 +784,27 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
     </div>
 
     <div class="slide slide-content">
-      <h2>GLPK: ganhos e perdas grandes que se cancelam na média</h2>
+      <h2>GLPK: a 5.0 ganha em 5 instâncias e perde em 10; na média, empata</h2>
 
-      <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
-        <figure style="margin: 0">
-          <img src="../analysis/06-campaign3/figures/variacao-por-instancia-glpk.png"
-               style="max-height: 420px"
-               alt="Variação do tempo de cada instância do GLPK contra a 4.57, com a média e o IC de 95%." />
-        </figure>
+      <figure style="margin: 4px 0">
+        <img src="../analysis/06-campaign3/figures/media-e-extremos-glpk.png"
+             alt="Tempo típico do GLPK e de três instâncias, por versão, em segundos, com IC de 95%." />
+        <figcaption>
+          Mesmo formato do slide anterior: tempo em segundos por versão, escala a partir de zero.
+          Barras: IC de 95%. Linha tracejada: a 4.57.
+        </figcaption>
+      </figure>
+
+      <div class="three-columns small">
         <div>
-          <ul>
-            <li>
-              Na 4.65 e na 5.0, a média fica em 0%, mas as instâncias vão de −60%
-              (<code>syn400d06s4</code>) a +80% (<code>scpc4</code>).
-            </li>
-            <li>
-              Nas versões 4.60 a 4.64, a <code>scpd1</code> leva o triplo.
-            </li>
-            <li>
-              Na Etapa 2, sem a 4.57, a 4.65 parecia ter dobrado a velocidade na
-              <code>scpd1</code>. Ela só recupera parte de uma piora surgida
-              entre a 4.57 e a 4.60.
-            </li>
-            <li>
-              O GLPK é determinístico: os <em>logs</em> mostram mais que o dobro de
-              iterações nas versões intermediárias.
-            </li>
-          </ul>
+          Os ganhos são grandes: a <code>syn400d06s4</code> cai de 1086 s para 438 s.
+        </div>
+        <div>
+          As perdas também: a <code>scpc4</code> vai de 11 s para 20 s, e a <code>scpd1</code>
+          de 65 s para 105 s (e chega a 200 s nas versões intermediárias).
+        </div>
+        <div>
+          Somando ganhos e perdas, o tempo típico fica igual: 58 s na 4.57 e na 5.0.
         </div>
       </div>
 
@@ -822,27 +816,28 @@ designs/*.csv   data/runs/   data/processed/   figuras e tabelas</div>
     <div class="slide slide-content">
       <h2>CBC: ganha nas instâncias fáceis, perde nas difíceis</h2>
 
-      <div class="two-columns" style="grid-template-columns: 1.15fr 1fr">
-        <figure style="margin: 0">
-          <img src="../analysis/06-campaign3/figures/variacao-por-instancia-cbc.png"
-               style="max-height: 420px"
-               alt="Variação do tempo de cada instância do CBC contra a 2.8.13, com a média e o IC de 95%." />
-        </figure>
+      <figure style="margin: 4px 0">
+        <img src="../analysis/06-campaign3/figures/media-e-extremos-cbc.png"
+             style="max-height: 330px"
+             alt="Tempo típico do CBC e de duas instâncias, por versão, em segundos, com IC de 95%." />
+        <figcaption>
+          Tempo em segundos por versão, escala a partir de zero. Barras: IC de 95%. Linha
+          tracejada: a 2.8.13.
+        </figcaption>
+      </figure>
+
+      <div class="three-columns small">
         <div>
-          <ul>
-            <li>
-              Nas seis instâncias mais fáceis, as versões novas levam de 23% a 60%
-              menos tempo que a 2.8.13.
-            </li>
-            <li>
-              Nas mais difíceis, <code>scpd2</code> e <code>scpd4</code>, levam cerca
-              de 40% e 50% a mais.
-            </li>
-            <li>
-              A média (losango) fica em cerca de −22%, mas, com ganhos e perdas tão
-              diferentes, não se sustenta após a correção.
-            </li>
-          </ul>
+          Nas fáceis, o tempo cai pela metade ou mais: a <code>scpc4</code> vai de 3,1 s para
+          1,3 s.
+        </div>
+        <div>
+          Nas mais difíceis, sobe: a <code>scpd2</code> vai de 19 s para 26 s, e a
+          <code>scpd4</code> de 15 s para 23 s.
+        </div>
+        <div>
+          O tempo típico cai de 6,6 s para 5,2 s, mas, com ganhos e perdas tão diferentes,
+          a diferença não se sustenta após a correção.
         </div>
       </div>
 
